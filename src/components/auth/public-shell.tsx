@@ -1,4 +1,5 @@
 import { BRAND } from "@/config/brand";
+import { LegalLinks } from "@/components/legal/legal-links";
 import { cn } from "@/lib/cn";
 
 /** Moldura das telas públicas (login, link enviado, acesso indisponível). */
@@ -20,6 +21,7 @@ export function PublicShell({ children, className }: { children: React.ReactNode
           </span>
         </div>
         <section className="mvf-light rounded-2xl bg-card p-6 text-fg shadow-raised sm:p-8">{children}</section>
+        <LegalLinks />
       </div>
     </main>
   );

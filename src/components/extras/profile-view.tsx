@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Award, Bell, BookOpen, ChevronRight, Gift, KeyRound, LifeBuoy, LogOut, Mail, ShieldCheck, SlidersHorizontal, Target, Trophy, UserRound } from "lucide-react";
+import { Award, Bell, BookOpen, ChevronRight, FileText, Gift, KeyRound, LifeBuoy, LogOut, Mail, ShieldCheck, SlidersHorizontal, Target, Trophy, UserRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useOptionalDemo } from "@/components/demo/demo-provider";
 import { usePlan } from "@/components/plan/plan-provider";
@@ -18,6 +18,14 @@ import { EVOLUTION_LINKS, HELP_LINKS, type SecondaryLink } from "@/lib/navigatio
 import { signOutAction } from "@/app/auth-actions";
 import { greetingName } from "@/lib/greeting";
 import { cn } from "@/lib/cn";
+import { LEGAL_PAGES } from "@/config/legal";
+
+const LEGAL_DESCRIPTIONS: Record<string, string> = {
+  "/privacidade": "Quais dados usamos, com quem e seus direitos",
+  "/termos": "Regras de acesso e uso do app",
+  "/reembolso": "Como pedir e o que acontece com o acesso",
+  "/cookies": "Cookies usados pelo app",
+};
 
 const ROLE_LABEL: Record<string, string> = {
   student: "Aluna",
@@ -86,6 +94,13 @@ export function ProfileView() {
       <Section id="perfil-ajuda" title="Ajuda e informações">
         {HELP_LINKS.map((l, i) => (
           <LinkRow key={l.href} link={l} icon={HELP_ICONS[i]} soon={isItemSoon(getNavItem(l.navId), modulesPreview)} />
+        ))}
+      </Section>
+
+      {/* Privacidade e termos (páginas públicas) */}
+      <Section id="perfil-legal" title="Privacidade e termos">
+        {LEGAL_PAGES.map((p) => (
+          <LinkRow key={p.href} link={{ navId: "perfil", label: p.label, description: LEGAL_DESCRIPTIONS[p.href], href: p.href }} icon={FileText} />
         ))}
       </Section>
 
@@ -225,7 +240,7 @@ function PointsRow() {
 
 /** Preferências: SIMULAÇÃO (não são salvas). Só com a demo ou a prévia ativa. */
 function Preferences({ real }: { real: boolean }) {
-  const [prefs, setPrefs] = useState({ lives: true, weekly: false });
+  const [prefs, setPrefs] = useState({ lives: false, weekly: false }); // opcionais: nunca pré-marcados
   return (
     <li className="px-4 py-2">
       <p className="pt-1 text-sm font-medium text-fg">Preferências</p>

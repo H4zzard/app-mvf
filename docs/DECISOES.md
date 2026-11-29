@@ -555,6 +555,13 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
 - **D153 · /admin continua respondendo com a tela de 403 (HTTP 200).** Nenhum dado vaza (a decisão é no
   servidor). `forbidden()` exige a opção experimental `authInterrupts`; rever quando ela for estável.
 
+- **D154 · Páginas legais públicas com fonte única e nada inventado.** `/privacidade`, `/termos`, `/reembolso` e
+  `/cookies` (sem login) leem `src/config/legal.ts`: inventário real de dados, fornecedores e cookies (com teste
+  contra o código) e campos da empresa/políticas `null` → “A confirmar” até validação jurídica. Links no rodapé
+  de todas as telas públicas (`PublicShell`) e no Perfil. Sem banner de cookies enquanto só houver cookies
+  essenciais; entrou rastreador opcional → banner com recusa antes de ativar. Preferências opcionais nunca
+  pré-marcadas.
+
 ## Em aberto (não decidir sem o operador/expert)
 
 - Assistente MVF: autorizar a migration do suporte (portões A–E em `docs/SUPORTE_IA.md`), política de

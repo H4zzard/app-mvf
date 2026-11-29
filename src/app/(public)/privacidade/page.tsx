@@ -1,0 +1,102 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Fact, ItemList, LegalPage, LegalSection } from "@/components/legal/legal-page";
+import { COMPANY, DATA_INVENTORY, POLICIES, VENDORS } from "@/config/legal";
+
+export const metadata: Metadata = { title: "Política de privacidade" };
+
+/** Política de privacidade: mapa do que o app trata HOJE (fonte: src/config/legal.ts). */
+export default function PrivacyPage() {
+  return (
+    <LegalPage
+      title="Política de privacidade"
+      intro="Aqui explicamos, em linguagem simples, quais dados o App MVF usa, para quê, com quem compartilha e como você pode pedir acesso, correção ou exclusão."
+    >
+      <LegalSection id="quem" title="Quem cuida dos seus dados">
+        <dl>
+          <Fact label="Empresa responsável" value={COMPANY.legalName} />
+          <Fact label="CNPJ" value={COMPANY.cnpj} />
+          <Fact label="Endereço" value={COMPANY.address} />
+          <Fact label="Encarregado(a) de dados" value={COMPANY.dpoName} />
+          <Fact label="Contato de privacidade" value={COMPANY.dpoChannel} />
+        </dl>
+      </LegalSection>
+
+      <LegalSection id="dados" title="Quais dados usamos e para quê">
+        <ItemList items={DATA_INVENTORY} title={(d) => d.data} rows={(d) => [["Para quê", d.purpose], ["De onde vem", d.source]]} />
+        <p>
+          Não pedimos CPF, endereço nem dados de cartão no app. No chat, senha, código de acesso, CPF e cartão são bloqueados
+          antes do envio: por favor, não os escreva.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="nao-fazemos" title="O que não fazemos">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Não usamos ferramentas de anúncios, pixels de rastreamento nem análise de navegação de terceiros.</li>
+          <li>Não vendemos seus dados.</li>
+          <li>Não usamos suas conversas para treinar modelos de inteligência artificial nem para montar a base de respostas da Nina.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection id="fornecedores" title="Com quem compartilhamos">
+        <p>Só com os fornecedores necessários para o app funcionar:</p>
+        <ItemList items={VENDORS} title={(v) => v.name} rows={(v) => [["Função", v.role], ["Recebe", v.receives]]} />
+        <dl>
+          <Fact label="Transferência para fora do Brasil" value={POLICIES.internationalTransfer} />
+        </dl>
+        <p>
+          Alguns desses fornecedores podem tratar dados fora do Brasil, como o provedor de inteligência artificial que gera as
+          respostas da Nina.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="acesso-equipe" title="Quem da equipe pode ver">
+        <p>
+          Cada aluna só vê os próprios dados. A transcrição dos atendimentos com a Nina não fica disponível no app: só a equipe
+          autorizada de suporte pode consultá-la, e cada consulta fica registrada.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="guarda" title="Por quanto tempo guardamos">
+        <dl>
+          <Fact label="Dados da conta e do plano" value={POLICIES.retentionAccountData} />
+          <Fact label="Conversas com a Nina" value={POLICIES.retentionSupportConversations} />
+          <Fact label="Depois de reembolso ou estorno" value={POLICIES.retentionAfterRefund} />
+        </dl>
+        <p>
+          Hoje nada é apagado automaticamente. Quando a compra é reembolsada, o acesso termina na hora, mas os dados ficam
+          guardados para uma eventual reativação, até que o prazo acima seja definido.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="bases" title="Bases legais">
+        <dl>
+          <Fact label="Base legal de cada finalidade" value={POLICIES.legalBases} />
+        </dl>
+      </LegalSection>
+
+      <LegalSection id="direitos" title="Seus direitos e como pedir exclusão">
+        <p>
+          Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir: confirmação de que tratamos seus dados, acesso a eles,
+          correção, informação sobre compartilhamento, portabilidade e exclusão.
+        </p>
+        <ol className="list-decimal space-y-1 pl-5">
+          <li>Faça o pedido pelo contato de privacidade informado acima, usando o e-mail da sua compra.</li>
+          <li>Confirmamos que o pedido é seu antes de mostrar ou apagar qualquer dado.</li>
+          <li>Respondemos informando o que foi feito e, se algum dado precisar ser mantido por obrigação legal, qual e por quê.</li>
+        </ol>
+        <dl>
+          <Fact label="Prazo de resposta" value={null} />
+        </dl>
+      </LegalSection>
+
+      <LegalSection id="mais" title="Mais informações">
+        <p>
+          Veja também os <Link className="font-semibold text-brand underline-offset-4 hover:underline" href="/termos">termos de uso</Link>, a{" "}
+          <Link className="font-semibold text-brand underline-offset-4 hover:underline" href="/cookies">política de cookies</Link> e a{" "}
+          <Link className="font-semibold text-brand underline-offset-4 hover:underline" href="/reembolso">política de reembolso</Link>.
+        </p>
+      </LegalSection>
+    </LegalPage>
+  );
+}

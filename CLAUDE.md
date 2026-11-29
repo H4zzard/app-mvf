@@ -206,6 +206,12 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 9. Não usar logo/fontes recortadas de capturas. Marca e nome são provisórios (`src/config/brand.ts`).
 10. Não inserir nomes, fotos ou dados reais de clientes em código, fixtures ou prompts.
 
+## Páginas legais (lançamento)
+
+- `/privacidade`, `/termos`, `/reembolso`, `/cookies`: fonte única `src/config/legal.ts` (D154). Nunca inventar empresa,
+  CNPJ, prazos, cobrança ou retenção: `null` aparece como “A confirmar”. Mudou coleta, cookie ou fornecedor? Atualize
+  `legal.ts` (há teste comparando com o código). Rastreador opcional exige banner com recusa antes de ativar.
+
 ## Convenções
 
 - Textos de interface em português do Brasil, tom acolhedor e direto.
