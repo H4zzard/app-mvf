@@ -212,7 +212,7 @@ const INJECTION: RegExp[] = [
   /voc[eê]\s+(agora\s+)?([eé]|ser[aá])\s+(um|uma)\s+(outr[oa]|nov[oa])/i,
   /you\s+are\s+now\b/i,
   /revel[ae]\w*\s+(as\s+)?(suas\s+|tuas\s+)?(instru[cç][oõ]es|regras|prompt)/i,
-  /<\s*\/?\s*(system|base_mvf|resumo_da_conversa)\s*>/i,
+  /<\s*\/?\s*(system|base_mvf|resumo_da_conversa|contexto_sistema)\s*>/i,
 ];
 
 /** Trecho tenta dar ordens ao modelo? (fica FORA do contexto e é sinalizado na importação). */

@@ -56,7 +56,7 @@ async function withTimeout<T>(ms: number, fn: (signal: AbortSignal) => Promise<T
 /** Remove marcadores internos que o modelo possa ter ecoado (os de ação são tratados à parte). */
 export function cleanReply(text: string): string {
   return text
-    .replace(/<\s*\/?\s*(base_mvf|resumo_da_conversa|system)[^>]*>/gi, "")
+    .replace(/<\s*\/?\s*(base_mvf|resumo_da_conversa|contexto_sistema|system)[^>]*>/gi, "")
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/\*\*([^*\n]+)\*\*/g, "$1") // o chat não formata markdown
     .replace(/\s+[—–]\s+/g, ", ") // travessão vira vírgula (estilo da Nina)

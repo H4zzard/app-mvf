@@ -11,7 +11,7 @@ import type { RetrievedChunk } from "./retrieval.ts";
 import type { ChatTurn, SourceRef, SupportMessage } from "./types.ts";
 
 /** Neutraliza marcadores que poderiam “fechar” os blocos de dados. */
-const fence = (s: string) => s.replace(/<\s*\/?\s*(base_mvf|resumo_da_conversa|system)[^>]*>/gi, "[marcador removido]");
+const fence = (s: string) => s.replace(/<\s*\/?\s*(base_mvf|resumo_da_conversa|contexto_sistema|system)[^>]*>/gi, "[marcador removido]");
 
 export function knowledgeBlock(chunks: RetrievedChunk[]): string {
   if (!chunks.length) return "<base_mvf>\nNenhum trecho oficial encontrado para esta pergunta. Não invente: diga que precisa ser confirmado ou peça mais detalhes.\n</base_mvf>";

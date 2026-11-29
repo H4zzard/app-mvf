@@ -20,6 +20,42 @@ export interface Retriever {
   search(query: string, opts?: { limit?: number }): Promise<RetrievedChunk[]>;
 }
 
+/** Linha devolvida por `support_search_knowledge` (banco). */
+export interface SearchRow {
+  chunk_id: string;
+  document_id: string;
+  title: string;
+  lesson_id: string | null;
+  status: string;
+  content: string;
+  rank: number;
+  type?: string | null;
+}
+
+/**
+ * Converte as linhas da busca do banco em trechos para o contexto. Defesa em profundidade:
+ * trecho com cara de instrução ao modelo fica FORA, mesmo que tenha passado pela importação.
+ */
+export function chunksFromSearchRows(rows: SearchRow[]): RetrievedChunk[] {
+  return rows
+    .filter((r) => !looksLikeInjection(`${r.title}\n${r.content}`))
+    .map((r, ord): RetrievedChunk => {
+      const doc: KnowledgeDocument = {
+        id: r.document_id,
+        title: r.title,
+        origin: "banco",
+        type: (r.type ?? "material") as KnowledgeDocument["type"],
+        ...(r.lesson_id ? { lessonId: r.lesson_id } : {}),
+        version: 1,
+        updatedAt: "2026-01-01",
+        status: r.status as KnowledgeDocument["status"],
+        access: "alunas",
+        text: r.content,
+      };
+      return { chunk: { id: r.chunk_id, docId: r.document_id, ord, text: r.content, hash: "" }, doc, score: r.rank };
+    });
+}
+
 const STOP = new Set(
   "a o as os de da do das dos e em no na nos nas um uma uns umas para pra por com que meu minha eu nao como se ao me mais ja esta ta sobre qual quais onde posso consigo sem quero tem ter fazer faco voce vc isso esse essa ele ela oi oii ola bom boa dia tarde noite obrigada obrigado ajuda ajudar preciso".split(" "),
 );

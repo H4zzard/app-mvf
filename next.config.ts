@@ -14,6 +14,23 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Cabeçalhos de segurança em todas as rotas (P2-2). `frame-ancestors`/`X-Frame-Options` só impedem
+  // que OUTROS sites embutam o app (clickjacking); o player de aulas continua embutindo vídeos.
+  // A CSP completa (scripts/estilos) fica para depois, testada antes em modo Report-Only.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   // A raiz leva ao Início. Quando houver login, a raiz poderá apontar
   // para a tela de acesso (com verificação no servidor).
   async redirects() {

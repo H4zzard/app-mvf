@@ -23,7 +23,7 @@ import { createDeepSeekProvider } from "./deepseek";
 import type { EngineDeps } from "./engine";
 import { parseKnowledgeFile, usableDocuments } from "./knowledge";
 import { createLocalProvider } from "./local-provider";
-import { createMemoryRetriever, type Retriever, type RetrievedChunk } from "./retrieval";
+import { chunksFromSearchRows, createMemoryRetriever, type Retriever, type SearchRow } from "./retrieval";
 import { createMemoryStore, type Limits, type SupportStore } from "./store";
 import { createSupabaseStore } from "./supabase-store";
 import { SUMMARY_PROMPT, SYSTEM_PROMPT } from "./system-prompt";
@@ -98,23 +98,7 @@ function supabaseRetriever(service: ReturnType<typeof createSupabaseAdminClient>
       if (!service || !query.trim()) return [];
       const { data, error } = await service.rpc("support_search_knowledge", { p_query: query, p_limit: opts.limit ?? 4, p_include_drafts: false });
       if (error || !Array.isArray(data)) return [];
-      return (data as { chunk_id: string; document_id: string; title: string; lesson_id: string | null; status: string; content: string; rank: number; type?: string | null }[]).map(
-        (r, ord): RetrievedChunk => {
-          const doc: KnowledgeDocument = {
-            id: r.document_id,
-            title: r.title,
-            origin: "banco",
-            type: (r.type ?? "material") as KnowledgeDocument["type"],
-            ...(r.lesson_id ? { lessonId: r.lesson_id } : {}),
-            version: 1,
-            updatedAt: "2026-01-01",
-            status: r.status as KnowledgeDocument["status"],
-            access: "alunas",
-            text: r.content,
-          };
-          return { chunk: { id: r.chunk_id, docId: r.document_id, ord, text: r.content, hash: "" }, doc, score: r.rank };
-        },
-      );
+      return chunksFromSearchRows(data as SearchRow[]);
     },
   };
 }

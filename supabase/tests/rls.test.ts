@@ -53,7 +53,7 @@ describe("acesso derivado de direito ativo", () => {
     const msg = await expectError(
       asUser(db, carla, (tx) => tx.query("select public.set_task_status('t-fundamentos', 'completed')")),
     );
-    assert.match(msg, /row-level security/);
+    assert.match(msg, /forbidden/, "a função checa o acesso ativo (P2-4)");
   });
 });
 
@@ -69,19 +69,20 @@ describe("isolamento entre alunas", () => {
         tx.query("insert into public.user_task_progress (user_id, task_id, status) values ($1, 't-perfil', 'completed')", [bruna]),
       ),
     );
-    assert.match(msg, /row-level security/);
+    assert.match(msg, /permission denied/, "sem INSERT direto (P2-4)");
   });
 
-  test("A não altera linhas de B (0 linhas afetadas) nem move a própria linha para B", async () => {
-    const r = await asUser(db, alice, (tx) =>
-      tx.query("update public.user_task_progress set status = 'pending' where user_id = $1", [bruna]),
+  test("A não altera linhas de B nem move a própria linha para B (sem UPDATE direto)", async () => {
+    assert.match(
+      await expectError(asUser(db, alice, (tx) => tx.query("update public.user_task_progress set status = 'pending' where user_id = $1", [bruna]))),
+      /permission denied/,
+      "sem UPDATE direto (P2-4)",
     );
-    assert.equal(r.affectedRows, 0);
     await asUser(db, alice, (tx) => tx.query("select public.set_task_status('t-perfil', 'completed')"));
     const msg = await expectError(
       asUser(db, alice, (tx) => tx.query("update public.user_task_progress set user_id = $1 where task_id = 't-perfil'", [bruna])),
     );
-    assert.match(msg, /row-level security/);
+    assert.match(msg, /permission denied/);
   });
 });
 
@@ -197,7 +198,7 @@ describe("revogação com sessão ainda válida", () => {
     const msg = await expectError(
       asUser(db, bruna, (tx) => tx.query("select public.set_task_status('t-perfil', 'completed')")),
     );
-    assert.match(msg, /row-level security/);
+    assert.match(msg, /forbidden/, "a função checa o acesso ativo (P2-4)");
     const kept = await db.query("select * from public.user_task_progress where user_id = $1", [bruna]);
     assert.equal(kept.rows.length, 1, "progresso preservado para eventual reativação");
   });
@@ -205,5 +206,44 @@ describe("revogação com sessão ainda válida", () => {
   test("dois pedidos: um estornado e outro ativo mantém acesso", async () => {
     await grantEntitlement(db, bruna, "order-b2", "bruna@example.com");
     assert.equal((await access(bruna)).has_access, true);
+  });
+});
+
+describe("plano e progresso só pelas funções do servidor (regressão P2-4)", () => {
+  test("a aluna não grava direto no próprio plano, progresso ou onboarding (só pelas funções)", async () => {
+    const u = await createAuthUser(db, "direta@example.com");
+    await grantEntitlement(db, u, "order-direta", "direta@example.com");
+    for (const sql of [
+      "insert into public.user_task_progress (user_id, task_id, status) values (auth.uid(), 't-perfil', 'completed')",
+      "insert into public.user_plan_snapshots (user_id, revision, is_active, engine_version, onboarding_version, answers, task_ids, plan) values (auth.uid(), 1, true, 'x', 1, '{}', '{t-perfil}', '{}')",
+      "insert into public.onboarding_submissions (user_id, answers, onboarding_version, status, updated_at) values (auth.uid(), '{}', 1, 'completed', now())",
+    ]) {
+      assert.match(await expectError(asUser(db, u, (tx) => tx.query(sql))), /permission denied/, sql);
+    }
+    // Pelas funções continua funcionando (validação do servidor/banco).
+    await asUser(db, u, (tx) => tx.query("select public.set_task_status('t-perfil', 'completed')"));
+    await asUser(db, u, (tx) => tx.query("select public.save_onboarding_draft('{\"experience\":\"ja_vendi\"}'::jsonb, 1)"));
+    for (const sql of [
+      "update public.user_task_progress set status = 'pending'",
+      "update public.onboarding_submissions set status = 'completed'",
+      "update public.user_plan_snapshots set is_active = false",
+    ]) {
+      assert.match(await expectError(asUser(db, u, (tx) => tx.query(sql))), /permission denied/, sql);
+    }
+    const rows = await asUser(db, u, (tx) => tx.query<{ status: string }>("select status from public.user_task_progress"));
+    assert.deepEqual(rows.rows.map((r) => r.status), ["completed"], "a leitura própria continua");
+  });
+
+  test("sem acesso ativo, nenhuma das três funções grava (checagem explícita, não depende de RLS)", async () => {
+    const u = await createAuthUser(db, "semacesso@example.com");
+    for (const sql of [
+      "select public.set_task_status('t-perfil', 'completed')",
+      "select public.save_onboarding_draft('{}'::jsonb, 1)",
+      "select public.apply_onboarding('{}'::jsonb, 1, '1.0.0', '{t-perfil}'::text[], '{}'::jsonb, 0)",
+    ]) {
+      assert.match(await expectError(asUser(db, u, (tx) => tx.query(sql))), /forbidden|row-level security/, sql);
+    }
+    assert.equal((await db.query<{ n: number }>("select count(*)::int as n from public.user_task_progress where user_id = $1", [u])).rows[0].n, 0);
+    assert.equal((await db.query<{ n: number }>("select count(*)::int as n from public.onboarding_submissions where user_id = $1", [u])).rows[0].n, 0);
   });
 });

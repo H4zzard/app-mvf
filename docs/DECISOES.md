@@ -543,6 +543,18 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   ref mascarado, nunca chaves). Ordem de ativação em `docs/ATIVACAO_NINA.md`; retenção é proposta em
   `docs/RETENCAO_ATENDIMENTOS.md` (nenhum prazo nem expurgo sem aprovação).
 
+- **D151 · Correções da auditoria de segurança (P2).** (1) Limitador do login não zera mais os bloqueios
+  ao encher o mapa (poda: vencidas → nunca recusadas → recusadas mais antigas). (2) Trechos da busca do
+  banco passam por `looksLikeInjection` (`chunksFromSearchRows`) e a tag `contexto_sistema` é neutralizada.
+  (3) Cabeçalhos em todas as rotas: `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `nosniff`,
+  `Referrer-Policy`, `Permissions-Policy` (câmera/microfone/localização). CSP completa fica para depois,
+  testada antes em Report-Only.
+- **D152 · Plano, progresso e onboarding só pelas funções.** As três funções viram security definer com
+  checagem explícita de login e acesso ativo; a aluna perde INSERT/UPDATE diretos e continua lendo
+  (migration `20261129120000_plano_so_por_funcao.sql`, PROPOSTA local, aplicar com autorização).
+- **D153 · /admin continua respondendo com a tela de 403 (HTTP 200).** Nenhum dado vaza (a decisão é no
+  servidor). `forbidden()` exige a opção experimental `authInterrupts`; rever quando ela for estável.
+
 ## Em aberto (não decidir sem o operador/expert)
 
 - Assistente MVF: autorizar a migration do suporte (portões A–E em `docs/SUPORTE_IA.md`), política de
