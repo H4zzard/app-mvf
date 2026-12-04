@@ -92,9 +92,8 @@ export const NAV_ITEMS: NavigationItem[] = [
     href: "/videos-virais",
     icon: Flame,
     group: "criar",
-    status: "soon",
-    description:
-      "Curadoria de vídeos de referência do TikTok, Instagram e anúncios, com métricas estimadas claramente rotuladas.",
+    status: "available",
+    description: "Encontre referências e inspire-se em conteúdos de alta performance.",
   },
   {
     id: "estudio-ia",

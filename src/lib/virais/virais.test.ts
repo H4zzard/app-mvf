@@ -207,15 +207,17 @@ describe("catálogo oficial (src/content/virais-oficiais.json)", () => {
     }
   });
 
-  test("os 9 vídeos iniciais: GMV informado pela equipe e nada publicado antes do envio e da autorização", () => {
+  test("os 9 vídeos iniciais: GMV dos últimos 30 dias informado pela equipe, publicados com autorização", () => {
     const expected: Record<string, number> = { "viral-001": 228, "viral-002": 534, "viral-003": 222, "viral-004": 176, "viral-005": 163, "viral-006": 197, "viral-007": 161, "viral-008": 145, "viral-009": 147 };
     for (const [id, mil] of Object.entries(expected)) {
       const v = viralCatalog.get(id);
       assert.ok(v, id);
       assert.equal(v.gmv?.amountCents, mil * 1000 * 100, id);
       assert.equal(v.gmv?.approximate, true);
-      assert.equal(v.gmv?.source, null, "origem ainda não informada: não inventar");
-      assert.ok(v.status !== "publicado" || v.rights.authorized);
+      assert.match(v.gmv?.source ?? "", /últimos 30 dias/);
+      assert.equal(v.gmv?.referenceDate, "2026-12-04");
+      assert.equal(v.status, "publicado");
+      assert.equal(v.rights.authorized, true);
       assert.ok(v.video.bytes <= MAX_VIDEO_BYTES);
     }
     assert.equal(viralCatalog.get("viral-002")?.product?.priceCents, 2498);

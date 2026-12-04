@@ -5,7 +5,7 @@
     {
       "id": "viral-001",
       "title": "Viral 01",
-      "status": "rascunho",
+      "status": "publicado",
       "order": 1,
       "addedAt": "2026-12-04",
       "video": {
@@ -28,8 +28,8 @@
         "amountCents": 22800000,
         "currency": "BRL",
         "approximate": true,
-        "referenceDate": null,
-        "source": null
+        "referenceDate": "2026-12-04",
+        "source": "GMV dos últimos 30 dias, informado pela equipe MVF"
       },
       "caption": null,
       "category": null,
@@ -43,15 +43,15 @@
       "script": null,
       "format": null,
       "rights": {
-        "authorized": false,
+        "authorized": true,
         "credit": null,
-        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+        "note": "Vídeos públicos; uso autorizado pelo operador em 04/12/2026."
       }
     },
     {
       "id": "viral-002",
       "title": "Viral 02",
-      "status": "rascunho",
+      "status": "publicado",
       "order": 2,
       "addedAt": "2026-12-04",
       "video": {
@@ -74,8 +74,8 @@
         "amountCents": 53400000,
         "currency": "BRL",
         "approximate": true,
-        "referenceDate": null,
-        "source": null
+        "referenceDate": "2026-12-04",
+        "source": "GMV dos últimos 30 dias, informado pela equipe MVF"
       },
       "caption": null,
       "category": null,
@@ -89,15 +89,15 @@
       "script": null,
       "format": null,
       "rights": {
-        "authorized": false,
+        "authorized": true,
         "credit": null,
-        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+        "note": "Vídeos públicos; uso autorizado pelo operador em 04/12/2026."
       }
     },
     {
       "id": "viral-003",
       "title": "Viral 03",
-      "status": "rascunho",
+      "status": "publicado",
       "order": 3,
       "addedAt": "2026-12-04",
       "video": {
@@ -120,8 +120,8 @@
         "amountCents": 22200000,
         "currency": "BRL",
         "approximate": true,
-        "referenceDate": null,
-        "source": null
+        "referenceDate": "2026-12-04",
+        "source": "GMV dos últimos 30 dias, informado pela equipe MVF"
       },
       "caption": null,
       "category": null,
@@ -135,15 +135,15 @@
       "script": null,
       "format": null,
       "rights": {
-        "authorized": false,
+        "authorized": true,
         "credit": null,
-        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+        "note": "Vídeos públicos; uso autorizado pelo operador em 04/12/2026."
       }
     },
     {
       "id": "viral-004",
       "title": "Viral 04",
-      "status": "rascunho",
+      "status": "publicado",
       "order": 4,
       "addedAt": "2026-12-04",
       "video": {
@@ -166,8 +166,8 @@
         "amountCents": 17600000,
         "currency": "BRL",
         "approximate": true,
-        "referenceDate": null,
-        "source": null
+        "referenceDate": "2026-12-04",
+        "source": "GMV dos últimos 30 dias, informado pela equipe MVF"
       },
       "caption": null,
       "category": null,
@@ -181,15 +181,15 @@
       "script": null,
       "format": null,
       "rights": {
-        "authorized": false,
+        "authorized": true,
         "credit": null,
-        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+        "note": "Vídeos públicos; uso autorizado pelo operador em 04/12/2026."
       }
     },
     {
       "id": "viral-005",
       "title": "Viral 05",
-      "status": "rascunho",
+      "status": "publicado",
       "order": 5,
       "addedAt": "2026-12-04",
       "video": {
@@ -212,8 +212,8 @@
         "amountCents": 16300000,
         "currency": "BRL",
         "approximate": true,
-        "referenceDate": null,
-        "source": null
+        "referenceDate": "2026-12-04",
+        "source": "GMV dos últimos 30 dias, informado pela equipe MVF"
       },
       "caption": null,
       "category": null,
@@ -227,15 +227,15 @@
       "script": null,
       "format": null,
       "rights": {
-        "authorized": false,
+        "authorized": true,
         "credit": null,
-        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+        "note": "Vídeos públicos; uso autorizado pelo operador em 04/12/2026."
       }
     },
     {
       "id": "viral-006",
       "title": "Viral 06",
-      "status": "rascunho",
+      "status": "publicado",
       "order": 6,
       "addedAt": "2026-12-04",
       "video": {
@@ -258,8 +258,8 @@
         "amountCents": 19700000,
         "currency": "BRL",
         "approximate": true,
-        "referenceDate": null,
-        "source": null
+        "referenceDate": "2026-12-04",
+        "source": "GMV dos últimos 30 dias, informado pela equipe MVF"
       },
       "caption": null,
       "category": null,
@@ -273,15 +273,15 @@
       "script": null,
       "format": null,
       "rights": {
-        "authorized": false,
+        "authorized": true,
         "credit": null,
-        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+        "note": "Vídeos públicos; uso autorizado pelo operador em 04/12/2026."
       }
     },
     {
       "id": "viral-007",
       "title": "Viral 07",
-      "status": "rascunho",
+      "status": "publicado",
       "order": 7,
       "addedAt": "2026-12-04",
       "video": {
@@ -304,8 +304,8 @@
         "amountCents": 16100000,
         "currency": "BRL",
         "approximate": true,
-        "referenceDate": null,
-        "source": null
+        "referenceDate": "2026-12-04",
+        "source": "GMV dos últimos 30 dias, informado pela equipe MVF"
       },
       "caption": null,
       "category": null,
@@ -319,15 +319,15 @@
       "script": null,
       "format": null,
       "rights": {
-        "authorized": false,
+        "authorized": true,
         "credit": null,
-        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+        "note": "Vídeos públicos; uso autorizado pelo operador em 04/12/2026."
       }
     },
     {
       "id": "viral-008",
       "title": "Viral 08",
-      "status": "rascunho",
+      "status": "publicado",
       "order": 8,
       "addedAt": "2026-12-04",
       "video": {
@@ -350,8 +350,8 @@
         "amountCents": 14500000,
         "currency": "BRL",
         "approximate": true,
-        "referenceDate": null,
-        "source": null
+        "referenceDate": "2026-12-04",
+        "source": "GMV dos últimos 30 dias, informado pela equipe MVF"
       },
       "caption": null,
       "category": null,
@@ -365,15 +365,15 @@
       "script": null,
       "format": null,
       "rights": {
-        "authorized": false,
+        "authorized": true,
         "credit": null,
-        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+        "note": "Vídeos públicos; uso autorizado pelo operador em 04/12/2026."
       }
     },
     {
       "id": "viral-009",
       "title": "Viral 09",
-      "status": "rascunho",
+      "status": "publicado",
       "order": 9,
       "addedAt": "2026-12-04",
       "video": {
@@ -396,8 +396,8 @@
         "amountCents": 14700000,
         "currency": "BRL",
         "approximate": true,
-        "referenceDate": null,
-        "source": null
+        "referenceDate": "2026-12-04",
+        "source": "GMV dos últimos 30 dias, informado pela equipe MVF"
       },
       "caption": null,
       "category": null,
@@ -411,9 +411,9 @@
       "script": null,
       "format": null,
       "rights": {
-        "authorized": false,
+        "authorized": true,
         "credit": null,
-        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+        "note": "Vídeos públicos; uso autorizado pelo operador em 04/12/2026."
       }
     }
   ]
