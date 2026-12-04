@@ -29,7 +29,7 @@ const PLANNED_SCOPE: Record<string, { points: string[]; note?: string }> = {
     points: [
       "Criar Personagem: prompt de texto para criar a imagem no Google Flow.",
       "Animar Personagem: prompts de vídeo por take, com a sua fala intacta, para o Google Flow.",
-      "Roteiros para Gravar Aparecendo: dez roteiros escritos para gravar com o celular.",
+      "Roteiro: dez roteiros escritos para gravar com o celular.",
     ],
     note: "O app escreve só texto. Imagens e vídeos são feitos fora do app, no Google Flow.",
   },

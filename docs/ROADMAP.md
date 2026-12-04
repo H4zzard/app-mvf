@@ -38,7 +38,7 @@ Prazo meta (não garantia) do brief: versão utilizável em 2–3 dias.
 
 ## ✅ Estúdio IA em três ferramentas de texto (Prompt 09B)
 - Criar Personagem (prompt de imagem + JSON + ficha), Animar Personagem (prompts por take com a fala
-  intacta) e Roteiros para Gravar Aparecendo (10 roteiros), com modelo local e sem rede.
+  intacta) e Roteiro (10 roteiros), com modelo local e sem rede.
 - **Pendente:** integração DeepSeek no servidor (texto) e roteiros próprios da equipe. Ver `docs/ESTUDIO_IA.md`.
 
 ## ✅ Meu Plano 2.0 — jornada interativa (prioritário, reunião 23/11/2026)

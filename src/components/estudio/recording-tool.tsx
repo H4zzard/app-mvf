@@ -93,7 +93,7 @@ export function RecordingTool() {
   return (
     <div className="space-y-5">
       <ToolHeader
-        title="Roteiros para Gravar Aparecendo"
+        title="Roteiro"
         step="Você grava com o seu celular · não precisa do Google Flow"
         description="Descreva seu produto e receba dez roteiros escritos para gravar com seu próprio rosto."
       />

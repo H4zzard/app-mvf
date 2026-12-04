@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | `/estudio-ia/personagem` | **Criar Personagem** | Características em 9 grupos, modo Básico/Avançado, “✎ LIVRE”, “Surpreenda-me”, “Tenho imagem de referência” | Prompt de imagem em inglês, JSON com os mesmos atributos, resumo da ficha em português e ficha salva | Google Flow (imagem) |
 | `/estudio-ia/animar` | **Animar Personagem** | Ficha salva ou “Já tenho imagem pronta”, produto opcional, roteiro (biblioteca ou colado) em Gancho / Desenvolvimento / CTA, movimento, câmera, voz, ritmo, duração do take | Prompt geral, um card por take, “Copiar tudo” e teleprompter | Google Flow (vídeo e áudio) |
-| `/estudio-ia/roteiros` | **Roteiros para Gravar Aparecendo** | Briefing do produto (nome, descrição e modo de uso obrigatórios), estilo, fala, local, tom, público, CTA | 10 roteiros com gancho, desenvolvimento, CTA, fala completa, como gravar e duração estimada | A aluna grava com o celular (sem Flow) |
+| `/estudio-ia/roteiros` | **Roteiro** | Briefing do produto (nome, descrição e modo de uso obrigatórios), estilo, fala, local, tom, público, CTA | 10 roteiros com gancho, desenvolvimento, CTA, fala completa, como gravar e duração estimada | A aluna grava com o celular (sem Flow) |
 
 A rota `/estudio-ia` mostra exatamente esses três cards, as fichas salvas e os roteiros salvos na
 sessão. Fora do modo demo e da prévia autorizada, as quatro rotas mostram “Em breve”, uma decisão
@@ -31,7 +31,7 @@ feita no servidor (`DemoModule`).
 5. No Google Flow, gere os vídeos usando a mesma imagem como referência.
 
 **Aparecer:**
-1. Em Roteiros para Gravar Aparecendo, descreva o produto.
+1. Em Roteiro, descreva o produto.
 2. Receba os 10 roteiros.
 3. Edite, favorite ou copie.
 4. Grave com o celular.

@@ -1,5 +1,5 @@
 /**
- * Menu 3 — Roteiros para Gravar Aparecendo: DEZ roteiros escritos.
+ * Menu 3 — Roteiro: DEZ roteiros escritos.
  *
  * Modelo LOCAL e determinístico (sem IA): cada ângulo é um molde original MVF
  * preenchido SOMENTE com o que a aluna informou. Nada de fatos inventados,

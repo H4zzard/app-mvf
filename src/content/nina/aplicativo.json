@@ -358,9 +358,9 @@
       "availability": "demonstracao",
       "access": "Estar logada.",
       "steps": [
-        "Escolha Criar Personagem, Animar Personagem ou Roteiros para Gravar Aparecendo.",
+        "Escolha Criar Personagem, Animar Personagem ou Roteiro.",
         "Para vídeo sem aparecer, use Criar Personagem e depois Animar Personagem.",
-        "Para gravar com o seu rosto, use Roteiros para Gravar Aparecendo.",
+        "Para gravar com o seu rosto, use Roteiro.",
         "Para referências, toque em Explorar vídeos virais."
       ],
       "faq": [
@@ -440,8 +440,8 @@
     {
       "id": "app-estudio-roteiros",
       "title": "Como gerar roteiros para gravar",
-      "description": "Roteiros para Gravar Aparecendo gera dez roteiros para você gravar com o seu próprio rosto.",
-      "navigation": "Estúdio > Roteiros para Gravar Aparecendo",
+      "description": "Roteiro gera dez roteiros para você gravar com o seu próprio rosto.",
+      "navigation": "Estúdio > Roteiro",
       "routes": [
         "/estudio-ia/roteiros"
       ],

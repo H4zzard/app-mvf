@@ -67,7 +67,7 @@ diz que **a lista não faz a afiliação no TikTok Shop**.
 
 `src/lib/products/studio-bridge.ts`:
 
-- **Criar conteúdo para este produto** (detalhe) / **Criar roteiro** (Meus produtos): abre *Roteiros para Gravar Aparecendo* com nome, categoria, descrição (+
+- **Criar conteúdo para este produto** (detalhe) / **Criar roteiro** (Meus produtos): abre *Roteiro* com nome, categoria, descrição (+
   “Características: …”), modo de uso, restrições (como cuidados) e, **só se aprovado**, os benefícios.
   - O estilo escolhido no detalhe vem junto.
   - Tudo continua editável, e a geração das 10 abordagens é a mesma de antes.

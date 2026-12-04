@@ -73,7 +73,7 @@ inspiração em vídeos virais → roteiro/prompt → comunidade → gamificaç�
 | 5–10 s | Aula | **Abrir aula** | Capa do módulo, “Essa aula faz parte do seu plano” | Plano e aula conectados |
 | 10–17 s | Aulas | Barra → **Aulas**, deslizar o trilho “Recomendado para você” | Hero Formação MVF, capas oficiais | Catálogo premium estilo streaming |
 | 17–23 s | Virais | Barra → **Virais**, tocar um card → **Usar no Estúdio IA** | Abre a ferramenta certa com “Inspirado em” | Inspiração organizada |
-| 23–30 s | Estúdio IA | Em **Roteiros para Gravar Aparecendo**: **Hidratante facial**, descrição e modo de uso já digitados → **Gerar 10 roteiros** | Dez roteiros diferentes, prontos para gravar | Roteiro pronto para gravar com o celular |
+| 23–30 s | Estúdio IA | Em **Roteiro**: **Hidratante facial**, descrição e modo de uso já digitados → **Gerar 10 roteiros** | Dez roteiros diferentes, prontos para gravar | Roteiro pronto para gravar com o celular |
 
 ### 60 segundos · cenário “Aluna em evolução”
 

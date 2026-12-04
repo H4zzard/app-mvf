@@ -31,7 +31,7 @@ const TOOLS = [
     href: "/estudio-ia/roteiros",
     n: 3,
     icon: Video,
-    title: "Roteiros para Gravar Aparecendo",
+    title: "Roteiro",
     description: "Descreva seu produto e receba dez roteiros escritos para gravar com seu próprio rosto.",
     tag: "10 roteiros · você grava com o celular",
   },
@@ -108,7 +108,7 @@ export function StudioHub() {
             os vídeos no Google Flow.
           </li>
           <li className="rounded-xl bg-canvas p-3">
-            <strong className="font-semibold">Aparecendo:</strong> Roteiros para Gravar Aparecendo → descrever o produto → escolher e editar um dos 10 roteiros → gravar com o seu celular.
+            <strong className="font-semibold">Aparecendo:</strong> Roteiro → descrever o produto → escolher e editar um dos 10 roteiros → gravar com o seu celular.
           </li>
         </ol>
         <p className="text-xs text-muted">

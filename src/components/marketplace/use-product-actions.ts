@@ -28,7 +28,7 @@ export function useProductActions() {
   const toggleSave = useCallback((id: string) => (dispatch ? dispatch({ type: "favorite/toggle", kind: "products", id }) : listToggle(id)), [dispatch, listToggle]);
   const setPromote = useCallback((id: string, on: boolean) => (dispatch ? dispatch({ type: "product/promote", id, on }) : listPromote(id, on)), [dispatch, listPromote]);
 
-  /** Abre “Roteiros para Gravar Aparecendo” com o briefing do produto preenchido. */
+  /** Abre “Roteiro” com o briefing do produto preenchido. */
   const toRecording = useCallback(
     (p: Product, style?: RecordingStyle) => {
       if (!dispatch || !studioAvailable) return;

@@ -19,7 +19,7 @@ const brief = (over: Partial<RecordingScriptBrief> = {}): RecordingScriptBrief =
 const words = (s: string) => new Set(s.toLowerCase().replace(/[^\p{L}\s]/gu, " ").split(/\s+/).filter((w) => w.length > 3));
 const jaccard = (a: Set<string>, b: Set<string>) => [...a].filter((x) => b.has(x)).length / new Set([...a, ...b]).size;
 
-describe("Roteiros para Gravar Aparecendo: dez roteiros escritos", () => {
+describe("Roteiro: dez roteiros escritos", () => {
   test("briefing insuficiente é recusado com mensagens claras", () => {
     const e = validateRecordingBrief(defaultRecordingBrief());
     assert.ok(e.productName && e.description && e.howToUse);
