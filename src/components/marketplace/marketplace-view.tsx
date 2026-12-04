@@ -2,17 +2,16 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, Handshake, Info, Lightbulb, SearchX, SlidersHorizontal, Wallet } from "lucide-react";
+import { ChevronRight, Info, Lightbulb, SearchX, SlidersHorizontal, Wallet } from "lucide-react";
 import { usePlan } from "@/components/plan/plan-provider";
 import { ChipGroup, SearchField } from "@/components/ui/chips";
-import { Badge, DemoBadge, SoonBadge } from "@/components/ui/badge";
+import { Badge, DemoBadge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { Segmented } from "@/components/ui/segmented";
-import { productCatalog } from "@/lib/products";
-import { AVAILABILITY_LABEL, CATEGORY_LABEL } from "@/lib/products/display";
+import { isVisibleIn, productCatalog } from "@/lib/products";
+import { AVAILABILITY_LABEL, CATEGORY_LABEL, COLLECTION_LABEL, byDisplayOrder, originLabel, sectionSourceNote } from "@/lib/products/display";
 import { DEFAULT_PRODUCT_FILTERS, activeProductFilterCount, filterProductList, type ProductFilters, type ProductList } from "@/lib/products/filters";
 import { recommendProducts } from "@/lib/products/recommend";
 import type { Availability, Product, ProductCategory, ProductOrigin } from "@/lib/products/types";
@@ -21,16 +20,16 @@ import { MyProducts } from "./my-products";
 import { ProductCard, ProductVisual } from "./product-ui";
 import { useProductActions } from "./use-product-actions";
 
-const ALL = productCatalog.all();
-
 /**
- * Marketplace (DEMONSTRAÇÃO + catálogo oficial). Produtos oficiais NUMI vêm de
- * src/content/produtos-oficiais.json; os demais são demonstrativos e rotulados.
- * Nada de preço, comissão ou afiliação sem dado verificado (“A confirmar”).
+ * Produtos (Marketplace). Alunas reais: só oficiais APROVADOS (decidido no servidor, no layout).
+ * Demo/prévia: também o rascunho NUMI e os demonstrativos, sempre rotulados.
+ * Sem comissão, desconto ou promessa de ganho; preço e avaliações só com dado informado pela equipe.
  */
 export function MarketplaceView() {
   const { profile } = usePlan();
-  const { saved, mine, toggleSave, toRecording } = useProductActions();
+  const { saved, mine, toggleSave, scope, persistsNote } = useProductActions();
+  const full = scope === "completo";
+  const all = useMemo(() => productCatalog.all().filter((p) => isVisibleIn(p, scope)), [scope]);
   const [tab, setTab] = useState<ProductList>("todos");
   const [f, setF] = useState<Omit<ProductFilters, "list" | "saved" | "mine">>({
     query: DEFAULT_PRODUCT_FILTERS.query,
@@ -43,46 +42,43 @@ export function MarketplaceView() {
   const filters: ProductFilters = { ...f, list: tab, saved, mine };
   const activeCount = activeProductFilterCount(filters);
   const browsing = tab === "todos" && !f.query.trim() && activeCount === 0;
-  const results = filterProductList(ALL, filters);
-  const recs = useMemo(() => recommendProducts(ALL, profile), [profile]);
-  const news = productCatalog.news();
-  const numi = productCatalog.numi();
-  const demo = productCatalog.demo();
+  const results = byDisplayOrder(filterProductList(all, filters));
+  const recs = useMemo(() => (full ? recommendProducts(all, profile) : []), [all, full, profile]);
+  const selected = productCatalog.collection("selecionados").filter((p) => isVisibleIn(p, scope));
+  const news = full ? productCatalog.news() : [];
+  const numi = full ? productCatalog.numi().filter((p) => !p.collections?.length) : [];
+  const demo = full ? productCatalog.demo() : [];
+  const categories = [...new Set(all.map((p) => p.category).filter((c): c is ProductCategory => c !== null))];
+  const sourceNote = sectionSourceNote(selected);
   const clear = () => setF({ query: "", category: "todas", origin: "todas", availability: "todas" });
 
-  const grid = (items: Product[]) => (
-    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-      {items.map((p) => (
+  const grid = (items: Product[], eagerFirst = 0) => (
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+      {items.map((p, i) => (
         <li key={p.id} className="min-w-0">
-          <ProductCard product={p} saved={saved.includes(p.id)} onToggleSave={() => toggleSave(p.id)} onCreateScript={() => toRecording(p)} />
+          <ProductCard product={p} saved={saved.includes(p.id)} onToggleSave={() => toggleSave(p.id)} eager={i < eagerFirst} />
         </li>
       ))}
     </ul>
   );
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 max-w-full space-y-5">
       <PageHeader
         title="Produtos"
-        description="Descubra produtos, consulte as informações e prepare seus vídeos no Estúdio IA."
+        description="Descubra produtos para explorar nas suas próximas estratégias de conteúdo."
         actions={
-          <ButtonLink href="/minhas-vendas" variant="secondary">
-            <Wallet aria-hidden className="size-4" />
-            Minhas vendas
-          </ButtonLink>
+          full ? (
+            <ButtonLink href="/minhas-vendas" variant="secondary">
+              <Wallet aria-hidden className="size-4" />
+              Minhas vendas
+            </ButtonLink>
+          ) : undefined
         }
       />
 
-      <p className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-3 text-xs text-muted">
-        <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
-        <span>
-          <strong className="font-semibold text-fg">O catálogo oficial NUMI está em preenchimento.</strong> Preço, comissão e afiliação aparecem só depois de
-          confirmados pela equipe; até lá, “A confirmar”. Os produtos marcados como demonstrativos servem só para treinar.
-        </span>
-      </p>
-
       <Segmented
-        label="Seções do Marketplace"
+        label="Seções de Produtos"
         value={tab}
         onChange={setTab}
         options={[
@@ -101,29 +97,30 @@ export function MarketplaceView() {
               <div className="min-w-0 flex-1">
                 <SearchField value={f.query} onChange={(v) => set("query", v)} placeholder="Buscar produto" label="Buscar produtos" />
               </div>
-              <Button
-                variant="secondary"
-                className="shrink-0 px-3.5"
-                onClick={() => setShowFilters((v) => !v)}
-                aria-expanded={showFilters}
-                aria-controls="filtros-produtos"
-                aria-label={`Filtros${activeCount ? ` (${activeCount} ativos)` : ""}`}
-              >
-                <SlidersHorizontal aria-hidden className="size-4" />
-                <span className="hidden min-[380px]:inline">Filtros</span>
-                {activeCount ? <span className="grid size-5 place-items-center rounded-full bg-brand text-[0.7rem] text-paper">{activeCount}</span> : null}
-              </Button>
+              {full ? (
+                <Button
+                  variant="secondary"
+                  className="shrink-0 px-3.5"
+                  onClick={() => setShowFilters((v) => !v)}
+                  aria-expanded={showFilters}
+                  aria-controls="filtros-produtos"
+                  aria-label={`Filtros${activeCount ? ` (${activeCount} ativos)` : ""}`}
+                >
+                  <SlidersHorizontal aria-hidden className="size-4" />
+                  <span className="hidden min-[380px]:inline">Filtros</span>
+                  {activeCount ? <span className="grid size-5 place-items-center rounded-full bg-brand text-[0.7rem] text-paper">{activeCount}</span> : null}
+                </Button>
+              ) : null}
             </div>
-            <ChipGroup
-              label="Categorias"
-              value={f.category}
-              onChange={(v) => set("category", v)}
-              options={[
-                { value: "todas" as const, label: "Todas" },
-                ...productCatalog.categories().map((c) => ({ value: c as ProductCategory | "todas", label: CATEGORY_LABEL[c] })),
-              ]}
-            />
-            {showFilters ? (
+            {categories.length ? (
+              <ChipGroup
+                label="Categorias"
+                value={f.category}
+                onChange={(v) => set("category", v)}
+                options={[{ value: "todas" as const, label: "Todas" }, ...categories.map((c) => ({ value: c as ProductCategory | "todas", label: CATEGORY_LABEL[c] }))]}
+              />
+            ) : null}
+            {full && showFilters ? (
               <div id="filtros-produtos" className="space-y-3 rounded-2xl border border-line bg-card p-3.5">
                 <div>
                   <p className="mb-2 text-xs font-semibold text-fg">Origem</p>
@@ -163,7 +160,21 @@ export function MarketplaceView() {
 
           {browsing ? (
             <div className="space-y-7">
-              <Recommendations recs={recs} hasProfile={Boolean(profile)} />
+              {selected.length ? (
+                <section aria-labelledby="mk-selecionados" className="space-y-3">
+                  <div>
+                    <h2 id="mk-selecionados" className="font-serif text-xl font-semibold text-fg">
+                      {COLLECTION_LABEL.selecionados.title}
+                    </h2>
+                    {sourceNote ? <p className="text-xs text-muted">{sourceNote}</p> : null}
+                  </div>
+                  {grid(selected, 4)}
+                </section>
+              ) : (
+                <EmptyState icon={Info} title="Catálogo em preparação" description="Os produtos aparecem aqui assim que a equipe cadastrar." />
+              )}
+
+              {full ? <Recommendations recs={recs} hasProfile={Boolean(profile)} /> : null}
 
               {news.length ? (
                 <section aria-labelledby="mk-novidades" className="space-y-3">
@@ -174,15 +185,17 @@ export function MarketplaceView() {
                 </section>
               ) : null}
 
-              <section aria-labelledby="mk-numi" className="space-y-3">
-                <div>
-                  <h2 id="mk-numi" className="font-serif text-xl font-semibold text-fg">
-                    Produtos NUMI
-                  </h2>
-                  <p className="text-sm text-muted">Catálogo oficial. Só aparece o que a equipe já cadastrou.</p>
-                </div>
-                {numi.length ? grid(numi) : <EmptyState icon={Info} title="Catálogo oficial em preparação" description="Os produtos NUMI aparecem aqui assim que a equipe cadastrar." />}
-              </section>
+              {numi.length ? (
+                <section aria-labelledby="mk-numi" className="space-y-3">
+                  <div>
+                    <h2 id="mk-numi" className="font-serif text-xl font-semibold text-fg">
+                      Produtos NUMI
+                    </h2>
+                    <p className="text-sm text-muted">Catálogo oficial em preenchimento. Só aparece o que a equipe já cadastrou.</p>
+                  </div>
+                  {grid(numi)}
+                </section>
+              ) : null}
 
               {demo.length ? (
                 <section aria-labelledby="mk-demo" className="space-y-3">
@@ -200,8 +213,9 @@ export function MarketplaceView() {
             <section aria-label="Resultados" className="space-y-3">
               <p className="text-sm text-muted" aria-live="polite">
                 {results.length === 1 ? "1 produto" : `${results.length} produtos`}
+                {tab === "salvos" ? ` salvos · ${persistsNote.charAt(0).toLowerCase()}${persistsNote.slice(1)}` : ""}
               </p>
-              {grid(results)}
+              {grid(results, 4)}
             </section>
           ) : (
             <EmptyState
@@ -221,18 +235,6 @@ export function MarketplaceView() {
               }
             />
           )}
-
-          <Card className="flex items-center gap-4 p-5">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-canvas text-brand">
-              <Handshake aria-hidden className="size-5" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="flex flex-wrap items-center gap-2 font-semibold text-fg">
-                Marcas parceiras <SoonBadge />
-              </p>
-              <p className="text-sm text-muted">Novas marcas aparecem aqui só quando houver parcerias confirmadas.</p>
-            </div>
-          </Card>
         </>
       )}
     </div>
@@ -279,7 +281,7 @@ function Rail({ items }: { items: { product: Product; note?: string; idea?: stri
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold text-fg">{p.name}</span>
               <span className="mt-0.5 flex flex-wrap gap-1">
-                {p.origin === "demonstrativo" ? <DemoBadge label="Demonstrativo" /> : <Badge tone="brand">{p.brand}</Badge>}
+                {p.origin === "demonstrativo" ? <DemoBadge label="Demonstrativo" /> : <Badge tone="brand">{originLabel(p).label}</Badge>}
               </span>
               {note ? <span className="mt-1 line-clamp-2 block text-xs text-muted">{note}</span> : null}
               {idea ? <span className={cn("mt-1 block text-xs font-medium text-brand")}>{idea}</span> : null}

@@ -127,8 +127,11 @@ export function productsToCsv(products: Product[]): string {
       caracteristicas: listCell(p.characteristics),
       beneficios_aprovados: listCell(p.approvedBenefits),
       restricoes: listCell(p.restrictions),
-      preco: p.price ? String(p.price.amount).replace(".", ",") : "",
+      preco: p.price ? (p.price.amountCents / 100).toFixed(2).replace(".", ",") : "",
       preco_verificado_em: p.price?.verifiedAt ?? "",
+      nota: p.rating ? String(p.rating.value).replace(".", ",") : "",
+      avaliacoes: p.rating ? String(p.rating.count) : "",
+      avaliacoes_verificadas_em: p.rating?.verifiedAt ?? "",
       comissao_valor: p.commission ? String(p.commission.value).replace(".", ",") : "",
       comissao_tipo: p.commission?.type ?? "",
       comissao_fonte: p.commission?.source ?? "",
@@ -142,6 +145,10 @@ export function productsToCsv(products: Product[]): string {
       aulas: listCell(p.lessonIds),
       tags: listCell(p.contentTags),
       formatos: listCell(p.formats),
+      secoes: listCell(p.collections ?? []),
+      ordem: p.order != null ? String(p.order) : "",
+      fonte_dados: p.dataSource ?? "",
+      atualizado_em: p.infoUpdatedAt ?? "",
     };
     return r;
   });

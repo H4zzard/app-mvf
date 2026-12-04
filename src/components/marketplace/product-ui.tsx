@@ -2,20 +2,39 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, ImageOff, Sparkles } from "lucide-react";
+import { Heart, ImageOff, Star } from "lucide-react";
 import { Badge, DemoBadge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { AVAILABILITY_LABEL, categoryLabel, commercialInfo, coverOf, originLabel } from "@/lib/products/display";
-import type { Availability, Product } from "@/lib/products/types";
+import { ButtonLink } from "@/components/ui/button";
+import { AVAILABILITY_LABEL, commercialInfo, coverOf, formatRating, originLabel, ratingLabel, visibleRating } from "@/lib/products/display";
+import type { Availability, Product, Rating } from "@/lib/products/types";
 import { cn } from "@/lib/cn";
 
-/** Foto do produto ou fallback visual (nunca imagem inventada). */
-export function ProductVisual({ product, className, sizes = "(max-width: 640px) 40vw, 280px", priority }: { product: Product; className?: string; sizes?: string; priority?: boolean }) {
+/** Foto do produto ou fallback visual (nunca imagem inventada). `contain` = sem cortar o produto. */
+export function ProductVisual({
+  product,
+  className,
+  sizes = "(max-width: 640px) 40vw, 280px",
+  eager,
+  fit = "cover",
+}: {
+  product: Product;
+  className?: string;
+  sizes?: string;
+  eager?: boolean;
+  fit?: "cover" | "contain";
+}) {
   const img = coverOf(product);
   return (
-    <span className={cn("relative grid place-items-center overflow-hidden bg-blush text-brand", className)}>
+    <span className={cn("relative grid place-items-center overflow-hidden text-brand", fit === "contain" ? "bg-paper" : "bg-blush", className)}>
       {img ? (
-        <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority} className="object-cover object-center" />
+        <Image
+          src={img.src}
+          alt={img.alt}
+          fill
+          sizes={sizes}
+          loading={eager ? "eager" : "lazy"}
+          className={cn("object-center", fit === "contain" ? "object-contain" : "object-cover")}
+        />
       ) : (
         <span className="px-2 text-center">
           <ImageOff aria-hidden className="mx-auto size-7" strokeWidth={1.5} />
@@ -58,7 +77,52 @@ export function SaveButton({ product, saved, onToggle, className }: { product: P
   );
 }
 
-/** Preço · comissão · afiliação, com “A confirmar” para tudo que não foi verificado. */
+/** 5 estrelas em borgonha, cada uma preenchida na proporção da nota (4,9 → a última 90%). */
+export function RatingStars({ value, className }: { value: number; className?: string }) {
+  return (
+    <span aria-hidden className={cn("inline-flex shrink-0 items-center gap-px", className)}>
+      {[0, 1, 2, 3, 4].map((i) => {
+        const fill = Math.max(0, Math.min(1, value - i));
+        return (
+          <span key={i} className="relative inline-block size-[0.8rem]">
+            <Star className="absolute inset-0 size-full text-brand/30" strokeWidth={1.75} />
+            <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
+              <Star className="size-[0.8rem] max-w-none fill-brand text-brand" strokeWidth={1.75} />
+            </span>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/**
+ * “★★★★★ 4,9 · 254 avaliações” — avaliações, nunca vendas.
+ * `stacked` (card estreito): estrelas e nota numa linha, avaliações na de baixo (estrutura igual em todos os cards).
+ */
+export function RatingLine({ rating, className, stacked }: { rating: Rating; className?: string; stacked?: boolean }) {
+  const count = ratingLabel(rating).split(" · ")[1];
+  return (
+    <p
+      className={cn("text-xs text-muted", stacked ? "flex flex-col gap-0.5" : "flex flex-wrap items-center gap-x-1.5 gap-y-0.5", className)}
+      aria-label={`Nota ${formatRating(rating.value)} de 5, ${count}`}
+    >
+      <span aria-hidden className="inline-flex items-center gap-1">
+        <RatingStars value={rating.value} />
+        <span className="font-semibold text-fg">{formatRating(rating.value)}</span>
+      </span>
+      <span aria-hidden className="whitespace-nowrap">
+        {stacked ? "" : "· "}
+        {count}
+      </span>
+    </p>
+  );
+}
+
+/**
+ * Preço · comissão · afiliação, com “A confirmar” para tudo que não foi verificado.
+ * USO INTERNO (painel da equipe): a interface da aluna não mostra comissão nesta fase.
+ */
 export function CommercialRow({ product, compact }: { product: Product; compact?: boolean }) {
   const c = commercialInfo(product);
   const items = [
@@ -78,54 +142,53 @@ export function CommercialRow({ product, compact }: { product: Product; compact?
   );
 }
 
-/** Card de produto (grade do Marketplace). */
-export function ProductCard({
-  product,
-  saved,
-  onToggleSave,
-  onCreateScript,
-}: {
-  product: Product;
-  saved: boolean;
-  onToggleSave: () => void;
-  onCreateScript: () => void;
-}) {
+/** Preço confirmado em destaque; sem dado verificado, “Preço a confirmar” (nunca número fictício). */
+export function PriceTag({ product, className }: { product: Product; className?: string }) {
+  const price = commercialInfo(product).price;
+  return price.confirmed ? (
+    <p className={cn("font-bold tabular-nums tracking-tight text-brand", className)}>{price.label}</p>
+  ) : (
+    <p className="text-xs font-medium text-subtle">Preço a confirmar</p>
+  );
+}
+
+/**
+ * Card de produto (grade do Marketplace): foto 1:1, nome em até 2 linhas, nota e avaliações,
+ * preço e “Ver produto”. Sem comissão, desconto ou promessa de ganho.
+ */
+export function ProductCard({ product, saved, onToggleSave, eager }: { product: Product; saved: boolean; onToggleSave: () => void; eager?: boolean }) {
   const href = `/marketplace/${product.id}`;
-  const unavailable = product.availability === "indisponivel";
+  const rating = visibleRating(product);
+  const origin = originLabel(product);
   return (
-    <article className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-card">
-      <div className="flex min-w-0 gap-3 p-3 sm:flex-col sm:p-0">
-        <Link href={href} tabIndex={-1} aria-label={`Foto de ${product.name}`} className="block shrink-0">
-          <ProductVisual product={product} className="size-24 rounded-xl sm:aspect-[4/3] sm:size-auto sm:w-full sm:rounded-none" />
+    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-card">
+      <div className="relative">
+        <Link href={href} tabIndex={-1} aria-hidden className="block">
+          <ProductVisual
+            product={product}
+            fit="contain"
+            eager={eager}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
+            className="aspect-square w-full rounded-t-2xl"
+          />
         </Link>
-        <div className="min-w-0 flex-1 sm:px-3.5 sm:pt-1">
-          <div className="flex flex-wrap items-center gap-1.5 pr-9 sm:pr-0">
-            <OriginBadge product={product} />
-            {product.isNew ? <Badge tone="brand">Novidade</Badge> : null}
-          </div>
-          <h3 className="mt-1.5 line-clamp-2 text-[0.95rem] font-semibold leading-snug text-fg">{product.name}</h3>
-          <p className="mt-0.5 text-xs text-muted">
-            {product.brand} · {categoryLabel(product.category)}
-          </p>
-          {product.shortDescription ? <p className="mt-1.5 line-clamp-2 text-xs text-muted">{product.shortDescription}</p> : null}
-          <div className="mt-2">
-            <AvailabilityBadge availability={product.availability} />
-          </div>
-        </div>
+        <SaveButton product={product} saved={saved} onToggle={onToggleSave} className="absolute right-0.5 top-0.5" />
       </div>
-      <div className="mt-auto space-y-3 px-3 pb-3 sm:px-3.5 sm:pb-3.5 sm:pt-3">
-        <CommercialRow product={product} compact />
-        <div className="grid grid-cols-2 gap-2">
-          <Link href={href} aria-label={`Ver detalhes de ${product.name}`} className="inline-flex min-h-10 items-center justify-center rounded-lg border border-line-strong bg-card px-3 text-center text-sm font-semibold leading-tight text-fg transition-colors hover:border-brand/40 hover:bg-blush">
-            Ver detalhes
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 border-t border-line p-2.5 sm:p-3">
+        <h3 className="line-clamp-2 min-h-[2lh] text-sm font-semibold leading-snug text-fg" title={product.name}>
+          <Link href={href} className="hover:text-brand">
+            {product.name}
           </Link>
-          <Button size="sm" onClick={onCreateScript} disabled={unavailable} className="px-3 leading-tight whitespace-normal!" aria-label={`Criar roteiro para ${product.name}`}>
-            <Sparkles aria-hidden className="size-4 shrink-0" />
-            Criar roteiro
-          </Button>
+        </h3>
+        {origin.demo ? <DemoBadge label="Demonstrativo" /> : product.approval !== "aprovado" ? <p className="text-xs text-muted">Cadastro em preenchimento</p> : null}
+        {rating ? <RatingLine rating={rating} stacked /> : null}
+        <div className="mt-auto space-y-2 pt-1">
+          <PriceTag product={product} className="text-base sm:text-lg" />
+          <ButtonLink href={href} size="sm" aria-label={`Ver produto: ${product.name}`} className="min-h-10 w-full">
+            Ver produto
+          </ButtonLink>
         </div>
       </div>
-      <SaveButton product={product} saved={saved} onToggle={onToggleSave} className="absolute right-1 top-1 sm:right-1.5 sm:top-1.5" />
     </article>
   );
 }

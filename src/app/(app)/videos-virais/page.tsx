@@ -27,7 +27,7 @@ async function Library() {
   if (viewer.kind !== "demo" && viewer.kind !== "member") return <FeaturePlaceholder featureId="videos-virais" />;
   const cards = await viralCardsFor(viewer.kind);
   if (viewer.kind === "member" && cards.length === 0) return <FeaturePlaceholder featureId="videos-virais" />;
-  // O Estúdio IA só existe na demo e na prévia autorizada (mesma regra do DemoModule).
+  // O Estúdio IA só existe na demo e na prévia autorizada (mesma regra do portão de módulos de demonstração).
   const studioAvailable = viewer.kind === "demo" || canPreviewModules(readConfig(), viewer.email);
   return <ViralLibrary cards={cards} studioAvailable={studioAvailable} demo={viewer.kind === "demo"} />;
 }

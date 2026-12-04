@@ -10,7 +10,7 @@ import { CommercialRow, ProductCard, ProductVisual } from "@/components/marketpl
 import { DEMO_MATERIALS } from "@/demo/materials";
 import { catalog } from "@/lib/catalog";
 import { AVAILABILITY_LABEL, CATEGORY_LABEL, FORMAT_LABEL, categoryLabel, commercialInfo } from "@/lib/products/display";
-import { CONTENT_TAGS, FORMATS } from "@/lib/products/schema";
+import { CONTENT_TAGS, FORMATS, toCents } from "@/lib/products/schema";
 import type { AffiliationStatus, Availability, CommissionType, ContentTag, Product, ProductCategory, ProductFormat } from "@/lib/products/types";
 import { approvalFor, blankProduct, newProductId, statusFromApproval } from "@/lib/admin/products-edit";
 import { demoProducts } from "@/lib/admin/context";
@@ -140,7 +140,7 @@ function ProductPreview({ product }: { product: Product }) {
     <div className="space-y-4">
       <PreviewFrame label="Card no Marketplace">
         <div className="max-w-xs">
-          <ProductCard product={product} saved={false} onToggleSave={() => undefined} onCreateScript={() => undefined} />
+          <ProductCard product={product} saved={false} onToggleSave={() => undefined} />
         </div>
       </PreviewFrame>
       <PreviewFrame label="Página de detalhes (resumo)">
@@ -163,7 +163,7 @@ function ProductEditor({ id, onClose }: { id: string | null; onClose: () => void
   const initial = useMemo<Product>(() => (id ? (state.products[id]?.data ?? ctx.productsBase.find((p) => p.id === id)!) : blankProduct("")), []); // eslint-disable-line react-hooks/exhaustive-deps
   const [form, setForm] = useState<Product>(initial);
   const [com, setCom] = useState({
-    price: fmt(initial.price?.amount),
+    price: fmt(initial.price ? initial.price.amountCents / 100 : undefined),
     priceDate: initial.price?.verifiedAt ?? "",
     value: fmt(initial.commission?.value),
     type: (initial.commission?.type ?? "percentual") as CommissionType,
@@ -187,7 +187,7 @@ function ProductEditor({ id, onClose }: { id: string | null; onClose: () => void
     ...form,
     id: pid,
     images,
-    price: com.price.trim() || com.priceDate ? ({ amount: num(com.price), currency: "BRL", verifiedAt: com.priceDate } as Product["price"]) : null,
+    price: com.price.trim() || com.priceDate ? ({ amountCents: toCents(num(com.price)) ?? Number.NaN, currency: "BRL", verifiedAt: com.priceDate } as Product["price"]) : null,
     commission: com.value.trim() || com.source || com.date ? ({ value: num(com.value), type: com.type, source: com.source, verifiedAt: com.date } as Product["commission"]) : null,
   };
   const status = state.products[pid]?.status ?? (ctx.productsBase.some((p) => p.id === pid) ? statusFromApproval(ctx.productsBase.find((p) => p.id === pid)!.approval) : "rascunho");

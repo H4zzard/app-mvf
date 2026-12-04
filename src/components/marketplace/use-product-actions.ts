@@ -2,41 +2,51 @@
 
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { useDemo } from "@/components/demo/demo-provider";
+import { useOptionalDemo } from "@/components/demo/demo-provider";
 import type { RecordingStyle } from "@/lib/studio/contracts";
 import { studioProductSeed } from "@/lib/products/studio-bridge";
 import type { Product } from "@/lib/products/types";
+import { useProductLists } from "./product-lists";
 
 /**
  * Ações de produto compartilhadas por cards, detalhe e “Meus produtos”.
- * Tudo vive no estado em memória da demo (DemoProvider); nada é gravado.
+ * Demo/prévia: estado em memória do DemoProvider. Alunas reais: memória da sessão (ProductListsProvider).
+ * Nada é gravado. O Estúdio IA só abre onde ele existe (decisão do servidor + DemoProvider).
  */
 export function useProductActions() {
-  const { state, dispatch } = useDemo();
+  const demo = useOptionalDemo();
+  const lists = useProductLists();
   const router = useRouter();
-  const saved = state.favorites.products;
-  const mine = state.productsPromoting;
+  const dispatch = demo?.dispatch;
+  const saved = demo ? demo.state.favorites.products : lists.saved;
+  const mine = demo ? demo.state.productsPromoting : lists.mine;
+  const studioAvailable = Boolean(demo) && lists.studioAvailable;
+  const persistsNote = demo ? "Na demonstração, a lista some ao recarregar a página." : "Por enquanto, a lista fica só nesta sessão e some ao recarregar o app.";
 
-  const toggleSave = useCallback((id: string) => dispatch({ type: "favorite/toggle", kind: "products", id }), [dispatch]);
-  const setPromote = useCallback((id: string, on: boolean) => dispatch({ type: "product/promote", id, on }), [dispatch]);
+  const listToggle = lists.toggleSave;
+  const listPromote = lists.setPromote;
+  const toggleSave = useCallback((id: string) => (dispatch ? dispatch({ type: "favorite/toggle", kind: "products", id }) : listToggle(id)), [dispatch, listToggle]);
+  const setPromote = useCallback((id: string, on: boolean) => (dispatch ? dispatch({ type: "product/promote", id, on }) : listPromote(id, on)), [dispatch, listPromote]);
 
   /** Abre “Roteiros para Gravar Aparecendo” com o briefing do produto preenchido. */
   const toRecording = useCallback(
     (p: Product, style?: RecordingStyle) => {
+      if (!dispatch || !studioAvailable) return;
       dispatch({ type: "studio/seed", seed: { from: p.name, target: "roteiros", product: studioProductSeed(p), ...(style ? { style } : {}) } });
       router.push("/estudio-ia/roteiros");
     },
-    [dispatch, router],
+    [dispatch, router, studioAvailable],
   );
 
   /** Abre o Animador com nome e características do produto (ficha e fala ficam como estão). */
   const toAnimator = useCallback(
     (p: Product) => {
+      if (!dispatch || !studioAvailable) return;
       dispatch({ type: "studio/seed", seed: { from: p.name, target: "animar", product: studioProductSeed(p) } });
       router.push("/estudio-ia/animar");
     },
-    [dispatch, router],
+    [dispatch, router, studioAvailable],
   );
 
-  return { saved, mine, toggleSave, setPromote, toRecording, toAnimator };
+  return { saved, mine, toggleSave, setPromote, toRecording, toAnimator, studioAvailable, scope: lists.scope, persistsNote };
 }

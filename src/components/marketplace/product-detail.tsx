@@ -9,14 +9,14 @@ import { Button } from "@/components/ui/button";
 import { ChipGroup } from "@/components/ui/chips";
 import { catalog } from "@/lib/catalog";
 import { productCatalog } from "@/lib/products";
-import { categoryLabel, commercialInfo, visibleBenefits } from "@/lib/products/display";
+import { categoryLabel, commercialInfo, dataSourceNote, visibleBenefits, visibleRating } from "@/lib/products/display";
 import { missingForRecording, studioProductSeed } from "@/lib/products/studio-bridge";
 import type { Product } from "@/lib/products/types";
 import type { RecordingStyle } from "@/lib/studio/contracts";
 import { STYLE_LABEL } from "@/lib/studio/recording-scripts";
 import { cn } from "@/lib/cn";
 import { materialsOf } from "./my-products";
-import { AvailabilityBadge, CommercialRow, OriginBadge, SaveButton } from "./product-ui";
+import { AvailabilityBadge, OriginBadge, PriceTag, RatingLine, SaveButton } from "./product-ui";
 import { useProductActions } from "./use-product-actions";
 
 const STYLES = (Object.keys(STYLE_LABEL) as RecordingStyle[]).filter((s) => s !== "livre");
@@ -28,21 +28,25 @@ export function ProductDetail({ productId }: { productId: string }) {
 }
 
 function Detail({ product: p }: { product: Product }) {
-  const { saved, mine, toggleSave, setPromote, toRecording, toAnimator } = useProductActions();
+  const { saved, mine, toggleSave, setPromote, toRecording, toAnimator, studioAvailable, persistsNote } = useProductActions();
   const [style, setStyle] = useState<RecordingStyle>("rotina");
   const isMine = mine.includes(p.id);
   const c = commercialInfo(p);
+  const rating = visibleRating(p);
+  const sourceNote = dataSourceNote(p);
   const benefits = visibleBenefits(p);
   const mats = materialsOf(p);
   const lessons = p.lessonIds.map((id) => catalog.getLesson(id)).filter((l) => l !== undefined);
   const missing = missingForRecording(studioProductSeed(p));
   const unavailable = p.availability === "indisponivel";
+  const meta = [p.brand, p.category ? categoryLabel(p.category) : ""].filter(Boolean).join(" · ");
+  const showAffiliation = c.affiliation.confirmed || Boolean(c.conditions) || Boolean(c.affiliateUrl) || Boolean(c.productUrl);
 
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 max-w-full space-y-5">
       <Link href="/marketplace" className="-ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-muted hover:text-brand">
         <ArrowLeft aria-hidden className="size-4" />
-        Marketplace
+        Produtos
       </Link>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-8">
@@ -53,15 +57,16 @@ function Detail({ product: p }: { product: Product }) {
             <div className="flex flex-wrap items-center gap-1.5">
               <OriginBadge product={p} />
               {p.isNew ? <Badge tone="brand">Novidade</Badge> : null}
-              <AvailabilityBadge availability={p.availability} />
+              {p.availability !== "a_confirmar" ? <AvailabilityBadge availability={p.availability} /> : null}
             </div>
             <div className="mt-2 flex items-start gap-2">
-              <h1 className="min-w-0 flex-1 font-serif text-[1.75rem] font-semibold leading-tight tracking-tight text-fg sm:text-4xl">{p.name}</h1>
+              <h1 className="min-w-0 flex-1 font-serif text-2xl font-semibold leading-tight tracking-tight text-fg sm:text-3xl">{p.name}</h1>
               <SaveButton product={p} saved={saved.includes(p.id)} onToggle={() => toggleSave(p.id)} className="-mr-1.5 -mt-0.5" />
             </div>
-            <p className="mt-1 text-sm text-muted">
-              {p.brand} · {categoryLabel(p.category)}
-            </p>
+            {meta ? <p className="mt-1 text-sm text-muted">{meta}</p> : null}
+            {rating ? <RatingLine rating={rating} className="mt-2 text-sm" /> : null}
+            <PriceTag product={p} className="mt-2 text-2xl sm:text-3xl" />
+            {sourceNote ? <p className="mt-1 text-xs text-muted">{sourceNote}</p> : null}
             {p.shortDescription ? <p className="mt-2 text-[0.95rem] text-fg">{p.shortDescription}</p> : null}
           </header>
 
@@ -74,33 +79,39 @@ function Detail({ product: p }: { product: Product }) {
             {isMine ? <Check aria-hidden className="size-4" /> : <ListPlus aria-hidden className="size-4" />}
             {isMine ? "Em Meus produtos" : "Quero divulgar"}
           </Button>
-          {isMine ? <p className="-mt-3 text-xs text-muted">Adicionado à sua lista no app. Isso não faz a afiliação no TikTok Shop.</p> : null}
+          {isMine ? <p className="-mt-3 text-xs text-muted">Adicionado à sua lista no app. Isso não faz a afiliação no TikTok Shop. {persistsNote}</p> : null}
 
-          {/* Preparar divulgação no Estúdio IA */}
+          {/* Criar conteúdo no Estúdio IA */}
           <section aria-labelledby="pd-estudio" className="space-y-3 rounded-2xl border border-brand/20 bg-blush/50 p-4">
             <h2 id="pd-estudio" className="font-semibold text-fg">
-              Preparar divulgação no Estúdio IA
+              Criar conteúdo no Estúdio IA
             </h2>
-            <div>
-              <p className="mb-2 text-xs font-medium text-fg">Estilo do vídeo (dá para trocar no Estúdio)</p>
-              <ChipGroup label="Estilo do vídeo" value={style} onChange={setStyle} options={STYLES.map((s) => ({ value: s, label: STYLE_LABEL[s] }))} />
-            </div>
-            <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
-              <Button onClick={() => toRecording(p, style)} disabled={unavailable} className="leading-tight whitespace-normal!">
+            {studioAvailable ? (
+              <div>
+                <p className="mb-2 text-xs font-medium text-fg">Estilo do vídeo (dá para trocar no Estúdio)</p>
+                <ChipGroup label="Estilo do vídeo" value={style} onChange={setStyle} options={STYLES.map((s) => ({ value: s, label: STYLE_LABEL[s] }))} />
+              </div>
+            ) : null}
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <Button onClick={() => toRecording(p, style)} disabled={unavailable || !studioAvailable} className="leading-tight whitespace-normal!">
                 <Sparkles aria-hidden className="size-4 shrink-0" />
-                Criar roteiro
+                {studioAvailable ? "Criar conteúdo para este produto" : "Estúdio IA em breve"}
               </Button>
-              <Button variant="secondary" onClick={() => toAnimator(p)} disabled={unavailable} className="leading-tight whitespace-normal!">
-                <Clapperboard aria-hidden className="size-4 shrink-0" />
-                Enviar ao Animador
-              </Button>
+              {studioAvailable ? (
+                <Button variant="secondary" onClick={() => toAnimator(p)} disabled={unavailable} className="leading-tight whitespace-normal!">
+                  <Clapperboard aria-hidden className="size-4 shrink-0" />
+                  Enviar ao Animador
+                </Button>
+              ) : null}
             </div>
             <p className="text-xs text-muted">
-              {unavailable
-                ? "Produto indisponível no momento: o envio ao Estúdio fica bloqueado."
-                : missing.length
-                  ? `O cadastro ainda não tem ${missing.join(" e ")}: você completa no Estúdio com as informações reais.`
-                  : "O Estúdio recebe só o que está cadastrado aqui (sem preço nem comissão). Você revisa e edita antes de gerar."}
+              {!studioAvailable
+                ? "O Estúdio IA ainda vai ser liberado. Quando chegar, este botão leva o nome do produto para o roteiro."
+                : unavailable
+                  ? "Produto indisponível no momento: o envio ao Estúdio fica bloqueado."
+                  : missing.length
+                    ? `O cadastro ainda não tem ${missing.join(" e ")}: você completa no Estúdio com as informações reais.`
+                    : "O Estúdio recebe só o que está cadastrado aqui (sem preço). Você revisa e edita antes de gerar."}
             </p>
           </section>
 
@@ -127,17 +138,13 @@ function Detail({ product: p }: { product: Product }) {
             </ul>
           </Block>
 
-          <Block title="Condições comerciais" show>
-            <CommercialRow product={p} />
-            <div className="mt-3 space-y-1.5 text-xs text-muted">
-              {c.price.detail ? <p>Preço: {c.price.detail}</p> : null}
-              {c.commission.detail ? <p>Comissão autorizada: {c.commission.detail}</p> : null}
-              {c.conditions ? <p className="whitespace-pre-line text-sm text-fg">{c.conditions}</p> : <p>Condições de afiliação: a confirmar pela equipe.</p>}
-            </div>
+          {/* Sem comissão nesta fase: só afiliação e links OFICIAIS, quando cadastrados. */}
+          <Block title="Afiliação e links oficiais" show={showAffiliation}>
+            {c.affiliation.confirmed ? <p className="text-sm font-medium text-fg">{c.affiliation.label}</p> : null}
+            {c.conditions ? <p className="mt-1 whitespace-pre-line text-sm text-fg">{c.conditions}</p> : null}
             <div className="mt-3 flex flex-wrap gap-2">
               {c.affiliateUrl ? <ExternalButton href={c.affiliateUrl} label="Link oficial de afiliação" /> : null}
               {c.productUrl ? <ExternalButton href={c.productUrl} label="Página oficial do produto" /> : null}
-              {!c.affiliateUrl && !c.productUrl ? <p className="text-xs text-muted">Link oficial ainda não cadastrado.</p> : null}
             </div>
           </Block>
 
@@ -173,13 +180,17 @@ function Detail({ product: p }: { product: Product }) {
 
           {p.origin === "demonstrativo" ? (
             <p className="rounded-xl bg-canvas p-3 text-xs text-muted">
-              Produto demonstrativo: textos de exemplo para treinar, sem marca real, preço, comissão ou benefício.
+              Produto demonstrativo: textos de exemplo para treinar, sem marca real, preço ou benefício.
             </p>
           ) : p.approval !== "aprovado" ? (
             <p className="rounded-xl bg-canvas p-3 text-xs text-muted">
               Cadastro oficial em preenchimento: mostramos só o que a equipe já confirmou. Não use outras informações sobre o produto nos seus vídeos.
             </p>
-          ) : null}
+          ) : (
+            <p className="rounded-xl bg-canvas p-3 text-xs text-muted">
+              Nos seus vídeos, use só informações verdadeiras do produto. Na dúvida, consulte as aulas e o suporte oficiais.
+            </p>
+          )}
         </div>
       </div>
     </div>
@@ -191,9 +202,9 @@ function Gallery({ product: p }: { product: Product }) {
   const img = p.images[Math.min(i, p.images.length - 1)];
   return (
     <div className="min-w-0 space-y-2 lg:sticky lg:top-24">
-      <div className={cn("relative w-full overflow-hidden rounded-2xl bg-blush", img ? "aspect-[4/5] max-h-[28rem] sm:aspect-square" : "h-32 sm:h-44")}>
+      <div className={cn("relative mx-auto w-full overflow-hidden rounded-2xl border border-line", img ? "aspect-square max-w-[32rem] bg-paper" : "h-32 bg-blush sm:h-44")}>
         {img ? (
-          <Image src={img.src} alt={img.alt} fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+          <Image src={img.src} alt={img.alt} fill preload sizes="(max-width: 1024px) 100vw, 40vw" className="object-contain" />
         ) : (
           <div className="grid h-full place-items-center text-brand">
             <div className="text-center">

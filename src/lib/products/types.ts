@@ -32,11 +32,25 @@ export interface ProductImage {
 }
 
 export interface Price {
-  amount: number;
+  /** Valor em CENTAVOS (inteiro): R$ 142,50 = 14250. Nunca arredondar o valor informado. */
+  amountCents: number;
   currency: "BRL";
   /** AAAA-MM-DD. */
   verifiedAt: string;
 }
+
+/** Nota e quantidade de AVALIAÇÕES (nunca confundir com quantidade vendida). */
+export interface Rating {
+  /** 0 a 5, até 1 casa decimal (ex.: 4.9). */
+  value: number;
+  /** Quantidade de avaliações (inteiro). */
+  count: number;
+  /** AAAA-MM-DD. */
+  verifiedAt: string;
+}
+
+/** Seções do Explorar. Nova seção = novo valor aqui + rótulo em display.ts (seção vazia não aparece). */
+export type ProductCollection = "selecionados";
 
 export interface Commission {
   value: number;
@@ -76,6 +90,9 @@ export interface Product {
   /** Restrições, cuidados e o que NÃO pode ser dito. */
   restrictions: string[];
   price: Price | null;
+  /** Nota média e nº de avaliações, como a equipe informou. */
+  rating?: Rating | null;
+  /** Mantida para compatibilidade futura; NÃO é exibida nesta fase. */
   commission: Commission | null;
   affiliation: Affiliation;
   /** https. Só exibido com produto aprovado. */
@@ -86,6 +103,14 @@ export interface Product {
   lessonIds: string[];
   contentTags: ContentTag[];
   formats: ProductFormat[];
+  /** Seções do Explorar onde o produto aparece. */
+  collections?: ProductCollection[];
+  /** Ordem de exibição (menor primeiro; sem ordem vai para o fim). */
+  order?: number | null;
+  /** Origem das informações (ex.: “Informado manualmente pela equipe MVF”). */
+  dataSource?: string;
+  /** Data (AAAA-MM-DD) da última atualização das informações, quando conhecida. */
+  infoUpdatedAt?: string | null;
   /** Notas internas de revisão (não exibidas para a aluna). */
   review?: string[];
 }

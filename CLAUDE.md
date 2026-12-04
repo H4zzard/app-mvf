@@ -121,6 +121,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   com produto oficial aprovado e verificado; senão “A confirmar”. Demonstrativo não usa a marca NUMI.
 - Marketplace → Estúdio só leva o que está cadastrado (nada comercial) e nunca altera ficha ou fala.
 - “Meus produtos” não é afiliação. Depois de editar o catálogo: `npm run products -- check`.
+- Produtos 2.0 (D156): preço em centavos (`amountCents`), `rating` = avaliações (nunca vendas), seção via `collections`.
+  Interface da aluna SEM comissão. Portão no `marketplace/layout.tsx` (`marketplaceAccess`): aluna real vê só oficial aprovado.
 
 ## Comunidade, Lives e Suporte (Prompt 12)
 

@@ -469,26 +469,30 @@
     {
       "id": "app-videos-virais",
       "title": "Como encontrar vídeos virais",
-      "description": "Uma curadoria de vídeos de referência para adaptar ideias, com filtros.",
-      "navigation": "Início > Ferramentas para criar > Vídeos Virais, ou Estúdio > Explorar vídeos virais",
+      "description": "Uma biblioteca de vídeos de referência, com GMV, legenda e o produto de cada vídeo, para se inspirar.",
+      "navigation": "Barra de baixo > Estúdio > Vídeos Virais",
       "routes": [
         "/videos-virais"
       ],
-      "availability": "demonstracao",
+      "availability": "todas",
       "access": "Estar logada.",
       "steps": [
-        "Use os filtros de tipo, país, categoria e ordem.",
-        "Toque num vídeo para ver os detalhes.",
-        "Toque em Salvar para guardar, ou em Usar no Estúdio IA para levar a ideia para o Estúdio."
+        "Use os filtros de nicho, produto e a ordem (mais recentes ou por GMV).",
+        "Toque no vídeo para assistir dentro do app; dá para pausar, ligar o som, avançar e ver em tela cheia.",
+        "Toque no marcador para salvar e veja os salvos no filtro Salvos."
       ],
       "faq": [
         {
-          "q": "As métricas são reais",
-          "a": "Quando não há estimativa confiável, o app mostra Estimativa não disponível. Nada é inventado."
+          "q": "O GMV é lucro ou comissão",
+          "a": "Não. GMV é o faturamento bruto do vídeo nos últimos 30 dias, informado pela equipe MVF. Não é lucro nem comissão, e não é promessa de resultado."
+        },
+        {
+          "q": "Os vídeos salvos ficam guardados",
+          "a": "Por enquanto, os salvos ficam só nesta sessão e somem ao recarregar o app."
         }
       ],
       "limitations": [
-        "Hoje as alunas veem esta área como Em breve. As referências da demonstração são exemplos."
+        "O botão Modelar vídeo fica como Estúdio IA em breve até o Estúdio ser liberado para todas."
       ],
       "watch": [
         "src/components/virais/viral-library.tsx"
@@ -499,22 +503,27 @@
     {
       "id": "app-produtos",
       "title": "Como usar a área de Produtos",
-      "description": "Em Produtos você consulta os produtos e prepara conteúdo no Estúdio a partir deles.",
+      "description": "Em Produtos você descobre produtos selecionados pela equipe, com foto, preço e avaliações, para usar nas suas estratégias de conteúdo.",
       "navigation": "Barra de baixo > Produtos",
       "routes": [
         "/marketplace"
       ],
-      "availability": "demonstracao",
+      "availability": "todas",
       "access": "Estar logada.",
       "steps": [
         "Use as abas Explorar, Salvos e Meus produtos.",
-        "Toque num produto para ver os detalhes.",
-        "Use Criar roteiro para levar o produto ao Estúdio."
+        "Em Explorar, veja a seção Produtos selecionados.",
+        "Toque em Ver produto para abrir os detalhes.",
+        "Nos detalhes, toque em Quero divulgar para colocar o produto em Meus produtos."
       ],
       "faq": [
         {
-          "q": "Qual é o preço ou a comissão",
-          "a": "Preço, comissão e afiliação só aparecem depois de confirmados pela equipe. Até lá, aparecem como A confirmar."
+          "q": "O preço e as avaliações são em tempo real",
+          "a": "Não. Preço, nota e número de avaliações foram informados pela equipe MVF na data mostrada na tela e não são atualizados automaticamente com o TikTok Shop."
+        },
+        {
+          "q": "Qual é a comissão dos produtos",
+          "a": "A comissão ainda está a confirmar e a área de Produtos não mostra comissão nesta fase. Consulte as aulas e o suporte oficiais."
         },
         {
           "q": "Colocar em Meus produtos me afilia",
@@ -522,7 +531,8 @@
         }
       ],
       "limitations": [
-        "O catálogo oficial NUMI ainda está sendo preenchido. Hoje as alunas veem a área como Em breve."
+        "O botão Criar conteúdo para este produto fica como Estúdio IA em breve até o Estúdio ser liberado para todas.",
+        "Não há link de compra nem checkout no app."
       ],
       "watch": [
         "src/components/marketplace/marketplace-view.tsx",
@@ -539,7 +549,7 @@
       "routes": [
         "/marketplace"
       ],
-      "availability": "demonstracao",
+      "availability": "todas",
       "access": "Estar logada.",
       "steps": [
         "Toque no coração do produto para salvar.",
@@ -547,7 +557,7 @@
       ],
       "faq": [],
       "limitations": [
-        "Na demonstração, os salvos somem ao recarregar a página."
+        "Por enquanto, Salvos e Meus produtos ficam só nesta sessão e somem ao recarregar o app."
       ],
       "watch": [
         "src/components/marketplace/product-ui.tsx",

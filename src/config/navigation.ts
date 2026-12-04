@@ -113,8 +113,8 @@ export const NAV_ITEMS: NavigationItem[] = [
     href: "/marketplace",
     icon: Store,
     group: "criar",
-    status: "soon",
-    description: "Produtos NUMI com regras de comissão, materiais e roteiros relacionados.",
+    status: "available",
+    description: "Descubra produtos para explorar nas suas próximas estratégias de conteúdo.",
   },
   {
     id: "minhas-vendas",

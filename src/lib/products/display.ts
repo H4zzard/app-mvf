@@ -5,7 +5,7 @@
  * produto oficial + approval "aprovado" + o próprio dado validado (fonte/data).
  * Qualquer outra situação vira “A confirmar” — nunca um número fictício.
  */
-import type { Availability, Product, ProductCategory, ProductFormat } from "./types.ts";
+import type { Availability, Product, ProductCategory, ProductCollection, ProductFormat } from "./types.ts";
 
 export const TO_CONFIRM = "A confirmar";
 
@@ -37,11 +37,35 @@ export const isApprovedOfficial = (p: Product) => p.origin === "oficial" && p.ap
 /** Pode virar conteúdo agora? (indisponível não aparece em recomendações nem como “pronto”). */
 export const isPromotable = (p: Product) => p.availability === "disponivel" || p.availability === "a_confirmar";
 
-const brl = (n: number) =>
-  `R$ ${n
-    .toFixed(2)
-    .replace(".", ",")
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`;
+const thousands = (digits: string) => digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const brl = (n: number) => {
+  const [int, dec] = n.toFixed(2).split(".");
+  return `R$ ${thousands(int)},${dec}`;
+};
+/** Centavos → “R$ 1.234,50” (exato, sem arredondar). */
+export function formatCents(cents: number): string {
+  const sign = cents < 0 ? "-" : "";
+  const abs = Math.abs(Math.trunc(cents));
+  return `${sign}R$ ${thousands(String(Math.floor(abs / 100)))},${String(abs % 100).padStart(2, "0")}`;
+}
+/** 4.9 → “4,9”. */
+export const formatRating = (v: number) => v.toFixed(1).replace(".", ",");
+/** 15622 → “15.622”. */
+export const formatCount = (n: number) => thousands(String(Math.trunc(n)));
+/** “4,9 · 254 avaliações” (avaliações, nunca vendas). */
+export const ratingLabel = (r: { value: number; count: number }) => `${formatRating(r.value)} · ${formatCount(r.count)} ${r.count === 1 ? "avaliação" : "avaliações"}`;
+
+export const COLLECTION_LABEL: Record<ProductCollection, { title: string; description: string }> = {
+  selecionados: { title: "Produtos selecionados", description: "Escolhidos pela equipe MVF para as suas próximas estratégias de conteúdo." },
+};
+
+/** Ordena pela ordem de exibição (sem ordem vai para o fim, mantendo a ordem do catálogo). */
+export function byDisplayOrder(items: Product[]): Product[] {
+  return items
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => (a.p.order ?? Number.MAX_SAFE_INTEGER) - (b.p.order ?? Number.MAX_SAFE_INTEGER) || a.i - b.i)
+    .map((x) => x.p);
+}
 const date = (iso: string) => iso.split("-").reverse().join("/");
 
 export interface CommercialField {
@@ -74,7 +98,7 @@ export function commercialInfo(p: Product): CommercialInfo {
   }
   const c = p.commission;
   return {
-    price: p.price ? { label: brl(p.price.amount), confirmed: true, detail: `Conferido em ${date(p.price.verifiedAt)}` } : { label: TO_CONFIRM, confirmed: false },
+    price: p.price ? { label: formatCents(p.price.amountCents), confirmed: true, detail: `Conferido em ${date(p.price.verifiedAt)}` } : { label: TO_CONFIRM, confirmed: false },
     commission: c
       ? { label: c.type === "percentual" ? `${String(c.value).replace(".", ",")}%` : brl(c.value), confirmed: true, detail: `Conferida em ${date(c.verifiedAt)} · Fonte: ${c.source}` }
       : { label: TO_CONFIRM, confirmed: false },
@@ -90,6 +114,26 @@ export function commercialInfo(p: Product): CommercialInfo {
   };
 }
 
+/** Nota e avaliações exibíveis: só de produto oficial aprovado. */
+export const visibleRating = (p: Product) => (isApprovedOfficial(p) && p.rating ? p.rating : null);
+
+/** De onde vieram preço e avaliações (para a aluna não achar que é tempo real). */
+export function dataSourceNote(p: Product): string | null {
+  if (!isApprovedOfficial(p) || (!p.price && !p.rating)) return null;
+  const when = p.infoUpdatedAt ?? p.price?.verifiedAt ?? p.rating?.verifiedAt;
+  const who = p.dataSource || "Informado pela equipe MVF";
+  return `Preço e avaliações · fonte: ${who.charAt(0).toLowerCase()}${who.slice(1)}${when ? ` em ${date(when)}` : ""}. Não é atualizado em tempo real com o TikTok Shop.`;
+}
+
+/** Nota da seção (vários produtos): “Preços e avaliações informados … em 04/12/2026. …”. */
+export function sectionSourceNote(items: Product[]): string | null {
+  const dated = items.filter((p) => isApprovedOfficial(p) && (p.price || p.rating));
+  if (!dated.length) return null;
+  const dates = [...new Set(dated.map((p) => p.infoUpdatedAt ?? p.price?.verifiedAt ?? p.rating?.verifiedAt).filter(Boolean))] as string[];
+  const when = dates.length === 1 ? ` em ${date(dates[0])}` : "";
+  return `Preços e avaliações informados manualmente pela equipe MVF${when}. Não são atualizados em tempo real com o TikTok Shop.`;
+}
+
 /** Benefícios exibíveis: só de produto oficial aprovado (nunca de rascunho ou demo). */
 export const visibleBenefits = (p: Product) => (isApprovedOfficial(p) ? p.approvedBenefits : []);
 
@@ -97,7 +141,8 @@ export const visibleBenefits = (p: Product) => (isApprovedOfficial(p) ? p.approv
 export function originLabel(p: Product): { label: string; demo: boolean } {
   if (p.origin === "demonstrativo") return { label: "Produto demonstrativo", demo: true };
   if (p.approval !== "aprovado") return { label: "Oficial · cadastro em preenchimento", demo: false };
-  return { label: `Oficial ${p.brand}`, demo: false };
+  if (/^numi$/i.test(p.brand)) return { label: "Oficial NUMI", demo: false };
+  return { label: "Selecionado pela equipe MVF", demo: false };
 }
 
 /** Foto principal (ou null → fallback visual, nunca imagem inventada). */

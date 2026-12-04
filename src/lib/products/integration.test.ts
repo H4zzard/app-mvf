@@ -19,7 +19,7 @@ const approved = (over: Partial<Product> = {}): Product => ({
   origin: "oficial",
   approval: "aprovado",
   approvedBenefits: ["Benefício aprovado A", "Benefício aprovado B"],
-  price: { amount: 59.9, currency: "BRL", verifiedAt: "2026-11-01" },
+  price: { amountCents: 5990, currency: "BRL", verifiedAt: "2026-11-01" },
   commission: { value: 12, type: "percentual", source: "Fonte secreta de teste", verifiedAt: "2026-11-01" },
   affiliation: { status: "disponivel", conditions: "Condição comercial de teste", affiliateUrl: "https://example.com/af" },
   productUrl: "https://example.com/p",

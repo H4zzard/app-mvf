@@ -47,3 +47,6 @@ next-env.d.ts
 
 # vídeos dos Virais para a demo local (nunca versionar MP4; produção usa Storage)
 /public/media-local/
+
+# Originais das fotos de produtos (cópias otimizadas e com nome estável ficam em public/produtos/)
+/produtos/

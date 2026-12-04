@@ -24,7 +24,7 @@ const official = (over: Partial<Product> = {}): Product => ({
   characteristics: ["Frasco com válvula"],
   approvedBenefits: ["Benefício aprovado de teste"],
   restrictions: ["Não usar em feridas"],
-  price: { amount: 89.9, currency: "BRL", verifiedAt: "2026-11-01" },
+  price: { amountCents: 8990, currency: "BRL", verifiedAt: "2026-11-01" },
   commission: { value: 15, type: "percentual", source: "Painel de teste", verifiedAt: "2026-11-01" },
   affiliation: { status: "disponivel", conditions: "Condição de teste.", affiliateUrl: "https://example.com/afiliacao" },
   productUrl: "https://example.com/produto",

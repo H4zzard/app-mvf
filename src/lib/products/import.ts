@@ -10,7 +10,7 @@
  * - o resultado final passa pela mesma validação do arquivo oficial.
  */
 import { parseCsv } from "../catalog/csv.ts";
-import { parseProduct } from "./schema.ts";
+import { parseProduct, toCents } from "./schema.ts";
 import type { Product } from "./types.ts";
 
 /** Colunas do modelo (docs/catalogo/modelo-produtos.csv). Listas usam “;”. */
@@ -31,6 +31,9 @@ export const PRODUCT_CSV_COLUMNS = [
   "restricoes",
   "preco",
   "preco_verificado_em",
+  "nota",
+  "avaliacoes",
+  "avaliacoes_verificadas_em",
   "comissao_valor",
   "comissao_tipo",
   "comissao_fonte",
@@ -44,6 +47,10 @@ export const PRODUCT_CSV_COLUMNS = [
   "aulas",
   "tags",
   "formatos",
+  "secoes",
+  "ordem",
+  "fonte_dados",
+  "atualizado_em",
 ] as const;
 
 type Row = Record<string, unknown>;
@@ -85,7 +92,10 @@ export function productsFromCsv(text: string): { rows: Row[]; errors: string[] }
     if (has("caracteristicas")) r.characteristics = listOf(get("caracteristicas"));
     if (has("beneficios_aprovados")) r.approvedBenefits = listOf(get("beneficios_aprovados"));
     if (has("restricoes")) r.restrictions = listOf(get("restricoes"));
-    if (has("preco")) r.price = { amount: num(get("preco")), currency: "BRL", verifiedAt: get("preco_verificado_em") };
+    // “142,50” → 14250 centavos (valor com mais de 2 casas é recusado pela validação, nunca arredondado).
+    if (has("preco")) r.price = { amountCents: toCents(num(get("preco"))) ?? Number.NaN, currency: "BRL", verifiedAt: get("preco_verificado_em") };
+    if (has("nota") || has("avaliacoes"))
+      r.rating = { value: num(get("nota")), count: Number(get("avaliacoes").replace(/\./g, "")), verifiedAt: get("avaliacoes_verificadas_em") || get("preco_verificado_em") };
     if (has("comissao_valor"))
       r.commission = { value: num(get("comissao_valor")), type: get("comissao_tipo"), source: get("comissao_fonte"), verifiedAt: get("comissao_verificada_em") };
     if (has("afiliacao_status") || has("afiliacao_condicoes") || has("link_afiliacao")) {
@@ -106,6 +116,10 @@ export function productsFromCsv(text: string): { rows: Row[]; errors: string[] }
     if (has("aulas")) r.lessonIds = listOf(get("aulas"));
     if (has("tags")) r.contentTags = listOf(get("tags"));
     if (has("formatos")) r.formats = listOf(get("formatos"));
+    if (has("secoes")) r.collections = listOf(get("secoes"));
+    if (has("ordem")) r.order = Number(get("ordem"));
+    if (has("fonte_dados")) r.dataSource = get("fonte_dados");
+    if (has("atualizado_em")) r.infoUpdatedAt = get("atualizado_em");
     if (!r.id) errors.push(`Linha ${i + 2}: sem id.`);
     rows.push(r);
   });

@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/card";
 import { Chip, ChipGroup, SearchField } from "@/components/ui/chips";
 import { CopyButton } from "@/components/ui/copy-button";
 import { productCatalog } from "@/lib/products";
-import { animationFieldsFrom, dialogueMentions, studioProductSeed } from "@/lib/products/studio-bridge";
+import { animationFieldsFrom, dialogueMentions, studioName, studioProductSeed } from "@/lib/products/studio-bridge";
 import { SCRIPT_CATEGORIES, fillProduct, searchLibrary } from "@/demo/studio-scripts";
 import {
   ANIMATION_LIMITS,
@@ -242,11 +242,11 @@ export function AnimationTool() {
                 {STUDIO_PRODUCTS.slice(0, 5).map((p) => (
                   <Chip
                     key={p.id}
-                    active={brief.productName === p.name}
+                    active={brief.productName === studioName(p.name)}
                     onClick={() => setDraft((d) => ({ ...d, brief: { ...d.brief, ...animationFieldsFrom(studioProductSeed(p)) } }))}
                     className="min-h-9 px-3 text-xs"
                   >
-                    {p.name}
+                    {studioName(p.name)}
                     {p.origin === "demonstrativo" ? <span className="text-[0.65rem] font-normal">exemplo</span> : null}
                   </Chip>
                 ))}

@@ -9,6 +9,8 @@ import {
   type ContentTag,
   type Price,
   type Product,
+  type ProductCollection,
+  type Rating,
   type ProductFormat,
   type ProductImage,
   type ProductsFile,
@@ -22,10 +24,11 @@ export const AVAILABILITIES = ["disponivel", "em_breve", "indisponivel", "a_conf
 export const AFFILIATION_STATUSES = ["disponivel", "nao_disponivel", "a_confirmar"] as const;
 export const COMMISSION_TYPES = ["percentual", "valor_fixo"] as const;
 export const FORMATS: ProductFormat[] = ["aparecendo", "avatar_ia", "maos_produto", "narracao_imagens"];
+export const COLLECTIONS: ProductCollection[] = ["selecionados"];
 export const CONTENT_TAGS: ContentTag[] = ["rotina", "textura", "passo-a-passo", "unboxing", "antes-de-usar", "apresentacao", "sem-fala", "duvidas"];
 
 // `text` = limite de descrição e modo de uso do Estúdio (RECORDING_LIMITS.text), para o produto chegar inteiro.
-export const PRODUCT_LIMITS = { name: 60, brand: 40, short: 160, text: 600, item: 200, items: 12, images: 8 } as const;
+export const PRODUCT_LIMITS = { name: 140, brand: 40, source: 200, short: 160, text: 600, item: 200, items: 12, images: 8 } as const;
 const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 
 type Obj = Record<string, unknown>;
@@ -91,12 +94,35 @@ function image(v: unknown, path: string, errors: string[]): ProductImage | null 
   return { src, alt, kind: v.kind === "capa-oficial" ? "capa-oficial" : "foto" };
 }
 
+/** Reais (até 2 casas) → centavos, sem arredondar valor com mais casas (vira erro). */
+export function toCents(reais: number): number | null {
+  if (!Number.isFinite(reais)) return null;
+  const cents = Math.round(reais * 100);
+  return Math.abs(cents - reais * 100) < 1e-6 ? cents : null;
+}
+
 function price(v: unknown, path: string, errors: string[]): Price | null {
   if (v === undefined || v === null) return null;
   if (!isObj(v)) return (errors.push(`${path}: preço inválido.`), null);
-  const ok = typeof v.amount === "number" && Number.isFinite(v.amount) && v.amount > 0 && v.currency === "BRL" && typeof v.verifiedAt === "string" && DATE.test(v.verifiedAt);
-  if (!ok) return (errors.push(`${path}: preço exige amount > 0, currency "BRL" e verifiedAt (AAAA-MM-DD).`), null);
-  return { amount: v.amount as number, currency: "BRL", verifiedAt: v.verifiedAt as string };
+  // Formato atual: amountCents (inteiro). Aceita o antigo `amount` em reais (até 2 casas).
+  const cents = v.amountCents !== undefined ? (Number.isInteger(v.amountCents) ? (v.amountCents as number) : null) : typeof v.amount === "number" ? toCents(v.amount) : null;
+  const ok = cents !== null && cents > 0 && v.currency === "BRL" && typeof v.verifiedAt === "string" && DATE.test(v.verifiedAt);
+  if (!ok) return (errors.push(`${path}: preço exige amountCents (inteiro > 0, em centavos), currency "BRL" e verifiedAt (AAAA-MM-DD).`), null);
+  return { amountCents: cents, currency: "BRL", verifiedAt: v.verifiedAt as string };
+}
+
+function rating(v: unknown, path: string, errors: string[]): Rating | null {
+  if (v === undefined || v === null) return null;
+  if (!isObj(v)) return (errors.push(`${path}: avaliação inválida.`), null);
+  const value = v.value;
+  const okValue = typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 5 && Math.round(value * 10) === value * 10;
+  const okCount = Number.isInteger(v.count) && (v.count as number) >= 0;
+  const okDate = typeof v.verifiedAt === "string" && DATE.test(v.verifiedAt);
+  if (!okValue || !okCount || !okDate) {
+    errors.push(`${path}: avaliação exige value (0 a 5, 1 casa decimal), count (nº inteiro de avaliações) e verifiedAt (AAAA-MM-DD).`);
+    return null;
+  }
+  return { value: value as number, count: v.count as number, verifiedAt: v.verifiedAt as string };
 }
 
 function commission(v: unknown, path: string, errors: string[]): Commission | null {
@@ -137,7 +163,8 @@ export function parseProduct(raw: unknown, path = "produto"): ProductParse {
   const id = typeof raw.id === "string" ? raw.id : "";
   if (!PRODUCT_ID.test(id) || id.length > 60) errors.push(`${path}.id: use letras minúsculas, números e hífens (ex.: numi-creme-3em1).`);
   const at = id ? `${path}(${id})` : path;
-  const brand = str(raw, "brand", PRODUCT_LIMITS.brand, at, errors, true);
+  // Marca opcional: vazio = não informada (nunca inventar marca).
+  const brand = str(raw, "brand", PRODUCT_LIMITS.brand, at, errors);
   const name = str(raw, "name", PRODUCT_LIMITS.name, at, errors, true);
   if (raw.category !== null && raw.category !== undefined && !oneOf(CATEGORIES, raw.category)) errors.push(`${at}.category: ${CATEGORIES.join(" | ")} ou null.`);
   if (!oneOf(ORIGINS, raw.origin)) errors.push(`${at}.origin: oficial | demonstrativo.`);
@@ -163,6 +190,12 @@ export function parseProduct(raw: unknown, path = "produto"): ProductParse {
   const badTag = tags.filter((t) => !CONTENT_TAGS.includes(t as ContentTag));
   if (badTag.length) errors.push(`${at}.contentTags: valores desconhecidos (${badTag.join(", ")}).`);
 
+  const collections = list(raw, "collections", at, errors);
+  const badCollection = collections.filter((c) => !COLLECTIONS.includes(c as ProductCollection));
+  if (badCollection.length) errors.push(`${at}.collections: valores desconhecidos (${badCollection.join(", ")}). Use ${COLLECTIONS.join(" | ")}.`);
+  if (raw.order !== undefined && raw.order !== null && !(Number.isInteger(raw.order) && (raw.order as number) >= 0)) errors.push(`${at}.order: número inteiro ≥ 0.`);
+  if (raw.infoUpdatedAt !== undefined && raw.infoUpdatedAt !== null && !(typeof raw.infoUpdatedAt === "string" && DATE.test(raw.infoUpdatedAt))) errors.push(`${at}.infoUpdatedAt: data AAAA-MM-DD.`);
+
   let productUrl: string | null = null;
   if (raw.productUrl !== undefined && raw.productUrl !== null && raw.productUrl !== "") {
     if (isHttpsUrl(raw.productUrl)) productUrl = raw.productUrl;
@@ -186,6 +219,7 @@ export function parseProduct(raw: unknown, path = "produto"): ProductParse {
     approvedBenefits: list(raw, "approvedBenefits", at, errors),
     restrictions: list(raw, "restrictions", at, errors),
     price: price(raw.price, `${at}.price`, errors),
+    rating: rating(raw.rating, `${at}.rating`, errors),
     commission: commission(raw.commission, `${at}.commission`, errors),
     affiliation: affiliation(raw.affiliation, `${at}.affiliation`, errors),
     productUrl,
@@ -193,12 +227,18 @@ export function parseProduct(raw: unknown, path = "produto"): ProductParse {
     lessonIds: list(raw, "lessonIds", at, errors),
     contentTags: tags as ContentTag[],
     formats: formats as ProductFormat[],
+    collections: collections as ProductCollection[],
+    order: Number.isInteger(raw.order) ? (raw.order as number) : null,
+    dataSource: str(raw, "dataSource", PRODUCT_LIMITS.source, at, errors),
+    infoUpdatedAt: typeof raw.infoUpdatedAt === "string" && DATE.test(raw.infoUpdatedAt) ? raw.infoUpdatedAt : null,
     ...(Array.isArray(raw.review) ? { review: list(raw, "review", at, errors, 20) } : {}),
   };
 
   // Produto DEMONSTRATIVO nunca carrega dado comercial nem benefício (seria apresentá-lo como real).
   if (product.origin === "demonstrativo") {
     if (product.price) errors.push(`${at}: produto demonstrativo não pode ter preço.`);
+    if (product.rating) errors.push(`${at}: produto demonstrativo não pode ter avaliações.`);
+    if (product.collections?.length) errors.push(`${at}: produto demonstrativo não entra em seções do catálogo real.`);
     if (product.commission) errors.push(`${at}: produto demonstrativo não pode ter comissão.`);
     if (product.productUrl || product.affiliation.affiliateUrl) errors.push(`${at}: produto demonstrativo não pode ter link.`);
     if (product.affiliation.status !== "a_confirmar" || product.affiliation.conditions) errors.push(`${at}: produto demonstrativo não tem condição de afiliação.`);
@@ -207,7 +247,7 @@ export function parseProduct(raw: unknown, path = "produto"): ProductParse {
   }
   // Aprovação é pré-requisito para qualquer dado comercial publicado.
   if (product.origin === "oficial" && product.approval !== "aprovado") {
-    if (product.price || product.commission || product.productUrl || product.affiliation.affiliateUrl) {
+    if (product.price || product.rating || product.commission || product.productUrl || product.affiliation.affiliateUrl) {
       warnings.push(`${at}: há dados comerciais, mas eles só aparecem depois de approval = "aprovado".`);
     }
   }

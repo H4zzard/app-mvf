@@ -51,7 +51,7 @@ const completeProduct = (over: Partial<Product> = {}): Product => ({
   characteristics: ["Característica"],
   approvedBenefits: ["Benefício aprovado"],
   restrictions: ["Restrição"],
-  price: { amount: 59.9, currency: "BRL", verifiedAt: "2026-11-01" },
+  price: { amountCents: 5990, currency: "BRL", verifiedAt: "2026-11-01" },
   commission: { value: 10, type: "percentual", source: "Fonte de teste", verifiedAt: "2026-11-01" },
   affiliation: { status: "disponivel", conditions: "Condições de teste", affiliateUrl: "https://example.com/af" },
   productUrl: "https://example.com/p",
@@ -204,7 +204,7 @@ test("produtos: demonstrativo nunca é editado nem ganha preço/comissão/link",
   const demo = DEMO_PRODUCTS[0];
   assert.equal(run(s0, { type: "product/save", product: demo }), s0);
   assert.ok(checkProduct(demo).errors.length);
-  assert.equal(run(s0, { type: "product/save", product: { ...demo, origin: "oficial", brand: "Exemplo", price: { amount: 10, currency: "BRL", verifiedAt: "x" } } }), s0, "preço sem data válida");
+  assert.equal(run(s0, { type: "product/save", product: { ...demo, origin: "oficial", brand: "Exemplo", price: { amountCents: 1000, currency: "BRL", verifiedAt: "x" } } }), s0, "preço sem data válida");
 });
 
 test("produtos: o Creme 3 em 1 não vira aprovado só por ter capa; produto completo pode", () => {

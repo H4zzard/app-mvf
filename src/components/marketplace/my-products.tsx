@@ -5,7 +5,7 @@ import { Clapperboard, FileText, Info, ListChecks, Sparkles, Trash2 } from "luci
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { DEMO_MATERIALS } from "@/demo/materials";
-import { productCatalog } from "@/lib/products";
+import { isVisibleIn, productCatalog } from "@/lib/products";
 import { pickInOrder } from "@/lib/products/filters";
 import type { Product } from "@/lib/products/types";
 import { AvailabilityBadge, OriginBadge, ProductVisual } from "./product-ui";
@@ -15,8 +15,11 @@ export const materialsOf = (p: Product) => DEMO_MATERIALS.filter((m) => p.materi
 
 /** “Meus produtos”: lista pessoal de quem a aluna quer divulgar (demo, em memória). */
 export function MyProducts({ onExplore }: { onExplore: () => void }) {
-  const { mine, setPromote, toRecording, toAnimator } = useProductActions();
-  const items = pickInOrder(productCatalog.all(), mine);
+  const { mine, setPromote, toRecording, toAnimator, studioAvailable, scope, persistsNote } = useProductActions();
+  const items = pickInOrder(
+    productCatalog.all().filter((p) => isVisibleIn(p, scope)),
+    mine,
+  );
 
   return (
     <div className="space-y-4">
@@ -24,7 +27,7 @@ export function MyProducts({ onExplore }: { onExplore: () => void }) {
         <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
         <span>
           Esta é a sua lista de trabalho no app. <strong className="font-semibold text-fg">Ela não faz a afiliação no TikTok Shop</strong>: isso acontece
-          na plataforma, seguindo as aulas oficiais. Na demonstração, a lista some ao recarregar a página.
+          na plataforma, seguindo as aulas oficiais. {persistsNote}
         </span>
       </p>
 
@@ -48,7 +51,7 @@ export function MyProducts({ onExplore }: { onExplore: () => void }) {
               <li key={p.id} className="rounded-2xl border border-line bg-card p-3 shadow-card sm:p-4">
                 <div className="flex min-w-0 gap-3">
                   <Link href={`/marketplace/${p.id}`} tabIndex={-1} aria-label={`Foto de ${p.name}`} className="shrink-0">
-                    <ProductVisual product={p} className="size-16 rounded-xl sm:size-20" sizes="80px" />
+                    <ProductVisual product={p} fit="contain" className="size-16 rounded-xl border border-line sm:size-20" sizes="80px" />
                   </Link>
                   <div className="min-w-0 flex-1">
                     <h3 className="text-[0.95rem] font-semibold leading-snug text-fg">{p.name}</h3>
@@ -83,14 +86,16 @@ export function MyProducts({ onExplore }: { onExplore: () => void }) {
                 </details>
 
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-                  <Button size="sm" onClick={() => toRecording(p)} disabled={unavailable} className="px-3 leading-tight whitespace-normal!">
+                  <Button size="sm" onClick={() => toRecording(p)} disabled={unavailable || !studioAvailable} className="px-3 leading-tight whitespace-normal!">
                     <Sparkles aria-hidden className="size-4 shrink-0" />
-                    Criar roteiro
+                    {studioAvailable ? "Criar roteiro" : "Estúdio IA em breve"}
                   </Button>
-                  <Button size="sm" variant="secondary" onClick={() => toAnimator(p)} disabled={unavailable} className="px-3 leading-tight whitespace-normal!">
-                    <Clapperboard aria-hidden className="size-4 shrink-0" />
-                    Animar
-                  </Button>
+                  {studioAvailable ? (
+                    <Button size="sm" variant="secondary" onClick={() => toAnimator(p)} disabled={unavailable} className="px-3 leading-tight whitespace-normal!">
+                      <Clapperboard aria-hidden className="size-4 shrink-0" />
+                      Animar
+                    </Button>
+                  ) : null}
                   <Link
                     href={`/marketplace/${p.id}`}
                     className="inline-flex min-h-10 items-center justify-center rounded-lg border border-line-strong bg-card px-3 text-sm font-semibold text-fg hover:border-brand/40 hover:bg-blush"

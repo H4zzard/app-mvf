@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { DemoModule } from "@/components/demo/demo-module";
 import { ProductDetail } from "@/components/marketplace/product-detail";
-import { productCatalog } from "@/lib/products";
+import { isVisibleIn, productCatalog } from "@/lib/products";
+import { marketplaceAccess } from "@/lib/products/access";
 import PageLoading from "@/app/(app)/loading";
 
 export const metadata: Metadata = { title: "Produto" };
@@ -18,11 +18,9 @@ export default function Page({ params }: PageProps<"/marketplace/[productId]">) 
 
 async function ProductPage({ params }: { params: PageProps<"/marketplace/[productId]">["params"] }) {
   const { productId } = await params;
-  if (!productCatalog.get(productId)) notFound();
-  // Mesmo portão do Marketplace: demo/prévia autorizada no servidor; alunas reais veem “Em breve”.
-  return (
-    <DemoModule featureId="marketplace">
-      <ProductDetail productId={productId} />
-    </DemoModule>
-  );
+  const product = productCatalog.get(productId);
+  const access = await marketplaceAccess();
+  // Sem acesso, o layout já mostra “Em breve”. Produto fora do escopo (demonstrativo/rascunho para aluna real) = 404.
+  if (!product || (access && !isVisibleIn(product, access.scope))) notFound();
+  return <ProductDetail productId={productId} />;
 }

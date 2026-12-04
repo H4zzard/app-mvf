@@ -9,7 +9,7 @@ import { Card } from "@/components/ui/card";
 import { Chip, ChipGroup } from "@/components/ui/chips";
 import { CopyButton } from "@/components/ui/copy-button";
 import { productCatalog } from "@/lib/products";
-import { missingForRecording, recordingFieldsFrom, studioProductSeed } from "@/lib/products/studio-bridge";
+import { missingForRecording, recordingFieldsFrom, studioName, studioProductSeed } from "@/lib/products/studio-bridge";
 import type { RecordingScript, RecordingScriptBrief } from "@/lib/studio/contracts";
 import type { RecordingDraft } from "@/lib/studio/drafts";
 import { RECORDING_LOCATIONS } from "@/lib/studio/presets";
@@ -136,8 +136,8 @@ export function RecordingTool() {
               <p className="mb-2 text-xs text-muted">Escolha um produto do Marketplace (preenche descrição e modo de uso cadastrados) ou escreva:</p>
               <div className="flex flex-wrap gap-1.5">
                 {STUDIO_PRODUCTS.slice(0, 7).map((p) => (
-                  <Chip key={p.id} active={brief.productName === p.name} onClick={() => selectProduct(p.id)} className="min-h-9 px-3 text-xs">
-                    {p.name}
+                  <Chip key={p.id} active={brief.productName === studioName(p.name)} onClick={() => selectProduct(p.id)} className="min-h-9 px-3 text-xs">
+                    {studioName(p.name)}
                     {p.origin === "demonstrativo" ? <span className="text-[0.65rem] font-normal">exemplo</span> : null}
                   </Chip>
                 ))}

@@ -28,6 +28,20 @@ export interface StudioProductSeed {
   omitted: number;
 }
 
+/** Nome que cabe no Estúdio: inteiro se couber; senão, só palavras inteiras (a aluna edita lá). */
+export function studioName(name: string, max: number = STUDIO_FIELD_LIMITS.name): string {
+  const n = name.trim();
+  if (n.length <= max) return n;
+  const words = n.split(/\s+/);
+  let out = "";
+  for (const w of words) {
+    const next = out ? `${out} ${w}` : w;
+    if (next.length > max) break;
+    out = next;
+  }
+  return (out || n.slice(0, max)).replace(/[\s–—\-,;:]+$/, "");
+}
+
 const dot = (s: string) => (/[.!?…]$/.test(s) ? s : `${s}.`);
 
 /** Junta itens inteiros enquanto couberem em `max`. */
@@ -54,7 +68,7 @@ export function studioProductSeed(p: Product): StudioProductSeed {
   return {
     id: p.id,
     origin: p.origin,
-    name: p.name.slice(0, STUDIO_FIELD_LIMITS.name),
+    name: studioName(p.name),
     category: p.category ? categoryLabel(p.category) : "",
     description,
     howToUse: p.howToUse,

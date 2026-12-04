@@ -570,6 +570,18 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   locais em `/public` (custo e cache). Camada de mídia com provedores `supabase | local | r2` (R2 só no contrato).
   Salvos em memória da sessão. “Modelar vídeo” leva só o cadastrado; desabilitado onde o Estúdio está “Em breve”.
 
+- **D156 · Produtos 2.0: “Produtos selecionados” com dados informados, sem comissão, liberado para alunas.** O mesmo
+  catálogo (`produtos-oficiais.json` + API `productCatalog`) ganhou preço em CENTAVOS (`amountCents`; o antigo `amount`
+  em reais ainda é aceito e convertido sem arredondar), `rating` (nota + nº de AVALIAÇÕES, nunca vendas), `collections`,
+  `order`, `dataSource` e `infoUpdatedAt`; marca passou a ser opcional (nunca inventar). Os 5 produtos informados pela
+  equipe em 04/12/2026 são `oficial`/`aprovado`, com imagem real em `public/produtos/` (originais preservados em
+  `produtos/`, fora do Git). A interface da aluna não exibe comissão em lugar nenhum (o campo continua no contrato e no
+  painel interno). O portão saiu do `DemoModule` para `src/app/(app)/marketplace/layout.tsx` + `marketplaceAccess()`:
+  alunas reais veem só oficiais APROVADOS (demonstrativos e rascunho NUMI = 404); demo/prévia veem tudo, rotulado.
+  Salvos/Meus produtos de alunas reais ficam em memória da sessão (sem localStorage), com aviso. “Criar conteúdo para
+  este produto” leva ao Estúdio só nome (cortado por palavras, ≤ 60) e o que estiver cadastrado, nunca preço; onde o
+  Estúdio está “Em breve”, o botão fica desabilitado.
+
 ## Em aberto (não decidir sem o operador/expert)
 
 - Assistente MVF: autorizar a migration do suporte (portões A–E em `docs/SUPORTE_IA.md`), política de

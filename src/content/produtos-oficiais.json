@@ -1,10 +1,11 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-12-04",
   "review": [
     "Nenhuma ficha oficial de produto foi entregue pela equipe até esta data.",
     "O único produto registrado foi identificado pela capa OFICIAL do módulo “NUMI: o produto exclusivo” (public/area-membros/numi-produto-exclusivo.png), cuja embalagem mostra “NUMI creme Multifuncional 3 em 1”.",
-    "Tudo o que não aparece na capa ficou em branco: descrição, modo de uso, características, benefícios, restrições, preço, comissão, afiliação e links. Preencha com a equipe NUMI (modelo: docs/catalogo/modelo-produtos.csv) e valide com: npm run products -- check."
+    "Tudo o que não aparece na capa ficou em branco: descrição, modo de uso, características, benefícios, restrições, preço, comissão, afiliação e links. Preencha com a equipe NUMI (modelo: docs/catalogo/modelo-produtos.csv) e valide com: npm run products -- check.",
+    "04/12/2026: 5 produtos da seção “Produtos selecionados” cadastrados com nome, imagem, preço, nota e nº de avaliações informados manualmente pela equipe MVF. Sem comissão, descrição, link ou categoria (não informados). As imagens originais estão na pasta produtos/ (fora do Git); cópias com nome estável em public/produtos/."
   ],
   "products": [
     {
@@ -31,9 +32,16 @@
       "restrictions": [],
       "price": null,
       "commission": null,
-      "affiliation": { "status": "a_confirmar", "conditions": "", "affiliateUrl": null },
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
       "productUrl": null,
-      "materialIds": ["mat-numi-apresentacao", "mat-numi-alegacoes"],
+      "materialIds": [
+        "mat-numi-apresentacao",
+        "mat-numi-alegacoes"
+      ],
       "lessonIds": [],
       "contentTags": [],
       "formats": [],
@@ -42,6 +50,256 @@
         "Categoria não informada.",
         "Enviar fotos oficiais do produto (a capa atual é arte do módulo, não foto de catálogo)."
       ]
+    },
+    {
+      "id": "conjunto-panelas-8-pecas",
+      "brand": "",
+      "name": "Conjunto De Panelas 8 Peças Jogo Antiaderente Kit Caçarola Frigideira Fervedor Vanilla Baunilha Talheres",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/conjunto-panelas-8-pecas.webp",
+          "alt": "Conjunto de panelas antiaderentes na cor baunilha com tampas de vidro e três utensílios marrons",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 14250,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-04"
+      },
+      "rating": {
+        "value": 4.9,
+        "count": 254,
+        "verifiedAt": "2026-12-04"
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 1,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-04"
+    },
+    {
+      "id": "cooktop-itatiaia-essencial-4-bocas",
+      "brand": "Itatiaia",
+      "name": "Cooktop Itatiaia Essencial 4 Bocas Preto – Bivolt 127V/220V com Acendimento Automático",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/cooktop-itatiaia-essencial-4-bocas.webp",
+          "alt": "Cooktop preto de quatro bocas visto de cima, com grades e quatro botões",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 32528,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-04"
+      },
+      "rating": {
+        "value": 4.9,
+        "count": 15622,
+        "verifiedAt": "2026-12-04"
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 2,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-04"
+    },
+    {
+      "id": "bola-spinner-voadora-led",
+      "brand": "",
+      "name": "Bola Spinner Voadora com LED Boomerang e Controle",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/bola-spinner-voadora-led.webp",
+          "alt": "Bola voadora azul com luzes coloridas flutuando sobre a palma de uma mão",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 2550,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-04"
+      },
+      "rating": {
+        "value": 4.8,
+        "count": 196,
+        "verifiedAt": "2026-12-04"
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 3,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-04"
+    },
+    {
+      "id": "pos-sol-timmi-beauty-gel",
+      "brand": "TIMMI BEAUTY",
+      "name": "Pós-sol TIMMI BEAUTY Gel Calmante Refrescante com Aloe Vera e 5 Ceramidas",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/pos-sol-timmi-beauty-gel.webp",
+          "alt": "Caixa e bisnaga amarelas do pós-sol TIMMI BEAUTY com medidas da embalagem",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 5699,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-04"
+      },
+      "rating": {
+        "value": 4.8,
+        "count": 312,
+        "verifiedAt": "2026-12-04"
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 4,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-04"
+    },
+    {
+      "id": "arara-guarda-roupa-dobravel",
+      "brand": "",
+      "name": "Arara Guarda Roupa Dobrável Armário Organizador Multiuso Roupeiro Cabideiro Sapateira Prateleira",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/arara-guarda-roupa-dobravel.webp",
+          "alt": "Guarda-roupa dobrável preto aberto, com roupas penduradas e prateleiras organizadas",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 10448,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-04"
+      },
+      "rating": {
+        "value": 4.9,
+        "count": 419,
+        "verifiedAt": "2026-12-04"
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 5,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-04"
     }
   ]
 }
