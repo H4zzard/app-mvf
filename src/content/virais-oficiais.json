@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-04",
+  "videos": [
+    {
+      "id": "viral-001",
+      "title": "Viral 01",
+      "status": "rascunho",
+      "order": 1,
+      "addedAt": "2026-12-04",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-001.mp4",
+        "bytes": 9539621,
+        "sha256": "0b58c00087dba8a8bc18dca2ac1ae1ad8f75b5f7077fcc3f54ed1a8c1683c785",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 45.634
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-001.webp",
+        "origin": "quadro-do-video"
+      },
+      "gmv": {
+        "amountCents": 22800000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": null,
+        "source": null
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Máscara de alisamento Coreano",
+        "image": null,
+        "priceCents": 1380,
+        "priceVerifiedAt": "2026-12-04",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": false,
+        "credit": null,
+        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+      }
+    },
+    {
+      "id": "viral-002",
+      "title": "Viral 02",
+      "status": "rascunho",
+      "order": 2,
+      "addedAt": "2026-12-04",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-002.mp4",
+        "bytes": 7522758,
+        "sha256": "0755b4dbd545395f1a4ce467f94bc1cb551fc4f9bd55946c6f9d90b0c754539f",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 63.934
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-002.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 53400000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": null,
+        "source": null
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Máscara de cílios 2 em 1",
+        "image": null,
+        "priceCents": 2498,
+        "priceVerifiedAt": "2026-12-04",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": false,
+        "credit": null,
+        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+      }
+    },
+    {
+      "id": "viral-003",
+      "title": "Viral 03",
+      "status": "rascunho",
+      "order": 3,
+      "addedAt": "2026-12-04",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-003.mp4",
+        "bytes": 2018988,
+        "sha256": "f10011155459921deb06e81876cd3db7ca65a4eb8595f24eddb44109515e6e88",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 15.334
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-003.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 22200000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": null,
+        "source": null
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Brinquedo de bola giratória voadora",
+        "image": null,
+        "priceCents": 1254,
+        "priceVerifiedAt": "2026-12-04",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": false,
+        "credit": null,
+        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+      }
+    },
+    {
+      "id": "viral-004",
+      "title": "Viral 04",
+      "status": "rascunho",
+      "order": 4,
+      "addedAt": "2026-12-04",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-004.mp4",
+        "bytes": 1930697,
+        "sha256": "1d0dbbab139862c1e40f2963f46f8e530d6767ee31dc5ebf60c0a2cd8ea82b3f",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 14.334
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-004.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 17600000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": null,
+        "source": null
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Pote Misto - Doce Ouro de Minas",
+        "image": null,
+        "priceCents": 5985,
+        "priceVerifiedAt": "2026-12-04",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": false,
+        "credit": null,
+        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+      }
+    },
+    {
+      "id": "viral-005",
+      "title": "Viral 05",
+      "status": "rascunho",
+      "order": 5,
+      "addedAt": "2026-12-04",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-005.mp4",
+        "bytes": 11648927,
+        "sha256": "118ed6672d80390e38baf8514a24345ae07e8b0a3fa8fc0250ab98a3aa5e06f9",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 67.222
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-005.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 16300000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": null,
+        "source": null
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Iluminador de virilhas e axilas",
+        "image": null,
+        "priceCents": 1599,
+        "priceVerifiedAt": "2026-12-04",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": false,
+        "credit": null,
+        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+      }
+    },
+    {
+      "id": "viral-006",
+      "title": "Viral 06",
+      "status": "rascunho",
+      "order": 6,
+      "addedAt": "2026-12-04",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-006.mp4",
+        "bytes": 8750422,
+        "sha256": "30b1cee3807941bd3ca4ad87bb797b172e980c820305a7703493ad4f784fb18e",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 48.567
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-006.webp",
+        "origin": "quadro-do-video"
+      },
+      "gmv": {
+        "amountCents": 19700000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": null,
+        "source": null
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Super máscara efeito teia",
+        "image": null,
+        "priceCents": 1276,
+        "priceVerifiedAt": "2026-12-04",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": false,
+        "credit": null,
+        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+      }
+    },
+    {
+      "id": "viral-007",
+      "title": "Viral 07",
+      "status": "rascunho",
+      "order": 7,
+      "addedAt": "2026-12-04",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-007.mp4",
+        "bytes": 7954069,
+        "sha256": "cf188388e77ddbe572c7119a0c70a9cf3ee0e2c4d85b2310acddaed160919a20",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 65.367
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-007.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 16100000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": null,
+        "source": null
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Pasta de dente roxa clareadora",
+        "image": null,
+        "priceCents": 2650,
+        "priceVerifiedAt": "2026-12-04",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": false,
+        "credit": null,
+        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+      }
+    },
+    {
+      "id": "viral-008",
+      "title": "Viral 08",
+      "status": "rascunho",
+      "order": 8,
+      "addedAt": "2026-12-04",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-008.mp4",
+        "bytes": 16803335,
+        "sha256": "1d929daafde01760f981671baad382aebcd34e4b45ab0fa3570bcdd440dfcd68",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 68.234
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-008.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 14500000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": null,
+        "source": null
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Pro Magnésio Active 7 Revita Beauty Ação 7 em 1",
+        "image": null,
+        "priceCents": 1980,
+        "priceVerifiedAt": "2026-12-04",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": false,
+        "credit": null,
+        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+      }
+    },
+    {
+      "id": "viral-009",
+      "title": "Viral 09",
+      "status": "rascunho",
+      "order": 9,
+      "addedAt": "2026-12-04",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-009.mp4",
+        "bytes": 775255,
+        "sha256": "bea55063aed8c2d5fc87a15554741b39f27e01ba1ba6093794a6bcbb6626e6af",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 12
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-009.webp",
+        "origin": "quadro-do-video"
+      },
+      "gmv": {
+        "amountCents": 14700000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": null,
+        "source": null
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Jaqueta Corta Vento Unissex Preto e Branco",
+        "image": null,
+        "priceCents": 9999,
+        "priceVerifiedAt": "2026-12-04",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": false,
+        "credit": null,
+        "note": "Confirmar a autorização de uso do vídeo antes de publicar."
+      }
+    }
+  ]
+}

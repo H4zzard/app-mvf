@@ -33,6 +33,7 @@ import { ANIMATION_PRESETS, type AnimationPresetKey } from "@/lib/studio/presets
 import { localDemoTextGenerator } from "@/lib/studio/provider";
 import type { StudioSeed } from "@/lib/demo/store";
 import { cn } from "@/lib/cn";
+import { ViralReference } from "./viral-reference";
 import { ChoiceSelect, Note, OutputBlock, Section, StickyActions, TextArea, TextField, Toggle, ToolHeader, focusFirstError, scrollToResult, useStudioDraft, useStudioSeed } from "./studio-ui";
 
 const LABEL: Record<AnimationPresetKey, string> = {
@@ -161,6 +162,7 @@ export function AnimationTool() {
               </p>
             ) : null}
             {inspiration.hook ? <p className="mt-1 text-xs text-muted">Referência de gancho (não copie literalmente; escreva a sua fala): “{inspiration.hook}”</p> : null}
+            {inspiration.viral ? <ViralReference viral={inspiration.viral} /> : null}
           </div>
           <button type="button" onClick={() => setInspiration(null)} aria-label="Dispensar aviso" className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-paper">
             <X aria-hidden className="size-4" />

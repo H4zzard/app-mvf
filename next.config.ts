@@ -29,6 +29,12 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      // Miniaturas dos Vídeos Virais (WebP pequeno, versionado): cache de 1 dia + revalidação em segundo plano.
+      // Trocar uma miniatura = novo nome de arquivo ou esperar o prazo (ver docs/VIDEOS_VIRAIS.md).
+      {
+        source: "/virais/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
     ];
   },
   // A raiz leva ao Início. Quando houver login, a raiz poderá apontar

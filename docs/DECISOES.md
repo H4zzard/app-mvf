@@ -562,6 +562,14 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   essenciais; entrou rastreador opcional → banner com recusa antes de ativar. Preferências opcionais nunca
   pré-marcadas.
 
+- **D155 · Vídeos Virais 2.0: catálogo oficial de vídeos reais, Storage privado e URL temporária.** A galeria de
+  descrições fictícias saiu; a biblioteca lê só `src/content/virais-oficiais.json` (metadados + chaves, nunca MP4 ou
+  URL). Alunas veem só `publicado` (exige autorização de uso, miniatura e origem/data do GMV); sem publicados, “Em
+  breve”. O navegador manda só o ID; o servidor autoriza e assina a URL do bucket privado `videos-virais` (sem policy
+  em `storage.objects`; só service role no servidor). Vídeo direto do Storage, nunca proxy na Vercel. Miniaturas
+  locais em `/public` (custo e cache). Camada de mídia com provedores `supabase | local | r2` (R2 só no contrato).
+  Salvos em memória da sessão. “Modelar vídeo” leva só o cadastrado; desabilitado onde o Estúdio está “Em breve”.
+
 ## Em aberto (não decidir sem o operador/expert)
 
 - Assistente MVF: autorizar a migration do suporte (portões A–E em `docs/SUPORTE_IA.md`), política de

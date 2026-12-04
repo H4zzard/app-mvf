@@ -15,6 +15,7 @@ import type { CharacterSheet } from "../studio/contracts.ts";
 import type { StudioDrafts, StudioTool } from "../studio/drafts.ts";
 import type { RecordingStyle } from "../studio/contracts.ts";
 import type { StudioProductSeed } from "../products/studio-bridge.ts";
+import type { ViralStudioContext } from "../virais/studio-seed.ts";
 
 export type FavoriteKind = "virals" | "products" | "templates" | "materials";
 
@@ -41,6 +42,8 @@ export interface StudioSeed {
   product?: StudioProductSeed;
   /** Estilo de vídeo escolhido antes de abrir os Roteiros (a aluna pode trocar). */
   style?: RecordingStyle;
+  /** Vídeo viral de referência (“Modelar vídeo”): só o que está cadastrado, exibido como referência. */
+  viral?: ViralStudioContext;
 }
 
 export interface DemoState {

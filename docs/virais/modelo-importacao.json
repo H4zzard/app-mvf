@@ -1,0 +1,20 @@
+[
+  {
+    "id": "viral-010",
+    "arquivo": "viral-010.mp4",
+    "gmv": "R$ 120 mil",
+    "gmv_origem": "Nome da ferramenta/painel de onde veio o número",
+    "gmv_data": "2026-12-01",
+    "legenda": "Legenda original do vídeo, sem arrobas nem links",
+    "categoria": "Beleza",
+    "produto": "Nome do produto",
+    "produto_preco": "R$ 19,90",
+    "produto_preco_data": "2026-12-01",
+    "produto_imagem": "produto-010.webp",
+    "produto_marketplace_id": "",
+    "formato": "aparecendo",
+    "status": "rascunho",
+    "autorizado": "não",
+    "credito": ""
+  }
+]

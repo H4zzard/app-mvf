@@ -65,7 +65,7 @@ export function buildScenario(id: ScenarioId): Scenario {
     demo: {
       ...base,
       lessonsDone: ["l-narracao", "l-edicao-simples"],
-      favorites: { virals: ["v-rotina-3-passos", "v-textura-close"], products: ["p-hidratante"], templates: [], materials: [] },
+      favorites: { virals: [], products: ["p-hidratante"], templates: [], materials: [] },
       prompts: { generated: 2, copied: 1, saved: [] },
       rsvps: ["ev-roteiros-avatar"],
     },

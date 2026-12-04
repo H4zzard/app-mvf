@@ -206,6 +206,15 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 9. Não usar logo/fontes recortadas de capturas. Marca e nome são provisórios (`src/config/brand.ts`).
 10. Não inserir nomes, fotos ou dados reais de clientes em código, fixtures ou prompts.
 
+## Vídeos Virais 2.0
+
+- Regras e passo a passo em `docs/VIDEOS_VIRAIS.md`. Catálogo oficial `src/content/virais-oficiais.json` (só metadados e
+  chaves; nunca MP4 nem URL), API em `src/lib/virais` (puro) + `server.ts` (server-only). CLI: `npm run virais -- inspect|prepare|check|import|upload`.
+- Nunca inventar GMV, legenda, preço, visualização ou ranking; GMV é faturamento bruto (não lucro/comissão); publicar exige
+  autorização de uso, miniatura e origem/data do GMV. Nada de nome/arroba/perfil do criador (o validador recusa).
+- Reprodução só pelo ID (`requestViralPlayback`), reautorizada no servidor; bucket `videos-virais` PRIVADO e sem policy;
+  nunca proxy de vídeo na Vercel. Upload ao Storage só com autorização (`--execute --confirm-project`).
+
 ## Páginas legais (lançamento)
 
 - `/privacidade`, `/termos`, `/reembolso`, `/cookies`: fonte única `src/config/legal.ts` (D154). Nunca inventar empresa,

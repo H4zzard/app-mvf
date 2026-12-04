@@ -44,3 +44,6 @@ next-env.d.ts
 # materiais privados do curso (base da Nina) — nunca versionar
 /modulos/
 /Modulos/
+
+# vídeos dos Virais para a demo local (nunca versionar MP4; produção usa Storage)
+/public/media-local/

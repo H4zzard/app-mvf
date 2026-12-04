@@ -12,6 +12,7 @@
     "plans:examples": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/print-example-plans.ts",
     "catalog": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/catalog.ts",
     "products": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/products.ts",
+    "virais": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/virais.ts",
     "support-kb": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/support-knowledge.ts",
     "nina": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/nina.ts",
     "nina:db-check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/nina-db-check.ts",

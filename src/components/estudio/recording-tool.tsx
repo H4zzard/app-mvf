@@ -29,6 +29,7 @@ import {
 } from "@/lib/studio/recording-scripts";
 import type { StudioSeed } from "@/lib/demo/store";
 import { cn } from "@/lib/cn";
+import { ViralReference } from "./viral-reference";
 import { ChoiceSelect, Note, Section, StickyActions, TextArea, TextField, Toggle, ToolHeader, focusFirstError, scrollToResult, useStudioDraft, useStudioSeed } from "./studio-ui";
 
 const initialDraft = (): RecordingDraft => ({ brief: defaultRecordingBrief(), scripts: null, warnings: [], favorites: [], resultKey: null });
@@ -117,9 +118,10 @@ export function RecordingTool() {
                 ) : null}
                 {inspiration.product.omitted ? <p className="mt-1 text-xs text-muted">Alguns itens do cadastro não couberam no limite do campo e ficaram de fora.</p> : null}
               </>
-            ) : inspiration.productName ? (
+            ) : inspiration.viral ? null : inspiration.productName ? (
               <p className="mt-1 text-xs text-muted">Produto demonstrativo: descreva abaixo só características reais.</p>
             ) : null}
+            {inspiration.viral ? <ViralReference viral={inspiration.viral} /> : null}
           </div>
           <button type="button" onClick={() => setInspiration(null)} aria-label="Dispensar aviso" className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-paper">
             <X aria-hidden className="size-4" />

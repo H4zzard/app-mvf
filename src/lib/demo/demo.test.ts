@@ -2,8 +2,7 @@ import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { demoReducer, initialDemoState, likeCount, type DemoState } from "./store.ts";
 import { BADGES, CHALLENGES, challengeProgress, computeXp, type DemoStats } from "./xp.ts";
-import { DEFAULT_VIRAL_FILTERS, activeViralFilterCount, filterLessons, filterPosts, filterProducts, filterVirals, matchesQuery } from "./filters.ts";
-import { DEMO_VIRALS } from "../../demo/virals.ts";
+import { filterLessons, filterPosts, filterProducts, matchesQuery } from "./filters.ts";
 import { DEMO_PRODUCTS } from "../../demo/products.ts";
 import { LIBRARY_LESSONS } from "../../demo/library.ts";
 import { DEMO_LESSONS } from "../../demo/lessons.ts";
@@ -124,22 +123,6 @@ describe("filtros", () => {
     assert.ok(matchesQuery("rotina", "Rotina de skincare"));
     assert.ok(matchesQuery("MAOS produto", "Enquadramento", "Mãos e produto"));
     assert.ok(!matchesQuery("perfume", "Batom"));
-  });
-
-  test("virais: filtros combinados, favoritos e ordenação", () => {
-    const br = filterVirals(DEMO_VIRALS, { ...DEFAULT_VIRAL_FILTERS, country: "BR", platform: "tiktok", kind: "organico" }, []);
-    assert.ok(br.length > 0 && br.every((v) => v.country === "BR" && v.platform === "tiktok" && v.kind === "organico"));
-    const favs = filterVirals(DEMO_VIRALS, { ...DEFAULT_VIRAL_FILTERS, onlyFavorites: true }, ["v-textura-close"]);
-    assert.deepEqual(favs.map((v) => v.id), ["v-textura-close"]);
-    const byDuration = filterVirals(DEMO_VIRALS, { ...DEFAULT_VIRAL_FILTERS, sort: "duracao" }, []);
-    assert.ok(byDuration.every((v, i, a) => i === 0 || a[i - 1].durationSec <= v.durationSec));
-    const curated = filterVirals(DEMO_VIRALS, DEFAULT_VIRAL_FILTERS, []);
-    assert.equal(curated[0].curationOrder, Math.max(...DEMO_VIRALS.map((v) => v.curationOrder)));
-    assert.equal(activeViralFilterCount({ ...DEFAULT_VIRAL_FILTERS, country: "US", onlyFavorites: true }), 2);
-  });
-
-  test("virais de exemplo não trazem link inventado", () => {
-    assert.ok(DEMO_VIRALS.every((v) => v.sourceUrl === null));
   });
 
   test("aulas: categoria, status e busca", () => {

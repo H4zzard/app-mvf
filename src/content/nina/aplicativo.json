@@ -491,7 +491,7 @@
         "Hoje as alunas veem esta área como Em breve. As referências da demonstração são exemplos."
       ],
       "watch": [
-        "src/components/virais/virals-view.tsx"
+        "src/components/virais/viral-library.tsx"
       ],
       "verifiedAt": "2026-11-26",
       "status": "aprovado"
