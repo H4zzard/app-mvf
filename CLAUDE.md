@@ -208,6 +208,19 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 9. Não usar logo/fontes recortadas de capturas. Marca e nome são provisórios (`src/config/brand.ts`).
 10. Não inserir nomes, fotos ou dados reais de clientes em código, fixtures ou prompts.
 
+## MVF SCALE: roadmap final em 6 etapas (PDF de triagem)
+
+- Documento mestre e matriz de rastreabilidade: `docs/MVF_SCALE_IMPLEMENTACAO.md`. Atualize o estado de cada requisito
+  só quando estiver implementado e testado.
+- Etapa 01: triagem em `src/lib/triagem/` (puro, imports `.ts`). As perguntas são fonte única com IDs estáveis; nunca
+  renomeie um ID. Numeração canônica 1–21. Perguntas 3–6 só para a equipe (nunca no `planInput`).
+- Pergunta pulada é “não se aplica”, nunca “Não”. Resposta inaplicável fica como rascunho e não vai ao motor.
+- `/primeiro-acesso` existe só no desenvolvimento (`triagemActivation`); `/onboarding` continua sendo o fluxo de
+  produção. Não ativar em produção sem as Etapas 02 e 06 e sem aprovação.
+- Vídeos e aviso de dados ficam em `src/config/primeiro-acesso.ts`. Sem autoplay. Simulação de vídeo só no
+  desenvolvimento. Sem percentual de conclusão inventado.
+- O plano é montado por blocos B00–B30 (não existe B20), sem IA. Não diga “plano gerado” antes do motor real.
+
 ## Vídeos Virais 2.0
 
 - Regras e passo a passo em `docs/VIDEOS_VIRAIS.md`. Catálogo oficial `src/content/virais-oficiais.json` (só metadados e

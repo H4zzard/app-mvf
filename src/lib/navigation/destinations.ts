@@ -32,7 +32,7 @@ export interface Destination {
 
 export const DESTINATIONS: readonly Destination[] = [
   { id: "inicio", label: "Início", fullLabel: "Início", a11yLabel: "Início", href: "/inicio", owns: ["/inicio"] },
-  { id: "plano", label: "Plano", fullLabel: "Meu Plano", a11yLabel: "Meu Plano", href: "/meu-plano", owns: ["/meu-plano", "/onboarding"] },
+  { id: "plano", label: "Plano", fullLabel: "Meu Plano", a11yLabel: "Meu Plano", href: "/meu-plano", owns: ["/meu-plano", "/onboarding", "/primeiro-acesso"] },
   { id: "aulas", label: "Aulas", fullLabel: "Aulas", a11yLabel: "Aulas", href: "/aulas", owns: ["/aulas", "/materiais"] },
   { id: "estudio", label: "Estúdio", fullLabel: "Estúdio IA", compactLabel: "IA", a11yLabel: "Estúdio IA", href: "/estudio-ia", owns: ["/estudio-ia", "/videos-virais"] },
   { id: "produtos", label: "Produtos", fullLabel: "Produtos", compactLabel: "Loja", a11yLabel: "Loja de produtos", href: "/marketplace", owns: ["/marketplace", "/minhas-vendas"] },
@@ -73,6 +73,8 @@ export function getDestination(id: DestinationId): Destination {
 export const FOCUS_ROUTE_PREFIXES: readonly string[] = [
   // Atendimento do Assistente MVF: tela cheia (o design da barra não muda; ela só não aparece).
   "/suporte/chat",
+  // Primeiro acesso com vídeos + triagem oficial MVF SCALE (Etapa 01; só no desenvolvimento).
+  "/primeiro-acesso",
 ];
 
 /**

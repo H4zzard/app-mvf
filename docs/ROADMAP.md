@@ -107,6 +107,13 @@ Prazo meta (não garantia) do brief: versão utilizável em 2–3 dias.
 - **Pendente (conteúdo real):** regras oficiais, FAQ aprovado, catálogo real de recompensas e
   regras da loja, arquivos dos materiais, critérios oficiais de pontos.
 
+## 🟡 Roadmap final MVF SCALE (PDF de triagem, 6 etapas) — ver `docs/MVF_SCALE_IMPLEMENTACAO.md`
+- ✅ **Etapa 01 (08/12/2026):** primeiro acesso (2 vídeos), aviso de dados, triagem oficial (21 perguntas, 5 blocos),
+  estruturação da conta (estados), revisão e contrato para o motor. **Só no desenvolvimento** (`/primeiro-acesso`).
+- ⏳ Etapa 02: motor determinístico B00–B30 + tela “Gerando seu plano”. ⏳ 03–05: conteúdo dos blocos. ⏳ 06: gestão,
+  persistência, LGPD e homologação.
+- **Pendente (equipe):** vídeos, texto do aviso de dados, decisões A1–A9.
+
 ## ⏭ Próximo (aguardando definição do operador)
 - Concluir a Fase C da homologação (Prompt 04) com evidências reais.
 - Catálogo real de aulas/atividades substituindo `src/demo/task-catalog.ts`.

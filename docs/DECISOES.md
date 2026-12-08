@@ -582,7 +582,26 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   este produto” leva ao Estúdio só nome (cortado por palavras, ≤ 60) e o que estiver cadastrado, nunca preço; onde o
   Estúdio está “Em breve”, o botão fica desabilitado.
 
+- **D157 · MVF SCALE Etapa 01: primeiro acesso + triagem oficial, só no desenvolvimento.** A especificação é o
+  PDF “FORMULÁRIO DE TRIAGEM – MVF SCALE” (19 páginas), rastreado em `docs/MVF_SCALE_IMPLEMENTACAO.md`.
+  - **Onde fica:** fonte única tipada e versionada em `src/lib/triagem/` (`mvf-scale-triagem-1`), com 21 perguntas
+    de IDs estáveis e 2 campos condicionais. A numeração canônica do Bloco 5 é 18–21.
+  - **O que vai para o plano:** as perguntas 3–6 ficam só para a equipe e nunca entram no `planInput`. Pergunta
+    pulada fica “não se aplica” e nunca vira “Não”. Respostas inaplicáveis são guardadas como rascunho e não
+    chegam ao motor.
+  - **Interpretações a confirmar:** objetivo (6) em texto livre; melhor dia (19) com um dia só; rótulos de
+    seguidores normalizados; renda e comissão sobrepostas ficam como no PDF.
+  - **Fluxo e acesso:** `/primeiro-acesso` (vídeos → transição com aviso de dados → Blocos 1–3 → estrutura da
+    conta → Blocos 4–5 → revisão) existe só com `NODE_ENV=development` (demo ou `MVF_TRIAGEM_OFICIAL=true`).
+    Em produção responde 404, e `/onboarding` continua intacto.
+  - **Estado:** em memória, sem localStorage e sem IA. O fim é um “estado intermediário” que não afirma plano
+    gerado.
+  - **Alunas antigas:** política `nao_exigir` (ninguém é forçada). O plano antigo não conta como triagem nova.
+
 ## Em aberto (não decidir sem o operador/expert)
+
+- MVF SCALE: decisões A1–A9 de `docs/MVF_SCALE_IMPLEMENTACAO.md` (rótulos de faixas, pergunta 6 e 19, regra dos
+  vídeos, aviso de dados, alunas antigas, ativação em produção).
 
 - Assistente MVF: autorizar a migration do suporte (portões A–E em `docs/SUPORTE_IA.md`), política de
   retenção das conversas, canal humano oficial e aprovação dos guias/base do curso.

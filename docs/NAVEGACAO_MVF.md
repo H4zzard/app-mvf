@@ -24,7 +24,7 @@ com o que está escrito; por isso “Tribo, Comunidade MVF” e “Loja de produ
 | Destino | Rotas que o mantêm ativo |
 |---|---|
 | Início | `/inicio` |
-| Plano | `/meu-plano`, `/meu-plano/etapa/*`, `/onboarding` |
+| Plano | `/meu-plano`, `/meu-plano/etapa/*`, `/onboarding`, `/primeiro-acesso` |
 | Aulas | `/aulas`, `/aulas/*`, `/materiais` |
 | Estúdio | `/estudio-ia`, `/estudio-ia/personagem`, `/estudio-ia/animar`, `/estudio-ia/roteiros`, `/videos-virais` |
 | Produtos | `/marketplace`, `/marketplace/*`, `/minhas-vendas` |
@@ -74,8 +74,8 @@ Regras & FAQ aceita `?secao=regras | faq | <tema>` (ex.: `conta` = Orientações
   indisponível, `/gestao`.
 - “Modo foco” (`isAppNavHidden`): onboarding ainda não concluído (sem perfil salvo). Ao ajustar um
   plano existente, a navegação continua visível.
-- **Futuro primeiro acesso com vídeo:** acrescentar o prefixo da rota em `FOCUS_ROUTE_PREFIXES`
-  (ex.: `"/primeiro-acesso"`). O App Shell esconde barra e lateral sem precisar ser reconstruído.
+- **Primeiro acesso com vídeo + triagem MVF SCALE** (`/primeiro-acesso`, só no desenvolvimento): está em
+  `FOCUS_ROUTE_PREFIXES` e pertence ao destino “Plano”. O App Shell esconde barra e lateral.
 
 ## Testes
 
