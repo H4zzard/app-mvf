@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Pencil } from "lucide-react";
 import { PLAN_INTRO, PRIVACY_NOTICE, ACCOUNT_SETUP_INTRO, firstAccessVideo } from "@/config/primeiro-acesso";
@@ -9,28 +9,34 @@ import {
   buildFlow,
   initialFirstAccessState,
   questionIdOf,
-  reduceFirstAccess,
   stepPosition,
   videoIdOf,
+  type FirstAccessAction,
   type FirstAccessState,
 } from "@/lib/triagem/flow";
 import { BLOCKS, QUESTIONS, blockOf, getField, getQuestion, isAiProfile, type BlockId, type QuestionId } from "@/lib/triagem/questions";
 import { answerLabel, applicability, questionScreens, screenErrors, validateField } from "@/lib/triagem/rules";
 import { consolidate } from "@/lib/triagem/contract";
 import { SETUP_STEPS, stepStatus } from "@/lib/triagem/account-setup";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { GeneratingScreen } from "@/components/plano-scale/generating-screen";
+import { dispatchTriage, useScaleSession } from "@/components/plano-scale/scale-session";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { VideoStep } from "./video-step";
 import { TriagemField } from "./triagem-field";
 import { AccountSetupStep } from "./account-setup-step";
 
 /**
- * Primeiro acesso + triagem oficial MVF SCALE (Etapa 01).
- * Uma tela por vez, uma ação principal, barra de ação fixa acima do teclado.
- * Estado em MEMÓRIA (some ao recarregar); nada é gravado nesta etapa.
+ * Primeiro acesso + triagem oficial MVF SCALE (Etapas 01 e 02).
+ * Uma tela por vez, uma ação principal, barra de ação fixa acima do teclado. Ao concluir, a tela
+ * “Gerando seu plano de ação…” monta e salva o plano (motor determinístico, sem IA).
+ * Estado na sessão em MEMÓRIA (`scale-session`): some ao recarregar.
  */
 export function FirstAccessFlow({ allowVideoSimulation, suggestedName }: { allowVideoSimulation: boolean; suggestedName: string | null }) {
-  const [state, dispatch] = useReducer(reduceFirstAccess, { nome: suggestedName }, initialFirstAccessState);
+  const session = useScaleSession();
+  const [fallback] = useState(() => initialFirstAccessState({ nome: suggestedName }));
+  const state = session.triage ?? fallback;
+  const dispatch = (action: FirstAccessAction) => dispatchTriage(action, state);
   // Erros só aparecem depois de tentar avançar, e só na tela em que isso aconteceu.
   const [errorsFor, setErrorsFor] = useState<string | null>(null);
   const showErrors = errorsFor === state.cursor;
@@ -59,8 +65,8 @@ export function FirstAccessFlow({ allowVideoSimulation, suggestedName }: { allow
     dispatch({ type: "next" });
   };
 
-  if (state.cursor === "concluida") {
-    return <Done state={state} onReopen={() => dispatch({ type: "reopen" })} headingRef={headingRef} />;
+  if (state.cursor === "concluida" && state.submission) {
+    return <GeneratingScreen submission={state.submission} allowSimulation={allowVideoSimulation} />;
   }
 
   return (
@@ -139,7 +145,7 @@ function Screen({
   headingRef,
 }: {
   state: FirstAccessState;
-  dispatch: React.Dispatch<Parameters<typeof reduceFirstAccess>[1]>;
+  dispatch: (action: FirstAccessAction) => void;
   showErrors: boolean;
   allowVideoSimulation: boolean;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
@@ -323,36 +329,3 @@ function ReviewAction({ state }: { state: FirstAccessState }) {
     </>
   );
 }
-
-/**
- * Fim da Etapa 01: respostas validadas e entregues ao CONTRATO do motor. Nada de “plano gerado”:
- * o motor oficial e a tela “Gerando seu plano de ação…” são da Etapa 02.
- */
-function Done({ state, onReopen, headingRef }: { state: FirstAccessState; onReopen: () => void; headingRef: React.RefObject<HTMLHeadingElement | null> }) {
-  const sub = state.submission;
-  return (
-    <div className="mx-auto w-full max-w-xl space-y-5 pt-6">
-      <CheckCircle2 aria-hidden className="size-10 text-brand" strokeWidth={1.5} />
-      <h1 ref={headingRef} tabIndex={-1} style={{ outline: "none" }} className="font-serif text-2xl font-semibold text-fg outline-none">
-        Triagem concluída
-      </h1>
-      <div className="space-y-2 rounded-2xl border border-dashed border-line-strong p-4 text-sm text-muted">
-        <p className="font-semibold text-fg">Estado intermediário do desenvolvimento</p>
-        <p>As respostas foram validadas e entregues ao contrato do motor do plano. O plano novo ainda não é gerado: isso chega na próxima etapa.</p>
-        {sub ? (
-          <p className="tabular-nums">{`${Object.keys(sub.consolidation.informed).length} respostas informadas · ${sub.consolidation.notApplicable.length} não se aplicam`}</p>
-        ) : null}
-        <p>Nada foi gravado: ao recarregar a página, a triagem recomeça.</p>
-      </div>
-      <div className="grid gap-2 sm:grid-cols-2">
-        <Button variant="secondary" size="lg" onClick={onReopen}>
-          Alterar respostas
-        </Button>
-        <ButtonLink href="/inicio" size="lg">
-          Ir para o Início
-        </ButtonLink>
-      </div>
-    </div>
-  );
-}
-

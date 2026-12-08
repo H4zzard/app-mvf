@@ -598,6 +598,20 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     gerado.
   - **Alunas antigas:** política `nao_exigir` (ninguém é forçada). O plano antigo não conta como triagem nova.
 
+- **D158 · MVF SCALE Etapa 02: motor determinístico do plano, só no desenvolvimento.** Novo motor versionado
+  (`scale-motor-1`, metodologia `mvf-scale-metodologia-1`) em `src/lib/plano-scale/`, evolução do plano (não um
+  terceiro motor ativo): lê só o `planInput` da triagem e não toca `buildPlan`, `PlanProvider`, `statusMap` nem XP.
+  - **Catálogo × regras:** 30 blocos B00–B30 sem B20 com texto do PDF; condições nomeadas em `rules.ts`; linhas “Dev:”
+    viram metadados.
+  - **IDs:** tarefas `t-s-<bloco>-<chave>`, estáveis e compatíveis com `user_task_progress`; variantes (foto real × IA)
+    com IDs distintos; B29 com um único ID nos dois lugares.
+  - **Shop liberado** é declarado (seguidores, afiliada ou marco 1.000), nunca verificado. Sem Shop, só a Etapa 3 e
+    tarefas `requiresShop` ficam bloqueadas.
+  - **Armazenamento:** contrato + adaptador em memória (some ao recarregar). Sem localStorage. Persistência real e
+    proxy das rotas novas: Etapa 06.
+  - **Legado:** nenhuma equivalência comprovada com o plano antigo (`LEGACY_EQUIVALENCES = []`).
+  - **Aulas citadas** ficam pendentes (`catalogLessonId: null`) até existirem no catálogo do app; prints pendentes.
+
 ## Em aberto (não decidir sem o operador/expert)
 
 - MVF SCALE: decisões A1–A9 de `docs/MVF_SCALE_IMPLEMENTACAO.md` (rótulos de faixas, pergunta 6 e 19, regra dos

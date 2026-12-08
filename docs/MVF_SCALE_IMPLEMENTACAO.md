@@ -21,7 +21,7 @@ Documentar um requisito **não** o marca como implementado.
 | # | Etapa | Páginas do PDF | Estado |
 |---|---|---|---|
 | 01 | Primeiro acesso e formulário oficial de triagem | 1–5 (formulário, tabela de respostas), 2 (estrutura da conta), 4 (como o app funciona: fluxo, aceite) | ✅ só no desenvolvimento |
-| 02 | Motor determinístico do plano de ação | 4–6 (formato das tarefas, “Shop liberado”, ordem de montagem), 18–19 (casos de teste, tela “Gerando seu plano”) | ⏳ |
+| 02 | Motor determinístico do plano de ação | 4–6 (formato das tarefas, “Shop liberado”, ordem de montagem), 18–19 (casos de teste, tela “Gerando seu plano”) | ✅ só no desenvolvimento (`docs/MOTOR_PLANO_SCALE.md`) |
 | 03 | Conta, perfil, crescimento e TikTok Shop | 6–11 (B00–B12) | ⏳ |
 | 04 | Produtos, conteúdo e rotina de produção | 11–15 (B13–B24) | ⏳ |
 | 05 | Metas, evolução, proteção e otimização | 15–18 (B25–B30) | ⏳ |
@@ -110,52 +110,52 @@ Em produção (`NODE_ENV` diferente de `development`) a rota responde **404**, e
 | T19 | Alunas antigas preservadas; nova triagem não forçada | — | ✅ | `legacy.ts`; testes | Plano antigo ≠ triagem concluída; nada inventado |
 | T20 | Ativação controlada, produção intacta | — | ✅ | `activation.ts`, `access.ts`; testes | 404 fora do desenvolvimento |
 
-### Etapa 02: motor do plano (⏳)
+### Etapa 02: motor do plano (✅ só no desenvolvimento)
 
 | ID | Requisito | Pág. | Estado |
 |---|---|---|---|
-| M01 | Plano = blocos de texto fixos por condição. Sem IA e determinístico | 4 | ⏳ |
-| M02 | Tarefa = item numerado; parágrafos = explicação; `[x]` substituído pela resposta; linhas “Dev:” ocultas | 4 | ⏳ |
-| M03 | Variável “Shop liberado” (8 com “+ de 1 mil”/“+ de 2 mil” **ou** 7 com “Aprovada sem vendas”/“Já vendi”; ou botão “Cheguei a 1.000 seguidores”) | 5 | ⏳ |
-| M04 | Ordem de montagem: Etapas 0 a 8 e quando cada bloco entra | 6 | ⏳ |
-| M05 | “Já fiz” esconde o bloco (fica no histórico) | 6 | ⏳ |
-| M06 | Plano em etapas; Início mostra a próxima tarefa e o progresso | 4 | ⏳ |
-| M07 | Editar respostas remonta o plano, e as tarefas feitas continuam marcadas | 4 | ⏳ |
-| M08 | Tela “Gerando seu plano de ação…”: 6 s, 4 etapas, 95% se demorar, erro “Tentar de novo”, retomada | 18–19 | ⏳ |
-| M09 | Casos de teste da p. 18 (cenários A–D em `scenarios.ts`) | 18 | 🟡 fixtures prontas |
+| M01 | Plano = blocos de texto fixos por condição. Sem IA e determinístico | 4 | ✅ `buildScalePlan` (puro, sem IA) |
+| M02 | Tarefa = item numerado; parágrafos = explicação; `[x]` substituído pela resposta; linhas “Dev:” ocultas | 4 | ✅ tipos de item, `{nome}`/`{dia}`/`{horas}`/`{quais}`, `devNotes` ocultos |
+| M03 | Variável “Shop liberado” (8 com “+ de 1 mil”/“+ de 2 mil” **ou** 7 com “Aprovada sem vendas”/“Já vendi”; ou botão “Cheguei a 1.000 seguidores”) | 5 | ✅ `shopUnlockedVia` + marco (declarado, nunca verificado) |
+| M04 | Ordem de montagem: Etapas 0 a 8 e quando cada bloco entra | 6 | ✅ ordem 0–8 testada |
+| M05 | “Já fiz” esconde o bloco (fica no histórico) | 6 | ✅ `hideWhenComplete` → histórico |
+| M06 | Plano em etapas; Início mostra a próxima tarefa e o progresso | 4 | 🟡 próxima ação e progresso em `/meu-plano/scale`; Início fica para quando ativar |
+| M07 | Editar respostas remonta o plano, e as tarefas feitas continuam marcadas | 4 | ✅ “Editar respostas” + replanejar preserva registros |
+| M08 | Tela “Gerando seu plano de ação…”: 6 s, 4 etapas, 95% se demorar, erro “Tentar de novo”, retomada | 18–19 | ✅ tela + simulação `?simular=lento|erro` |
+| M09 | Casos de teste da p. 18 (cenários A–D em `scenarios.ts`) | 18 | ✅ cenários A–D em `plano-scale.test.ts` |
 
 ### Etapa 03: conta, perfil, crescimento e TikTok Shop (⏳)
 
 | ID | Requisito | Pág. | Estado |
 |---|---|---|---|
-| C01 | B00 Abertura com `[nome]` | 6 | ⏳ |
-| C02 | B01 VPN (pergunta 2 = Não), seguido de B25 | 6–7 | ⏳ |
-| C03 | B02 Criar conta / B03 Conferir conta (exclusivos) | 7 | ⏳ |
+| C01 | B00 Abertura com `[nome]` | 6 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| C02 | B01 VPN (pergunta 2 = Não), seguido de B25 | 6–7 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| C03 | B02 Criar conta / B03 Conferir conta (exclusivos) | 7 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
 | C04 | Tabela certo × errado com “Está certo” / “Ajustar” (B04–B06), com exemplos em imagem | 7–8 | ⏳ (estados prontos em `account-setup.ts`) |
-| C05 | B04 Foto (imagem/IA, com prompt do Gemini) | 8 | ⏳ |
-| C06 | B05 Nome e @: sugestões de @. Só conta com nome e @ certos separadamente | 8 | 🟡 regra em `stepStatus` |
-| C07 | B06 Bio: 10 modelos, editar e copiar | 8–9 | ⏳ |
-| C08 | B07/B08 Crescimento (meta de 7 dias, botão 1.000 seguidores, destaque do B08 após 7 dias) | 9 | ⏳ |
-| C09 | B09–B12 TikTok Shop (bloqueada antes de liberar, prints por passo, aulas do Módulo 9) | 9–11 | ⏳ |
+| C05 | B04 Foto (imagem/IA, com prompt do Gemini) | 8 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| C06 | B05 Nome e @: sugestões de @. Só conta com nome e @ certos separadamente | 8 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| C07 | B06 Bio: 10 modelos, editar e copiar | 8–9 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| C08 | B07/B08 Crescimento (meta de 7 dias, botão 1.000 seguidores, destaque do B08 após 7 dias) | 9 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| C09 | B09–B12 TikTok Shop (bloqueada antes de liberar, prints por passo, aulas do Módulo 9) | 9–11 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
 
 ### Etapa 04: produtos, conteúdo e rotina (⏳)
 
 | ID | Requisito | Pág. | Estado |
 |---|---|---|---|
-| P01 | B13 Produto campeão (recolhido se 14 = Sim e uso) | 11 | ⏳ |
-| P02 | B14 O que tem em casa (mostra o “Quais?”) / B15 100% IA roupas | 11 | ⏳ |
-| P03 | B16 Comprar ou amostra (exceto IA) / B17 Categorias (tabela) / B18 NUMI | 11–12 | ⏳ |
-| P04 | B19 Estrutura do vídeo (tarefa extra para “Nunca postei”) / B21 Jeito de aparecer / B22 100% IA (PostIQ) | 12–13 | ⏳ |
-| P05 | B23 Método 30-30-30 + multiplicação (tabela, gráfico, horas da pergunta 18 sem limitar) / B24 Comentários | 13–15 | ⏳ |
+| P01 | B13 Produto campeão (recolhido se 14 = Sim e uso) | 11 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| P02 | B14 O que tem em casa (mostra o “Quais?”) / B15 100% IA roupas | 11 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| P03 | B16 Comprar ou amostra (exceto IA) / B17 Categorias (tabela) / B18 NUMI | 11–12 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| P04 | B19 Estrutura do vídeo (tarefa extra para “Nunca postei”) / B21 Jeito de aparecer / B22 100% IA (PostIQ) | 12–13 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| P05 | B23 Método 30-30-30 + multiplicação (tabela, gráfico, horas da pergunta 18 sem limitar) / B24 Comentários | 13–15 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
 
 ### Etapa 05: metas, evolução, proteção e otimização (⏳)
 
 | ID | Requisito | Pág. | Estado |
 |---|---|---|---|
-| E01 | B25 Maior trava (6 textos fixos, na Etapa 0) | 15 | ⏳ |
-| E02 | B26 Roteiro de 30 dias (4 metas × 4 semanas) | 15–16 | ⏳ |
-| E03 | B27 Nível pela comissão (5 níveis) | 16 | ⏳ |
-| E04 | B28 Punição / B29 Onde está o erro (destaque) / B30 Vender mais | 17–18 | ⏳ |
+| E01 | B25 Maior trava (6 textos fixos, na Etapa 0) | 15 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| E02 | B26 Roteiro de 30 dias (4 metas × 4 semanas) | 15–16 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| E03 | B27 Nível pela comissão (5 níveis) | 16 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
+| E04 | B28 Punição / B29 Onde está o erro (destaque) / B30 Vender mais | 17–18 | 🟡 regra e texto no catálogo (Etapa 02); interface final nas Etapas 03–05 |
 
 ### Etapa 06: gestão, integrações, segurança e homologação (⏳)
 
@@ -223,4 +223,6 @@ Em produção (`NODE_ENV` diferente de `development`) a rota responde **404**, e
 - persistir respostas e plano antes de mostrar “Seu plano está pronto” (p. 19);
 - nunca chamar IA.
 
-Hoje a tela final diz “Triagem concluída” e “Estado intermediário do desenvolvimento”. **Não** diz que um plano foi gerado.
+Feito na Etapa 02 (`docs/MOTOR_PLANO_SCALE.md`): “Concluir triagem” abre a tela “Gerando seu plano de ação…”, que monta e salva (em memória) e leva a `/meu-plano/scale`, só no desenvolvimento.
+
+**Pendência para a Etapa 06:** o proxy de autenticação não inclui `/primeiro-acesso` nem `/meu-plano/scale` (em produção a resposta é 200 com redirecionamento por streaming; o portão do servidor responde 404). Incluir no pré-filtro do proxy junto com a persistência real.

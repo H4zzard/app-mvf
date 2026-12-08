@@ -110,8 +110,9 @@ Prazo meta (não garantia) do brief: versão utilizável em 2–3 dias.
 ## 🟡 Roadmap final MVF SCALE (PDF de triagem, 6 etapas) — ver `docs/MVF_SCALE_IMPLEMENTACAO.md`
 - ✅ **Etapa 01 (08/12/2026):** primeiro acesso (2 vídeos), aviso de dados, triagem oficial (21 perguntas, 5 blocos),
   estruturação da conta (estados), revisão e contrato para o motor. **Só no desenvolvimento** (`/primeiro-acesso`).
-- ⏳ Etapa 02: motor determinístico B00–B30 + tela “Gerando seu plano”. ⏳ 03–05: conteúdo dos blocos. ⏳ 06: gestão,
-  persistência, LGPD e homologação.
+- ✅ **Etapa 02 (08/12/2026):** motor determinístico B00–B30 (sem B20), “Shop liberado”, progresso (Já fiz / Fazer depois),
+  tela “Gerando seu plano” e visão `/meu-plano/scale`. **Só no desenvolvimento**, em memória (`docs/MOTOR_PLANO_SCALE.md`).
+- ⏳ 03–05: conteúdo e interface dos blocos. ⏳ 06: gestão, persistência, LGPD, homologação e proxy das rotas novas.
 - **Pendente (equipe):** vídeos, texto do aviso de dados, decisões A1–A9.
 
 ## ⏭ Próximo (aguardando definição do operador)

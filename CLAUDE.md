@@ -219,7 +219,10 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   produção. Não ativar em produção sem as Etapas 02 e 06 e sem aprovação.
 - Vídeos e aviso de dados ficam em `src/config/primeiro-acesso.ts`. Sem autoplay. Simulação de vídeo só no
   desenvolvimento. Sem percentual de conclusão inventado.
-- O plano é montado por blocos B00–B30 (não existe B20), sem IA. Não diga “plano gerado” antes do motor real.
+- O plano é montado por blocos B00–B30 (não existe B20), sem IA.
+- Etapa 02: motor em `src/lib/plano-scale/` (puro, imports `.ts`; regras em `docs/MOTOR_PLANO_SCALE.md`). Catálogo só
+  conteúdo; condições em `rules.ts`. IDs `t-s-<bloco>-<chave>` estáveis (nunca renomear). Shop liberado é DECLARADO.
+  Sem XP, sem localStorage, sem IA. `/meu-plano/scale` só no desenvolvimento; persistência e proxy: Etapa 06.
 
 ## Vídeos Virais 2.0
 
