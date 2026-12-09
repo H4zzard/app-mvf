@@ -444,7 +444,7 @@ const SAMPLE_CARDS: { id: SampleOption; title: string; taskKeys: string[] }[] = 
 ];
 
 export function SampleBlock({ block }: { block: PlacedBlock }) {
-  const { input } = usePlanUi();
+  const { input, preview } = usePlanUi();
   const pref = input.comprarOuAmostra;
   const highlight = highlightedSampleOptions(pref);
   return (
@@ -471,7 +471,7 @@ export function SampleBlock({ block }: { block: PlacedBlock }) {
               {items.map((t) => (
                 <TaskCard key={t.key} item={t} returnTo={block.blockId} />
               ))}
-              {c.id === "gratuita" ? <p className="text-xs text-muted">Valor de referência do método, a validar. Não é regra garantida.</p> : null}
+              {c.id === "gratuita" ? <p className="text-xs text-muted">{preview ? "Valor de referência do método, a validar. Não é regra garantida." : "Valor de referência do método. Não é regra garantida."}</p> : null}
             </section>
           );
         })}

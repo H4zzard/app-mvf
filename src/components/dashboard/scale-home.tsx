@@ -7,6 +7,7 @@ import { ToolShortcuts } from "@/components/dashboard/quick-access";
 import { MemberAreaBanner } from "@/components/dashboard/member-area-banner";
 import { AnnouncementsCard } from "@/components/dashboard/dashboard-view";
 import { HelpFooter } from "@/components/layout/help-footer";
+import { LegacyPlanLink } from "@/components/plano-scale/legacy-plan-link";
 import { Card, CardHeader } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
@@ -22,14 +23,14 @@ import { SCALE_PLAN_PATH, blockHref, scaleHomeSummary, type ScaleHomeSummary } f
  * Nada aqui calcula próxima ação ou porcentagem: tudo vem de `scaleHomeSummary(plan)`.
  */
 export function ScaleDashboard() {
-  const { record } = useScaleSession();
+  const { record, backend } = useScaleSession();
   const modules = useOptionalDemo() !== null;
   if (!record) return null;
   const summary = scaleHomeSummary(planOf(record), record.input, workspaceOf(record));
   return (
     <div className="space-y-6 sm:space-y-8">
       <PageHeader title={`Olá, ${summary.name}`} description="Seu plano MVF SCALE: um passo de cada vez." />
-      <p className="-mt-3 text-xs text-subtle sm:-mt-5">Ambiente de desenvolvimento · plano em memória (some ao recarregar a página).</p>
+      {backend === "memoria" ? <p className="-mt-3 text-xs text-subtle sm:-mt-5">Ambiente de desenvolvimento · plano em memória (some ao recarregar a página).</p> : null}
 
       <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
         <ScaleNextAction summary={summary} />
@@ -39,6 +40,7 @@ export function ScaleDashboard() {
 
       <ToolShortcuts />
       <AnnouncementsCard />
+      <LegacyPlanLink />
       <HelpFooter />
     </div>
   );

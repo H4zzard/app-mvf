@@ -16,7 +16,7 @@ import { Panel } from "./workbench";
  * O único estado mostrado é o REAL dos blocos ligados (concluídos pelo motor).
  */
 export function ThirtyDayBlock({ block }: { block: PlacedBlock }) {
-  const { editAnswers, input } = usePlanUi();
+  const { editAnswers, input, preview } = usePlanUi();
   const item = block.items.find((i) => i.weeks);
   if (!item?.weeks) return null;
   return (
@@ -59,7 +59,7 @@ export function ThirtyDayBlock({ block }: { block: PlacedBlock }) {
         <CalendarRange aria-hidden className="mt-0.5 size-4 shrink-0" />
         É uma orientação para 30 dias, não uma promessa de vendas ou seguidores. Você vê todas as semanas desde já e segue no seu ritmo: nenhuma semana se conclui sozinha com o tempo.
       </p>
-      {input.meta30Dias === "chegar_2_mil_seguidores" ? <p className="text-[0.7rem] text-subtle">A orientação sobre lives ainda será validada pela equipe antes da produção.</p> : null}
+      {preview && input.meta30Dias === "chegar_2_mil_seguidores" ? <p className="text-[0.7rem] text-subtle">A orientação sobre lives ainda será validada pela equipe antes da produção.</p> : null}
     </div>
   );
 }

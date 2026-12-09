@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readConfig } from "../config/env.ts";
-import { denyAdminDemoRequest, gestaoRealAllowed } from "./access.ts";
+import { denyAdminDemoRequest, denyAnonymousGestao, gestaoRealAllowed } from "./access.ts";
 import { parseListParams, toStaffMessages, toStudentDetail, toStudentRows } from "./gestao-real.ts";
 import { SCENARIOS } from "../triagem/scenarios.ts";
 import { buildSubmission } from "../triagem/contract.ts";
@@ -96,4 +96,17 @@ test("todas as páginas do /gestao leem a sessão: precisa de limite de Suspense
   const root = fileURLToPath(new URL("../../", import.meta.url));
   const src = readFileSync(join(root, "app/(gestao)/gestao/loading.tsx"), "utf8");
   assert.match(src, /export default function Loading/);
+});
+
+test("Proxy: /gestao sem sessão = 404 real (antes de renderizar); com sessão, segue para o servidor decidir", () => {
+  const real = readConfig({ NODE_ENV: "production", ...SUPA, MVF_GESTAO_MODE: "real" });
+  for (const p of ["/gestao", "/gestao/alunas", "/gestao/alunas/x", "/gestao/atendimentos"]) {
+    assert.equal(denyAnonymousGestao(p, real, false), true, p);
+    assert.equal(denyAnonymousGestao(p, real, true), false, p);
+  }
+  assert.equal(denyAnonymousGestao("/inicio", real, false), false, "outras rotas: login, como sempre");
+  const demo = readConfig({ NODE_ENV: "development", MVF_DEMO_MODE: "true", MVF_ADMIN_DEMO: "true" });
+  assert.equal(denyAnonymousGestao("/gestao", demo, false), false, "painel demonstrativo local não usa sessão Supabase");
+  const proxy = readFileSync(fileURLToPath(new URL("../../proxy.ts", import.meta.url)), "utf8");
+  assert.match(proxy, /denyAnonymousGestao\(pathname, config, signedIn\)/);
 });

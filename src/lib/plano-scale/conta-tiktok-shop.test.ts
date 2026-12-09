@@ -61,10 +61,11 @@ test("B00: texto oficial com o nome; só leitura (sem tarefa, sem XP)", () => {
   assert.ok(b.items.every((i) => !i.taskId));
 });
 
-test("B01: só para quem mora fora; aguarda aprovação e não trava o plano", () => {
-  assert.ok(block(plan(A), "B01"));
-  for (const i of [B, C, D]) assert.equal(placed(plan(i), "B01").length, 0);
-  const p = plan(A);
+test("B01: só para quem mora fora; aguarda aprovação — só na prévia da equipe, nunca para alunas", () => {
+  const preview = (i: TriagemPlanInput) => buildScalePlan(i, EMPTY_PROGRESS, { now: NOW, previewHeld: true });
+  assert.ok(block(preview(A), "B01"));
+  for (const i of [B, C, D]) assert.equal(placed(preview(i), "B01").length, 0);
+  const p = preview(A);
   const b01 = block(p, "B01");
   assert.equal(b01.editorial, "aguarda_aprovacao_operacional");
   for (const it of b01.items.filter((i) => i.taskId)) {
@@ -74,6 +75,13 @@ test("B01: só para quem mora fora; aguarda aprovação e não trava o plano", (
   assert.equal(applyProgress(p, EMPTY_PROGRESS, { type: "concluir", taskId: taskIdOf("B01", "1"), at: NOW }).ok, false);
   assert.ok(p.nextAction.kind === "tarefa" && p.nextAction.blockId !== "B01");
   assert.ok(!/garant/i.test(JSON.stringify(getBlock("B01").items)));
+  // Alunas (padrão): bloco retido não aparece, não conta no progresso e não vira referência.
+  const real = plan(A);
+  assert.equal(placed(real, "B01").length, 0);
+  assert.ok(!Object.keys(real.tasks).some((id) => id.startsWith("t-s-B01-")));
+  assert.ok(!JSON.stringify(real).includes('"blockId":"B01"'));
+  assert.equal(applyProgress(real, EMPTY_PROGRESS, { type: "concluir", taskId: taskIdOf("B01", "1"), at: NOW }).ok, false);
+  assert.ok(real.progress.total < p.progress.total);
 });
 
 test("B25: as 6 travas, texto oficial e atalho só para bloco presente no plano", () => {

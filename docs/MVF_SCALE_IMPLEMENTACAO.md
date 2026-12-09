@@ -81,7 +81,7 @@ Em produção (`NODE_ENV` diferente de `development`) a rota responde **404**, e
 
 - Sem autoplay e com `preload="metadata"`.
 - Mostra estados de carregando e de erro, com o botão “Tentar de novo”.
-- Sem vídeo cadastrado, a tela mostra “Vídeo ainda não cadastrado” e o Continuar fica bloqueado.
+- Sem vídeo cadastrado (D166), a tela mostra “Este vídeo estará disponível em breve · Você pode continuar normalmente.” e o Continuar fica **liberado**. O vídeo continua “pendente” (nunca vira assistido) e a tela segue no fluxo; ao cadastrar a mídia, vale a regra `completion` configurada.
 - “Simular vídeo assistido (desenvolvimento)” existe **só** onde o servidor liberou, ou seja, no desenvolvimento.
 
 ## Matriz de rastreabilidade
@@ -226,13 +226,30 @@ Nenhum bloco usa mais o renderizador genérico por falta de interface. Ele só s
 | A2 | Fronteiras de renda (5) e de comissão (9) | Textos do PDF, sem mudança, até a correção |
 | A3 | Formato da pergunta 6 | Texto livre (até 280 caracteres) |
 | A4 | Pergunta 19: um dia ou vários | Um dia |
-| A5 | Regra de conclusão dos vídeos | “livre” (alternativa: “ate_o_fim”) |
-| A6 | Texto e fundamento do aviso de dados, e posição do aceite | Rascunho em `PRIVACY_NOTICE` |
-| A7 | Alunas antigas: convidar para a nova triagem ou não | `nao_exigir` (o convite exige aprovação) |
+| A5 | Regra de conclusão dos vídeos | ✅ **Aprovado (D166):** sem mídia, continua; com mídia, regra `completion` (“livre” hoje) |
+| A6 | Texto e fundamento do aviso de dados, e posição do aceite | Proposta `proposta-2026-12-09` em `PRIVACY_NOTICE` (D169), aguarda aprovação; canal de contato e base legal ainda `null` em `legal.ts` |
+| A7 | Alunas antigas: convidar para a nova triagem ou não | Proposta D167: `MVF_SCALE_LEGACY=convite`, opcional, fluxo anterior intacto e acessível; aguarda aprovação final |
 | A8 | WhatsApp obrigatório | Obrigatório, como no formulário |
 | A9 | Ativação em produção | Só depois da homologação (`SCALE_HOMOLOGACAO.md`) e das aprovações em `src/config/scale-lancamento.ts` |
 | A10 | Matriz de permissões da equipe (quem vê respostas e dados das perguntas 3–6) | `SCALE_SEGURANCA.md` §2 |
 | A11 | Publicação de textos da metodologia | arquivo aprovado + CLI + deploy (D164) |
+
+## Revisão para produção (09/12/2026, D168)
+
+30 blocos (B00–B30, sem B20), 9 etapas (0–8), 21 perguntas. Situação do texto: 24 `texto_pdf`, 5 `texto_pdf_a_validar`
+(B21, B23, B28, B29, B30), 1 retido (B01).
+
+| Item | Risco para a aluna | Tratamento em produção |
+|---|---|---|
+| B01 (VPN para quem mora fora) | orientação operacional não aprovada | **fora do plano** até aprovar (não conta no progresso) |
+| `externalReview` em B01, B02, B03, B07, B09, B10, B11, B12, B13, B16, B22, B28 | regras/telas do TikTok podem ter mudado | texto do PDF + aviso neutro (“confira no TikTok e nas aulas oficiais”); aprovar com a metodologia |
+| B21, B23, B28, B29, B30 (`texto_pdf_a_validar`) e `devNotes` (interpretações) | interpretação do PDF | aprovar com a metodologia |
+| 11 aulas de apoio sem ID | nenhum (link nunca quebrado) | “Ainda não disponível no app” |
+| 39 prints | nenhum | “Imagem de apoio deste passo em breve” (sem imagem inventada) |
+| PostIQ (B22) | nenhum | “Em breve”, sem botão |
+| Vídeos do primeiro acesso | antes bloqueava a aluna | resolvido (D166) |
+
+Nada disso bloqueia o resto da jornada: tarefas ficam disponíveis pelas mesmas regras do motor.
 
 ## Pendências de conteúdo
 

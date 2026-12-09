@@ -13,6 +13,7 @@ configurado em nenhum ambiente remoto nesta entrega).
 | Dados | exemplo, em memória; exporta JSON | reais, lidos pelas funções auditadas com a sessão da equipe |
 | Grava | nada (CLIs importam, com prévia) | nada (só leitura nesta etapa) |
 
+- Sem sessão: o Proxy responde 404 real antes de renderizar qualquer coisa (`denyAnonymousGestao`, 09/12/2026).
 - Decisão no servidor: Proxy (`denyAdminDemoRequest`) → layout (`gestaoMode`) → cada tela (`gestaoViewer(permissão)`)
   → banco (papel conferido de novo + `admin_audit_log`). No modo real as ferramentas demonstrativas respondem 404;
   no modo demo as telas reais dizem “só existe na operação real” (nunca mostram dado de exemplo como aluna).

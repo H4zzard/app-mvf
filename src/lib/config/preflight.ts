@@ -18,6 +18,11 @@ export interface Finding {
 }
 
 import { SCALE_APPROVALS, type ScaleApprovals } from "../../config/scale-lancamento.ts";
+import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
+
+/** As MESMAS aprovações que o portão (`decideScaleGate`) exige, incluindo o aviso de dados (A6). */
+export type LaunchApprovals = ScaleApprovals & { privacyNotice: ScaleApprovals["methodology"] };
+const CURRENT_APPROVALS: LaunchApprovals = { ...SCALE_APPROVALS, privacyNotice: PRIVACY_NOTICE.status };
 
 type Env = Record<string, string | undefined>;
 
@@ -59,7 +64,7 @@ export const SECRET_ENV_NAMES = [
   "DEEPSEEK_API_KEY",
 ] as const;
 
-export function checkEnv(env: Env, target: PreflightTarget, approvals: ScaleApprovals = SCALE_APPROVALS): Finding[] {
+export function checkEnv(env: Env, target: PreflightTarget, approvals: LaunchApprovals = CURRENT_APPROVALS): Finding[] {
   const out: Finding[] = [];
   const add = (level: Level, key: string, message: string) => out.push({ level, key, message });
   const remote = target !== "development";
@@ -208,9 +213,9 @@ export function checkEnv(env: Env, target: PreflightTarget, approvals: ScaleAppr
     if (!val(env, "SUPABASE_SERVICE_ROLE_KEY")) add("error", "SUPABASE_SERVICE_ROLE_KEY", "MVF SCALE persistido grava pelo servidor: chave de serviço obrigatória.");
     if (scaleMode === "lancamento" && target !== "producao") add("warn", "MVF_SCALE_MODE", "Modo lancamento fora do alvo producao: confira o ambiente.");
     if (scaleMode === "homologacao" && target === "producao") add("warn", "MVF_SCALE_MODE", "Modo homologacao em producao: só o grupo controlado (scale_rollout) entra.");
-    const pending = (Object.keys(approvals) as (keyof ScaleApprovals)[]).filter((k) => approvals[k] !== "aprovado");
+    const pending = (Object.keys(approvals) as (keyof LaunchApprovals)[]).filter((k) => approvals[k] !== "aprovado");
     if (scaleMode === "lancamento" && pending.length > 0) {
-      add("error", "MVF_SCALE_MODE", `Lançamento com ${pending.length} aprovação(ões) pendente(s) em src/config/scale-lancamento.ts: ninguém entra (falha fechada).`);
+      add("error", "MVF_SCALE_MODE", `Lançamento com aprovação pendente (${pending.join(", ")}) em src/config/scale-lancamento.ts / PRIVACY_NOTICE: ninguém entra (falha fechada).`);
     } else {
       add("ok", "MVF_SCALE_MODE", `Modo ${scaleMode} (exige a migration SCALE aplicada e conta no grupo controlado).`);
     }

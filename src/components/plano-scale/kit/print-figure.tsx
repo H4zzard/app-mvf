@@ -20,7 +20,7 @@ export function PrintFigure({ itemId, compact }: { itemId: string; compact?: boo
     return (
       <p className={cn("flex items-center gap-2 rounded-xl border border-dashed border-line-strong px-3 py-2 text-xs text-muted", compact && "py-1.5")}>
         <ImageOff aria-hidden className="size-4 shrink-0 text-subtle" />
-        Print deste passo pendente de cadastro pela equipe.
+        Imagem de apoio deste passo em breve.
       </p>
     );
   }

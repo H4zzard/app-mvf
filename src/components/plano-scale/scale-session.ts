@@ -234,7 +234,8 @@ export async function generationFinishedFor(journeyId: string): Promise<boolean>
 /* ---------------- Plano e progresso ---------------- */
 
 export function planOf(record: ScaleRecord): ScalePlan {
-  return buildScalePlan(record.input, record.progress, { now: new Date().toISOString() });
+  // Blocos retidos (ex.: B01) só aparecem na prévia do desenvolvimento em memória.
+  return buildScalePlan(record.input, record.progress, { now: new Date().toISOString(), previewHeld: snapshot.backend === "memoria" });
 }
 
 /**

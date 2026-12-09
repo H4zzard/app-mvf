@@ -236,3 +236,45 @@ test("mídia e materiais privados: fora do Git, fora da Vercel e sem vídeo vers
   walk(join(repo, "public"));
   assert.deepEqual(media, [], "vídeo/áudio pago não pode ficar em public/");
 });
+
+test("telas da aluna: nota interna (desenvolvimento, “a validar”, prévia) só atrás de condição de prévia", () => {
+  const root = fileURLToPath(new URL("../../", import.meta.url));
+  const walk = (d: string): string[] =>
+    readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith(".tsx") ? [join(d, e.name)] : []));
+  const INTERNAL = /Ambiente de desenvolvimento|\(desenvolvimento\)|só no desenvolvimento|a validar|antes da produção|Prévia para a equipe|Desenvolvimento:/;
+  const GUARD = /preview|memoria|memory|allowSimulation|simulado/;
+  const leaks: string[] = [];
+  for (const dir of ["components/plano-scale", "components/dashboard", "components/primeiro-acesso"]) {
+    for (const f of walk(join(root, dir))) {
+      const lines = readFileSync(f, "utf8").split("\n");
+      lines.forEach((l, i) => {
+        if (!INTERNAL.test(l) || /^\s*(\/\/|\*|\/\*)/.test(l)) return;
+        if (!lines.slice(Math.max(0, i - 3), i + 1).some((x) => GUARD.test(x))) leaks.push(`${f.slice(root.length)}:${i + 1}`);
+      });
+    }
+  }
+  assert.deepEqual(leaks, []);
+});
+
+test("configuração final de produção (Vercel): lancamento + todas + convite", () => {
+  const env = { NODE_ENV: "production", MVF_SCALE_MODE: "lancamento", MVF_SCALE_ROLLOUT: "todas", MVF_SCALE_LEGACY: "convite", MVF_GESTAO_MODE: "real" };
+  const prod = (over: Partial<ScaleGateFacts> = {}) => decideScaleGate(facts({ env, cohort: null, ...over }));
+  // Hoje (aprovações reais do repositório): enquanto houver pendência, ninguém entra (falha fechada).
+  const pendingNow = Object.values({ ...SCALE_APPROVALS, privacyNotice: PRIVACY_NOTICE.status }).some((s) => s !== "aprovado");
+  if (pendingNow) assert.deepEqual(prod(), { mode: "desligado", reason: "aprovações pendentes para o lançamento" });
+  // Com tudo aprovado:
+  const ok = (over: Partial<ScaleGateFacts> = {}) => prod({ approvals: APPROVED, ...over });
+  assert.deepEqual(ok(), { mode: "persistido", envMode: "lancamento", allowVideoSimulation: false, invite: false, pending: [] }, "aluna nova, sem cadastro individual");
+  assert.equal((ok({ hasLegacyPlan: true }) as { invite?: boolean }).invite, true, "aluna antiga: convite opcional");
+  assert.equal((ok({ hasLegacyPlan: true, hasScaleData: true }) as { invite?: boolean }).invite, false, "aceitou: segue no SCALE");
+  assert.equal(ok({ cohort: { enabled: false } }).mode, "persistido", "todas: grupo desligado não barra no lançamento aberto");
+  for (const [over, why] of [
+    [{ viewer: "outro" }, "sem matrícula/sessão"],
+    [{ serverStore: false }, "sem chave de servidor"],
+    [{ schemaVersion: null }, "migration ausente"],
+    [{ schemaVersion: 2 }, "migration em outra versão"],
+  ] as const) assert.equal(ok(over as Partial<ScaleGateFacts>).mode, "desligado", why);
+  // Sem `todas`, só o grupo controlado.
+  assert.equal(decideScaleGate(facts({ env: { ...env, MVF_SCALE_ROLLOUT: "" }, cohort: null, approvals: APPROVED })).mode, "desligado");
+  assert.equal(decideScaleGate(facts({ env: { ...env, MVF_SCALE_LEGACY: "" }, approvals: APPROVED, hasLegacyPlan: true })).mode, "desligado", "manter: antiga fica no fluxo atual");
+});

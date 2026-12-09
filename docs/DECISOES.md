@@ -704,6 +704,45 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - Preflight conhece `MVF_SCALE_MODE`/`MVF_SCALE_LEGACY`/`MVF_SCALE_ROLLOUT`/`MVF_GESTAO_MODE` e falha em
     `lancamento` com aprovação pendente. Homologação e lançamento: `docs/SCALE_HOMOLOGACAO.md`, `docs/SCALE_LANCAMENTO.md`.
 
+- **D166 · Vídeos do primeiro acesso sem mídia não bloqueiam (APROVADO pelo operador em 09/12/2026).**
+  - Enquanto boas-vindas e Tribo estiverem com `source: null`, a aluna continua normalmente
+    (`videoBlockReason`): nada de reprodução exigida, o status fica “pendente” (nunca vira “assistido”)
+    e as telas seguem no fluxo com “Este vídeo estará disponível em breve · Você pode continuar normalmente.”
+  - Sem controles de simulação nem mensagem técnica fora do desenvolvimento (a simulação continua só com
+    `allowVideoSimulation`, que é falso no modo persistido; o servidor rebaixa “simulado” para “pendente”).
+  - Com a mídia cadastrada, vale a regra `completion` configurada (`livre` ou `ate_o_fim`).
+  - `SCALE_APPROVALS.firstAccessVideos = "aprovado"`.
+
+- **D167 · Alunas antigas: convite opcional, nada do fluxo anterior muda (PROPOSTA, aguarda aprovação final).**
+  - Com `MVF_SCALE_LEGACY=convite`, quem tem plano antigo e nenhum dado SCALE vê no Início o cartão
+    “Conheça o novo plano de ação” (opcional). Sem aceitar, tudo continua como antes.
+  - Ao montar o plano novo, o Início e o menu “Plano” passam a mostrar o MVF SCALE, e “Ver o meu plano
+    anterior” (Início e Meu Plano) leva a `/meu-plano`, que continua funcionando com o plano e o progresso antigos.
+  - Preservados sem alteração: matrícula, papéis, respostas e plano antigos (`onboarding_submissions`,
+    `user_plan_snapshots`), progresso (`user_task_progress`, de onde vem o XP). Teste no banco: o fluxo SCALE
+    completo não muda nenhuma tabela fora de `scale_*`. Favoritos, conquistas e aulas assistidas não têm
+    gravação real hoje (só a demo em memória), então não há o que migrar nem perder.
+  - O progresso antigo NÃO é copiado para o plano novo (estruturas e IDs diferentes; nada é deduzido).
+  - `SCALE_APPROVALS.legacyTransition` continua `aguardando_aprovacao` até o operador confirmar.
+
+- **D168 · Revisão da metodologia para produção: o que não está aprovado não chega à aluna, sem travar o resto.**
+  - Blocos com `editorial: "aguarda_aprovacao_operacional"` (hoje só o B01, VPN) ficam FORA do plano das alunas
+    por padrão (`buildScalePlan` sem `previewHeld`): não aparecem, não contam no progresso, não viram referência.
+    Só a prévia do desenvolvimento em memória os mostra, bloqueados e rotulados.
+  - Notas internas (“A validar antes da produção…”, “a validar”, “Ambiente de desenvolvimento…”) só na prévia;
+    a aluna vê um aviso neutro (`EXTERNAL_RULES_NOTE`: regras do TikTok mudam, confira no TikTok e nas aulas
+    oficiais). Teste estático impede nota interna sem condição de prévia nas telas da aluna.
+  - Materiais ausentes continuam indisponíveis sem bloquear: aula sem ID = “Ainda não disponível no app”; print
+    sem arquivo = imagem de apoio “em breve”; PostIQ = “Em breve” (sem botão). Nada inventado.
+  - Continua para o operador aprovar (`methodology`): os 12 blocos com `externalReview`, os 5 `texto_pdf_a_validar`
+    (B21, B23, B28, B29, B30) e as interpretações registradas em `devNotes` (`docs/MVF_SCALE_IMPLEMENTACAO.md`).
+
+- **D169 · Aviso de uso de dados: proposta de texto (aguarda aprovação).**
+  - `PRIVACY_NOTICE.version = "proposta-2026-12-09"`, `status: "aguardando_aprovacao"`. Descreve só o que existe:
+    perguntas, finalidade, guarda na conta, acesso restrito e auditado da equipe, correção por “Editar respostas”.
+    Não menciona prazo de retenção, base legal, exclusão nem canal específico (ainda `null` em `legal.ts`).
+  - O preflight passou a exigir também essa aprovação no modo `lancamento` (igual ao portão).
+
 ## Em aberto (não decidir sem o operador/expert)
 
 - MVF SCALE: decisões A1–A11 de `docs/MVF_SCALE_IMPLEMENTACAO.md` (rótulos de faixas, pergunta 6 e 19, regra dos

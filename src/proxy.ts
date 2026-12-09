@@ -3,7 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 import { readConfig } from "@/lib/config/env";
 import { isPrivatePath } from "@/lib/auth/return-to";
 import { NOT_FOUND_REWRITE, isUnknownDetailPath } from "@/lib/routing/unknown-detail";
-import { denyAdminDemoRequest } from "@/lib/admin/access";
+import { denyAdminDemoRequest, denyAnonymousGestao } from "@/lib/admin/access";
 
 /** Aula/produto inexistente → 404 real (reescrita para um caminho sem rota). */
 function notFoundResponse(request: NextRequest, base?: NextResponse): NextResponse {
@@ -48,6 +48,8 @@ export async function proxy(request: NextRequest) {
   const signedIn = Boolean(data?.claims?.sub);
 
   const { pathname } = request.nextUrl;
+  // Gestão sem sessão: 404 real (nada do painel é renderizado nem enviado).
+  if (denyAnonymousGestao(pathname, config, signedIn)) return notFoundResponse(request, response);
   if (!signedIn && isPrivatePath(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";

@@ -47,6 +47,8 @@ export interface PlanUi {
   growthStartedAt: string | null;
   /** Instante da abertura da tela (cálculos de exibição; o motor recebe o seu próprio `now`). */
   nowMs: number;
+  /** Prévia da equipe (desenvolvimento em memória): mostra notas internas “a validar”. Alunas: false. */
+  preview: boolean;
   act: (a: ProgressAction) => Promise<void>;
   confirmReview: (part: ReviewPart) => Promise<void>;
   /** Confirmação do B28: só depois da conferência dos 6 cuidados (guardada no espaço de trabalho). */

@@ -315,3 +315,36 @@ describe("SCALE store: progresso validado no servidor", () => {
     assert.equal(s2.recordRevision, 1);
   });
 });
+
+describe("SCALE store: aluna antiga (convite, D167) — nada do fluxo anterior muda", () => {
+  test("rascunho, plano novo e progresso SCALE não tocam em nenhuma tabela fora do SCALE", async () => {
+    const rpc = rpcOf(db);
+    const uid = await member("antiga@example.com", "o-antiga");
+    // Fluxo anterior: respostas, plano ativo e progresso (de onde vem o XP).
+    await db.query("insert into public.onboarding_submissions (user_id, answers, onboarding_version, status, completed_at) values ($1, '{\"nome\":\"Antiga\"}', 1, 'completed', now())", [uid]);
+    await db.query("insert into public.user_plan_snapshots (user_id, revision, engine_version, onboarding_version, answers, task_ids, plan) values ($1, 1, 'v1', 1, '{}', '{t-a,t-b}', '{\"stages\":[]}')", [uid]);
+    await db.query("insert into public.user_task_progress (user_id, task_id, status, completed_at) values ($1, 't-a', 'completed', now()), ($1, 't-b', 'in_progress', null)", [uid]);
+
+    const tables = (
+      await db.query<{ t: string }>("select c.relname as t from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r' and c.relname not like 'scale\\_%' order by 1")
+    ).rows.map((r) => r.t);
+    const fingerprint = async () => {
+      const out: Record<string, string> = {};
+      for (const t of tables) out[t] = (await db.query<{ h: string }>(`select md5(coalesce(json_agg(x order by x::text)::text, '')) as h from public.${t} x`)).rows[0].h;
+      return out;
+    };
+    const before = await fingerprint();
+
+    await saveTriageDraft(rpc, uid, 0, draftOf(SCENARIOS.A_zero_fora_do_brasil), NOW);
+    const g = await generateFromStoredDraft(rpc, uid, NOW);
+    assert.ok(g.ok);
+    if (!g.ok) return;
+    const { id } = availableTask(g.record);
+    const r = await runScaleCommand(rpc, uid, parseCommand({ type: "progress", action: { type: "concluir", taskId: id } })!, NOW, NO_PRODUCTS);
+    assert.equal(r.ok, true);
+
+    assert.deepEqual(await fingerprint(), before, "plano, progresso, respostas, matrícula, papéis e auditoria do fluxo anterior intactos");
+    const legacy = await db.query<{ n: number }>("select count(*)::int as n from public.user_task_progress where user_id = $1", [uid]);
+    assert.equal(legacy.rows[0].n, 2);
+  });
+});

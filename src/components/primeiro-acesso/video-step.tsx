@@ -82,7 +82,8 @@ export function VideoStep({
           <div className="grid size-full place-items-center p-4 text-center text-on-wine">
             <div className="space-y-2">
               <PlayCircle aria-hidden className="mx-auto size-9" strokeWidth={1.5} />
-              <p className="text-sm font-medium">Vídeo ainda não cadastrado</p>
+              <p className="text-sm font-medium">Este vídeo estará disponível em breve</p>
+              <p className="text-xs opacity-80">Você pode continuar normalmente.</p>
             </div>
           </div>
         )}

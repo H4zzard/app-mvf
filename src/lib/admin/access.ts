@@ -36,3 +36,11 @@ export function denyAdminDemoRequest(pathname: string, config: Pick<AppConfig, "
   if (gestaoRealAllowed(config)) return !(pathname === ADMIN_DEMO_PREFIX || isRealOnlyPath(pathname));
   return true;
 }
+
+/**
+ * Gestão sem sessão (pré-filtro do Proxy): 404 de verdade, sem renderizar nada do painel.
+ * Não substitui a autorização (layout, telas e banco continuam conferindo o papel).
+ */
+export function denyAnonymousGestao(pathname: string, config: Pick<AppConfig, "adminDemo" | "authMode">, signedIn: boolean): boolean {
+  return !signedIn && isAdminDemoPath(pathname) && !adminDemoAllowed(config);
+}

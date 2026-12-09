@@ -6,9 +6,10 @@ e da autorização expressa do operador. Cada passo 🔒 é um portão separado.
 ## 1. Condições para começar (todas)
 
 - [ ] Homologação H1–H19 com evidência e sem falha aberta; mobile físico registrado.
-- [ ] Aprovações em `src/config/scale-lancamento.ts` = `aprovado` (decisão registrada em `docs/DECISOES.md`):
-      `methodology` (textos e estrutura B00–B30), `firstAccessVideos` (A5 + mídia), `legacyTransition` (A7).
-- [ ] Aviso de dados (A6) aprovado → `PRIVACY_NOTICE.status` e `version` atualizados; páginas legais coerentes (`legal.ts`).
+- [ ] Aprovações em `src/config/scale-lancamento.ts` = `aprovado` (decisão registrada em `docs/DECISOES.md`).
+      Situação em 09/12/2026: `firstAccessVideos` ✅ (D166); `methodology` ⏳ (D168); `legacyTransition` ⏳ (D167).
+- [ ] Aviso de dados (A6): proposta `proposta-2026-12-09` (D169) ⏳ → `PRIVACY_NOTICE.status: "aprovado"`.
+      O preflight e o portão exigem as quatro.
 - [ ] Decisões A1–A4, A8 confirmadas (ou mantidos os padrões registrados em `MVF_SCALE_IMPLEMENTACAO.md`).
 - [ ] Aulas ligadas ou pendência aceita (11 referências), prints (39) ou pendência aceita, PostIQ (link ou sem botão).
 - [ ] Guia da Nina para as telas SCALE escrito + `npm run nina -- docs-stamp` + prévia `support-kb preview`.

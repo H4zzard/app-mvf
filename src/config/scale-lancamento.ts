@@ -18,7 +18,11 @@ export interface ScaleApprovals {
 }
 
 export const SCALE_APPROVALS: ScaleApprovals = {
+  // Aguarda o operador: revisão dos 30 blocos/21 perguntas e das orientações externas (D168).
   methodology: "aguardando_aprovacao",
-  firstAccessVideos: "aguardando_aprovacao",
+  // Aprovado pelo operador em 09/12/2026 (D166): sem mídia, a aluna continua; com mídia, vale a
+  // regra `completion` configurada. Nunca marca vídeo como assistido.
+  firstAccessVideos: "aprovado",
+  // Proposta registrada (D167: convite opcional, nada do fluxo anterior muda); aguarda aprovação final.
   legacyTransition: "aguardando_aprovacao",
 };

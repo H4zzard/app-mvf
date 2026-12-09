@@ -27,6 +27,8 @@ import {
   updateWorkspace,
   useScaleSession,
 } from "./scale-session";
+import { EXTERNAL_RULES_NOTE } from "@/lib/plano-scale/engine";
+import { LegacyPlanLink } from "./legacy-plan-link";
 import { AccountReview, BioBlock, BlockerCard, GrowthBlock, NameHandleBlock, OpeningHero, PhotoBlock, ShopLockedBanner } from "./kit/blocks";
 import { GuidedSteps } from "./kit/guided-steps";
 import { LessonRefCard } from "./kit/lesson-ref";
@@ -146,6 +148,7 @@ export function ScalePlanView({
     env,
     aiProfile: record.input.perfil.modo === "ia_100",
     growthStartedAt: record.progress.growthStartedAt,
+    preview: session.backend === "memoria",
     nowMs,
     act: async (a) => setError(await updateProgress(a)),
     confirmReview: async (part) => setError(await confirmReviewPart(part, nowIso())),
@@ -188,7 +191,8 @@ export function ScalePlanView({
       <div className="mx-auto w-full max-w-3xl space-y-6 pb-6">
         <header className="space-y-1.5 pt-2">
           <h1 className="font-serif text-2xl font-semibold text-fg sm:text-3xl">Seu plano de ação</h1>
-          <p className="text-xs text-subtle">Ambiente de desenvolvimento · plano MVF SCALE em memória (some ao recarregar a página).</p>
+          {ui.preview ? <p className="text-xs text-subtle">Ambiente de desenvolvimento · plano MVF SCALE em memória (some ao recarregar a página).</p> : null}
+          <LegacyPlanLink />
         </header>
 
         {showOpening ? <OpeningHero plan={plan} onStart={() => markOpeningSeen(plan.journeyId)} /> : <NextActionCard plan={plan} />}
@@ -335,7 +339,7 @@ function BlockCard({
   focus: Focus | null;
   onBack: (to: BlockId) => void;
 }) {
-  const { editAnswers } = usePlanUi();
+  const { editAnswers, preview } = usePlanUi();
   const tasks = block.items.filter((i) => i.taskId);
   const done = tasks.filter((t) => t.state === "concluida").length;
   const anchor = block.placement === "principal" ? `bloco-${block.blockId}` : `bloco-${block.blockId}-${block.placement}`;
@@ -351,7 +355,7 @@ function BlockCard({
             {block.placement === "tambem_aqui" ? <Tag>{`Também na Etapa ${block.homeStage}`}</Tag> : null}
             {block.collapsed ? <Tag>Recolhido</Tag> : null}
             {block.complete ? <Tag>Concluído</Tag> : null}
-            {block.editorial === "aguarda_aprovacao_operacional" ? <Tag>Aguardando aprovação</Tag> : null}
+            {preview && block.editorial === "aguarda_aprovacao_operacional" ? <Tag>Aguardando aprovação</Tag> : null}
           </span>
           <span className="mt-0.5 block font-semibold text-fg">{block.title}</span>
           {tasks.length ? <span className="block text-xs text-muted">{`${done} de ${tasks.length} ${tasks.length === 1 ? "tarefa" : "tarefas"}`}</span> : <span className="block text-xs text-muted">Leitura</span>}
@@ -374,12 +378,12 @@ function BlockCard({
               </Button>
             </div>
           ) : null}
-          {block.editorial === "aguarda_aprovacao_operacional" ? (
+          {preview && block.editorial === "aguarda_aprovacao_operacional" ? (
             <Note>Prévia para a equipe: esta orientação aguarda aprovação operacional e não aparece para alunas. O resto do plano segue normalmente.</Note>
           ) : null}
           {block.locked ? <Note>{`${block.lockReason}. Você pode ler os passos agora; eles só podem ser marcados depois de liberar.`}</Note> : null}
           <BlockBody block={block} focusTaskId={focus?.taskId ?? null} />
-          {block.externalReview ? <p className="text-[0.7rem] text-subtle">{`A validar antes da produção: ${block.externalReview}`}</p> : null}
+          {block.externalReview ? <p className="text-[0.7rem] text-subtle">{preview ? `A validar antes da produção: ${block.externalReview}` : EXTERNAL_RULES_NOTE}</p> : null}
         </div>
       ) : null}
     </article>
@@ -470,7 +474,7 @@ function Item({ item, blockId }: { item: ItemView; blockId: BlockId }) {
     return (
       <div className="space-y-2 rounded-xl border border-line p-3" id={`tarefa-${item.taskId}`}>
         <p className={cn("text-sm leading-relaxed", item.state === "concluida" ? "text-muted" : "text-fg")}>{item.text}</p>
-        {item.printPending ? <p className="text-xs text-subtle">Print pendente de cadastro</p> : null}
+        {item.printPending ? <p className="text-xs text-subtle">Imagem de apoio em breve.</p> : null}
         <TaskActions item={item} />
       </div>
     );
@@ -534,7 +538,7 @@ function Item({ item, blockId }: { item: ItemView; blockId: BlockId }) {
       return (
         <p className="flex items-start gap-2 text-sm text-muted">
           <ImageOff aria-hidden className="mt-0.5 size-4 shrink-0" />
-          {`${item.text} Imagem pendente de cadastro.`}
+          {`${item.text} Imagem de apoio em breve.`}
         </p>
       );
     case "ferramenta_futura":

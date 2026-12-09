@@ -244,6 +244,10 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
     nunca pelo editorial. Schema `private` NUNCA exposto na API. Mídia paga nunca em `public/` (`.vercelignore`).
   - Migration `20261208120000_scale_persistencia.sql` é PROPOSTA local (não aplicada). Verificar banco só com
     `supabase/checks/scale_estado_somente_leitura.sql`. `db push` empurra TODAS as pendentes: ver HOMOLOGACAO §3.
+  - Produção (D166–D169): vídeo sem mídia NÃO bloqueia (`videoBlockReason`) e nunca vira “assistido”. Bloco retido
+    (`aguarda_aprovacao_operacional`) fica fora do plano das alunas (`previewHeld` só na memória do dev). Nota interna
+    (“a validar”, “desenvolvimento”, “prévia”) só atrás de `preview`/`memoria` (há teste). Preflight e portão exigem as
+    MESMAS aprovações (inclui `PRIVACY_NOTICE.status`). Nunca marcar aprovação sem confirmação do operador.
 
 ## Vídeos Virais 2.0
 

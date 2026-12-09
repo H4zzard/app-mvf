@@ -87,7 +87,7 @@ describe("parâmetros do link mágico", () => {
 });
 
 describe("preflight: MVF SCALE e Gestão real (Etapa 06)", () => {
-  const ALL_OK = { methodology: "aprovado", firstAccessVideos: "aprovado", legacyTransition: "aprovado" } as const;
+  const ALL_OK = { methodology: "aprovado", firstAccessVideos: "aprovado", legacyTransition: "aprovado", privacyNotice: "aprovado" } as const;
   const errs = (env: Record<string, string>, target: "homologacao" | "producao" = "homologacao", approvals?: typeof ALL_OK) =>
     checkEnv({ ...GOOD_HOMOLOG, ...env }, target, approvals).filter((f) => f.level === "error").map((f) => f.key);
 
@@ -103,6 +103,8 @@ describe("preflight: MVF SCALE e Gestão real (Etapa 06)", () => {
   test("lancamento com aprovações pendentes é erro; aprovado não", () => {
     assert.ok(errs({ MVF_SCALE_MODE: "lancamento" }, "producao").includes("MVF_SCALE_MODE"));
     assert.deepEqual(errs({ MVF_SCALE_MODE: "lancamento" }, "producao", ALL_OK), []);
+    // Igual ao portão: só o aviso de dados pendente já impede o lançamento.
+    assert.ok(errs({ MVF_SCALE_MODE: "lancamento" }, "producao", { ...ALL_OK, privacyNotice: "aguardando_aprovacao" } as never).includes("MVF_SCALE_MODE"));
   });
   test("modo persistido sem chave de serviço é erro", () => {
     const { SUPABASE_SERVICE_ROLE_KEY: _omit, ...rest } = GOOD_HOMOLOG;

@@ -108,10 +108,11 @@ test("catálogo: tabelas oficiais (5 níveis, 6 travas, 4 metas, bios)", () => {
 
 /* ------------------------------ Cenários do PDF ------------------------------ */
 
-test("cenário A: B01, B02, Etapa 2 e Etapa 3 bloqueada; sem B03", () => {
-  const p = plan(A);
+test("cenário A: B01 (só prévia), B02, Etapa 2 e Etapa 3 bloqueada; sem B03", () => {
+  const p = buildScalePlan(A, EMPTY_PROGRESS, { now: NOW, previewHeld: true });
   const ids = blocksOf(p);
   for (const b of ["B01", "B02", "B07", "B08", "B09"]) assert.ok(ids.includes(b), b);
+  assert.ok(!blocksOf(plan(A)).includes("B01"), "alunas: B01 retido não aparece");
   assert.ok(!ids.includes("B03"));
   const s3 = stage(p, 3)!;
   assert.equal(s3.locked, true);
@@ -119,7 +120,7 @@ test("cenário A: B01, B02, Etapa 2 e Etapa 3 bloqueada; sem B03", () => {
   assert.ok(s3.blocks.flatMap((b) => b.items).filter((i) => i.taskId).every((i) => i.state === "bloqueada"));
   assert.equal(p.shop.unlocked, false);
   assert.equal(p.nextAction.kind, "tarefa");
-  // Etapa 03: o B01 (VPN) aguarda aprovação operacional — fica visível, mas não é a próxima ação.
+  // Etapa 03: o B01 (VPN) aguarda aprovação operacional — na prévia fica visível, mas não é a próxima ação.
   assert.equal(p.tasks[taskIdOf("B01", "1")].state, "bloqueada");
   assert.equal(p.nextAction.kind === "tarefa" && p.nextAction.taskId, taskIdOf("B02", "1"));
   // Etapas seguintes não ficam bloqueadas pela Etapa 3.

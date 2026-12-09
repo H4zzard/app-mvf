@@ -39,6 +39,9 @@ import {
 
 export const ENGINE_VERSION = "scale-motor-1" as const;
 
+/** Aviso neutro para alunas nos blocos que dependem de regras externas (proibição 7). */
+export const EXTERNAL_RULES_NOTE = "As regras e as telas do TikTok mudam com frequência. Na dúvida, confira no próprio TikTok e nas aulas oficiais.";
+
 export const EDITORIAL_HOLD_REASON = "Orientação aguardando aprovação da equipe.";
 
 export const B28_CONFIRM = taskIdOf("B28", "confirmar");
@@ -93,6 +96,12 @@ export function blockApplies(block: BlockDef, ctx: RuleContext): boolean {
 export interface EngineOptions {
   /** Instante de referência (ISO). Usado só para o destaque do B08. */
   now: string;
+  /**
+   * Prévia da equipe (só o desenvolvimento em memória): inclui blocos que aguardam aprovação
+   * operacional (ex.: B01), bloqueados. Padrão = FALSE: alunas nunca recebem orientação não
+   * aprovada, e ela não entra no progresso nem nas referências (falha fechada).
+   */
+  previewHeld?: boolean;
 }
 
 export function buildScalePlan(input: TriagemPlanInput, progress: ScaleProgress, opts: EngineOptions): ScalePlan {
@@ -111,6 +120,7 @@ export function buildScalePlan(input: TriagemPlanInput, progress: ScaleProgress,
   }
   const resolved = new Map<BlockId, Resolved>();
   for (const block of BLOCKS) {
+    if (block.editorial === "aguarda_aprovacao_operacional" && opts.previewHeld !== true) continue;
     if (!blockApplies(block, ctx)) continue;
     const items = applicableItems(block, ctx);
     const taskIds = items.filter(isTrackable).map((it) => taskIdOf(block.id, it.key));

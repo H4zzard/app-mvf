@@ -83,16 +83,23 @@ export function videoIdOf(step: FlowStepId): FirstAccessVideoId | null {
 }
 
 /** Motivo pelo qual não dá para avançar desta tela, ou `null`. */
+/**
+ * Regra de avanço numa tela de vídeo (D166).
+ * - Vídeo SEM mídia cadastrada (`source: null`): a aluna continua normalmente. O status fica
+ *   “pendente” (nunca vira “assistido” sozinho) e a tela de vídeo continua no fluxo, pronta para
+ *   quando a mídia for cadastrada.
+ * - Vídeo COM mídia: vale a regra configurada (`livre` ou `ate_o_fim`).
+ */
+export function videoBlockReason(cfg: { source: unknown; completion: string }, status: VideoStatus): string | null {
+  if (!cfg.source) return null;
+  if (status === "simulado") return null;
+  if (cfg.completion === "ate_o_fim" && status !== "assistido") return "Assista até o final para continuar.";
+  return null;
+}
+
 export function blockReason(state: FirstAccessState, step: FlowStepId = state.cursor): string | null {
   const video = videoIdOf(step);
-  if (video) {
-    const cfg = firstAccessVideo(video);
-    const status = state.videos[video];
-    if (status === "simulado") return null;
-    if (!cfg.source) return "O vídeo ainda não foi cadastrado.";
-    if (cfg.completion === "ate_o_fim" && status !== "assistido") return "Assista até o final para continuar.";
-    return null;
-  }
+  if (video) return videoBlockReason(firstAccessVideo(video), state.videos[video]);
   if (step === "intro_plano") return state.consent ? null : "Para continuar, confirme que leu como usamos as suas respostas.";
   const qid = questionIdOf(step);
   if (qid) {

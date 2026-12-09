@@ -10,7 +10,7 @@ import { BLOCKS, CONDITIONAL_FIELDS, QUESTIONS, TRIAGEM_VERSION, getField, type 
 import { normalizeWhatsapp, progress, questionScreens, sanitizeTriagemDraft, setAnswer, toggleMulti, validateField, validateName } from "./rules.ts";
 import { TEAM_ONLY_QUESTIONS, buildSubmission, consolidate } from "./contract.ts";
 import { EMPTY_ACCOUNT_SETUP, reduceAccountSetup, stepStatus } from "./account-setup.ts";
-import { blockReason, buildFlow, initialFirstAccessState, reduceFirstAccess, type FirstAccessState } from "./flow.ts";
+import { blockReason, buildFlow, videoBlockReason, initialFirstAccessState, reduceFirstAccess, type FirstAccessState } from "./flow.ts";
 import { LEGACY_POLICY, firstAccessDecision, legacyDraft } from "./legacy.ts";
 import { triagemActivation } from "./activation.ts";
 import { SCENARIOS } from "./scenarios.ts";
@@ -194,18 +194,28 @@ function walk(answers: TriagemAnswers): FirstAccessState {
   return s;
 }
 
-test("vídeo sem mídia bloqueia; simulação (dev) libera; aviso de dados exigido antes do Bloco 1", () => {
+test("vídeo sem mídia não bloqueia nem vira assistido (D166); aviso de dados exigido antes do Bloco 1", () => {
   let s = initialFirstAccessState();
-  assert.equal(blockReason(s), "O vídeo ainda não foi cadastrado.");
-  assert.equal(reduceFirstAccess(s, { type: "next" }).cursor, "video_boas_vindas");
-  s = reduceFirstAccess(s, { type: "video", video: "boas_vindas", status: "simulado" });
+  assert.equal(blockReason(s), null);
   s = reduceFirstAccess(s, { type: "next" });
   assert.equal(s.cursor, "video_tribo");
-  s = reduceFirstAccess(reduceFirstAccess(s, { type: "video", video: "tribo", status: "simulado" }), { type: "next" });
+  assert.equal(s.videos.boas_vindas, "pendente", "nunca marcado como assistido");
+  s = reduceFirstAccess(s, { type: "next" });
   assert.equal(s.cursor, "intro_plano");
+  assert.deepEqual(s.videos, { boas_vindas: "pendente", tribo: "pendente" });
   assert.equal(reduceFirstAccess(s, { type: "next" }).cursor, "intro_plano", "sem aceite não avança");
   s = reduceFirstAccess(s, { type: "consent", accepted: true, at: "2026-12-08T12:00:00.000Z" });
   assert.equal(reduceFirstAccess(s, { type: "next" }).cursor, "pergunta:nome");
+  // As telas de vídeo continuam no fluxo (prontas para quando a mídia for cadastrada).
+  assert.deepEqual(buildFlow({}).slice(0, 2), ["video_boas_vindas", "video_tribo"]);
+});
+
+test("vídeo cadastrado: vale a regra configurada (livre / até o fim)", () => {
+  const src = { provider: "privado", bucket: "b", key: "k.mp4" };
+  assert.equal(videoBlockReason({ source: src, completion: "livre" }, "pendente"), null);
+  assert.equal(videoBlockReason({ source: src, completion: "ate_o_fim" }, "pendente"), "Assista até o final para continuar.");
+  assert.equal(videoBlockReason({ source: src, completion: "ate_o_fim" }, "assistido"), null);
+  assert.equal(videoBlockReason({ source: null, completion: "ate_o_fim" }, "pendente"), null, "sem mídia nunca exige reprodução");
 });
 
 test("não avança com resposta inválida; voltar preserva as respostas", () => {
