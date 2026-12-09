@@ -254,6 +254,9 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
     `supabase/tests/scale-entry.test.ts` (sem modo demo).
   - Textos ajustados para produção (D171) só no catálogo, sem mudar ID/condição. Privacidade (D172): inventário e
     `TEAM_ACCESS` em `legal.ts` conferidos com `permissions.ts` e o SQL; pendências legais só em `legal.ts`.
+  - Decisões finais (D174/D175): metodologia aprovada; A7 = MANTER (`SCALE_LEGACY_DECISION` + `MVF_SCALE_LEGACY=manter`;
+    convite só com nova decisão versionada E a variável). Canal oficial único em `COMPANY.supportChannel` (= `MVF_SUPPORT_CONTACT_URL`).
+    `privacyNotice` e `LEGAL_STATUS` continuam pendentes: não aprovar sem o operador.
   - Nina (D173): só a FASE da jornada vai ao modelo (`src/lib/support-ai/journey.ts`); guias com `para`; VPN nunca
     chega à Nina. Guias SCALE em `rascunho` até o operador aprovar. Inventário de módulos demo:
     `docs/INVENTARIO_DEMONSTRATIVOS.md`.

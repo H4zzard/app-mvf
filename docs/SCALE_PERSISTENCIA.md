@@ -74,7 +74,7 @@ Erros com nome estável: `not_authenticated`, `forbidden`, `revision_conflict` (
 
 ## 6. Alunas antigas (A7 — pendente)
 
-`MVF_SCALE_LEGACY`: `manter` (padrão: quem tem plano antigo continua no fluxo antigo) ou `convite` (Início mostra
+`MVF_SCALE_LEGACY`: `manter` (decisão A7 aprovada, D175: quem tem plano antigo continua no fluxo antigo; aluna antiga = plano ativo ou questionário antigo concluído) ou `convite` (Início mostra
 convite opcional; ao começar a triagem ela passa para o plano novo). Nada é migrado automaticamente; o plano antigo
 continua intacto em `user_plan_snapshots`.
 

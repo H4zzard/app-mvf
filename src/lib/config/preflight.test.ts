@@ -12,7 +12,7 @@ const GOOD_HOMOLOG = {
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_ficticia",
   SUPABASE_SERVICE_ROLE_KEY: "sb_secret_ficticia",
   APP_BASE_URL: "https://homolog.exemplo.com.br",
-  MVF_SUPPORT_CONTACT_URL: "https://exemplo.com.br/suporte",
+  MVF_SUPPORT_CONTACT_URL: "https://wa.me/5548998138056", // canal oficial da empresa (D175), igual a legal.ts
   KIWIFY_ACCOUNT_ID: "conta-ficticia",
   KIWIFY_CLIENT_ID: "cliente-ficticio",
   KIWIFY_CLIENT_SECRET: "segredo-ficticio",
@@ -123,6 +123,27 @@ test("produção: prévia de módulos para todas é erro; canal oficial vem de l
   const prod = { NODE_ENV: "production", NEXT_PUBLIC_SUPABASE_URL: "https://exemplo.supabase.co", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_x", SUPABASE_SERVICE_ROLE_KEY: "x", APP_BASE_URL: "https://app.exemplo.com" };
   const r = checkEnv({ ...prod, MVF_PREVIEW_MODULES: "all" }, "producao");
   assert.ok(r.some((c) => c.key === "MVF_PREVIEW_MODULES" && c.level === "error"));
-  const legal = checkEnv(prod, "producao").find((c) => c.key === "legal.ts › supportChannel");
-  assert.equal(legal?.level, "warn", "enquanto o canal oficial não for definido");
+  assert.equal(checkEnv(prod, "producao").find((c) => c.key === "legal.ts › supportChannel"), undefined, "canal oficial definido (D175)");
+  const same = checkEnv({ ...prod, MVF_SUPPORT_CONTACT_URL: "https://wa.me/5548998138056" }, "producao").filter((c) => c.key === "MVF_SUPPORT_CONTACT_URL");
+  assert.deepEqual(same, [], "URL de produção igual ao canal oficial: sem aviso");
+  const other = checkEnv({ ...prod, MVF_SUPPORT_CONTACT_URL: "https://exemplo.com.br/suporte" }, "producao");
+  assert.ok(other.some((c) => c.key === "MVF_SUPPORT_CONTACT_URL" && c.level === "warn"), "URL diferente do canal oficial");
+});
+
+test("preflight com a configuração final de produção (A7 = manter, D175)", () => {
+  const ALL_OK = { methodology: "aprovado", firstAccessVideos: "aprovado", legacyTransition: "aprovado", privacyNotice: "aprovado" } as const;
+  const FINAL = { ...GOOD_HOMOLOG, MVF_SUPPORT_CONTACT_URL: "https://wa.me/5548998138056", MVF_SCALE_MODE: "lancamento", MVF_SCALE_ROLLOUT: "todas", MVF_SCALE_LEGACY: "manter", MVF_GESTAO_MODE: "real" };
+  const scaleKeys = (f: ReturnType<typeof checkEnv>) => f.filter((c) => c.key.startsWith("MVF_SCALE_LEGACY"));
+  // Aceita manter: só “ok”.
+  assert.deepEqual(scaleKeys(checkEnv(FINAL, "producao", ALL_OK)).map((c) => c.level), ["ok"]);
+  // Hoje (aviso de dados pendente no Git): o lançamento continua bloqueado pelo preflight.
+  assert.ok(checkEnv(FINAL, "producao").some((c) => c.key === "MVF_SCALE_MODE" && c.level === "error"), "privacyNotice pendente");
+  // Convite sem nova decisão: erro em produção.
+  assert.equal(scaleKeys(checkEnv({ ...FINAL, MVF_SCALE_LEGACY: "convite" }, "producao", ALL_OK))[0].level, "error");
+  // Vazio: o app usa manter, mas a produção deve declarar.
+  const { MVF_SCALE_LEGACY: _x, ...noLegacy } = FINAL;
+  void _x;
+  assert.equal(scaleKeys(checkEnv(noLegacy, "producao", ALL_OK))[0].level, "warn");
+  // Convite seria aceito só com uma decisão futura registrada.
+  assert.deepEqual(scaleKeys(checkEnv({ ...FINAL, MVF_SCALE_LEGACY: "convite" }, "producao", ALL_OK, "convite")).map((c) => c.level), ["ok"]);
 });

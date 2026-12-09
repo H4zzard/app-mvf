@@ -196,7 +196,7 @@ Nenhum bloco usa mais o renderizador genérico por falta de interface. Ele só s
 | G05 | PostIQ (link e passo a passo da equipe) | 13 | 🟡 sem botão enquanto `url: null`; ❓ link e tutorial |
 | G06 | Aulas e prints citados nas linhas “Dev:” | vários | 🟡 11 aulas sem ID no catálogo (0 aulas cadastradas); 39 prints, 0 entregues (`SCALE_INTEGRACOES.md`) ❓ materiais |
 | G07 | Proxy e rotas protegidas | — | ✅ `/primeiro-acesso` no pré-filtro; teste: toda pasta de `(app)` é privada; Actions reautorizam |
-| G08 | Ativação controlada (grupo, alunas antigas) | — | 🔒 portão `decideScaleGate` + `scale_rollout` + CLI `scale:rollout`; antigas: `manter` (A7 ❓) |
+| G08 | Ativação controlada (grupo, alunas antigas) | — | 🔒 portão `decideScaleGate` + `scale_rollout` + CLI `scale:rollout`; antigas: `manter` (A7 ✅ D175) |
 | G09 | Vídeos do primeiro acesso em armazenamento privado | 2 | 🟡 ✅ `provider: "privado"` + URL assinada de 1 h; ❓ mídia e regra A5 |
 | G10 | Nina e TXT protegido | — | 🔒 Gestão real lê atendimentos sem dado técnico; TXT só equipe, só encerrado; base da Nina não atualizada (portão) |
 | G11 | Preflight e verificação do banco | — | ✅ preflight conhece `MVF_SCALE_*`/`MVF_GESTAO_MODE` (sem imprimir valores); `scale_estado_somente_leitura.sql` testado em transação READ ONLY |
@@ -227,8 +227,8 @@ Nenhum bloco usa mais o renderizador genérico por falta de interface. Ele só s
 | A3 | Formato da pergunta 6 | Texto livre (até 280 caracteres) |
 | A4 | Pergunta 19: um dia ou vários | Um dia |
 | A5 | Regra de conclusão dos vídeos | ✅ **Aprovado (D166):** sem mídia, continua; com mídia, regra `completion` (“livre” hoje) |
-| A6 | Texto e fundamento do aviso de dados, e posição do aceite | Proposta `proposta-2026-12-09` em `PRIVACY_NOTICE` (D169), aguarda aprovação; canal de contato e base legal ainda `null` em `legal.ts` |
-| A7 | Alunas antigas: convidar para a nova triagem ou não | Proposta D167: `MVF_SCALE_LEGACY=convite`, opcional, fluxo anterior intacto e acessível; aguarda aprovação final |
+| A6 | Texto e fundamento do aviso de dados, e posição do aceite | Proposta `proposta-2026-12-09-v3` em `PRIVACY_NOTICE` (D175: canal de atendimento confirmado), aguarda aprovação; base legal e encarregado ainda `null` em `legal.ts` |
+| A7 | Alunas antigas: convidar para a nova triagem ou não | ✅ **manter** (D175, substitui a proposta D167): plano anterior, sem convite nem migração; `SCALE_LEGACY_DECISION` + `MVF_SCALE_LEGACY=manter` |
 | A8 | WhatsApp obrigatório | Obrigatório, como no formulário |
 | A9 | Ativação em produção | Só depois da homologação (`SCALE_HOMOLOGACAO.md`) e das aprovações em `src/config/scale-lancamento.ts` |
 | A10 | Matriz de permissões da equipe (quem vê respostas e dados das perguntas 3–6) | `SCALE_SEGURANCA.md` §2 |
@@ -242,8 +242,8 @@ Nenhum bloco usa mais o renderizador genérico por falta de interface. Ele só s
 | Item | Risco para a aluna | Tratamento em produção |
 |---|---|---|
 | B01 (VPN para quem mora fora) | orientação operacional não aprovada | **fora do plano** até aprovar (não conta no progresso) |
-| `externalReview` em B01, B02, B03, B07, B09, B10, B11, B12, B13, B16, B22, B28 | regras/telas do TikTok podem ter mudado | aviso neutro + adequações de texto D171 (B12 sem “quartas”, B16 sem R$ 10 mil, B13 como critério do método, B07/B09–B11/B28 sem garantia, B02/B03 como recomendação); B01 retido; aprovar com a metodologia |
-| B21, B23, B28, B29, B30 (`texto_pdf_a_validar`) e `devNotes` (interpretações) | interpretação do PDF | aprovar com a metodologia |
+| `externalReview` em B01, B02, B03, B07, B09, B10, B11, B12, B13, B16, B22, B28 | regras/telas do TikTok podem ter mudado | aviso neutro + adequações de texto D171 (B12 sem “quartas”, B16 sem R$ 10 mil, B13 como critério do método, B07/B09–B11/B28 sem garantia, B02/B03 como recomendação); B01 retido; metodologia aprovada (D174) |
+| B21, B23, B28, B29, B30 (`texto_pdf_a_validar`) e `devNotes` (interpretações) | interpretação do PDF | aprovadas com a metodologia (D174) |
 | 11 aulas de apoio sem ID | nenhum (link nunca quebrado) | “Ainda não disponível no app” |
 | 39 prints | nenhum | “Imagem de apoio deste passo em breve” (sem imagem inventada) |
 | PostIQ (B22) | nenhum | “Em breve”, sem botão |
@@ -300,7 +300,7 @@ da matriz de permissões (A10), aviso de dados (A6), alunas antigas (A7), materi
 
 - `/onboarding`, o motor atual (`src/lib/personalization`), `PlanProvider`, progresso, XP, favoritos, matrículas e permissões **não foram alterados**. A triagem nova não lê nem grava nada disso (há teste).
 - Plano da versão anterior **não** conta como triagem nova concluída. Campos novos ficam pendentes. Só o nome pode virar sugestão editável (`legacyDraft`).
-- Política ativa: `nao_exigir`. Nenhuma aluna é redirecionada. No modo persistido (Etapa 06) isso é `MVF_SCALE_LEGACY=manter` (padrão): quem tem plano antigo e nenhum dado SCALE continua no fluxo atual. `convite` mostra um convite no Início, só com A7 aprovada.
+- Política ativa: `nao_exigir`. Nenhuma aluna é redirecionada. No modo persistido (Etapa 06) isso é `MVF_SCALE_LEGACY=manter` (padrão): quem tem plano antigo e nenhum dado SCALE continua no fluxo atual. `convite` (D167) segue implementado, mas só liga com uma nova decisão registrada (`SCALE_LEGACY_DECISION`) E a variável (D175).
 - Fonte única: até a Etapa 02, a triagem nova não escreve no `OnboardingProfile`. Na Etapa 02 ela passa a ser a fonte das respostas do plano, e o perfil v1 fica só como histórico, sem dois valores ativos para a mesma informação.
 
 ## Integração com a Etapa 02

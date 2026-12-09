@@ -23,9 +23,11 @@ export interface ScaleContextDeps {
   env: Env;
   viewer: ContextViewer;
   approvals: ScaleGateFacts["approvals"];
+  /** Decisão A7 versionada (`SCALE_LEGACY_DECISION`). */
+  legacyDecision: ScaleGateFacts["legacyDecision"];
   /** null = persistência do servidor não configurada. */
   rpc: ScaleRpc | null;
-  /** Plano antigo ativo (`user_plan_snapshots`). Deve LANÇAR em falha de consulta. */
+  /** Aluna do fluxo antigo: plano ativo OU questionário antigo concluído. Deve LANÇAR em falha de consulta. */
   hasLegacyPlan: (userId: string) => Promise<boolean>;
 }
 
@@ -35,6 +37,7 @@ export async function resolveScaleContext(d: ScaleContextDeps): Promise<ScaleCon
     viewer: d.viewer.kind === "demo" ? ("demo" as const) : d.viewer.kind === "member" ? ("member" as const) : ("outro" as const),
     expectedSchemaVersion: SCALE_SCHEMA_VERSION,
     approvals: d.approvals,
+    legacyDecision: d.legacyDecision,
   };
   const off = { serverStore: false, schemaVersion: null, cohort: null, hasLegacyPlan: false, hasScaleData: false };
   if (scaleEnvMode(d.env) === "desligado" || d.viewer.kind !== "member") return { gate: decideScaleGate({ ...base, ...off }), member: null };

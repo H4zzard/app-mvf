@@ -17,12 +17,22 @@ export interface ScaleApprovals {
   legacyTransition: ApprovalStatus;
 }
 
+/**
+ * Decisão A7 aprovada: o que acontece com quem já tem o plano anterior. `manter` = continua no plano anterior, sem
+ * convite e sem migração. O convite (D167) segue implementado, mas só liga se ESTA decisão e `MVF_SCALE_LEGACY`
+ * forem ambos "convite" (falha fechada: a variável sozinha não muda a decisão).
+ */
+export type LegacyDecision = "manter" | "convite";
+export const SCALE_LEGACY_DECISION: LegacyDecision = "manter";
+
 export const SCALE_APPROVALS: ScaleApprovals = {
-  // Aguarda o operador: revisão dos 30 blocos/21 perguntas e das orientações externas (D168).
-  methodology: "aguardando_aprovacao",
+  // Aprovado pelo operador em 09/12/2026 (D174): metodologia com as adequações D171. B01 (VPN) e o
+  // exemplo da Dani continuam ocultos (retidos no catálogo, fora do plano das alunas).
+  methodology: "aprovado",
   // Aprovado pelo operador em 09/12/2026 (D166): sem mídia, a aluna continua; com mídia, vale a
   // regra `completion` configurada. Nunca marca vídeo como assistido.
   firstAccessVideos: "aprovado",
-  // Proposta registrada (D167: convite opcional, nada do fluxo anterior muda); aguarda aprovação final.
-  legacyTransition: "aguardando_aprovacao",
+  // Aprovado pelo operador em 09/12/2026 (D175) com a decisão `manter` (SCALE_LEGACY_DECISION), que substitui
+  // a proposta de convite D167. Alunas antigas continuam no plano anterior; alunas novas vão ao /primeiro-acesso.
+  legacyTransition: "aprovado",
 };

@@ -21,11 +21,13 @@ export default function PrivacyPage() {
       <LegalSection id="quem" title="Quem cuida dos seus dados">
         <dl>
           <Fact label="Empresa responsável" value={COMPANY.legalName} />
+          <Fact label="Nome comercial" value={COMPANY.tradeName} />
           <Fact label="CNPJ" value={COMPANY.cnpj} />
           <Fact label="Endereço" value={COMPANY.address} />
           <Fact label="Encarregado(a) de dados" value={COMPANY.dpoName} />
-          <Fact label="Contato de privacidade" value={COMPANY.dpoChannel} />
+          <Fact label="Contato de privacidade" value={COMPANY.privacyChannel ? COMPANY.supportChannelLabel : null} href={COMPANY.privacyChannel} />
         </dl>
+        <p>Pedidos sobre os seus dados usam o mesmo canal do atendimento MVF.</p>
       </LegalSection>
 
       <LegalSection id="dados" title="Quais dados usamos e para quê">

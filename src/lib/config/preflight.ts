@@ -17,7 +17,7 @@ export interface Finding {
   message: string;
 }
 
-import { SCALE_APPROVALS, type ScaleApprovals } from "../../config/scale-lancamento.ts";
+import { SCALE_APPROVALS, SCALE_LEGACY_DECISION, type LegacyDecision, type ScaleApprovals } from "../../config/scale-lancamento.ts";
 import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
 import { COMPANY } from "../../config/legal.ts";
 
@@ -65,7 +65,7 @@ export const SECRET_ENV_NAMES = [
   "DEEPSEEK_API_KEY",
 ] as const;
 
-export function checkEnv(env: Env, target: PreflightTarget, approvals: LaunchApprovals = CURRENT_APPROVALS): Finding[] {
+export function checkEnv(env: Env, target: PreflightTarget, approvals: LaunchApprovals = CURRENT_APPROVALS, legacyDecision: LegacyDecision = SCALE_LEGACY_DECISION): Finding[] {
   const out: Finding[] = [];
   const add = (level: Level, key: string, message: string) => out.push({ level, key, message });
   const remote = target !== "development";
@@ -229,7 +229,12 @@ export function checkEnv(env: Env, target: PreflightTarget, approvals: LaunchApp
   }
   const legacy = val(env, "MVF_SCALE_LEGACY");
   if (legacy && !["manter", "convite"].includes(legacy)) add("error", "MVF_SCALE_LEGACY", "Valor desconhecido (use manter ou convite). O app trata como manter.");
-  else if (legacy === "convite" && approvals.legacyTransition !== "aprovado") add("warn", "MVF_SCALE_LEGACY", "Convite às alunas antigas sem a transição aprovada (A7).");
+  else if ((legacy ?? "manter") !== legacyDecision) {
+    // O app usa convite só com a decisão versionada E a variável em "convite" (D175); a divergência fica em manter.
+    add(target === "producao" ? "error" : "warn", "MVF_SCALE_LEGACY", `Diferente da decisão A7 aprovada (${legacyDecision}, src/config/scale-lancamento.ts). O app trata como manter.`);
+  } else if (legacy === "convite" && approvals.legacyTransition !== "aprovado") add("warn", "MVF_SCALE_LEGACY", "Convite às alunas antigas sem a transição aprovada (A7).");
+  else if (scaleMode !== "desligado" && target === "producao" && !legacy) add("warn", "MVF_SCALE_LEGACY", `Vazio: o app usa manter. Defina MVF_SCALE_LEGACY=${legacyDecision} explicitamente.`);
+  else if (scaleMode !== "desligado") add("ok", "MVF_SCALE_LEGACY", legacyDecision === "manter" ? "manter: alunas antigas seguem no plano anterior, sem convite; alunas novas vão ao primeiro acesso (A7)." : "convite: alunas antigas recebem o convite opcional (A7).");
   const rollout = val(env, "MVF_SCALE_ROLLOUT");
   if (rollout && rollout !== "todas") add("error", "MVF_SCALE_ROLLOUT", "Valor desconhecido (só “todas” ou vazio). Vazio = só o grupo controlado.");
   else if (rollout === "todas") add(scaleMode === "lancamento" ? "warn" : "ok", "MVF_SCALE_ROLLOUT", scaleMode === "lancamento" ? "Abre o MVF SCALE para TODAS as alunas com acesso: confirme a autorização." : "Sem efeito fora do modo lancamento.");

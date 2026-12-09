@@ -11,7 +11,7 @@
  *   regra de transição das alunas antigas.
  * - `desligado`: qualquer outra situação (falha fechada; o fluxo atual continua).
  */
-import type { ApprovalStatus, ScaleApprovals } from "../../config/scale-lancamento.ts";
+import type { ApprovalStatus, LegacyDecision, ScaleApprovals } from "../../config/scale-lancamento.ts";
 
 export type Env = Record<string, string | undefined>;
 
@@ -23,10 +23,13 @@ export function scaleEnvMode(env: Env): ScaleEnvMode {
   return v === "homologacao" || v === "lancamento" ? v : "desligado";
 }
 
-/** Transição das alunas com o plano antigo (A7): manter o fluxo antigo ou convidar (opcional). */
-export type LegacyPolicy = "manter" | "convite";
-export function legacyPolicy(env: Env): LegacyPolicy {
-  return env.MVF_SCALE_LEGACY?.trim() === "convite" ? "convite" : "manter";
+/**
+ * Transição das alunas com o plano antigo (A7). Convite só quando a decisão VERSIONADA (`SCALE_LEGACY_DECISION`)
+ * e a variável `MVF_SCALE_LEGACY` dizem "convite"; qualquer outra combinação = manter (falha fechada, D175).
+ */
+export type LegacyPolicy = LegacyDecision;
+export function legacyPolicy(env: Env, decision: LegacyDecision): LegacyPolicy {
+  return decision === "convite" && env.MVF_SCALE_LEGACY?.trim() === "convite" ? "convite" : "manter";
 }
 
 /** Desenvolvimento local em memória (mesma regra de antes da Etapa 06). */
@@ -49,6 +52,8 @@ export interface ScaleGateFacts {
   /** Já começou a jornada SCALE (rascunho ou plano gravado): o convite já foi aceito. */
   hasScaleData: boolean;
   approvals: ScaleApprovals & { privacyNotice: ApprovalStatus };
+  /** Decisão A7 versionada (`SCALE_LEGACY_DECISION`). */
+  legacyDecision: LegacyDecision;
 }
 
 export type ScaleGate =
@@ -94,7 +99,7 @@ export function decideScaleGate(f: ScaleGateFacts): ScaleGate {
 
   let invite = false;
   if (f.hasLegacyPlan && !f.hasScaleData) {
-    if (legacyPolicy(f.env) === "manter") return { mode: "desligado", reason: "aluna do fluxo antigo (transição: manter)" };
+    if (legacyPolicy(f.env, f.legacyDecision) === "manter") return { mode: "desligado", reason: "aluna do fluxo antigo (transição: manter)" };
     invite = true;
   }
   return { mode: "persistido", envMode, allowVideoSimulation: false, invite, pending: envMode === "homologacao" ? pending : [] };

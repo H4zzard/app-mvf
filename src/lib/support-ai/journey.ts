@@ -81,7 +81,7 @@ export function journeyContext(j: StudentJourney | null): string {
     "O plano de ação MVF SCALE (primeiro acesso com vídeos, triagem de 21 perguntas, etapas 0 a 8, Já fiz e Fazer depois, calculadora de multiplicação) NÃO está disponível para a conta dela: não oriente a usá-lo.";
   switch (j.phase) {
     case "antigo":
-      return `Jornada da aluna: usa o plano anterior (Meu Plano em fases, com o questionário de personalização). ${scaleOff} ${HELD_NOTE}`;
+      return `Jornada da aluna: usa o plano anterior (Meu Plano em fases, com o questionário de personalização). ${scaleOff} Não ofereça nem sugira convite, troca ou migração para o plano de ação: o plano anterior continua sendo o dela. ${HELD_NOTE}`;
     case "convite":
       return `Jornada da aluna: usa o plano anterior e recebeu o convite OPCIONAL para o plano de ação MVF SCALE (cartão Conheça o novo plano de ação, no Início). Nunca diga que ela é obrigada a trocar. O plano anterior e o progresso dele continuam guardados. ${HELD_NOTE}`;
     case "triagem":

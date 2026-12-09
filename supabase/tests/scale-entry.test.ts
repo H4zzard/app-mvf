@@ -15,13 +15,16 @@ import { parseDraft } from "../../src/lib/plano-scale/commands.ts";
 import { generateFromStoredDraft, saveTriageDraft, type ScaleRpc } from "../../src/lib/plano-scale/db-store.ts";
 import { entryFactsOf, resolveScaleContext, type ContextViewer } from "../../src/lib/plano-scale/context.ts";
 import { decideEntry, type EntryDecision, type EntryRoute } from "../../src/lib/plano-scale/entry.ts";
+import { SCALE_LEGACY_DECISION, type LegacyDecision } from "../../src/config/scale-lancamento.ts";
 import { toPersistedState } from "../../src/lib/data/student-state.ts";
 import { EXAMPLE_PROFILES } from "../../src/demo/example-profiles.ts";
 
 let db: PGlite;
 const NOW = "2026-12-09T12:00:00.000Z";
-/** Configuração final da Vercel (produção). */
-const PROD_ENV = { NODE_ENV: "production", MVF_SCALE_MODE: "lancamento", MVF_SCALE_ROLLOUT: "todas", MVF_SCALE_LEGACY: "convite", MVF_GESTAO_MODE: "real" };
+/** Configuração final da Vercel (produção), com a decisão A7 = manter (D175). */
+const PROD_ENV = { NODE_ENV: "production", MVF_SCALE_MODE: "lancamento", MVF_SCALE_ROLLOUT: "todas", MVF_SCALE_LEGACY: "manter", MVF_GESTAO_MODE: "real" };
+/** Convite (D167): implementado, mas só liga com a decisão versionada E a variável em "convite". */
+const INVITE = { env: { ...PROD_ENV, MVF_SCALE_LEGACY: "convite" }, legacyDecision: "convite" as LegacyDecision };
 const APPROVED = { methodology: "aprovado", firstAccessVideos: "aprovado", legacyTransition: "aprovado", privacyNotice: "aprovado" } as const;
 
 function rpcOf(database: PGlite): ScaleRpc {
@@ -53,17 +56,27 @@ async function oldStateOf(uid: string) {
   });
 }
 
+/** Mesma régua do servidor (`hasLegacyPlan`): plano anterior ativo OU questionário antigo concluído. */
 const legacyPlanOf = async (uid: string) =>
-  (await db.query<{ n: number }>("select count(*)::int as n from public.user_plan_snapshots where user_id = $1 and is_active", [uid])).rows[0].n > 0;
+  (
+    await db.query<{ n: number }>(
+      "select (select count(*) from public.user_plan_snapshots where user_id = $1 and is_active) + (select count(*) from public.onboarding_submissions where user_id = $1 and status = 'completed') as n",
+      [uid],
+    )
+  ).rows[0].n > 0;
+
+const ctxOf = (uid: string, o: { env?: Record<string, string>; legacyDecision?: LegacyDecision } = {}) =>
+  resolveScaleContext({ env: o.env ?? PROD_ENV, viewer: { kind: "member", userId: uid }, approvals: APPROVED, legacyDecision: o.legacyDecision ?? SCALE_LEGACY_DECISION, rpc: rpcOf(db), hasLegacyPlan: legacyPlanOf });
 
 /** O que o servidor faz em `guardPlanEntry(route)`. */
-async function enter(uid: string | null, route: EntryRoute, opts: { env?: Record<string, string>; approvals?: typeof APPROVED | Record<string, string>; rpc?: ScaleRpc | null } = {}): Promise<EntryDecision> {
+async function enter(uid: string | null, route: EntryRoute, opts: { env?: Record<string, string>; approvals?: typeof APPROVED | Record<string, string>; rpc?: ScaleRpc | null; legacyDecision?: LegacyDecision } = {}): Promise<EntryDecision> {
   const viewer = await viewerOf(uid);
   if (viewer.kind !== "member") return decideEntry(route, { viewer: "outro", scale: "desligado", hasOldProfile: false, hasOldPlan: false, scaleTriage: "nenhuma", scaleRecord: false });
   const ctx = await resolveScaleContext({
     env: opts.env ?? PROD_ENV,
     viewer,
     approvals: (opts.approvals ?? APPROVED) as typeof APPROVED,
+    legacyDecision: opts.legacyDecision ?? SCALE_LEGACY_DECISION,
     rpc: opts.rpc === undefined ? rpcOf(db) : opts.rpc,
     hasLegacyPlan: legacyPlanOf,
   });
@@ -126,18 +139,18 @@ describe("entrada autenticada com SCALE liberado (produção, banco real)", () =
     assert.deepEqual(await enter(uid, "onboarding"), go("/inicio"));
   });
 
-  test("aluna antiga: nada é forçado (convite), também com rascunho e com plano SCALE; plano anterior intacto", async () => {
+  test("convite (D167, desativado na configuração atual): nada é forçado, também com rascunho e plano SCALE", async () => {
     const uid = await student();
     await makeLegacy(uid);
     const all = async (label: string) => {
-      for (const r of ["inicio", "meu-plano", "meu-plano-etapa", "onboarding"] as const) assert.deepEqual(await enter(uid, r), OPEN, `${label}/${r}`);
+      for (const r of ["inicio", "meu-plano", "meu-plano-etapa", "onboarding"] as const) assert.deepEqual(await enter(uid, r, INVITE), OPEN, `${label}/${r}`);
     };
     await all("convite");
-    const ctx = await resolveScaleContext({ env: PROD_ENV, viewer: { kind: "member", userId: uid }, approvals: APPROVED, rpc: rpcOf(db), hasLegacyPlan: legacyPlanOf });
+    const ctx = await ctxOf(uid, INVITE);
     assert.equal(ctx.gate.mode === "persistido" && ctx.gate.invite, true, "convite oferecido");
     await draft(uid);
     await all("rascunho");
-    const ctx2 = await resolveScaleContext({ env: PROD_ENV, viewer: { kind: "member", userId: uid }, approvals: APPROVED, rpc: rpcOf(db), hasLegacyPlan: legacyPlanOf });
+    const ctx2 = await ctxOf(uid, INVITE);
     assert.equal(ctx2.gate.mode === "persistido" && ctx2.gate.invite, false, "convite aceito: o Início mostra “continuar”");
     await generateFromStoredDraft(rpcOf(db), uid, NOW);
     await all("plano novo");
@@ -145,10 +158,68 @@ describe("entrada autenticada com SCALE liberado (produção, banco real)", () =
     assert.equal(p.rows[0].n, 1, "progresso anterior preservado");
   });
 
-  test("aluna antiga com MVF_SCALE_LEGACY=manter: fluxo antigo de sempre", async () => {
+});
+
+describe("decisão A7 = manter (D175), configuração final de produção", () => {
+  const ROUTES = ["inicio", "meu-plano", "meu-plano-etapa", "onboarding"] as const;
+
+  test("aluna nova com SCALE liberado vai direto ao primeiro acesso (sem depender de convite)", async () => {
+    const uid = await student();
+    const ctx = await ctxOf(uid);
+    assert.equal(ctx.gate.mode, "persistido");
+    assert.equal(ctx.gate.mode === "persistido" && ctx.gate.invite, false, "nunca convite");
+    for (const r of ROUTES) assert.deepEqual(await enter(uid, r), go("/primeiro-acesso"), r);
+  });
+
+  test("retomada: triagem incompleta volta ao primeiro acesso com o cursor gravado", async () => {
+    const uid = await student();
+    await draft(uid, "pergunta:seguidores");
+    assert.deepEqual(await enter(uid, "inicio"), go("/primeiro-acesso"));
+    assert.equal((await db.query<{ cursor: string }>("select cursor from public.scale_triage where user_id = $1", [uid])).rows[0].cursor, "pergunta:seguidores");
+  });
+
+  test("aluna antiga continua no plano anterior: sem SCALE, sem convite, nada redirecionado, progresso intacto", async () => {
     const uid = await student();
     await makeLegacy(uid);
-    assert.deepEqual(await enter(uid, "inicio", { env: { ...PROD_ENV, MVF_SCALE_LEGACY: "manter" } }), OPEN);
+    const ctx = await ctxOf(uid);
+    assert.deepEqual(ctx.gate, { mode: "desligado", reason: "aluna do fluxo antigo (transição: manter)" }, "sem cartão de convite (o Início não recebe o SCALE)");
+    assert.equal(ctx.member, null);
+    for (const r of ROUTES) assert.deepEqual(await enter(uid, r), OPEN, r);
+    const p = await db.query<{ n: number }>("select count(*)::int as n from public.user_task_progress where user_id = $1 and status = 'completed'", [uid]);
+    assert.equal(p.rows[0].n, 1);
+    const w = await db.query<{ n: number }>("select count(*)::int as n from public.scale_triage where user_id = $1", [uid]);
+    assert.equal(w.rows[0].n, 0, "entrar não cria nada do SCALE");
+  });
+
+  test("questionário antigo concluído sem plano ativo também é aluna antiga (sem cartão do plano novo)", async () => {
+    const uid = await student();
+    await db.query("insert into public.onboarding_submissions (user_id, answers, onboarding_version, status, completed_at) values ($1, $2::jsonb, 1, 'completed', now())", [uid, JSON.stringify(EXAMPLE_PROFILES[0].profile)]);
+    assert.equal((await ctxOf(uid)).gate.mode, "desligado");
+    for (const r of ROUTES) assert.deepEqual(await enter(uid, r), OPEN, r);
+  });
+
+  test("MVF_SCALE_LEGACY=convite sozinho não liga o convite (a decisão versionada é manter)", async () => {
+    const uid = await student();
+    await makeLegacy(uid);
+    const ctx = await ctxOf(uid, { env: INVITE.env });
+    assert.equal(ctx.gate.mode, "desligado");
+  });
+
+  test("registros SCALE já existentes de aluna antiga são preservados e continuam acessíveis", async () => {
+    const uid = await student();
+    await makeLegacy(uid);
+    await draft(uid, "revisao");
+    const g = await generateFromStoredDraft(rpcOf(db), uid, NOW);
+    assert.ok(g.ok);
+    const before_ = (await db.query<{ n: number }>("select (select count(*) from public.scale_triage where user_id = $1) + (select count(*) from public.scale_records where user_id = $1) as n", [uid])).rows[0].n;
+    const ctx = await ctxOf(uid);
+    assert.equal(ctx.gate.mode === "persistido" && ctx.gate.invite, false, "segue no plano novo que já tem, sem convite");
+    assert.ok(ctx.member?.state.record, "plano SCALE lido");
+    for (const r of ROUTES) assert.deepEqual(await enter(uid, r), OPEN, r);
+    const after = (await db.query<{ n: number }>("select (select count(*) from public.scale_triage where user_id = $1) + (select count(*) from public.scale_records where user_id = $1) as n", [uid])).rows[0].n;
+    assert.equal(Number(after), Number(before_), "nada apagado");
+    const p = await db.query<{ n: number }>("select count(*)::int as n from public.user_task_progress where user_id = $1 and status = 'completed'", [uid]);
+    assert.equal(p.rows[0].n, 1, "progresso anterior preservado");
   });
 });
 
@@ -183,7 +254,7 @@ describe("entrada sem SCALE ou sem acesso", () => {
     };
     await assert.rejects(enter(uid, "inicio", { rpc: flaky }));
     await assert.rejects(
-      resolveScaleContext({ env: PROD_ENV, viewer: { kind: "member", userId: uid }, approvals: APPROVED, rpc: real, hasLegacyPlan: async () => { throw new Error("Falha ao verificar o plano anterior."); } }),
+      resolveScaleContext({ env: PROD_ENV, viewer: { kind: "member", userId: uid }, approvals: APPROVED, legacyDecision: SCALE_LEGACY_DECISION, rpc: real, hasLegacyPlan: async () => { throw new Error("Falha ao verificar o plano anterior."); } }),
     );
   });
 

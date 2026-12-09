@@ -306,7 +306,7 @@ Status: Encerrado
 | `MVF_SUPPORT_TIMEOUT_MS` | 25000 | Timeout por chamada |
 | `MVF_SUPPORT_INACTIVITY_MINUTES` | vazio | Política de inatividade (exige job) |
 | `MVF_SUPPORT_RETENTION_DAYS` | vazio | Informativo; o prazo real é `support_settings` |
-| `MVF_SUPPORT_CONTACT_URL` | vazio | Canal oficial para encaminhamento humano |
+| `MVF_SUPPORT_CONTACT_URL` | vazio | Canal oficial para encaminhamento humano (produção: `https://wa.me/5548998138056`, D175) |
 | `SUPABASE_SERVICE_ROLE_KEY` | — | Obrigatória com o suporte ligado |
 
 O `npm run preflight` confere nomes e formato sem exibir valores.

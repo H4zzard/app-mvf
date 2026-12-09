@@ -13,7 +13,7 @@ import { draftPayload, parseDraft, restoreFirstAccess } from "./commands.ts";
 import { initialFirstAccessState, reduceFirstAccess, type FirstAccessState } from "../triagem/flow.ts";
 import { SCENARIOS } from "../triagem/scenarios.ts";
 import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
-import { SCALE_APPROVALS } from "../../config/scale-lancamento.ts";
+import { SCALE_APPROVALS, SCALE_LEGACY_DECISION } from "../../config/scale-lancamento.ts";
 
 const APPROVED = { methodology: "aprovado", firstAccessVideos: "aprovado", legacyTransition: "aprovado", privacyNotice: "aprovado" } as const;
 
@@ -27,6 +27,7 @@ const facts = (over: Partial<ScaleGateFacts> = {}): ScaleGateFacts => ({
   hasLegacyPlan: false,
   hasScaleData: false,
   approvals: { ...SCALE_APPROVALS, privacyNotice: PRIVACY_NOTICE.status },
+  legacyDecision: SCALE_LEGACY_DECISION,
   ...over,
 });
 
@@ -78,10 +79,15 @@ test("portão: hoje (aprovações pendentes no Git) o lançamento não liga para
   assert.equal(g.mode, "desligado");
 });
 
-test("portão: alunas antigas — manter (padrão) ou convite opcional (A7)", () => {
+test("portão: alunas antigas — manter (decisão A7, D175); convite só com decisão E variável", () => {
+  assert.equal(SCALE_LEGACY_DECISION, "manter", "decisão aprovada");
+  assert.equal(SCALE_APPROVALS.legacyTransition, "aprovado");
   assert.equal(decideScaleGate(facts({ hasLegacyPlan: true })).mode, "desligado", "padrão: fluxo antigo");
-  const invite = decideScaleGate(facts({ hasLegacyPlan: true, env: { NODE_ENV: "production", MVF_SCALE_MODE: "homologacao", MVF_SCALE_LEGACY: "convite" } }));
-  assert.equal(invite.mode === "persistido" && invite.invite, true);
+  const conviteEnv = { NODE_ENV: "production", MVF_SCALE_MODE: "homologacao", MVF_SCALE_LEGACY: "convite" };
+  assert.equal(decideScaleGate(facts({ hasLegacyPlan: true, env: conviteEnv })).mode, "desligado", "a variável sozinha não liga o convite");
+  assert.equal(decideScaleGate(facts({ hasLegacyPlan: true, legacyDecision: "convite" })).mode, "desligado", "a decisão sozinha também não");
+  const invite = decideScaleGate(facts({ hasLegacyPlan: true, env: conviteEnv, legacyDecision: "convite" }));
+  assert.equal(invite.mode === "persistido" && invite.invite, true, "convite segue implementado para uma decisão futura");
   const started = decideScaleGate(facts({ hasLegacyPlan: true, hasScaleData: true }));
   assert.equal(started.mode === "persistido" && started.invite, false, "quem aceitou segue no plano novo");
 });
@@ -256,8 +262,8 @@ test("telas da aluna: nota interna (desenvolvimento, “a validar”, prévia) s
   assert.deepEqual(leaks, []);
 });
 
-test("configuração final de produção (Vercel): lancamento + todas + convite", () => {
-  const env = { NODE_ENV: "production", MVF_SCALE_MODE: "lancamento", MVF_SCALE_ROLLOUT: "todas", MVF_SCALE_LEGACY: "convite", MVF_GESTAO_MODE: "real" };
+test("configuração final de produção (Vercel): lancamento + todas + manter (D175)", () => {
+  const env = { NODE_ENV: "production", MVF_SCALE_MODE: "lancamento", MVF_SCALE_ROLLOUT: "todas", MVF_SCALE_LEGACY: "manter", MVF_GESTAO_MODE: "real" };
   const prod = (over: Partial<ScaleGateFacts> = {}) => decideScaleGate(facts({ env, cohort: null, ...over }));
   // Hoje (aprovações reais do repositório): enquanto houver pendência, ninguém entra (falha fechada).
   const pendingNow = Object.values({ ...SCALE_APPROVALS, privacyNotice: PRIVACY_NOTICE.status }).some((s) => s !== "aprovado");
@@ -265,8 +271,9 @@ test("configuração final de produção (Vercel): lancamento + todas + convite"
   // Com tudo aprovado:
   const ok = (over: Partial<ScaleGateFacts> = {}) => prod({ approvals: APPROVED, ...over });
   assert.deepEqual(ok(), { mode: "persistido", envMode: "lancamento", allowVideoSimulation: false, invite: false, pending: [] }, "aluna nova, sem cadastro individual");
-  assert.equal((ok({ hasLegacyPlan: true }) as { invite?: boolean }).invite, true, "aluna antiga: convite opcional");
-  assert.equal((ok({ hasLegacyPlan: true, hasScaleData: true }) as { invite?: boolean }).invite, false, "aceitou: segue no SCALE");
+  assert.deepEqual(ok({ hasLegacyPlan: true }), { mode: "desligado", reason: "aluna do fluxo antigo (transição: manter)" }, "aluna antiga: plano anterior, sem convite");
+  assert.equal((ok({ hasLegacyPlan: true, hasScaleData: true }) as { invite?: boolean }).invite, false, "SCALE já existente: preservado, sem convite");
+  assert.equal(ok({ hasLegacyPlan: true, env: { ...env, MVF_SCALE_LEGACY: "convite" } }).mode, "desligado", "variável trocada sem nova decisão: continua manter");
   assert.equal(ok({ cohort: { enabled: false } }).mode, "persistido", "todas: grupo desligado não barra no lançamento aberto");
   for (const [over, why] of [
     [{ viewer: "outro" }, "sem matrícula/sessão"],

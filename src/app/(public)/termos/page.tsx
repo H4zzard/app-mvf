@@ -15,8 +15,9 @@ export default function TermsPage() {
       <LegalSection id="quem" title="Quem oferece o app">
         <dl>
           <Fact label="Empresa" value={COMPANY.legalName} />
+          <Fact label="Nome comercial" value={COMPANY.tradeName} />
           <Fact label="CNPJ" value={COMPANY.cnpj} />
-          <Fact label="Atendimento" value={COMPANY.supportChannel} />
+          <Fact label="Atendimento" value={COMPANY.supportChannel ? COMPANY.supportChannelLabel : null} href={COMPANY.supportChannel} />
         </dl>
       </LegalSection>
 

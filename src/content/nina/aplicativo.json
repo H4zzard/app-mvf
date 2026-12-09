@@ -1331,25 +1331,29 @@
     },
     {
       "id": "app-scale-convite-plano-anterior",
-      "title": "Convite ao novo plano de ação e acesso ao plano anterior",
-      "description": "Quem já tinha o plano anterior recebe um convite opcional para o plano de ação. O plano anterior e o progresso dele continuam guardados.",
-      "navigation": "Início > cartão Conheça o novo plano de ação. Depois: Início ou Plano > Ver o meu plano anterior",
+      "title": "Plano anterior e plano de ação",
+      "description": "Quem já tinha o plano anterior continua nele: não há convite nem troca obrigatória para o plano de ação. Se a conta já tem o plano de ação, o plano anterior continua guardado.",
+      "navigation": "Início ou Plano > Ver o meu plano anterior",
       "routes": [
         "/inicio",
         "/meu-plano"
       ],
       "availability": "todas",
       "para": "scale",
-      "access": "Ter o plano anterior e o plano de ação liberado para a conta.",
+      "access": "Ter o plano anterior e o plano de ação na mesma conta.",
       "steps": [
-        "No Início, o cartão Conheça o novo plano de ação é opcional. Toque em Começar para responder a triagem.",
-        "Se parar no meio, o cartão muda para Continue o seu plano de ação e você continua de onde parou.",
-        "Depois de montar o plano novo, o Início e o Plano mostram o link Ver o meu plano anterior."
+        "Quem tem o plano anterior continua usando o plano anterior. O plano de ação é para quem está começando agora.",
+        "Se a sua conta já tem o plano de ação, o Início e o Plano mostram o link Ver o meu plano anterior.",
+        "O plano anterior, o progresso e as respostas antigas continuam guardados."
       ],
       "faq": [
         {
           "q": "Vou perder o meu plano anterior",
           "a": "Não. O plano anterior, o progresso e as respostas antigas continuam guardados e você pode abrir quando quiser."
+        },
+        {
+          "q": "Posso trocar o plano anterior pelo plano de ação",
+          "a": "Não há troca nem convite agora: quem tem o plano anterior continua nele. Se tiver dúvida, fale com o atendimento MVF."
         },
         {
           "q": "O que eu fiz no plano anterior passa para o novo",
@@ -1360,6 +1364,7 @@
       "watch": [
         "src/components/dashboard/dashboard-view.tsx",
         "src/components/plano-scale/legacy-plan-link.tsx",
+        "src/config/scale-lancamento.ts",
         "src/lib/plano-scale/entry.ts"
       ],
       "verifiedAt": "2026-12-09",

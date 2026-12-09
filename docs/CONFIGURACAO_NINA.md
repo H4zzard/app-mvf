@@ -274,7 +274,7 @@ A aluna **não** baixa o TXT (D145). O servidor gera e grava sozinho quando o at
 Configure o link oficial (WhatsApp, página de atendimento) no ambiente do servidor:
 
 ```
-MVF_SUPPORT_CONTACT_URL=https://seu-canal-oficial
+MVF_SUPPORT_CONTACT_URL=https://wa.me/5548998138056   # canal oficial (D175), igual a COMPANY.supportChannel
 ```
 
 Quando a aluna tocar em **Falar com a equipe**, a Nina mostra esse link e registra o pedido. Sem o

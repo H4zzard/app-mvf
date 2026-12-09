@@ -36,12 +36,24 @@ export function LegalSection({ id, title, children }: { id: string; title: strin
   );
 }
 
-/** Valor oficial ou “A confirmar” destacado (nunca um valor inventado). */
-export function Fact({ label, value }: { label: string; value: string | null }) {
+/**
+ * Valor oficial ou “A confirmar” destacado (nunca um valor inventado). `href` (só https) vira link para o canal
+ * oficial; sem valor, nunca há link.
+ */
+export function Fact({ label, value, href }: { label: string; value: string | null; href?: string | null }) {
+  const link = value && href && href.startsWith("https://") ? href : null;
   return (
     <div className="flex flex-col gap-0.5 border-b border-line py-2 last:border-0 sm:flex-row sm:gap-3">
       <dt className="shrink-0 font-semibold text-fg sm:w-48">{label}</dt>
-      <dd className={value ? "text-fg" : "font-semibold text-brand"}>{value ?? TO_CONFIRM}</dd>
+      <dd className={value ? "text-fg" : "font-semibold text-brand"}>
+        {link ? (
+          <a href={link} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline underline-offset-2">
+            {value}
+          </a>
+        ) : (
+          (value ?? TO_CONFIRM)
+        )}
+      </dd>
     </div>
   );
 }

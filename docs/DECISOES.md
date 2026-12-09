@@ -791,11 +791,50 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - 13 guias SCALE novos em `aplicativo.json`, em `rascunho` até o operador aprovar; carimbo `docs-stamp` atualizado.
     Importação no banco real só pelo comando com prévia (`docs/SCALE_LANCAMENTO.md`).
 
+- **D174 · Metodologia SCALE APROVADA e dados oficiais da empresa (operador, 09/12/2026).**
+  - `methodology: "aprovado"` em `src/config/scale-lancamento.ts`: a D171 foi aprovada oficialmente. Textos, regras,
+    IDs, condições e progresso preservados; B01 (VPN) e o exemplo da Dani continuam ocultos. D166 segue aprovada.
+  - `legacyTransition` (D167) CONTINUA pendente; `privacyNotice` e `LEGAL_STATUS` continuam em rascunho. O lançamento
+    SCALE segue bloqueado pelo portão e pelo preflight até essas aprovações.
+  - `legal.ts`: razão social DG Empreendimentos Digitais LTDA, nome comercial Inva Educação, CNPJ, endereço completo
+    (Av. Paulista, 1636, São Paulo/SP), acesso de 12 meses, reembolso em 7 dias pelo canal informado (e-mail).
+  - WhatsApp informado NÃO publicado: aguarda confirmação do nono dígito (`supportChannel` = null, sem link). Resolvido na D175.
+  - Encarregado (DPO) não definido; nenhuma dispensa declarada. Continuam “A confirmar”: prazo de resposta a
+    direitos, retenções (conta, conversas, após reembolso), bases legais, transferência internacional, modelo de
+    cobrança, foro, uso de conteúdo e regulamento de prêmios. Teste em `legal.test.ts`.
+  - Guias SCALE da Nina conferidos com a D171; seguem `rascunho` (sem aprovação automática nem importação remota).
+
+- **D175 · Decisões finais de lançamento (operador, 09/12/2026): canal oficial, cobrança e alunas antigas = MANTER.**
+  - Canal oficial: WhatsApp +55 (48) 99813-8056, `https://wa.me/5548998138056` (`COMPANY.supportChannel`), o MESMO para
+    atendimento e pedidos sobre dados (`COMPANY.privacyChannel`). Não é apresentado como canal do encarregado (que
+    segue indefinido). Produção: `MVF_SUPPORT_CONTACT_URL=https://wa.me/5548998138056` (o preflight compara). Supera a
+    pendência do número na D174. Reembolso continua pelo e-mail informado.
+  - Cobrança (`POLICIES.billingModel`): pagamento único, com possibilidade de parcelamento, sem renovação automática;
+    acesso de 12 meses; reembolso em 7 dias. Integração Kiwify sem mudança.
+  - **A7 = manter (substitui a proposta de convite D167).** `legacyTransition: "aprovado"` com
+    `SCALE_LEGACY_DECISION = "manter"` (versionado em `scale-lancamento.ts`). Quem tem o plano anterior (plano ativo OU
+    questionário antigo concluído) continua nele, sem convite, sem cartão e sem migração; aluna nova elegível vai direto
+    ao `/primeiro-acesso`. Dados anteriores e registros SCALE já existentes são preservados (quem já tem SCALE continua
+    acessando, sem convite). O convite segue implementado, mas só liga com a decisão versionada E
+    `MVF_SCALE_LEGACY=convite` (a variável sozinha não muda nada; o preflight dá erro em produção se divergir).
+  - Aviso de dados `proposta-2026-12-09-v3` com o canal confirmado (a ciência da v2 deixa de valer); continua
+    `aguardando_aprovacao`. `LEGAL_STATUS.draft` continua `true`. O lançamento segue bloqueado só pelo `privacyNotice`.
+  - Nina: guia `app-scale-convite-plano-anterior` reescrito para `manter` (ID preservado); a nota da fase “plano
+    anterior” proíbe oferecer convite, troca ou migração. Guias seguem `rascunho`; nada importado.
+
 ## Em aberto (não decidir sem o operador/expert)
 
-- MVF SCALE: decisões A1–A11 de `docs/MVF_SCALE_IMPLEMENTACAO.md` (rótulos de faixas, pergunta 6 e 19, regra dos
-  vídeos, aviso de dados, alunas antigas, ativação em produção, matriz de permissões, publicação de textos) e as
-  três aprovações de `src/config/scale-lancamento.ts`.
+- MVF SCALE: decisões A1–A11 de `docs/MVF_SCALE_IMPLEMENTACAO.md` ainda abertas e a aprovação do aviso de dados
+  (`privacyNotice`), única aprovação pendente do lançamento (D175).
+- Pendências jurídicas (D175), separadas:
+  - Para aprovar o aviso de dados: decisão do operador/jurídico sobre o texto v3 e sobre a base legal de tratamento
+    das respostas da triagem (inclusive renda pessoal e WhatsApp); se a política deve informar o encarregado ou a
+    dispensa antes do aceite.
+  - De outras funcionalidades: retenção das conversas da Nina (`MVF_SUPPORT_RETENTION_DAYS`), regulamento de
+    prêmios/desafios, uso do conteúdo das aulas, foro.
+  - Podem ficar “A confirmar” sem prejudicar a jornada SCALE: retenções de conta e pós-reembolso, prazo de resposta a
+    direitos, transferência internacional (a página já lista os fornecedores), nome/canal do encarregado (os pedidos
+    vão pelo canal oficial).
 
 - Assistente MVF: autorizar a migration do suporte (portões A–E em `docs/SUPORTE_IA.md`), política de
   retenção das conversas, canal humano oficial e aprovação dos guias/base do curso.

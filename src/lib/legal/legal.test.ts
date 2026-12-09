@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { COMPANY, COOKIES, DATA_INVENTORY, LEGAL_PAGES, POLICIES, TEAM_ACCESS, VENDORS, orConfirm } from "../../config/legal.ts";
+import { COMPANY, COOKIES, DATA_INVENTORY, LEGAL_PAGES, LEGAL_STATUS, POLICIES, TEAM_ACCESS, VENDORS, orConfirm } from "../../config/legal.ts";
 import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
 import { isPrivatePath } from "../auth/return-to.ts";
 import { RETURN_TO_COOKIE } from "../auth/confirm-params.ts";
@@ -114,4 +114,39 @@ test("aviso de dados bate com a política e não inventa canal, prazo ou base le
   assert.doesNotMatch(text, /https?:|@\w+\.|\b\d+\s*(dias|meses|anos)\b|LGPD|base legal|apagad|exclu/i);
   assert.equal(PRIVACY_NOTICE.policyHref, "/privacidade");
   assert.match(VENDORS.find((v) => v.name === "DeepSeek")!.receives, /nunca as respostas da triagem/);
+});
+
+test("dados oficiais informados pelo operador (09/12/2026, D174/D175); o resto continua “A confirmar”", () => {
+  assert.equal(COMPANY.legalName, "DG Empreendimentos Digitais LTDA");
+  assert.equal(COMPANY.tradeName, "Inva Educação");
+  assert.equal(COMPANY.cnpj, "57.691.641/0001-57");
+  assert.match(COMPANY.address!, /Avenida Paulista, 1636.*Sala 1504.*Bela Vista, São Paulo\/SP, CEP 01310-200, Brasil/);
+  assert.equal(POLICIES.accessDuration, "12 meses");
+  assert.equal(POLICIES.refundWindow, "7 dias");
+  assert.equal(POLICIES.refundChannel, "invaeducacao@gmail.com");
+  assert.match(POLICIES.billingModel!, /Pagamento único.*parcelamento.*Sem renovação automática/);
+  // Sem confirmação: encarregado, bases, prazos, transferência e condições não informadas.
+  for (const v of [COMPANY.dpoName, COMPANY.dpoChannel, POLICIES.retentionAccountData, POLICIES.retentionSupportConversations, POLICIES.retentionAfterRefund, POLICIES.legalBases, POLICIES.internationalTransfer, POLICIES.jurisdiction, POLICIES.contentUse, POLICIES.prizesRules, POLICIES.rightsResponseTime]) {
+    assert.equal(v, null);
+  }
+  assert.equal(LEGAL_STATUS.draft, true);
+  assert.equal(PRIVACY_NOTICE.status, "aguardando_aprovacao");
+});
+
+test("canal oficial (D175): WhatsApp confirmado, o mesmo para atendimento e privacidade; reembolso por e-mail", () => {
+  const WA = "https://wa.me/5548998138056";
+  assert.equal(COMPANY.supportChannel, WA);
+  assert.equal(COMPANY.privacyChannel, WA, "privacidade usa o mesmo canal do atendimento");
+  assert.equal(COMPANY.supportChannelLabel, "WhatsApp +55 (48) 99813-8056");
+  assert.equal(COMPANY.dpoChannel, null, "o canal não é apresentado como o do encarregado");
+  // Nenhum outro número de WhatsApp (nem o informado antes, sem o nono dígito).
+  const all = [read("src/config/legal.ts"), read("src/config/primeiro-acesso.ts"), ...LEGAL_PAGES.map((p) => read(page(p.href)))].join("\n");
+  const numbers = new Set([...all.matchAll(/wa\.me\/(\d+)/g)].map((m) => m[1]));
+  assert.deepEqual([...numbers], ["5548998138056"]);
+  assert.doesNotMatch(all, /(?<![9])9813-8056|5548981388056/, "número antigo, sem o nono dígito");
+  // Páginas mostram o canal como link (nada de valor fixo).
+  for (const href of ["/privacidade", "/termos", "/reembolso"]) assert.match(read(page(href)), /href=\{COMPANY\.(supportChannel|privacyChannel)\}/, href);
+  // Aviso de dados: o mesmo número, sem link nem prazo.
+  assert.match(PRIVACY_NOTICE.paragraphs.join(" "), /WhatsApp \+55 \(48\) 99813-8056, o mesmo contato informado na política de privacidade/);
+  assert.equal(PRIVACY_NOTICE.version, "proposta-2026-12-09-v3");
 });

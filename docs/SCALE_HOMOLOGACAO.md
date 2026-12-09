@@ -79,7 +79,7 @@ Valores nunca no chat nem no Git. Nomes e valores esperados:
 | `SUPABASE_SERVICE_ROLE_KEY` | do projeto de homologação | **só servidor**; obrigatória com SCALE ligado |
 | `APP_BASE_URL` | https da homologação | |
 | `MVF_SCALE_MODE` | `homologacao` | vazio/`desligado` = ninguém entra |
-| `MVF_SCALE_LEGACY` | `manter` (ou vazio) | `convite` só com A7 aprovada |
+| `MVF_SCALE_LEGACY` | `manter` | `convite` só com nova decisão (D175 = manter) |
 | `MVF_SCALE_ROLLOUT` | vazio | `todas` só tem efeito em `lancamento` |
 | `MVF_GESTAO_MODE` | `real` | nunca junto com `MVF_ADMIN_DEMO` |
 | `MVF_DEMO_MODE`, `MVF_ADMIN_DEMO`, `MVF_TRIAGEM_OFICIAL` | vazio | o preflight acusa erro fora do desenvolvimento |

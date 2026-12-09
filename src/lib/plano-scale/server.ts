@@ -4,7 +4,7 @@ import { getViewer, authorizeMemberAction } from "@/lib/auth/viewer";
 import { readConfig } from "@/lib/config/env";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { PRIVACY_NOTICE } from "@/config/primeiro-acesso";
-import { SCALE_APPROVALS } from "@/config/scale-lancamento";
+import { SCALE_APPROVALS, SCALE_LEGACY_DECISION } from "@/config/scale-lancamento";
 import type { ScaleRpc } from "./db-store.ts";
 import { resolveScaleContext, type ScaleContext } from "./context.ts";
 import { bootFromState, type ScaleBoot } from "./boot.ts";
@@ -26,12 +26,19 @@ function rpcFromAdmin(): ScaleRpc | null {
   };
 }
 
+/**
+ * Aluna do fluxo antigo (A7): plano anterior ativo OU questionário antigo concluído (a mesma régua da porta de
+ * entrada). Assim, com `manter`, quem já respondeu o questionário antigo nunca recebe o cartão do plano novo.
+ */
 async function hasLegacyPlan(userId: string): Promise<boolean> {
   const admin = createSupabaseAdminClient();
   if (!admin) return false;
-  const { count, error } = await admin.from("user_plan_snapshots").select("user_id", { count: "exact", head: true }).eq("user_id", userId).eq("is_active", true);
-  if (error) throw new Error("Falha ao verificar o plano anterior.");
-  return (count ?? 0) > 0;
+  const [plan, sub] = await Promise.all([
+    admin.from("user_plan_snapshots").select("user_id", { count: "exact", head: true }).eq("user_id", userId).eq("is_active", true),
+    admin.from("onboarding_submissions").select("user_id", { count: "exact", head: true }).eq("user_id", userId).eq("status", "completed"),
+  ]);
+  if (plan.error || sub.error) throw new Error("Falha ao verificar o plano anterior.");
+  return (plan.count ?? 0) > 0 || (sub.count ?? 0) > 0;
 }
 
 export type { ScaleContext } from "./context.ts";
@@ -47,6 +54,7 @@ export const getScaleContext = cache(async (): Promise<ScaleContext> => {
     env: process.env,
     viewer: viewer.kind === "member" ? { kind: "member", userId: viewer.userId } : viewer.kind === "demo" ? { kind: "demo" } : { kind: "outro" },
     approvals: { ...SCALE_APPROVALS, privacyNotice: PRIVACY_NOTICE.status },
+    legacyDecision: SCALE_LEGACY_DECISION,
     rpc: viewer.kind === "member" && config.authMode === "supabase" ? rpcFromAdmin() : null,
     hasLegacyPlan,
   });

@@ -104,7 +104,7 @@ describe("guias SCALE da Nina", () => {
       ["proteção", /Conferi as 6 regras/],
       ["diagnóstico", /Onde está o erro/],
       ["Início", /Continuar minha jornada/],
-      ["convite", /Conheça o novo plano de ação/],
+      ["plano anterior mantido (A7)", /Não há troca nem convite/],
       ["plano anterior", /Ver o meu plano anterior/],
     ];
     for (const [name, re] of topics) assert.match(all, re, name);
@@ -127,5 +127,21 @@ describe("guias SCALE da Nina", () => {
     for (const id of ["app-primeiro-acesso", "app-ajustar-respostas", "app-inicio", "app-meu-plano", "app-configurar-tiktok", "app-microetapas"]) {
       assert.equal(guideAudienceOf(id), "plano_antigo", id);
     }
+  });
+});
+
+describe("A7 = manter (D175): a Nina não oferece convite nem migração", () => {
+  test("aluna antiga (portão desligado por manter) fica na fase do plano anterior, sem guias SCALE", () => {
+    const j = journeyOf(f({ scale: "desligado", hasOldProfile: true, hasOldPlan: true }));
+    assert.deepEqual(j, { phase: "antigo", hasOldPlan: true });
+    const ctx = journeyContext(j);
+    assert.match(ctx, /Não ofereça nem sugira convite, troca ou migração para o plano de ação/);
+    assert.match(ctx, /NÃO está disponível para a conta dela/);
+    for (const g of APP_GUIDES.filter((x) => x.para === "scale")) assert.equal(guideVisible(guideAudienceOf(g.id), j), false, g.id);
+  });
+
+  test("nenhum guia descreve o convite ou a migração como disponível", () => {
+    const text = APP_GUIDES.map((g) => guideToDocument(g).text).join("\n");
+    assert.doesNotMatch(text, /Conheça o novo plano de ação|convite opcional|migr(ar|ação) para o plano de ação/i);
   });
 });

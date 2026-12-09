@@ -128,7 +128,7 @@ arquivo sem confirmar.
 | `DEEPSEEK_API_KEY` | chave com **limite de gasto** configurado no painel da DeepSeek |
 | `DEEPSEEK_MODEL` | `deepseek-flash` (padrão) |
 | `MVF_SUPPORT_AI_ENABLED` | `true`, **por último**, depois do checklist da etapa 10 em homologação ou com as contas de teste |
-| `MVF_SUPPORT_CONTACT_URL` | canal humano oficial, se já houver |
+| `MVF_SUPPORT_CONTACT_URL` | `https://wa.me/5548998138056` (canal oficial, D175) |
 
 Nunca use `NEXT_PUBLIC_` em nenhuma delas. `SUPABASE_SERVICE_ROLE_KEY` já existe no servidor e não vai
 para o navegador.

@@ -9,31 +9,43 @@
 
 export const LEGAL_STATUS = {
   /** Data da última revisão destes textos (AAAA-MM-DD). */
-  updatedAt: "2026-11-29",
+  updatedAt: "2026-12-09",
   /** Enquanto houver campos “A confirmar”, os textos são rascunho em validação. */
   draft: true,
 } as const;
 
 export const COMPANY = {
-  /** Razão social da empresa responsável pelo app (controladora dos dados). */
-  legalName: null as string | null,
+  /** Razão social da empresa responsável pelo app (controladora dos dados). Informada pelo operador em 09/12/2026. */
+  legalName: "DG Empreendimentos Digitais LTDA" as string | null,
+  /** Identificação comercial informada pelo operador. */
+  tradeName: "Inva Educação" as string | null,
   /** CNPJ (formato 00.000.000/0000-00). */
-  cnpj: null as string | null,
-  address: null as string | null,
-  /** Canal oficial de atendimento (e-mail ou link https). */
-  supportChannel: null as string | null,
-  /** Encarregado(a) de dados (LGPD) — nome e canal. */
+  cnpj: "57.691.641/0001-57" as string | null,
+  address: "Avenida Paulista, 1636, Conj. 4, 15º pavimento, Sala 1504, Condomínio Paulista Corporate, Bela Vista, São Paulo/SP, CEP 01310-200, Brasil" as string | null,
+  /**
+   * Canal oficial de atendimento (link https), confirmado pelo operador em 09/12/2026 (D175). Deve ser IGUAL a
+   * `MVF_SUPPORT_CONTACT_URL` em produção (o preflight confere). Vale também para pedidos sobre dados pessoais.
+   */
+  supportChannel: "https://wa.me/5548998138056" as string | null,
+  /** Como o canal aparece para a aluna. */
+  supportChannelLabel: "WhatsApp +55 (48) 99813-8056" as string | null,
+  /** Pedidos sobre dados pessoais: o MESMO canal do atendimento (decisão do operador, D175). */
+  privacyChannel: "https://wa.me/5548998138056" as string | null,
+  /**
+   * Encarregado(a) de dados (LGPD) — nome e canal próprio. Ainda não definido (nem dispensa confirmada). Enquanto
+   * isso, pedidos sobre dados vão pelo `privacyChannel`; não apresentar esse canal como o do encarregado.
+   */
   dpoName: null as string | null,
   dpoChannel: null as string | null,
 };
 
 export const POLICIES = {
-  /** Modelo de cobrança da formação (ex.: pagamento único, assinatura) e duração do acesso. */
-  billingModel: null as string | null,
-  accessDuration: null as string | null,
+  /** Modelo de cobrança e duração do acesso, confirmados pelo operador em 09/12/2026 (D175). */
+  billingModel: "Pagamento único, com possibilidade de parcelamento. Sem renovação automática." as string | null,
+  accessDuration: "12 meses" as string | null,
   /** Prazo e canal para pedir reembolso (garantia/arrependimento) — confirmar com o jurídico. */
-  refundWindow: null as string | null,
-  refundChannel: null as string | null,
+  refundWindow: "7 dias" as string | null,
+  refundChannel: "invaeducacao@gmail.com" as string | null,
   /** Prazos de guarda. */
   retentionAccountData: null as string | null,
   retentionSupportConversations: null as string | null,

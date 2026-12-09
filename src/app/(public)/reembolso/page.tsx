@@ -15,7 +15,7 @@ export default function RefundPage() {
         <dl>
           <Fact label="Prazo para pedir" value={POLICIES.refundWindow} />
           <Fact label="Canal do pedido" value={POLICIES.refundChannel} />
-          <Fact label="Atendimento MVF" value={COMPANY.supportChannel} />
+          <Fact label="Atendimento MVF" value={COMPANY.supportChannel ? COMPANY.supportChannelLabel : null} href={COMPANY.supportChannel} />
         </dl>
         <p>Tenha em mãos o e-mail usado na compra: ele identifica o seu pedido.</p>
       </LegalSection>
