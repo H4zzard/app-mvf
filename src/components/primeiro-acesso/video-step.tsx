@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlertCircle, Loader2, PlayCircle, RotateCcw } from "lucide-react";
-import type { FirstAccessVideo } from "@/config/primeiro-acesso";
+import type { FirstAccessVideo, ResolvedVideoSource } from "@/config/primeiro-acesso";
 import type { VideoStatus } from "@/lib/triagem/flow";
 import { Button } from "@/components/ui/button";
 
@@ -14,18 +14,21 @@ import { Button } from "@/components/ui/button";
  */
 export function VideoStep({
   video,
+  source,
   status,
   allowSimulation,
   onStatus,
 }: {
   video: FirstAccessVideo;
+  /** Já resolvido NO SERVIDOR (arquivo público ou URL assinada de bucket privado). */
+  source: ResolvedVideoSource | null;
   status: VideoStatus;
   allowSimulation: boolean;
   onStatus: (s: VideoStatus) => void;
 }) {
   const [phase, setPhase] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
-  const src = video.source;
+  const src = source;
 
   return (
     <div className="space-y-4">

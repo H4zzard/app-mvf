@@ -10,6 +10,8 @@ import { loadStudentState } from "@/lib/data/student-repo";
 import { primaryRole } from "@/lib/auth/permissions";
 import { greetingName } from "@/lib/greeting";
 import { canPreviewModules, readConfig } from "@/lib/config/env";
+import { scaleShellState } from "@/lib/plano-scale/server";
+import { ScaleBootOffer } from "@/components/plano-scale/scale-boot-offer";
 
 /**
  * Área privada. A sessão e o direito de acesso são verificados NO SERVIDOR
@@ -26,15 +28,23 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
 
 async function PrivateApp({ children }: { children: React.ReactNode }) {
   const viewer = await requirePrivateAccess();
-
   if (viewer.kind === "unconfigured") return <ConfigPendingScreen />;
+
+  // Menu “Plano” → mapa MVF SCALE só quando o portão do servidor libera (memória no dev local;
+  // banco com grupo controlado/aprovações). Senão é false e nada muda para as alunas.
+  const scale = await scaleShellState();
+  const scalePlan = scale.enabled;
+  const scaleOffer = scale.boot ? <ScaleBootOffer owner={scale.owner} boot={scale.boot} /> : null;
 
   if (viewer.kind === "demo") {
     return (
       <SessionProvider viewer={{ mode: "demo" }}>
         <PlanProvider persistence={{ kind: "memory" }}>
           <DemoProvider>
-            <AppShell demo>{children}</AppShell>
+            <AppShell demo scalePlan={scalePlan}>
+              {scaleOffer}
+              {children}
+            </AppShell>
           </DemoProvider>
         </PlanProvider>
       </SessionProvider>
@@ -58,10 +68,16 @@ async function PrivateApp({ children }: { children: React.ReactNode }) {
         {clientViewer.modulesPreview ? (
           // Prévia: estado de exemplo dos módulos em memória; plano e progresso seguem no servidor.
           <DemoProvider>
-            <AppShell>{children}</AppShell>
+            <AppShell scalePlan={scalePlan}>
+              {scaleOffer}
+              {children}
+            </AppShell>
           </DemoProvider>
         ) : (
-          <AppShell>{children}</AppShell>
+          <AppShell scalePlan={scalePlan}>
+            {scaleOffer}
+            {children}
+          </AppShell>
         )}
       </PlanProvider>
     </SessionProvider>

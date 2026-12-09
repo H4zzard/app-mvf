@@ -11,6 +11,7 @@ import {
   Gamepad2,
   LayoutDashboard,
   LifeBuoy,
+  ListChecks,
   Menu,
   MessagesSquare,
   Package,
@@ -29,6 +30,7 @@ const NAV = [
   { href: "/gestao/cursos", label: "Cursos e aulas", icon: BookOpenCheck },
   { href: "/gestao/produtos", label: "Produtos NUMI", icon: Package },
   { href: "/gestao/roteiros", label: "Roteiros e presets", icon: Sparkles },
+  { href: "/gestao/metodologia", label: "Metodologia SCALE", icon: ListChecks },
   { href: "/gestao/alteracoes", label: "Revisar e exportar", icon: ClipboardList, pending: true },
 ] as const;
 

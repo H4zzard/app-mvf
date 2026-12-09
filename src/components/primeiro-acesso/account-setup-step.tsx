@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Clock } from "lucide-react";
+import { useState } from "react";
+import { Check, ChevronDown, Clock } from "lucide-react";
 import { ACCOUNT_SETUP_INTRO } from "@/config/primeiro-acesso";
 import {
   SETUP_STEPS,
@@ -13,14 +14,10 @@ import {
   type SetupStepStatus,
 } from "@/lib/triagem/account-setup";
 import { validateName } from "@/lib/triagem/rules";
+import { reviewTaskIds } from "@/lib/plano-scale/profile-kit";
+import type { ScaleRecord } from "@/lib/plano-scale/storage";
+import { BioEditor, NameHandleEditor, PhotoGuide } from "@/components/plano-scale/kit/profile-editors";
 import { cn } from "@/lib/cn";
-
-/** O que ela faz em cada passo (PDF p. 2). Exemplos e modelos completos chegam na Etapa 03. */
-const WHAT: Record<SetupStepId, { imagem: string; ia: string }> = {
-  foto: { imagem: "Foto do rosto, nítida e com boa luz.", ia: "Imagem da personagem, a mesma dos vídeos." },
-  nome_arroba: { imagem: "Use o seu nome. Se já tem @, informe aqui.", ia: "Use o nome da personagem. Se já tem @, informe aqui." },
-  bio: { imagem: "Você vai escolher um modelo, ajustar e copiar.", ia: "Você vai escolher um modelo, ajustar e copiar." },
-};
 
 const STATUS_LABEL: Record<SetupStepStatus, string> = {
   pendente: "Pendente",
@@ -30,21 +27,40 @@ const STATUS_LABEL: Record<SetupStepStatus, string> = {
 };
 
 /**
- * Estruturação guiada da conta (entre os Blocos 3 e 4). Passar por aqui não conclui nada:
- * cada passo fica pendente até a aluna tocar em “Já fiz” ou “Fazer depois”, e é possível
- * continuar com passos pendentes.
+ * Passos que JÁ estão concluídos no plano (progresso canônico do motor). Usado quando ela volta à
+ * triagem pelo “Editar respostas”: o que já foi feito não é pedido de novo.
+ */
+export function setupDoneInPlan(record: ScaleRecord | null): Partial<Record<SetupStepId, boolean>> {
+  if (!record) return {};
+  const ai = record.input.perfil.modo === "ia_100";
+  const done = (ids: string[]) => ids.every((id) => record.progress.tasks[id]?.status === "concluida");
+  return {
+    foto: done(reviewTaskIds("foto", ai)),
+    nome_arroba: done([...reviewTaskIds("nome", ai), ...reviewTaskIds("arroba", ai)]),
+    bio: done(reviewTaskIds("bio", ai)),
+  };
+}
+
+/**
+ * Estruturação guiada da conta (entre os Blocos 3 e 4, PDF p. 2). Usa os MESMOS editores do Meu
+ * Plano (foto, nome e @, bio). Passar por aqui não conclui nada: cada passo fica pendente até
+ * “Já fiz” / “Está certo”; dá para continuar com passos pendentes (eles ficam no plano).
  */
 export function AccountSetupStep({
   setup,
   aiProfile,
+  fallbackName,
+  planDone = {},
   onAction,
 }: {
   setup: AccountSetupState;
   aiProfile: boolean;
+  fallbackName: string;
+  planDone?: Partial<Record<SetupStepId, boolean>>;
   onAction: (a: SetupAction) => void;
 }) {
-  const nameError = setup.fields.profileName ? validateName(setup.fields.profileName) : null;
-  const handleError = setup.fields.handle ? validateHandle(setup.fields.handle) : null;
+  const firstOpen = SETUP_STEPS.find((s) => !planDone[s.id] && stepStatus(setup, s.id) !== "concluido")?.id ?? null;
+  const [open, setOpen] = useState<SetupStepId | null>(firstOpen);
   const canDeclareName = validateName(setup.fields.profileName) === null && validateHandle(setup.fields.handle) === null;
 
   return (
@@ -52,102 +68,90 @@ export function AccountSetupStep({
       <p className="text-[0.95rem] leading-relaxed text-muted">{ACCOUNT_SETUP_INTRO.text}</p>
       <ol className="space-y-3">
         {SETUP_STEPS.map((s, i) => {
-          const status = stepStatus(setup, s.id);
+          const inPlan = Boolean(planDone[s.id]);
+          const status = inPlan ? "concluido" : stepStatus(setup, s.id);
           const declaration = setup[s.id].declaration;
+          const isOpen = open === s.id;
+          const panel = `setup-${s.id}`;
           return (
-            <li key={s.id} className="rounded-2xl border border-line bg-card p-4 shadow-card">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-semibold text-fg">
+            <li key={s.id} className="overflow-hidden rounded-2xl border border-line bg-card shadow-card">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panel}
+                onClick={() => setOpen(isOpen ? null : s.id)}
+                className="flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-blush"
+              >
+                <span className="font-semibold text-fg">
                   <span className="mr-1.5 text-subtle">{i + 1}.</span>
                   {s.title}
-                </h3>
-                <span className={cn("shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium", status === "concluido" ? "bg-brand text-paper" : "bg-blush text-fg")}>
-                  {STATUS_LABEL[status]}
                 </span>
-              </div>
-              <p className="mt-1 text-sm text-muted">{aiProfile ? WHAT[s.id].ia : WHAT[s.id].imagem}</p>
+                <span className="flex shrink-0 items-center gap-2">
+                  <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", status === "concluido" ? "bg-brand text-paper" : "bg-blush text-fg")}>
+                    {inPlan ? "Feito no plano" : STATUS_LABEL[status]}
+                  </span>
+                  <ChevronDown aria-hidden className={cn("size-5 text-subtle transition-transform", isOpen && "rotate-180")} />
+                </span>
+              </button>
 
-              {s.id === "nome_arroba" ? (
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <Labeled id="setup-nome" label={aiProfile ? "Nome da personagem no perfil" : "Nome do perfil"} error={nameError}>
-                    <input
-                      id="setup-nome"
-                      type="text"
-                      autoComplete="off"
-                      maxLength={40}
-                      value={setup.fields.profileName}
-                      onChange={(e) => {
-                        onAction({ type: "field", field: "profileName", value: e.target.value });
-                        if (aiProfile) onAction({ type: "field", field: "characterName", value: e.target.value });
-                      }}
-                      aria-invalid={nameError ? true : undefined}
-                      aria-describedby={nameError ? "setup-nome-erro" : undefined}
-                      className={inputCls}
-                    />
-                  </Labeled>
-                  <Labeled id="setup-arroba" label="@ (o que já tem ou o que escolheu)" error={handleError}>
-                    <div className="relative">
-                      <span aria-hidden className="pointer-events-none absolute inset-y-0 left-4 grid place-items-center text-muted">
-                        @
-                      </span>
-                      <input
-                        id="setup-arroba"
-                        type="text"
-                        autoComplete="off"
-                        autoCapitalize="none"
-                        spellCheck={false}
-                        maxLength={31}
-                        value={setup.fields.handle}
-                        onChange={(e) => onAction({ type: "field", field: "handle", value: e.target.value })}
-                        aria-invalid={handleError ? true : undefined}
-                        aria-describedby={handleError ? "setup-arroba-erro" : undefined}
-                        className={cn(inputCls, "pl-8")}
-                      />
-                    </div>
-                  </Labeled>
-                  <fieldset className="sm:col-span-2">
-                    <legend className="text-sm font-medium text-fg">Esse @ é</legend>
-                    <div className="mt-1.5 flex flex-wrap gap-2">
-                      {(
-                        [
-                          ["existente", "O que eu já tenho"],
-                          ["escolhido", "Um que eu escolhi agora"],
-                        ] as const
-                      ).map(([value, label]) => (
-                        <label key={value} className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-line px-3 text-sm has-checked:border-brand has-checked:bg-blush has-focus-visible:ring-2 has-focus-visible:ring-brand">
-                          <input
-                            type="radio"
-                            name="handle-origin"
-                            className="sr-only"
-                            checked={setup.fields.handleOrigin === value}
-                            onChange={() => onAction({ type: "handle-origin", origin: value })}
+              {isOpen ? (
+                <div id={panel} className="space-y-4 border-t border-line px-4 py-4">
+                  {inPlan ? <p className="text-sm text-muted">Você já marcou este passo no seu plano. Não precisa repetir.</p> : null}
+                  {s.id === "foto" ? <PhotoGuide aiProfile={aiProfile} /> : null}
+                  {s.id === "nome_arroba" ? (
+                    <NameHandleEditor
+                      fields={setup.fields}
+                      aiProfile={aiProfile}
+                      fallbackName={fallbackName}
+                      onAction={onAction}
+                      nameSlot={
+                        inPlan ? null : (
+                          <ReviewToggle
+                            label="Nome certo"
+                            active={setup.nome_arroba.nameReview === "esta_certo"}
+                            disabled={validateName(setup.fields.profileName) !== null}
+                            onToggle={(on) => onAction({ type: "review-name", review: on ? "esta_certo" : "nao_conferido" })}
                           />
-                          {label}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
+                        )
+                      }
+                      handleSlot={
+                        inPlan ? null : (
+                          <ReviewToggle
+                            label="@ certo"
+                            active={setup.nome_arroba.handleReview === "esta_certo"}
+                            disabled={validateHandle(setup.fields.handle) !== null}
+                            onToggle={(on) => onAction({ type: "review-handle", review: on ? "esta_certo" : "nao_conferido" })}
+                          />
+                        )
+                      }
+                    />
+                  ) : null}
+                  {s.id === "bio" ? <BioEditor fields={setup.fields} aiProfile={aiProfile} onSave={(modelId, text) => onAction({ type: "bio-model", modelId, text })} /> : null}
+
+                  {inPlan ? null : (
+                    <>
+                      <div className="grid grid-cols-2 gap-2" role="group" aria-label={`${s.title}: situação`}>
+                        <DeclButton
+                          active={declaration === "ja_fiz"}
+                          disabled={s.id === "nome_arroba" && !canDeclareName}
+                          onClick={() => onAction({ type: "declare", step: s.id, declaration: toggle(declaration, "ja_fiz") })}
+                          icon={<Check aria-hidden className="size-4" />}
+                        >
+                          Já fiz
+                        </DeclButton>
+                        <DeclButton
+                          active={declaration === "fazer_depois"}
+                          onClick={() => onAction({ type: "declare", step: s.id, declaration: toggle(declaration, "fazer_depois") })}
+                          icon={<Clock aria-hidden className="size-4" />}
+                        >
+                          Fazer depois
+                        </DeclButton>
+                      </div>
+                      {s.id === "nome_arroba" && !canDeclareName ? <p className="text-xs text-muted">Para marcar “Já fiz”, informe o nome e o @.</p> : null}
+                    </>
+                  )}
                 </div>
               ) : null}
-
-              <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label={`${s.title}: situação`}>
-                <DeclButton
-                  active={declaration === "ja_fiz"}
-                  disabled={s.id === "nome_arroba" && !canDeclareName}
-                  onClick={() => onAction({ type: "declare", step: s.id, declaration: toggle(declaration, "ja_fiz") })}
-                  icon={<Check aria-hidden className="size-4" />}
-                >
-                  Já fiz
-                </DeclButton>
-                <DeclButton
-                  active={declaration === "fazer_depois"}
-                  onClick={() => onAction({ type: "declare", step: s.id, declaration: toggle(declaration, "fazer_depois") })}
-                  icon={<Clock aria-hidden className="size-4" />}
-                >
-                  Fazer depois
-                </DeclButton>
-              </div>
-              {s.id === "nome_arroba" && !canDeclareName ? <p className="mt-1.5 text-xs text-muted">Para marcar “Já fiz”, informe o nome e o @.</p> : null}
             </li>
           );
         })}
@@ -157,24 +161,13 @@ export function AccountSetupStep({
   );
 }
 
-const inputCls =
-  "min-h-11 w-full rounded-xl border border-line-strong bg-paper px-4 text-base text-fg focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40";
-
 const toggle = (current: Declaration, value: Declaration): Declaration => (current === value ? "pendente" : value);
 
-function Labeled({ id, label, error, children }: { id: string; label: string; error: string | null; children: React.ReactNode }) {
+function ReviewToggle({ label, active, disabled, onToggle }: { label: string; active: boolean; disabled: boolean; onToggle: (on: boolean) => void }) {
   return (
-    <div className="min-w-0">
-      <label htmlFor={id} className="mb-1 block text-sm font-medium text-fg">
-        {label}
-      </label>
-      {children}
-      {error ? (
-        <p id={`${id}-erro`} className="mt-1 text-xs font-medium text-brand">
-          {error}
-        </p>
-      ) : null}
-    </div>
+    <DeclButton active={active} disabled={disabled} onClick={() => onToggle(!active)} icon={<Check aria-hidden className="size-4" />}>
+      {label}
+    </DeclButton>
   );
 }
 
@@ -198,7 +191,7 @@ function DeclButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55",
+        "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55",
         active ? "border-brand bg-brand text-paper" : "border-line-strong bg-paper text-brand hover:bg-blush",
       )}
     >

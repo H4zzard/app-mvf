@@ -74,7 +74,8 @@ export type LessonRefId =
   | "aula-metricas-na-pratica"
   | "aula-multiplicacao"
   | "aula-violacao"
-  | "modulo-4-numi";
+  | "modulo-4-numi"
+  | "tutorial-postiq";
 
 export interface LessonRef {
   id: LessonRefId;
@@ -103,7 +104,19 @@ export interface CatalogItem {
   /** Linha da tabela escolhida pela resposta (B26 e B27). */
   pickRowBy?: "meta30Dias" | "comissao";
   /** Texto escolhido pela resposta (B25). */
-  pickTextBy?: { field: "trava"; texts: Readonly<Record<string, string>> };
+  pickTextBy?: { field: "trava"; texts: Readonly<Record<string, string>>; links?: Readonly<Record<string, readonly BlockId[]>> };
+  /** Título curto do passo (texto de APOIO do app, a validar pela equipe; não é texto do PDF). */
+  title?: string;
+  /** Resultado esperado (texto de APOIO do app, a validar pela equipe; não é texto do PDF). */
+  expected?: string;
+  /** Referências internas citadas pelo texto (ex.: “(B23)”, “Etapas 4 e 5”). Só viram link se existirem no plano. */
+  related?: { blocks?: readonly BlockId[]; stages?: readonly StageNumber[] };
+  /** Só fica disponível depois da tarefa `waitsFor` do MESMO bloco (ex.: B09 8–9 depois da aprovação). */
+  waitsFor?: string;
+  /** Passo de espera de uma análise externa: a aluna confirma quando acontecer (ex.: B09 passo 7). */
+  approvalStep?: boolean;
+  /** Mostra o acesso à Central de Ajuda do MVF (ex.: B10 passo 3). */
+  support?: boolean;
   lesson?: LessonRefId;
   /** Print do passo previsto no PDF (“um print por passo”); nenhum cadastrado ainda. */
   printPending?: boolean;
@@ -117,6 +130,8 @@ export interface CatalogItem {
   milestone?: "mil_seguidores";
   /** Ferramenta interativa prevista para a etapa indicada (não implementada aqui). */
   futureTool?: { name: string; deliveryStage: "03" | "04" | "05" | "06" };
+  /** Conteúdo do PDF que só aparece para a aluna depois da aprovação da equipe (motivo). Fica no catálogo, fora do plano. */
+  awaitingApproval?: string;
 }
 
 export type EditorialStatus = "texto_pdf" | "texto_pdf_a_validar" | "aguarda_aprovacao_operacional";
@@ -198,7 +213,39 @@ export interface ItemView {
   milestone?: "mil_seguidores";
   saleVideo?: boolean;
   futureTool?: CatalogItem["futureTool"];
+  title?: string;
+  expected?: string;
+  /** Referências internas VALIDADAS (só blocos/etapas presentes no plano atual). */
+  related?: RelatedRef[];
+  approvalStep?: boolean;
+  support?: boolean;
+  requiresShop?: boolean;
+  /** B26: as 4 semanas da meta escolhida (texto oficial p. 16) + atalhos validados. Orientação, sem progresso. */
+  weeks?: ThirtyDayWeek[];
+  /** B26: rótulo da meta (pergunta 21). */
+  goal?: string;
+  /** B27: os 5 níveis na ordem do método, com o atual marcado (pergunta 9). */
+  levels?: LevelStep[];
 }
+
+export interface ThirtyDayWeek {
+  number: 1 | 2 | 3 | 4;
+  text: string;
+  /** Blocos ligados à semana (proposta complementar); só os presentes na jornada ativa. */
+  related: RelatedRef[];
+  /** Quantos desses blocos já estão concluídos (estado REAL do motor; a semana em si nunca “conclui”). */
+  relatedDone: number;
+}
+
+export interface LevelStep {
+  id: string;
+  commission: string;
+  label: string;
+  focus: string;
+  current: boolean;
+}
+
+export type RelatedRef = { kind: "bloco"; blockId: BlockId; title: string; stage: StageNumber } | { kind: "etapa"; stage: StageNumber; title: string };
 
 export type Placement = "principal" | "tambem_aqui" | "antecipado";
 
@@ -216,6 +263,8 @@ export interface PlacedBlock {
   complete: boolean;
   pendingInfo: string | null;
   editorial: EditorialStatus;
+  /** Regra externa a validar antes da produção (TikTok, VPN, pagamentos…). Só informativo. */
+  externalReview: string | null;
   items: ItemView[];
 }
 
@@ -255,7 +304,7 @@ export interface ScalePlan {
   level: { id: string; label: string; focus: string };
   stages: PlanStageView[];
   /** Blocos concluídos que saíram da jornada ativa (“fica no histórico”). */
-  history: { blockId: BlockId; title: string }[];
+  history: { blockId: BlockId; title: string; reason: "concluido" | "marco_mil_seguidores" }[];
   /** Registros de tarefas que deixaram de se aplicar (preservados, fora do progresso). */
   inactiveRecords: string[];
   progress: { done: number; total: number; postponed: number; locked: number };

@@ -85,3 +85,34 @@ describe("parâmetros do link mágico", () => {
     assert.equal(parseConfirmParams({}), null);
   });
 });
+
+describe("preflight: MVF SCALE e Gestão real (Etapa 06)", () => {
+  const ALL_OK = { methodology: "aprovado", firstAccessVideos: "aprovado", legacyTransition: "aprovado" } as const;
+  const errs = (env: Record<string, string>, target: "homologacao" | "producao" = "homologacao", approvals?: typeof ALL_OK) =>
+    checkEnv({ ...GOOD_HOMOLOG, ...env }, target, approvals).filter((f) => f.level === "error").map((f) => f.key);
+
+  test("desligado por padrão, sem erro", () => {
+    assert.deepEqual(errs({}), []);
+  });
+  test("valores desconhecidos são erro (o app trataria como desligado/manter)", () => {
+    assert.ok(errs({ MVF_SCALE_MODE: "ligado" }).includes("MVF_SCALE_MODE"));
+    assert.ok(errs({ MVF_SCALE_LEGACY: "convidar" }).includes("MVF_SCALE_LEGACY"));
+    assert.ok(errs({ MVF_SCALE_ROLLOUT: "sim" }).includes("MVF_SCALE_ROLLOUT"));
+    assert.ok(errs({ MVF_GESTAO_MODE: "sim" }).includes("MVF_GESTAO_MODE"));
+  });
+  test("lancamento com aprovações pendentes é erro; aprovado não", () => {
+    assert.ok(errs({ MVF_SCALE_MODE: "lancamento" }, "producao").includes("MVF_SCALE_MODE"));
+    assert.deepEqual(errs({ MVF_SCALE_MODE: "lancamento" }, "producao", ALL_OK), []);
+  });
+  test("modo persistido sem chave de serviço é erro", () => {
+    const { SUPABASE_SERVICE_ROLE_KEY: _omit, ...rest } = GOOD_HOMOLOG;
+    void _omit;
+    const f = checkEnv({ ...rest, MVF_SCALE_MODE: "homologacao" }, "homologacao");
+    assert.ok(f.some((x) => x.level === "error" && x.key === "SUPABASE_SERVICE_ROLE_KEY"));
+  });
+  test("gestão real junto com painel demonstrativo é erro; nunca imprime valores", () => {
+    assert.ok(errs({ MVF_GESTAO_MODE: "real", MVF_ADMIN_DEMO: "true" }).includes("MVF_GESTAO_MODE"));
+    const text = JSON.stringify(checkEnv({ ...GOOD_HOMOLOG, MVF_SCALE_MODE: "homologacao", MVF_GESTAO_MODE: "real" }, "homologacao"));
+    for (const v of ["sb_secret_ficticia", "segredo-ficticio", "token-ficticio-bem-longo-123", "sb_publishable_ficticia"]) assert.ok(!text.includes(v), `vazou ${v}`);
+  });
+});

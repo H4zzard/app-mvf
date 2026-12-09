@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PRIMARY_NAV } from "@/config/navigation";
-import { destinationForPath } from "@/lib/navigation/destinations";
+import { destinationForPath, navHrefFor } from "@/lib/navigation/destinations";
+import { useScalePresence } from "@/components/plano-scale/scale-presence";
 import { scrollTopIfSamePath } from "@/components/layout/scroll-reset";
 import { cn } from "@/lib/cn";
 
@@ -19,8 +20,9 @@ import { cn } from "@/lib/cn";
  * fonte); o nome acessível completo é sempre o mesmo.
  * O destino continua ativo nas subpáginas (ex.: /ranking → Perfil).
  */
-export function BottomNav() {
+export function BottomNav({ scalePlan = false }: { /** Plano MVF SCALE autorizado no servidor (só desenvolvimento). */ scalePlan?: boolean }) {
   const pathname = usePathname();
+  const scalePresent = useScalePresence();
   const activeId = destinationForPath(pathname)?.id;
 
   return (
@@ -35,11 +37,11 @@ export function BottomNav() {
           return (
             <li key={item.id} className="min-w-0">
               <Link
-                href={item.href}
+                href={navHrefFor(item, { scaleEnabled: scalePlan, scalePresent })}
                 aria-label={item.a11yLabel}
                 aria-current={active ? "page" : undefined}
                 data-nav={item.id}
-                onClick={() => scrollTopIfSamePath(pathname, item.href)}
+                onClick={() => scrollTopIfSamePath(pathname, navHrefFor(item, { scaleEnabled: scalePlan, scalePresent }))}
                 className={cn(
                   "relative flex h-full min-w-11 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium leading-none tracking-tight transition-colors",
                   "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-nav-accent",

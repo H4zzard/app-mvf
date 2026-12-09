@@ -15,6 +15,7 @@ import {
   METHODOLOGY_VERSION,
   SHOP_LOCK_MESSAGE,
   STAGES,
+  THIRTY_DAY_LINKS,
   THIRTY_DAY_TABLE,
   getBlock,
   taskIdOf,
@@ -29,6 +30,7 @@ import {
   type NextAction,
   type PlacedBlock,
   type PlanStageView,
+  type RelatedRef,
   type ScalePlan,
   type ScaleProgress,
   type StageNumber,
@@ -36,6 +38,8 @@ import {
 } from "./types.ts";
 
 export const ENGINE_VERSION = "scale-motor-1" as const;
+
+export const EDITORIAL_HOLD_REASON = "Orientação aguardando aprovação da equipe.";
 
 export const B28_CONFIRM = taskIdOf("B28", "confirmar");
 export const MILESTONE_TASK = taskIdOf("B07", "4");
@@ -74,9 +78,12 @@ export function stableHash(value: unknown): string {
   return h.toString(16).padStart(8, "0");
 }
 
-/** Itens aplicáveis de um bloco (variantes e condições resolvidas). */
+/**
+ * Itens aplicáveis de um bloco (variantes e condições resolvidas). Conteúdo que aguarda aprovação
+ * da equipe (`awaitingApproval`) fica no catálogo, mas fora do plano da aluna.
+ */
 function applicableItems(block: BlockDef, ctx: RuleContext): CatalogItem[] {
-  return block.items.filter((it) => !it.when || RULES[it.when](ctx));
+  return block.items.filter((it) => !it.awaitingApproval && (!it.when || RULES[it.when](ctx)));
 }
 
 export function blockApplies(block: BlockDef, ctx: RuleContext): boolean {
@@ -111,14 +118,36 @@ export function buildScalePlan(input: TriagemPlanInput, progress: ScaleProgress,
     resolved.set(block.id, { block, items, taskIds, complete, inHistory: Boolean(block.hideWhenComplete) && complete });
   }
 
+  // Referências internas só para blocos/etapas presentes na jornada ativa (nunca link quebrado).
+  const activeBlock = (id: BlockId) => {
+    const r = resolved.get(id);
+    return r && !r.inHistory ? r : null;
+  };
+  function relatedOf(blocks: readonly BlockId[] = [], stagesRef: readonly StageNumber[] = []): RelatedRef[] {
+    const out: RelatedRef[] = [];
+    for (const id of blocks) {
+      const r = activeBlock(id);
+      if (r) out.push({ kind: "bloco", blockId: id, title: r.block.title, stage: r.block.stage });
+    }
+    for (const n of stagesRef) {
+      const st = STAGES.find((x) => x.number === n);
+      if (st && st.blocks.some((b) => activeBlock(b))) out.push({ kind: "etapa", stage: n, title: st.title });
+    }
+    return out;
+  }
+
   const shopLocked = (stage: StageNumber, it: CatalogItem) => !ctx.shopUnlocked && (stage === 3 || Boolean(it.requiresShop));
 
   function stateOf(block: BlockDef, it: CatalogItem): { state: TaskState; reason?: string } {
     const id = taskIdOf(block.id, it.key);
     const rec = progress.tasks[id];
     if (rec?.status === "concluida") return { state: "concluida" };
+    // Conteúdo aguardando aprovação operacional (ex.: B01): indisponível como ação até aprovar,
+    // sem travar o resto do plano (a próxima ação pula).
+    if (block.editorial === "aguarda_aprovacao_operacional") return { state: "bloqueada", reason: EDITORIAL_HOLD_REASON };
     if (shopLocked(block.stage, it)) return { state: "bloqueada", reason: SHOP_LOCK_MESSAGE };
     if (it.saleVideo && !done(B28_CONFIRM)) return { state: "bloqueada", reason: "Antes do primeiro vídeo de venda, confira “Para não tomar punição” (B28)." };
+    if (it.waitsFor && !done(taskIdOf(block.id, it.waitsFor))) return { state: "aguardando_resultado", reason: "Disponível depois da aprovação do TikTok." };
     if (it.needsPriorResult && !priorSales) return { state: "aguardando_resultado", reason: "Disponível quando você tiver o primeiro vídeo que vendeu." };
     if (rec?.status === "adiada") return { state: "adiada" };
     return { state: "disponivel" };
@@ -129,9 +158,33 @@ export function buildScalePlan(input: TriagemPlanInput, progress: ScaleProgress,
     const locked = block.stage === 3 && !ctx.shopUnlocked;
     const items: ItemView[] = r.items.map((it) => {
       const base: ItemView = { key: it.key, kind: it.kind, text: fill(it.text, input), group: it.group };
-      if (it.pickTextBy) base.text = it.pickTextBy.texts[input[it.pickTextBy.field]] ?? "";
-      if (it.pickRowBy === "meta30Dias") base.table = { columns: THIRTY_DAY_TABLE.columns, rows: [THIRTY_DAY_TABLE.rows[input.meta30Dias]] };
-      else if (it.pickRowBy === "comissao") base.table = { columns: LEVEL_TABLE.columns, rows: [LEVEL_TABLE.rows[input.comissao]] };
+      if (it.pickTextBy) {
+        base.text = it.pickTextBy.texts[input[it.pickTextBy.field]] ?? "";
+        const links = it.pickTextBy.links?.[input[it.pickTextBy.field]];
+        if (links?.length) base.related = relatedOf(links);
+      }
+      if (it.related) base.related = relatedOf(it.related.blocks, it.related.stages);
+      if (base.related && base.related.length === 0) delete base.related;
+      if (it.title) base.title = it.title;
+      if (it.expected) base.expected = it.expected;
+      if (it.approvalStep) base.approvalStep = true;
+      if (it.support) base.support = true;
+      if (it.requiresShop) base.requiresShop = true;
+      if (it.pickRowBy === "meta30Dias") {
+        const row = THIRTY_DAY_TABLE.rows[input.meta30Dias];
+        base.table = { columns: THIRTY_DAY_TABLE.columns, rows: [row] };
+        base.goal = row[0];
+        base.weeks = ([1, 2, 3, 4] as const).map((n) => {
+          const related = relatedOf(THIRTY_DAY_LINKS[input.meta30Dias][n - 1]);
+          return { number: n, text: row[n], related, relatedDone: related.filter((ref) => ref.kind === "bloco" && resolved.get(ref.blockId)?.complete).length };
+        });
+      } else if (it.pickRowBy === "comissao") {
+        base.table = { columns: LEVEL_TABLE.columns, rows: [LEVEL_TABLE.rows[input.comissao]] };
+        base.levels = (Object.keys(LEVEL_TABLE.rows) as (keyof typeof LEVEL_TABLE.rows)[]).map((id) => {
+          const [commission, label, focus] = LEVEL_TABLE.rows[id];
+          return { id, commission, label, focus, current: id === input.comissao };
+        });
+      }
       else if (it.table) base.table = it.table;
       if (it.options) base.options = it.options;
       if (it.lesson) base.lesson = LESSON_REFS[it.lesson];
@@ -162,6 +215,7 @@ export function buildScalePlan(input: TriagemPlanInput, progress: ScaleProgress,
       complete: r.complete,
       pendingInfo: block.pendingInfoWhen && input.vitrine === null ? block.pendingInfoWhen.text : null,
       editorial: block.editorial,
+      externalReview: block.externalReview ?? null,
       items,
     };
   }
@@ -256,7 +310,11 @@ export function buildScalePlan(input: TriagemPlanInput, progress: ScaleProgress,
     },
     level: { id: input.comissao, label: levelRow[1], focus: levelRow[2] },
     stages: visibleStages,
-    history: [...resolved.values()].filter((r) => r.inHistory).map((r) => ({ blockId: r.block.id, title: r.block.title })),
+    history: [
+      ...[...resolved.values()].filter((r) => r.inHistory).map((r) => ({ blockId: r.block.id, title: r.block.title, reason: "concluido" as const })),
+      // Crescimento: saiu da jornada ativa porque ela marcou 1.000 seguidores (preservado no histórico).
+      ...(via === "marco" ? (["B07", "B08"] as const).map((id) => ({ blockId: id, title: getBlock(id).title, reason: "marco_mil_seguidores" as const })) : []),
+    ],
     inactiveRecords: Object.keys(progress.tasks)
       .filter((id) => !activeIds.has(id))
       .sort(),

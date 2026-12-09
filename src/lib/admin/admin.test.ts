@@ -281,7 +281,8 @@ test("sem backend: painel e lógica não usam rede, banco, env, Server Actions n
       const p = join(d, f);
       if (statSync(p).isDirectory()) walk(p);
       // integration-health.ts é o /admin REAL (pré-existente, lê o banco no servidor): fora do painel demo.
-      else if (/\.(ts|tsx)$/.test(f) && !f.endsWith(".test.ts") && f !== "integration-health.ts") files.push(p);
+      // gestao-server.ts / gestao-mode.ts: Gestão REAL da Etapa 06 (servidor, sessão da equipe, auditada).
+      else if (/\.(ts|tsx)$/.test(f) && !f.endsWith(".test.ts") && !["integration-health.ts", "gestao-server.ts", "gestao-mode.ts"].includes(f)) files.push(p);
     }
   };
   walk("src/lib/admin");

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "methodologyVersion": "mvf-scale-metodologia-1",
+  "updatedAt": "2026-12-08",
+  "review": [
+    "Nenhum print oficial do MVF SCALE foi fornecido até esta data. Os passos mostram “Print pendente de cadastro”.",
+    "Capturas REAIS do TikTok, sem dados pessoais (nome, @, foto, CPF, saldo), revisadas pela equipe. Arquivo em public/jornada/scale/<BLOCO>/<ID>.webp (ID estável da tarefa; 2º print do mesmo passo: <ID>-2.webp). Inventário completo: docs/SCALE_CONTA_E_TIKTOK_SHOP.md."
+  ],
+  "prints": []
+}

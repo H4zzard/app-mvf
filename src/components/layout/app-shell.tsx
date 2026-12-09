@@ -21,7 +21,7 @@ import { cn } from "@/lib/cn";
  * - Modo foco (onboarding ainda não concluído e rotas de `FOCUS_ROUTE_PREFIXES`):
  *   sem barra e sem lateral, para o primeiro acesso ser um caminho único.
  */
-export function AppShell({ children, demo = false }: { children: React.ReactNode; demo?: boolean }) {
+export function AppShell({ children, demo = false, scalePlan = false }: { children: React.ReactNode; demo?: boolean; /** Só desenvolvimento (servidor). */ scalePlan?: boolean }) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
   const { profile } = usePlan();
@@ -45,7 +45,7 @@ export function AppShell({ children, demo = false }: { children: React.ReactNode
       >
         {/* Sem logo nem nome da marca no topo (correção visual 25/11/2026). */}
         <div className="flex-1 overflow-y-auto px-3 pb-4 pt-6">
-          <SidebarNav collapsed={collapsed} />
+          <SidebarNav collapsed={collapsed} scalePlan={scalePlan} />
         </div>
         <div className="space-y-3 border-t border-paper/15 p-3">
           {!collapsed && demo ? (
@@ -95,7 +95,7 @@ export function AppShell({ children, demo = false }: { children: React.ReactNode
         </main>
       </div>
 
-      {focus ? null : <BottomNav />}
+      {focus ? null : <BottomNav scalePlan={scalePlan} />}
       {/* Por último: decide a rolagem depois dos efeitos da página e do roteador. */}
       <ScrollReset />
     </div>

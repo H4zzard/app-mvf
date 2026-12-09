@@ -9,6 +9,7 @@ const ALLOWED_PREFIXES = [
   "/inicio",
   "/meu-plano",
   "/onboarding",
+  "/primeiro-acesso",
   "/aulas",
   "/videos-virais",
   "/estudio-ia",

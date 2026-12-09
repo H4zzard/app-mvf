@@ -17,15 +17,42 @@ export type FirstAccessVideoId = "boas_vindas" | "tribo";
  */
 export type VideoCompletionRule = "livre" | "ate_o_fim";
 
-export interface FirstAccessVideoSource {
-  /** Hoje só arquivo estático em `public/primeiro-acesso/` (nada de URL externa). */
-  provider: "local";
+/**
+ * Origem do vídeo do primeiro acesso.
+ * - `local`: arquivo estático em `public/primeiro-acesso/` (só para vídeos PÚBLICOS, ex.: boas-vindas aberta);
+ * - `privado` (Etapa 06): objeto num bucket PRIVADO do Supabase Storage; o servidor gera uma URL assinada
+ *   de curta duração só para quem passou pelo portão. Nada de URL externa nem arquivo pago em `public/`.
+ */
+export type FirstAccessVideoSource =
+  | {
+      provider: "local";
+      src: string;
+      /** Imagem de capa (recomendado; evita baixar o vídeo antes do play). */
+      poster?: string;
+      /** Legendas WebVTT em `public/primeiro-acesso/` (recomendado para acessibilidade). */
+      captions?: string;
+    }
+  | {
+      provider: "privado";
+      bucket: string;
+      /** Caminho do objeto no bucket (sem barra inicial, sem `..`). */
+      key: string;
+      poster?: string;
+      captions?: string;
+    };
+
+/** O que a TELA recebe (já resolvido no servidor). */
+export interface ResolvedVideoSource {
   src: string;
-  /** Imagem de capa (recomendado; evita baixar o vídeo antes do play). */
   poster?: string;
-  /** Legendas WebVTT em `public/primeiro-acesso/` (recomendado para acessibilidade). */
   captions?: string;
 }
+
+/** Validade da URL assinada do vídeo do primeiro acesso (segundos). */
+export const FIRST_ACCESS_SIGNED_TTL_SEC = 60 * 60;
+
+export const isSafeStorageKey = (key: string) => /^[a-z0-9][a-z0-9/_.-]{0,200}$/i.test(key) && !key.includes("..") && !key.startsWith("/");
+export const isSafeLocalSrc = (src: string) => /^\/primeiro-acesso\/[a-z0-9_.-]+\.(mp4|webm)$/i.test(src);
 
 export interface FirstAccessVideo {
   id: FirstAccessVideoId;
@@ -99,7 +126,11 @@ export function checkFirstAccessVideos(videos: readonly FirstAccessVideo[] = FIR
   for (const v of videos) {
     if (!v.title.trim() || v.title.length > 40) errors.push(`${v.id}: título vazio ou longo`);
     if (!v.source) continue;
-    if (!local(v.source.src, /\.(mp4|webm)$/)) errors.push(`${v.id}: vídeo deve ser .mp4/.webm em /primeiro-acesso/`);
+    if (v.source.provider === "local" && !local(v.source.src, /\.(mp4|webm)$/)) errors.push(`${v.id}: vídeo deve ser .mp4/.webm em /primeiro-acesso/`);
+    if (v.source.provider === "privado") {
+      if (!/^[a-z0-9][a-z0-9-]{2,62}$/.test(v.source.bucket)) errors.push(`${v.id}: bucket inválido`);
+      if (!isSafeStorageKey(v.source.key) || !/\.(mp4|webm)$/i.test(v.source.key)) errors.push(`${v.id}: caminho do vídeo no bucket inválido`);
+    }
     if (!local(v.source.poster, /\.(webp|jpg|jpeg|png)$/)) errors.push(`${v.id}: capa inválida`);
     if (!local(v.source.captions, /\.vtt$/)) errors.push(`${v.id}: legenda deve ser .vtt`);
   }

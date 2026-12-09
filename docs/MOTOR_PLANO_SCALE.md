@@ -88,7 +88,17 @@ Só existe o adaptador **em memória**. Guarda `planInput`, progresso, versões 
 | Navegar entre telas do app | Sim |
 | Recarregar, fechar a aba, reiniciar o servidor | **Não** |
 
-Nada vai para localStorage (proibição 4). Persistência autenticada com RLS é da **Etapa 06**.
+Nada vai para localStorage (proibição 4).
+
+**Etapa 06 (D162):** com o portão em modo `persistido`, o mesmo registro vai para o Supabase (`scale_records`, histórico
+em `scale_plan_history`) só pelo servidor: `composeRecord` (extraído de `generatePlan`) monta o registro a partir das
+respostas GRAVADAS; os comandos do navegador (`commands.ts`) são intenções aplicadas pelo motor com a hora do servidor
+e revisão otimista. O adaptador em memória continua só para o desenvolvimento. Ver `docs/SCALE_PERSISTENCIA.md`.
+
+| Situação (modo persistido) | Sobrevive? |
+|---|---|
+| Recarregar, fechar a aba, outro aparelho | Sim (respostas, cursor, plano, progresso, espaço de trabalho) |
+| Falha do banco | Nada é fingido: erro visível com “Tentar de novo”; sem cair para a memória |
 
 ## Tela “Gerando seu plano de ação…” (p. 18–19)
 
@@ -106,12 +116,48 @@ npm test                       # inclui src/lib/plano-scale/plano-scale.test.ts
 MVF_DEMO_MODE=true npm run dev # /primeiro-acesso → Concluir triagem → Gerando… → /meu-plano/scale
 ```
 
+## Etapa 03 (extensões do motor, sem segundo catálogo)
+
+- Itens ganharam campos opcionais: `title` / `expected` (textos de APOIO do app, a validar), `related` (atalhos
+  internos, resolvidos só para blocos/etapas presentes no plano), `waitsFor` (B09 8–9 depois do 7), `approvalStep`
+  (B09 7), `support` (B10 3). `pickTextBy.links` liga a trava (B25) ao bloco citado.
+- Bloco com `editorial: "aguarda_aprovacao_operacional"` (B01): tarefas `bloqueada` (“Orientação aguardando aprovação
+  da equipe.”); a próxima ação pula. Por isso, no cenário A a próxima ação passou a ser o B02.
+- `aguardando_resultado` não pode ser concluída (`applyProgress` recusa).
+- Histórico: com o marco, B07/B08 entram com o motivo `marco_mil_seguidores`.
+- `PlacedBlock.externalReview` expõe a regra externa a validar (só informativo).
+- `concludeMany` (tudo ou nada) para “Está certo”; `reviewTaskIds` (profile-kit) mapeia foto/nome/@/bio → tarefas
+  canônicas da variante. Semente da triagem usa `nomeConfirmado` / `arrobaConfirmado` (contrato).
+- Interface e materiais: `docs/SCALE_CONTA_E_TIKTOK_SHOP.md`.
+
+## Etapa 04 (extensões do motor, sem segundo catálogo)
+
+- `awaitingApproval` em item do catálogo: o conteúdo fica no catálogo, fora do plano (B23 “tempo da Dani”).
+- B23: `semana-3` só no perfil com a própria imagem; tarefa nova `t-s-b23-semana-ia` no 100% IA (texto do PDF). O
+  item de leitura `ia` saiu. `seletor` virou `escolha` (calculadora implementada; não é tarefa).
+- `MULTIPLICATION_PLANS` é a fonte estruturada da p. 14; `MULTIPLICATION_TABLE` deriva dela.
+- Novos `related`: B14 → B13/B16, B15 → B13, B16-4 → B13, B23 noite → B24, B24-5 → B12. Nova referência
+  `tutorial-postiq` (pendente) no B22.
+- `ScaleRecord.workspace` (opcional) guarda escolhas práticas e é copiado na geração. O motor não lê o espaço de trabalho.
+- Interface e materiais: `docs/SCALE_PRODUTOS_CONTEUDO_ROTINA.md`.
+
+## Etapa 05 (extensões do motor, sem segundo catálogo)
+
+- B26: `ItemView.goal` e `ItemView.weeks` (4 semanas da pergunta 21, atalhos de `THIRTY_DAY_LINKS` validados como
+  `related`, `relatedDone` = blocos ligados concluídos). Nenhuma semana tem estado próprio nem depende de data.
+- B27: `ItemView.levels` (5 níveis em ordem, o atual marcado pela pergunta 9).
+- B28: a confirmação só pela conferência (`protecao-ajuste.ts`); a regra de venda continua aqui (`saleVideo`).
+- Inventário de prints: referência visual com `printPending` fora do B04 vira `ref-s-<bloco>-<chave>` (B29).
+- Início: `home.ts` só LÊ o plano (`scaleHomeSummary`, `progressPercent`, `resolvePlanTarget`).
+- Interface e materiais: `docs/SCALE_METAS_EVOLUCAO_PROTECAO.md`.
+
 ## Pendências
 
 - Aulas citadas pelo PDF: todas `catalogLessonId: null` (o catálogo do app ainda não tem as aulas); aparecem como
   pendentes. Prints: pendentes (`printPending`), sem imagem inventada.
-- B01 aguarda aprovação operacional (VPN). PostIQ (B22) e seletores (B03, B06, B23) são “ferramenta futura”.
-- **Proxy de autenticação (Etapa 06):** em produção, `/primeiro-acesso` e `/meu-plano/scale` respondem 200 com
-  redirecionamento por streaming para quem não está logada, em vez de 307 no proxy. O portão do servidor continua
-  fechando o acesso (404). Incluir as rotas no pré-filtro do proxy na Etapa 06.
-- Conteúdo detalhado dos blocos e interface final: Etapas 03–05.
+- B01 aguarda aprovação operacional (VPN). PostIQ (B22) aguarda link e passo a passo (sem botão até lá).
+- Proxy: resolvido na Etapa 06 (`/primeiro-acesso` no pré-filtro; `/meu-plano/scale` coberto por `/meu-plano`).
+- Interfaces dos 30 blocos: Etapas 03–05. Persistência: Etapa 06, local; aplicar a migration é portão
+  (`docs/SCALE_HOMOLOGACAO.md`).
+- Textos: camada editorial (`src/content/scale-editorial.json`, D164); `BLOCKS = applyEditorial(STRUCTURAL_BLOCKS, …)`.
+  Regras e IDs nunca mudam pelo editorial.

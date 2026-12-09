@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AdminProvider } from "@/components/gestao/admin-provider";
 import { AdminShell } from "@/components/gestao/admin-shell";
-import { getViewer } from "@/lib/auth/viewer";
-import { readConfig } from "@/lib/config/env";
-import { adminDemoAllowed } from "@/lib/admin/access";
+import { RealGestaoShell } from "@/components/gestao/real-shell";
+import { gestaoMode } from "@/lib/admin/gestao-mode";
+import { permissionsOf } from "@/lib/auth/permissions";
 
 export const metadata: Metadata = {
   title: { default: "Gestão", template: "%s · Gestão" },
@@ -13,10 +13,11 @@ export const metadata: Metadata = {
 };
 
 /**
- * Painel administrativo DEMONSTRATIVO. Decisão NO SERVIDOR, a cada requisição:
- * só existe com NODE_ENV=development + MVF_DEMO_MODE=true + MVF_ADMIN_DEMO=true
- * (sessão de demo local). Em produção/homologação/Supabase: “não encontrada”.
- * O Proxy já responde 404 antes; esta checagem é a segunda defesa.
+ * Painel de gestão — UM painel, dois modos decididos NO SERVIDOR a cada requisição:
+ * - DEMONSTRATIVO: só NODE_ENV=development + MVF_DEMO_MODE=true + MVF_ADMIN_DEMO=true (edita em memória);
+ * - OPERAÇÃO REAL (Etapa 06): `MVF_GESTAO_MODE=real` + Supabase + equipe com `admin:access`.
+ *   Cada tela confere a própria permissão e o banco confere o papel de novo e registra a leitura.
+ * Qualquer outro caso: “não encontrada”. O Proxy já responde 404 antes; esta é a segunda defesa.
  */
 export default function GestaoLayout({ children }: LayoutProps<"/gestao">) {
   return (
@@ -27,8 +28,9 @@ export default function GestaoLayout({ children }: LayoutProps<"/gestao">) {
 }
 
 async function Gate({ children }: { children: React.ReactNode }) {
-  const viewer = await getViewer();
-  if (viewer.kind !== "demo" || !adminDemoAllowed(readConfig())) notFound();
+  const mode = await gestaoMode();
+  if (!mode) notFound();
+  if (mode.kind === "real") return <RealGestaoShell permissions={permissionsOf(mode.roles)}>{children}</RealGestaoShell>;
   return (
     <AdminProvider>
       <AdminShell>{children}</AdminShell>

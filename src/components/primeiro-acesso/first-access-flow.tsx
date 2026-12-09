@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Pencil } from "lucide-react";
-import { PLAN_INTRO, PRIVACY_NOTICE, ACCOUNT_SETUP_INTRO, firstAccessVideo } from "@/config/primeiro-acesso";
+import { PLAN_INTRO, PRIVACY_NOTICE, ACCOUNT_SETUP_INTRO, firstAccessVideo, type FirstAccessVideoId, type ResolvedVideoSource } from "@/config/primeiro-acesso";
 import {
   blockReason,
   buildFlow,
@@ -21,10 +21,12 @@ import { SETUP_STEPS, stepStatus } from "@/lib/triagem/account-setup";
 import { Button } from "@/components/ui/button";
 import { GeneratingScreen } from "@/components/plano-scale/generating-screen";
 import { dispatchTriage, useScaleSession } from "@/components/plano-scale/scale-session";
+import { SyncStatus } from "@/components/plano-scale/sync-status";
+import PageLoading from "@/app/(app)/loading";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { VideoStep } from "./video-step";
 import { TriagemField } from "./triagem-field";
-import { AccountSetupStep } from "./account-setup-step";
+import { AccountSetupStep, setupDoneInPlan } from "./account-setup-step";
 
 /**
  * Primeiro acesso + triagem oficial MVF SCALE (Etapas 01 e 02).
@@ -32,8 +34,34 @@ import { AccountSetupStep } from "./account-setup-step";
  * “Gerando seu plano de ação…” monta e salva o plano (motor determinístico, sem IA).
  * Estado na sessão em MEMÓRIA (`scale-session`): some ao recarregar.
  */
-export function FirstAccessFlow({ allowVideoSimulation, suggestedName }: { allowVideoSimulation: boolean; suggestedName: string | null }) {
+export function FirstAccessFlow({
+  allowVideoSimulation,
+  suggestedName,
+  persisted = false,
+  videos,
+}: {
+  allowVideoSimulation: boolean;
+  suggestedName: string | null;
+  persisted?: boolean;
+  videos: Record<FirstAccessVideoId, ResolvedVideoSource | null>;
+}) {
   const session = useScaleSession();
+  // Conta real: espera o estado gravado (nunca mostra um formulário vazio como se fosse o dela).
+  if (persisted && session.backend !== "servidor") return <PageLoading />;
+  return <Flow session={session} allowVideoSimulation={allowVideoSimulation} suggestedName={suggestedName} videos={videos} />;
+}
+
+function Flow({
+  session,
+  allowVideoSimulation,
+  suggestedName,
+  videos,
+}: {
+  session: ReturnType<typeof useScaleSession>;
+  allowVideoSimulation: boolean;
+  suggestedName: string | null;
+  videos: Record<FirstAccessVideoId, ResolvedVideoSource | null>;
+}) {
   const [fallback] = useState(() => initialFirstAccessState({ nome: suggestedName }));
   const state = session.triage ?? fallback;
   const dispatch = (action: FirstAccessAction) => dispatchTriage(action, state);
@@ -72,6 +100,7 @@ export function FirstAccessFlow({ allowVideoSimulation, suggestedName }: { allow
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-xl flex-col">
       <Header state={state} canGoBack={canGoBack} onBack={() => dispatch({ type: "back" })} />
+      {session.backend === "servidor" ? <SyncStatus sync={session.sync} /> : null}
 
       <form
         className="flex flex-1 flex-col"
@@ -83,7 +112,7 @@ export function FirstAccessFlow({ allowVideoSimulation, suggestedName }: { allow
         }}
       >
         <div className="flex-1 pb-6">
-          <Screen state={state} dispatch={dispatch} showErrors={showErrors} allowVideoSimulation={allowVideoSimulation} headingRef={headingRef} />
+          <Screen state={state} dispatch={dispatch} showErrors={showErrors} allowVideoSimulation={allowVideoSimulation} videos={videos} headingRef={headingRef} />
         </div>
 
         <div className="sticky bottom-0 -mx-4 border-t border-line bg-canvas px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 sm:-mx-6 sm:px-6">
@@ -142,14 +171,17 @@ function Screen({
   dispatch,
   showErrors,
   allowVideoSimulation,
+  videos,
   headingRef,
 }: {
   state: FirstAccessState;
   dispatch: (action: FirstAccessAction) => void;
   showErrors: boolean;
   allowVideoSimulation: boolean;
+  videos: Record<FirstAccessVideoId, ResolvedVideoSource | null>;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
 }) {
+  const { record } = useScaleSession();
   const heading = (text: string, sub?: string) => (
     <div className="mb-5 space-y-2">
       <h1 ref={headingRef} tabIndex={-1} style={{ outline: "none" }} className="font-serif text-2xl font-semibold leading-tight text-fg outline-none sm:text-[1.75rem]">
@@ -165,7 +197,7 @@ function Screen({
     return (
       <>
         {heading(cfg.title, cfg.subtitle)}
-        <VideoStep video={cfg} status={state.videos[video]} allowSimulation={allowVideoSimulation} onStatus={(s) => dispatch({ type: "video", video, status: s })} />
+        <VideoStep video={cfg} source={videos[video]} status={state.videos[video]} allowSimulation={allowVideoSimulation} onStatus={(s) => dispatch({ type: "video", video, status: s })} />
       </>
     );
   }
@@ -207,7 +239,13 @@ function Screen({
     return (
       <>
         {heading(ACCOUNT_SETUP_INTRO.title)}
-        <AccountSetupStep setup={state.setup} aiProfile={isAiProfile(state.answers)} onAction={(a) => dispatch({ type: "setup", action: a })} />
+        <AccountSetupStep
+          setup={state.setup}
+          aiProfile={isAiProfile(state.answers)}
+          fallbackName={typeof state.answers.nome === "string" ? state.answers.nome : ""}
+          planDone={setupDoneInPlan(record)}
+          onAction={(a) => dispatch({ type: "setup", action: a })}
+        />
       </>
     );
   }

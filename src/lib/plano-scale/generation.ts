@@ -5,13 +5,15 @@
  * - Idempotente: as mesmas respostas já salvas não geram de novo (retry e retomada seguros).
  * - O plano anterior só é substituído DEPOIS de o novo ser montado e validado.
  * - O progresso é preservado por ID estável; replanejar nunca apaga registros.
+ * - O espaço de trabalho (Etapa 04: produto escolhido, análises, meta diária) também é preservado.
  */
 import type { TriagemSubmission } from "../triagem/contract.ts";
 import { TRIAGEM_VERSION } from "../triagem/questions.ts";
 import { METHODOLOGY_VERSION } from "./catalog.ts";
 import { ENGINE_VERSION, EMPTY_PROGRESS, buildScalePlan, stableHash } from "./engine.ts";
 import { seedFromTriagem, startGrowthIfNeeded } from "./progress.ts";
-import type { ScalePlanStore, ScaleRecord } from "./storage.ts";
+import { workspaceOf, type ScalePlanStore, type ScaleRecord } from "./storage.ts";
+import { EMPTY_WORKSPACE } from "./workspace.ts";
 import type { ScalePlan } from "./types.ts";
 
 export type GenerationResult = { ok: true; record: ScaleRecord; plan: ScalePlan; reused: boolean } | { ok: false; message: string };
@@ -32,21 +34,8 @@ export async function generatePlan(store: ScalePlanStore, submission: TriagemSub
       return { ok: true, record: existing, plan: buildScalePlan(existing.input, existing.progress, { now }), reused: true };
     }
     await store.saveGeneration({ status: "em_andamento", journeyId, startedAt: now });
-    let progress = existing?.progress ?? EMPTY_PROGRESS;
-    progress = seedFromTriagem(progress, input, now);
-    progress = startGrowthIfNeeded(progress, input, now);
-    const plan = buildScalePlan(input, progress, { now });
-    validatePlan(plan);
-    const record: ScaleRecord = {
-      version: 1,
-      engineVersion: ENGINE_VERSION,
-      methodologyVersion: METHODOLOGY_VERSION,
-      triagemVersion: TRIAGEM_VERSION,
-      journeyId,
-      input,
-      progress,
-      savedAt: now,
-    };
+    const record = composeRecord(existing, input, now);
+    const plan = buildScalePlan(record.input, record.progress, { now });
     await store.saveRecord(record);
     await store.saveGeneration({ status: "concluida", journeyId, finishedAt: now });
     return { ok: true, record, plan, reused: false };
@@ -54,6 +43,30 @@ export async function generatePlan(store: ScalePlanStore, submission: TriagemSub
     await store.saveGeneration({ status: "falhou", journeyId, message: GENERATION_ERROR }).catch(() => undefined);
     return { ok: false, message: GENERATION_ERROR };
   }
+}
+
+/**
+ * Monta o registro novo a partir das entradas validadas, preservando por ID estável o progresso e o
+ * espaço de trabalho do registro anterior. Lança erro se o plano não passar nos invariantes
+ * (o anterior continua valendo). Fonte única para a memória e para o banco.
+ */
+export function composeRecord(existing: ScaleRecord | null, input: TriagemSubmission["planInput"], now: string): ScaleRecord {
+  let progress = existing?.progress ?? EMPTY_PROGRESS;
+  progress = seedFromTriagem(progress, input, now);
+  progress = startGrowthIfNeeded(progress, input, now);
+  validatePlan(buildScalePlan(input, progress, { now }));
+  return {
+    version: 1,
+    engineVersion: ENGINE_VERSION,
+    methodologyVersion: METHODOLOGY_VERSION,
+    triagemVersion: TRIAGEM_VERSION,
+    journeyId: stableHash(input),
+    input,
+    progress,
+    // Replanejar preserva as escolhas da aluna (produto, análises, meta): não dependem das respostas.
+    workspace: existing ? workspaceOf(existing) : EMPTY_WORKSPACE,
+    savedAt: now,
+  };
 }
 
 /**

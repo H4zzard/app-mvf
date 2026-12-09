@@ -291,6 +291,10 @@ Passo a passo com os portões, os comandos exatos e o checklist de duas alunas +
 3. Variáveis na Vercel: `MVF_SUPPORT_AI_ENABLED=true`, `MVF_SUPPORT_STORE=supabase`,
    `MVF_SUPPORT_PROVIDER=deepseek`, `DEEPSEEK_API_KEY` e `SUPABASE_SERVICE_ROLE_KEY`.
 4. Liberar Aulas para alunas e trocar `MEMBER_LESSONS_LIVE` para `true` (botões só de aulas oficiais).
-5. Política de retenção, job de inatividade e tela da equipe.
+5. Política de retenção e job de inatividade. A tela da equipe já existe (`/gestao/atendimentos`, com
+   `MVF_GESTAO_MODE=real`; `docs/SCALE_GESTAO.md`).
+6. MVF SCALE: as telas novas **não** estão nos guias da Nina enquanto não estiverem ativas para alunas. Ao ativar,
+   escrever o guia em `src/content/nina/aplicativo.json`, rodar `npm run nina -- docs-stamp` e a prévia
+   `npm run support-kb -- preview` (a atualização da base real é portão).
 
 Detalhes e portões em `docs/SUPORTE_IA.md`.

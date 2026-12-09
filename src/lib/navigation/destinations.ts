@@ -122,3 +122,15 @@ export const HELP_LINKS: readonly SecondaryLink[] = [
   { navId: "regras-faq", label: "Regras da plataforma", description: "Combinados da comunidade", href: "/regras-faq?secao=regras" },
   { navId: "regras-faq", label: "Orientações de acesso", description: "Conta, login e acesso", href: "/regras-faq?secao=conta" },
 ];
+
+/** Mapa do plano MVF SCALE (desenvolvimento). */
+export const SCALE_PLAN_HREF = "/meu-plano/scale";
+
+/**
+ * Endereço de um destino da barra. Só o “Plano” pode mudar: abre o mapa MVF SCALE quando o
+ * servidor autorizou (`scaleEnabled`, só no desenvolvimento) E existe um plano nesta aba
+ * (`scalePresent`). Fora disso, o destino de sempre (alunas reais não mudam). O visual não muda.
+ */
+export function navHrefFor(d: Pick<Destination, "id" | "href">, opts: { scaleEnabled: boolean; scalePresent: boolean }): string {
+  return d.id === "plano" && opts.scaleEnabled && opts.scalePresent ? SCALE_PLAN_HREF : d.href;
+}

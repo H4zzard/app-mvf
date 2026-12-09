@@ -11,7 +11,7 @@
  *
  * Não monta plano, não chama IA e não calcula variáveis do motor (ex.: “Shop liberado”).
  */
-import { setupFieldsForPlan, stepStatus, type AccountSetupState, type SetupStepStatus } from "./account-setup.ts";
+import { partConfirmed, setupFieldsForPlan, stepStatus, type AccountSetupState, type SetupStepStatus } from "./account-setup.ts";
 import { ALL_FIELDS, QUESTIONS, TRIAGEM_VERSION, type FieldId, type QuestionId, type TriagemAnswers } from "./questions.ts";
 import { applicability, cleanText, normalizeWhatsapp, validateField } from "./rules.ts";
 
@@ -41,6 +41,9 @@ export interface TriagemPlanInput {
   estruturaConta: {
     foto: SetupStepStatus;
     nomeArroba: SetupStepStatus;
+    /** Nome e @ confirmados separadamente (p. 8). */
+    nomeConfirmado: boolean;
+    arrobaConfirmado: boolean;
     bio: SetupStepStatus;
     campos: ReturnType<typeof setupFieldsForPlan>;
   };
@@ -132,6 +135,8 @@ export function buildSubmission(answers: TriagemAnswers, setup: AccountSetupStat
     estruturaConta: {
       foto: stepStatus(setup, "foto"),
       nomeArroba: stepStatus(setup, "nome_arroba"),
+      nomeConfirmado: partConfirmed(setup, "nome"),
+      arrobaConfirmado: partConfirmed(setup, "arroba"),
       bio: stepStatus(setup, "bio"),
       campos: setupFieldsForPlan(setup),
     },

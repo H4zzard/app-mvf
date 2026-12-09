@@ -9,6 +9,8 @@
  * renomear uma chave publicada; variantes materialmente diferentes têm chaves próprias.
  */
 import type { BlockDef, BlockId, LessonRef, LessonRefId, StageDef } from "./types.ts";
+import { applyEditorial, parseEditorial, type EditorialFile } from "./editorial.ts";
+import editorialRaw from "../../content/scale-editorial.json" with { type: "json" };
 
 export const METHODOLOGY_VERSION = "mvf-scale-metodologia-1" as const;
 
@@ -28,6 +30,7 @@ export const LESSON_REFS: Readonly<Record<LessonRefId, LessonRef>> = {
   "aula-multiplicacao": { id: "aula-multiplicacao", title: "Aula de multiplicação de vídeos", pdfModule: null, pdfPage: 14, catalogLessonId: null },
   "aula-violacao": { id: "aula-violacao", title: "O que fazer se tomar violação", pdfModule: null, pdfPage: 17, catalogLessonId: null },
   "modulo-4-numi": { id: "modulo-4-numi", title: "Módulo 4 (NUMI)", pdfModule: "Módulo 4", pdfPage: 12, catalogLessonId: null },
+  "tutorial-postiq": { id: "tutorial-postiq", title: "Passo a passo da PostIQ", pdfModule: null, pdfPage: 13, catalogLessonId: null },
 };
 
 export const STAGES: readonly StageDef[] = [
@@ -70,23 +73,30 @@ export const BIO_MODELS = [
 
 export const HANDLE_MODELS = ["@nome.dicas", "@nomesobrenome", "@dicasdanome", "@nome.daily", "@dailydanome", "@nome.rotina", "@rotinadanome", "@nomedicasdaily"] as const;
 
-/** Tabela de multiplicação (p. 14). Números do PDF, sem alteração. */
-export const MULTIPLICATION_TABLE = {
-  columns: ["Por dia", "Por semana", "Como montar", "Vídeos prontos"],
-  rows: [
-    ["1", "7", "3 ganchos x 2 desenvolvimentos + 1 livre", "7"],
-    ["2", "14", "4 x 3 + 1 livre + 1 B-roll", "14"],
-    ["3", "21", "5 x 4 + 1 B-roll", "21"],
-    ["5", "35", "8 x 4 + 2 livres + 1 B-roll", "35"],
-    ["10", "70", "4 blocos completos", "88"],
-    ["20", "140", "7 blocos completos", "154"],
-    ["30", "210", "10 blocos completos", "220"],
-    ["40", "280", "13 blocos completos", "286"],
-  ],
-} as const;
+/**
+ * Multiplicação de vídeos (p. 14) — FONTE ESTRUTURADA ÚNICA. Números do PDF, sem alteração.
+ * A tabela exibida (`MULTIPLICATION_TABLE`) e a calculadora (`multiplication.ts`) derivam daqui.
+ * `formula` é o texto da coluna “Como montar” como está no PDF (um teste confere com os números).
+ */
+export const MULTIPLICATION_PLANS = [
+  { perDay: 1, hooks: 3, developments: 2, free: 1, broll: 0, blocks: 0, formula: "3 ganchos x 2 desenvolvimentos + 1 livre", ready: 7 },
+  { perDay: 2, hooks: 4, developments: 3, free: 1, broll: 1, blocks: 0, formula: "4 x 3 + 1 livre + 1 B-roll", ready: 14 },
+  { perDay: 3, hooks: 5, developments: 4, free: 0, broll: 1, blocks: 0, formula: "5 x 4 + 1 B-roll", ready: 21 },
+  { perDay: 5, hooks: 8, developments: 4, free: 2, broll: 1, blocks: 0, formula: "8 x 4 + 2 livres + 1 B-roll", ready: 35 },
+  { perDay: 10, hooks: 0, developments: 0, free: 0, broll: 0, blocks: 4, formula: "4 blocos completos", ready: 88 },
+  { perDay: 20, hooks: 0, developments: 0, free: 0, broll: 0, blocks: 7, formula: "7 blocos completos", ready: 154 },
+  { perDay: 30, hooks: 0, developments: 0, free: 0, broll: 0, blocks: 10, formula: "10 blocos completos", ready: 220 },
+  { perDay: 40, hooks: 0, developments: 0, free: 0, broll: 0, blocks: 13, formula: "13 blocos completos", ready: 286 },
+] as const;
 
 /** Bloco completo (p. 14): 6 ganchos x 3 desenvolvimentos + 2 livres + 2 B-roll = 22 vídeos. */
 export const FULL_BLOCK = { hooks: 6, developments: 3, free: 2, broll: 2, total: 22 } as const;
+
+/** Tabela de multiplicação (p. 14), derivada de `MULTIPLICATION_PLANS` (colunas do PDF). */
+export const MULTIPLICATION_TABLE = {
+  columns: ["Por dia", "Por semana", "Como montar", "Vídeos prontos"],
+  rows: MULTIPLICATION_PLANS.map((r) => [String(r.perDay), String(r.perDay * 7), r.formula, String(r.ready)]),
+};
 
 /** Roteiro de 30 dias (p. 16), linhas pela meta (pergunta 21). Conferido na imagem da página. */
 export const THIRTY_DAY_TABLE = {
@@ -111,6 +121,18 @@ export const THIRTY_DAY_TABLE = {
   },
 } as const;
 
+/**
+ * Atalhos de cada semana do roteiro de 30 dias para blocos JÁ existentes (Etapa 05).
+ * PROPOSTA COMPLEMENTAR de UX (não está no PDF; a validar pela equipe). Nunca cria tarefa: só
+ * vira link se o bloco estiver na jornada ativa da aluna (mesma validação do motor).
+ */
+export const THIRTY_DAY_LINKS: Readonly<Record<keyof typeof THIRTY_DAY_TABLE.rows, readonly (readonly BlockId[])[]>> = {
+  primeira_venda: [["B02", "B03", "B04", "B05", "B06", "B13"], ["B19", "B21", "B22", "B23"], ["B29"], ["B30", "B29"]],
+  chegar_2_mil_seguidores: [["B02", "B03", "B04", "B05", "B06", "B07", "B08"], ["B19", "B21", "B22", "B23"], ["B29"], ["B30", "B29"]],
+  vender_com_constancia: [["B29"], ["B23", "B30"], ["B30", "B24"], ["B13"]],
+  aumentar_comissao: [["B30", "B29"], ["B23"], ["B29"], ["B13"]],
+};
+
 /** Nível (p. 16), pela faixa da pergunta 9 (ID da opção, nunca valor numérico). */
 export const LEVEL_TABLE = {
   columns: ["Comissão", "Nível", "Foco"],
@@ -133,7 +155,26 @@ export const BLOCKER_TEXTS = {
   postei_e_nao_vendi: "Veja o B29 e faça os 20 vídeos antes de desistir do produto.",
 } as const;
 
-export const BLOCKS: readonly BlockDef[] = [
+/** Blocos citados pelos textos da maior trava (p. 15). Viram atalho interno só se o bloco estiver no plano. */
+export const BLOCKER_LINKS: Readonly<Record<keyof typeof BLOCKER_TEXTS, readonly BlockId[]>> = {
+  vergonha: [],
+  nao_sei_o_que_falar: [],
+  nao_sei_escolher_produto: ["B13"],
+  falta_de_tempo: ["B23"],
+  nao_sei_editar: [],
+  postei_e_nao_vendi: ["B29"],
+};
+
+/**
+ * Prompt OFICIAL da foto de personagem (p. 8). `{cabelo}` = uma das opções do PDF. Montado por
+ * substituição simples (sem IA); a aluna copia e usa no Gemini.
+ */
+export const AVATAR_PROMPT_TEMPLATE =
+  "Crie uma foto realista de uma mulher brasileira, natural, cabelos {cabelo}, tirando uma foto no espelho, com o celular no rosto. Essa foto vai ser usada de perfil em uma rede social, então ela precisa ser nítida. Anexei um exemplo de foto pra você ter referência.";
+export const AVATAR_HAIR_OPTIONS = ["castanhos", "loiros", "ruivos", "crespos", "ondulados"] as const;
+
+/** Catálogo ESTRUTURAL (regras, IDs e textos do PDF). Textos publicados pela equipe: `scale-editorial.json`. */
+export const STRUCTURAL_BLOCKS: readonly BlockDef[] = [
   /* ---------------- Etapa 0 ---------------- */
   {
     id: "B00",
@@ -177,7 +218,7 @@ export const BLOCKS: readonly BlockDef[] = [
     pdfPages: [15],
     appearsText: "pergunta 20, na Etapa 0",
     appliesWhen: "sempre",
-    items: [{ key: "texto", kind: "explicacao", text: "", pickTextBy: { field: "trava", texts: BLOCKER_TEXTS } }],
+    items: [{ key: "texto", kind: "explicacao", text: "", pickTextBy: { field: "trava", texts: BLOCKER_TEXTS, links: BLOCKER_LINKS } }],
     devNotes: [],
     editorial: "texto_pdf",
   },
@@ -190,11 +231,11 @@ export const BLOCKS: readonly BlockDef[] = [
     appearsText: "pergunta 12 = Sem conta, ou 8 = Sem perfil",
     appliesWhen: "criar_conta",
     items: [
-      { key: "1", kind: "tarefa", text: "Crie um e-mail novo, só para o negócio." },
-      { key: "2", kind: "tarefa", text: "Crie a conta do TikTok com esse e-mail. Não entre com outra rede social." },
-      { key: "3", kind: "tarefa", text: "Deixe a conta como pessoal, nunca comercial." },
-      { key: "4", kind: "tarefa", text: "Ative a verificação em duas etapas. É ali que o seu dinheiro vai ficar." },
-      { key: "5", kind: "tarefa", text: "Leia as Diretrizes da Comunidade por 10 minutos." },
+      { key: "1", kind: "tarefa", title: "E-mail do negócio", expected: "Você tem um e-mail novo, usado só para o negócio.", text: "Crie um e-mail novo, só para o negócio." },
+      { key: "2", kind: "tarefa", title: "Conta com esse e-mail", expected: "A conta do TikTok foi criada com o e-mail novo, sem entrar por outra rede social.", text: "Crie a conta do TikTok com esse e-mail. Não entre com outra rede social." },
+      { key: "3", kind: "tarefa", title: "Conta pessoal", expected: "A conta está como pessoal, não comercial.", text: "Deixe a conta como pessoal, nunca comercial." },
+      { key: "4", kind: "tarefa", title: "Verificação em duas etapas", expected: "A verificação em duas etapas está ligada na sua conta.", text: "Ative a verificação em duas etapas. É ali que o seu dinheiro vai ficar." },
+      { key: "5", kind: "tarefa", title: "Diretrizes da Comunidade", expected: "Você leu as Diretrizes da Comunidade por 10 minutos.", text: "Leia as Diretrizes da Comunidade por 10 minutos." },
     ],
     devNotes: [],
     externalReview: "Procedimentos do TikTok (tipo de conta, verificação) a confirmar antes da produção.",
@@ -209,10 +250,10 @@ export const BLOCKS: readonly BlockDef[] = [
     appliesWhen: "conferir_conta",
     hideWhenComplete: true,
     items: [
-      { key: "1", kind: "tarefa", text: "A conta é pessoal? Se for comercial, mude para pessoal." },
-      { key: "2", kind: "tarefa", text: "O público dessa conta é o mesmo que vai comprar de você? Se não for, crie uma conta nova." },
-      { key: "3", kind: "tarefa", text: "A conta está pública?" },
-      { key: "4", kind: "tarefa", text: "A verificação em duas etapas está ligada?" },
+      { key: "1", kind: "tarefa", title: "Conta pessoal", text: "A conta é pessoal? Se for comercial, mude para pessoal." },
+      { key: "2", kind: "tarefa", title: "Público certo", text: "O público dessa conta é o mesmo que vai comprar de você? Se não for, crie uma conta nova." },
+      { key: "3", kind: "tarefa", title: "Conta pública", text: "A conta está pública?" },
+      { key: "4", kind: "tarefa", title: "Verificação em duas etapas", text: "A verificação em duas etapas está ligada?" },
       { key: "comparar", kind: "explicacao", text: "Agora confira a cara do seu perfil. Compare com os exemplos e marque Está certo ou Ajustar em cada item." },
       {
         key: "tabela-certo-errado",
@@ -229,12 +270,7 @@ export const BLOCKS: readonly BlockDef[] = [
           ],
         },
       },
-      {
-        key: "conferencia",
-        kind: "ferramenta_futura",
-        text: "Está certo / Ajustar em cada item (foto, nome, @, bio).",
-        futureTool: { name: "Conferência certo × errado com exemplos em imagem", deliveryStage: "03" },
-      },
+      { key: "conferencia", kind: "escolha", text: "Está certo / Ajustar em cada item (foto, nome, @, bio)." },
     ],
     devNotes: [
       "mostrar os exemplos de foto em imagem.",
@@ -261,7 +297,7 @@ export const BLOCKS: readonly BlockDef[] = [
         kind: "tarefa",
         when: "ia",
         group: "100% IA",
-        text: "No Gemini, envie a foto e cole: \"Crie uma foto realista de uma mulher brasileira, natural, cabelos [castanhos/loiros/ruivos/crespos/ondulados], tirando uma foto no espelho, com o celular no rosto. Essa foto vai ser usada de perfil em uma rede social, então ela precisa ser nítida. Anexei um exemplo de foto pra você ter referência.\"",
+        text: `No Gemini, envie a foto e cole: "${AVATAR_PROMPT_TEMPLATE.replace("{cabelo}", `[${AVATAR_HAIR_OPTIONS.join("/")}]`)}"`,
       },
       { key: "ia-3", kind: "tarefa", when: "ia", group: "100% IA", text: "Confira se parece uma pessoa real, salve e coloque no perfil." },
       { key: "exemplos", kind: "referencia_visual", text: "Exemplo certo e errado em foto.", printPending: true },
@@ -298,7 +334,7 @@ export const BLOCKS: readonly BlockDef[] = [
     items: [
       { key: "1", kind: "tarefa", text: "Escolha um modelo, ajuste e cole na bio. Bio curta, sem nome de produto e sem promessa." },
       { key: "modelos", kind: "alternativas", text: "Modelos de bio", options: BIO_MODELS },
-      { key: "seletor", kind: "ferramenta_futura", text: "Escolher, editar e copiar o modelo.", futureTool: { name: "Seletor de bio (escolher, editar, copiar)", deliveryStage: "03" } },
+      { key: "seletor", kind: "escolha", text: "Escolher, editar e copiar o modelo." },
     ],
     devNotes: [],
     editorial: "texto_pdf",
@@ -313,9 +349,9 @@ export const BLOCKS: readonly BlockDef[] = [
     appliesWhen: "shop_nao_liberado",
     items: [
       { key: "intro", kind: "explicacao", text: "Hoje o TikTok libera o Shop com 1.000 seguidores. A meta é chegar lá em 7 dias." },
-      { key: "1", kind: "tarefa", text: "Faça o aquecimento todos os dias (B23)." },
+      { key: "1", kind: "tarefa", related: { blocks: ["B23"] }, text: "Faça o aquecimento todos os dias (B23)." },
       { key: "2", kind: "tarefa", text: "Entre em lives de crescimento todos os dias. Procure na aba \"Pra você\"." },
-      { key: "3", kind: "tarefa", text: "Já poste vídeos do seu produto (Etapas 4 e 5), mesmo sem o carrinho laranja. Você treina e ensina o algoritmo quem é o seu público." },
+      { key: "3", kind: "tarefa", related: { stages: [4, 5] }, text: "Já poste vídeos do seu produto (Etapas 4 e 5), mesmo sem o carrinho laranja. Você treina e ensina o algoritmo quem é o seu público." },
       { key: "4", kind: "confirmacao", milestone: "mil_seguidores", text: "Quando chegar a 1.000, toque em \"Cheguei a 1.000 seguidores\"." },
       {
         key: "aviso",
@@ -354,15 +390,15 @@ export const BLOCKS: readonly BlockDef[] = [
     appliesWhen: "afiliada_nao_criei",
     items: [
       { key: "intro", kind: "explicacao", text: "Cada passo aparece com o print da tela ao lado." },
-      { key: "1", kind: "tarefa", printPending: true, text: "Separe CPF, documento com foto (RG ou CNH) e uma conta bancária no seu nome." },
-      { key: "2", kind: "tarefa", printPending: true, text: "Abra o TikTok e toque em Perfil." },
-      { key: "3", kind: "tarefa", printPending: true, text: "Toque nas três linhas (menu), no alto da tela." },
-      { key: "4", kind: "tarefa", printPending: true, text: "Toque em TikTok Studio." },
-      { key: "5", kind: "tarefa", printPending: true, text: "Toque em TikTok Shop para criadores." },
-      { key: "6", kind: "tarefa", printPending: true, text: "Confira os requisitos e toque em Inscrever-se. Comece como CPF." },
-      { key: "7", kind: "tarefa", printPending: true, text: "Aguarde a análise do TikTok." },
-      { key: "8", kind: "tarefa", printPending: true, text: "Aprovada, faça a verificação de identidade e preencha os dados fiscais." },
-      { key: "9", kind: "tarefa", printPending: true, text: "Cadastre a conta bancária para receber. Ela precisa ser do mesmo CPF." },
+      { key: "1", kind: "tarefa", printPending: true, title: "Documentos e conta bancária", expected: "CPF, documento com foto e conta bancária no seu nome separados. Nada disso é enviado ao app.", text: "Separe CPF, documento com foto (RG ou CNH) e uma conta bancária no seu nome." },
+      { key: "2", kind: "tarefa", printPending: true, title: "Perfil", expected: "Você está no seu perfil, no TikTok.", text: "Abra o TikTok e toque em Perfil." },
+      { key: "3", kind: "tarefa", printPending: true, title: "Menu", expected: "O menu das três linhas está aberto.", text: "Toque nas três linhas (menu), no alto da tela." },
+      { key: "4", kind: "tarefa", printPending: true, title: "TikTok Studio", expected: "O TikTok Studio está aberto.", text: "Toque em TikTok Studio." },
+      { key: "5", kind: "tarefa", printPending: true, title: "TikTok Shop para criadores", expected: "A área TikTok Shop para criadores está aberta.", text: "Toque em TikTok Shop para criadores." },
+      { key: "6", kind: "tarefa", printPending: true, title: "Inscrição", expected: "A inscrição como CPF foi enviada.", text: "Confira os requisitos e toque em Inscrever-se. Comece como CPF." },
+      { key: "7", kind: "tarefa", printPending: true, approvalStep: true, title: "Análise do TikTok", expected: "Quando o TikTok aprovar, marque “Fui aprovada”. Enquanto isso, siga as outras tarefas do plano.", text: "Aguarde a análise do TikTok." },
+      { key: "8", kind: "tarefa", printPending: true, waitsFor: "7", title: "Verificação e dados fiscais", expected: "Verificação de identidade e dados fiscais preenchidos no TikTok.", text: "Aprovada, faça a verificação de identidade e preencha os dados fiscais." },
+      { key: "9", kind: "tarefa", printPending: true, waitsFor: "7", title: "Conta bancária", expected: "Conta bancária do mesmo CPF cadastrada no TikTok.", text: "Cadastre a conta bancária para receber. Ela precisa ser do mesmo CPF." },
       { key: "aula", kind: "aula", text: "Como se cadastrar no TikTok Shop", lesson: "aula-cadastro-tiktok-shop" },
     ],
     devNotes: ["um print por passo e o vídeo da aula \"Como se cadastrar no TikTok Shop\" (Módulo 9)."],
@@ -377,9 +413,9 @@ export const BLOCKS: readonly BlockDef[] = [
     appearsText: "pergunta 7 = Não aprovada",
     appliesWhen: "afiliada_nao_aprovada",
     items: [
-      { key: "1", kind: "tarefa", text: "Leia o motivo informado pelo TikTok." },
-      { key: "2", kind: "tarefa", text: "Corrija e envie de novo no prazo indicado." },
-      { key: "3", kind: "tarefa", text: "Se não entender o motivo, chame o suporte do MVF." },
+      { key: "1", kind: "tarefa", title: "Motivo", expected: "Você sabe o motivo informado pelo TikTok.", text: "Leia o motivo informado pelo TikTok." },
+      { key: "2", kind: "tarefa", title: "Reenvio", expected: "A correção foi enviada no prazo indicado pelo TikTok.", text: "Corrija e envie de novo no prazo indicado." },
+      { key: "3", kind: "tarefa", support: true, title: "Suporte do MVF", expected: "Você falou com o suporte do MVF sobre o motivo.", text: "Se não entender o motivo, chame o suporte do MVF." },
     ],
     devNotes: [],
     externalReview: "Prazos e reenvio do TikTok: validar antes da produção.",
@@ -399,12 +435,12 @@ export const BLOCKS: readonly BlockDef[] = [
     },
     items: [
       { key: "intro", kind: "explicacao", text: "A vitrine é a sua loja dentro do TikTok: é onde ficam os produtos que você vende." },
-      { key: "1", kind: "tarefa", printPending: true, text: "Toque em Perfil > três linhas > TikTok Studio > TikTok Shop para criadores." },
-      { key: "2", kind: "tarefa", printPending: true, text: "Entre no Marketplace de afiliados." },
-      { key: "3", kind: "tarefa", printPending: true, text: "Pesquise o produto que você escolheu. Se ainda não escolheu, faça o B13 e volte aqui." },
-      { key: "4", kind: "tarefa", printPending: true, text: "Abra o produto e confira a loja, as avaliações e a comissão." },
-      { key: "5", kind: "tarefa", printPending: true, text: "Toque em Adicionar à vitrine. Alguns produtos passam por análise antes de aparecer." },
-      { key: "6", kind: "tarefa", printPending: true, text: "Volte ao seu perfil, abra a vitrine e confira se o produto está lá." },
+      { key: "1", kind: "tarefa", printPending: true, title: "TikTok Shop para criadores", expected: "A área TikTok Shop para criadores está aberta.", text: "Toque em Perfil > três linhas > TikTok Studio > TikTok Shop para criadores." },
+      { key: "2", kind: "tarefa", printPending: true, title: "Marketplace de afiliados", expected: "O Marketplace de afiliados do TikTok está aberto.", text: "Entre no Marketplace de afiliados." },
+      { key: "3", kind: "tarefa", printPending: true, related: { blocks: ["B13"] }, title: "Pesquisar o produto", expected: "O produto escolhido aparece na busca.", text: "Pesquise o produto que você escolheu. Se ainda não escolheu, faça o B13 e volte aqui." },
+      { key: "4", kind: "tarefa", printPending: true, title: "Conferir o produto", expected: "Você conferiu a loja, as avaliações e a comissão.", text: "Abra o produto e confira a loja, as avaliações e a comissão." },
+      { key: "5", kind: "tarefa", printPending: true, title: "Adicionar à vitrine", expected: "Você tocou em Adicionar à vitrine.", text: "Toque em Adicionar à vitrine. Alguns produtos passam por análise antes de aparecer." },
+      { key: "6", kind: "tarefa", printPending: true, title: "Conferir no perfil", expected: "O produto aparece na vitrine do seu perfil.", text: "Volte ao seu perfil, abra a vitrine e confira se o produto está lá." },
       { key: "aula", kind: "aula", text: "Como criar sua vitrine no perfil e adicionar produtos", lesson: "aula-vitrine" },
     ],
     devNotes: ["um print por passo e o vídeo da aula \"Como criar sua vitrine no perfil e adicionar produtos\" (Módulo 9)."],
@@ -419,15 +455,15 @@ export const BLOCKS: readonly BlockDef[] = [
     appearsText: "Etapa 3 (sem condição própria no PDF)",
     appliesWhen: "sempre",
     items: [
-      { key: "carrinho-1", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, text: "Grave o vídeo no TikTok ou toque em Carregar para subir um da galeria." },
-      { key: "carrinho-2", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, text: "Edite e avance até a tela de publicação." },
-      { key: "carrinho-3", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, text: "Toque em Adicionar link e escolha Produtos." },
-      { key: "carrinho-4", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, text: "Toque em Adicionar no produto que aparece no vídeo. Tem que ser exatamente o mesmo." },
-      { key: "carrinho-5", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, text: "Escreva o nome curto que vai aparecer no link e confirme." },
-      { key: "carrinho-6", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, saleVideo: true, text: "Publique e confira se o carrinho laranja apareceu." },
-      { key: "dinheiro-1", kind: "tarefa", group: "Como acompanhar e sacar o dinheiro", printPending: true, text: "Abra o painel do creator (TikTok Shop para criadores)." },
-      { key: "dinheiro-2", kind: "tarefa", group: "Como acompanhar e sacar o dinheiro", printPending: true, text: "Confira a sua conta bancária cadastrada." },
-      { key: "dinheiro-3", kind: "tarefa", group: "Como acompanhar e sacar o dinheiro", printPending: true, text: "Veja o saldo e os prazos na área de saque. O TikTok transfere às quartas-feiras." },
+      { key: "carrinho-1", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, title: "Gravar ou carregar", expected: "O vídeo está aberto no editor do TikTok.", text: "Grave o vídeo no TikTok ou toque em Carregar para subir um da galeria." },
+      { key: "carrinho-2", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, title: "Tela de publicação", expected: "Você está na tela de publicação.", text: "Edite e avance até a tela de publicação." },
+      { key: "carrinho-3", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, title: "Adicionar link", expected: "A lista de Produtos está aberta.", text: "Toque em Adicionar link e escolha Produtos." },
+      { key: "carrinho-4", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, title: "Escolher o produto", expected: "O produto do vídeo foi adicionado.", text: "Toque em Adicionar no produto que aparece no vídeo. Tem que ser exatamente o mesmo." },
+      { key: "carrinho-5", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, title: "Nome curto", expected: "O nome curto do link está confirmado.", text: "Escreva o nome curto que vai aparecer no link e confirme." },
+      { key: "carrinho-6", kind: "tarefa", group: "Como colocar o carrinho laranja no vídeo", printPending: true, title: "Publicar e conferir", expected: "O carrinho laranja aparece no vídeo publicado.", saleVideo: true, text: "Publique e confira se o carrinho laranja apareceu." },
+      { key: "dinheiro-1", kind: "tarefa", group: "Como acompanhar e sacar o dinheiro", printPending: true, title: "Painel do creator", expected: "O painel TikTok Shop para criadores está aberto.", text: "Abra o painel do creator (TikTok Shop para criadores)." },
+      { key: "dinheiro-2", kind: "tarefa", group: "Como acompanhar e sacar o dinheiro", printPending: true, title: "Conta bancária", expected: "Você conferiu a conta bancária cadastrada no TikTok.", text: "Confira a sua conta bancária cadastrada." },
+      { key: "dinheiro-3", kind: "tarefa", group: "Como acompanhar e sacar o dinheiro", printPending: true, title: "Saldo e prazos", expected: "Você sabe onde ver o saldo e os prazos de saque.", text: "Veja o saldo e os prazos na área de saque. O TikTok transfere às quartas-feiras." },
       { key: "aula-link", kind: "aula", text: "Como colocar o link do produto no seu vídeo", lesson: "aula-link-produto" },
       { key: "aula-saque", kind: "aula", text: "Como sacar dinheiro + prazos", lesson: "aula-sacar-dinheiro" },
     ],
@@ -470,9 +506,9 @@ export const BLOCKS: readonly BlockDef[] = [
     items: [
       { key: "seus-produtos", kind: "explicacao", when: "produtos_em_casa_sim", text: "Os produtos que você tem em casa: {quais}" },
       { key: "1", kind: "tarefa", text: "Procure no TikTok Shop o mesmo produto que você tem. Não vale parecido." },
-      { key: "2", kind: "tarefa", text: "Passe o produto pelos critérios do B13." },
+      { key: "2", kind: "tarefa", text: "Passe o produto pelos critérios do B13.", related: { blocks: ["B13"] } },
       { key: "3", kind: "tarefa", text: "Escolha um para começar." },
-      { key: "sem-produto", kind: "explicacao", when: "produtos_em_casa_nao", text: "Se você não tem nenhum, escolha pelo B13 e veja o B16." },
+      { key: "sem-produto", kind: "explicacao", when: "produtos_em_casa_nao", text: "Se você não tem nenhum, escolha pelo B13 e veja o B16.", related: { blocks: ["B13", "B16"] } },
     ],
     devNotes: [],
     editorial: "texto_pdf",
@@ -485,7 +521,7 @@ export const BLOCKS: readonly BlockDef[] = [
     appearsText: "pergunta 11 = 100% IA. Substitui B14.",
     appliesWhen: "ia",
     items: [
-      { key: "1", kind: "tarefa", text: "Escolha uma peça de roupa feminina que passe pelos critérios do B13." },
+      { key: "1", kind: "tarefa", text: "Escolha uma peça de roupa feminina que passe pelos critérios do B13.", related: { blocks: ["B13"] } },
       { key: "2", kind: "tarefa", text: "Use boas fotos do produto, de preferência as da marca." },
     ],
     devNotes: [],
@@ -502,7 +538,7 @@ export const BLOCKS: readonly BlockDef[] = [
       { key: "1", kind: "tarefa", text: "Começando agora, prefira a amostra reembolsável: você paga, cria conteúdo, bate a meta da marca e recebe de volta." },
       { key: "2", kind: "tarefa", text: "Leia as condições da marca antes de pedir." },
       { key: "3", kind: "tarefa", text: "Amostra gratuita costuma ser aceita a partir de R$ 10 mil em vendas (GMV). Recebeu, tem que postar, ou você pode ser punida." },
-      { key: "4", kind: "tarefa", text: "Se for comprar, compre uma unidade de um produto que passou no B13." },
+      { key: "4", kind: "tarefa", text: "Se for comprar, compre uma unidade de um produto que passou no B13.", related: { blocks: ["B13"] } },
     ],
     devNotes: [],
     externalReview: "Regras comerciais de amostras (reembolsável, gratuita a partir de R$ 10 mil de GMV, punição): confirmar antes do lançamento.",
@@ -556,7 +592,7 @@ export const BLOCKS: readonly BlockDef[] = [
       { key: "2", kind: "tarefa", text: "B-roll ou POV: gancho na tela ou visual, com música. Não precisa falar." },
       { key: "3", kind: "tarefa", text: "Legenda como mensagem para uma amiga. Seu perfil não pode parecer catálogo." },
     ],
-    devNotes: [],
+    devNotes: ["Perfil 100% IA com “Nunca postei”: a tarefa extra (“grave um vídeo de 15 segundos com o produto”) segue a condição do PDF; a forma de fazer no perfil 100% IA aguarda validação editorial."],
     editorial: "texto_pdf",
   },
   {
@@ -600,6 +636,7 @@ export const BLOCKS: readonly BlockDef[] = [
       { key: "4", kind: "tarefa", text: "Assista antes de postar. Se houver erro de mão ou movimento, peça a correção." },
       { key: "5", kind: "tarefa", text: "Ligue o aviso de conteúdo gerado por IA ao publicar." },
       { key: "postiq", kind: "ferramenta_futura", text: "Botão para a PostIQ (link e passo a passo a receber da equipe).", futureTool: { name: "Acesso à PostIQ", deliveryStage: "06" } },
+      { key: "postiq-tutorial", kind: "aula", text: "Passo a passo da PostIQ", lesson: "tutorial-postiq" },
     ],
     devNotes: ["botão para a PostIQ. Link e passo a passo a receber da equipe."],
     externalReview: "PostIQ: link, tutorial e condições a receber da equipe. Não há integração.",
@@ -624,11 +661,13 @@ export const BLOCKS: readonly BlockDef[] = [
         key: "semana-3",
         kind: "tarefa",
         group: "Uma vez por semana: gravação",
+        when: "imagem",
         text: "Grave ganchos e desenvolvimentos (com a chamada) separados e combine na edição. Ex.: 4 ganchos x 3 desenvolvimentos = 12 vídeos.",
       },
+      // Variante 100% IA (p. 14): no lugar da gravação, gerar e organizar no dia de produção.
+      { key: "semana-ia", kind: "tarefa", when: "ia", group: "Uma vez por semana: gravação", text: "No lugar de gravar, gere e organize os vídeos no dia de produção." },
       { key: "semana-4", kind: "tarefa", group: "Uma vez por semana: gravação", text: "Mude o texto da tela em cada vídeo e deixe tudo nos rascunhos." },
-      { key: "noite", kind: "explicacao", text: "À noite, 30 minutos: responda os comentários." },
-      { key: "ia", kind: "explicacao", when: "ia", text: "100% IA: no lugar de gravar, gere e organize os vídeos no dia de produção." },
+      { key: "noite", kind: "explicacao", text: "À noite, 30 minutos: responda os comentários.", related: { blocks: ["B24"] } },
       {
         key: "multiplicacao",
         kind: "checklist",
@@ -654,15 +693,16 @@ export const BLOCKS: readonly BlockDef[] = [
         group: "Método de multiplicação de vídeos",
         text: "Bloco completo: 6 ganchos x 3 desenvolvimentos + 2 livres + 2 B-roll = 22 vídeos de um produto. O que sobrar fica de reserva para imprevistos. Os blocos podem ser de produtos diferentes ou do mesmo produto com ganchos novos.",
       },
-      { key: "tempo", kind: "explicacao", group: "Método de multiplicação de vídeos", text: "Para ter uma ideia de tempo: a Dani grava os vídeos para postar 20 por dia em cerca de 3 horas." },
-      { key: "horas", kind: "explicacao", group: "Método de multiplicação de vídeos", text: "Você disse que pode produzir {horas} por semana." },
       {
-        key: "seletor",
-        kind: "ferramenta_futura",
+        key: "tempo",
+        kind: "explicacao",
         group: "Método de multiplicação de vídeos",
-        text: "Escolher quantos vídeos por dia e ver a conta da linha, com gráfico.",
-        futureTool: { name: "Seletor de vídeos por dia + gráfico da multiplicação", deliveryStage: "04" },
+        text: "Para ter uma ideia de tempo: a Dani grava os vídeos para postar 20 por dia em cerca de 3 horas.",
+        awaitingApproval: "Exemplo de tempo atribuído a uma pessoa: só aparece depois da aprovação da equipe (não é garantia para todas).",
       },
+      { key: "horas", kind: "explicacao", group: "Método de multiplicação de vídeos", text: "Você disse que pode produzir {horas} por semana." },
+      // Etapa 04: ferramenta implementada (calculadora de multiplicação). Escolher a meta NÃO conclui tarefa.
+      { key: "seletor", kind: "escolha", group: "Método de multiplicação de vídeos", text: "Escolha quantos vídeos quer postar por dia e veja a conta da linha." },
       { key: "aula", kind: "aula", group: "Método de multiplicação de vídeos", text: "Aula de multiplicação de vídeos", lesson: "aula-multiplicacao" },
     ],
     devNotes: [
@@ -684,7 +724,7 @@ export const BLOCKS: readonly BlockDef[] = [
       { key: "2", kind: "tarefa", printPending: true, text: "Toque em Responder." },
       { key: "3", kind: "tarefa", printPending: true, text: "Toque no ícone de câmera ao lado do campo de texto." },
       { key: "4", kind: "tarefa", printPending: true, text: "Grave usando a pergunta como gancho, mostre o produto e termine com a chamada para o carrinho." },
-      { key: "5", kind: "tarefa", printPending: true, requiresShop: true, saleVideo: true, text: "Publique com o produto marcado (B12)." },
+      { key: "5", kind: "tarefa", printPending: true, requiresShop: true, saleVideo: true, text: "Publique com o produto marcado (B12).", related: { blocks: ["B12"] } },
       {
         key: "ganchos",
         kind: "alternativas",
@@ -812,6 +852,14 @@ export const BLOCKS: readonly BlockDef[] = [
     editorial: "texto_pdf_a_validar",
   },
 ];
+
+/**
+ * Camada editorial: só textos, só quando publicada para ESTA versão da metodologia. Arquivo inválido
+ * não entra (o `npm run scale-editorial -- check` e os testes falham antes de chegar aqui).
+ */
+const editorialCheck = parseEditorial(editorialRaw, STRUCTURAL_BLOCKS, METHODOLOGY_VERSION);
+export const EDITORIAL: EditorialFile | null = editorialCheck.ok ? editorialCheck.file : null;
+export const BLOCKS: readonly BlockDef[] = applyEditorial(STRUCTURAL_BLOCKS, EDITORIAL, METHODOLOGY_VERSION);
 
 export const BLOCK_IDS: readonly BlockId[] = BLOCKS.map((b) => b.id);
 

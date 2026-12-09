@@ -17,6 +17,8 @@ export interface Finding {
   message: string;
 }
 
+import { SCALE_APPROVALS, type ScaleApprovals } from "../../config/scale-lancamento.ts";
+
 type Env = Record<string, string | undefined>;
 
 const val = (env: Env, k: string) => {
@@ -57,7 +59,7 @@ export const SECRET_ENV_NAMES = [
   "DEEPSEEK_API_KEY",
 ] as const;
 
-export function checkEnv(env: Env, target: PreflightTarget): Finding[] {
+export function checkEnv(env: Env, target: PreflightTarget, approvals: ScaleApprovals = SCALE_APPROVALS): Finding[] {
   const out: Finding[] = [];
   const add = (level: Level, key: string, message: string) => out.push({ level, key, message });
   const remote = target !== "development";
@@ -193,6 +195,39 @@ export function checkEnv(env: Env, target: PreflightTarget): Finding[] {
     if (val(env, "MVF_SUPPORT_STORE") !== "supabase") add("error", "MVF_SUPPORT_STORE", "Suporte ligado exige MVF_SUPPORT_STORE=supabase (migration do suporte aplicada).");
     if (!val(env, "SUPABASE_SERVICE_ROLE_KEY")) add("error", "SUPABASE_SERVICE_ROLE_KEY", "O suporte grava respostas e transcrições pelo servidor: chave de serviço obrigatória.");
     if (!val(env, "MVF_SUPPORT_RETENTION_DAYS")) add("warn", "MVF_SUPPORT_RETENTION_DAYS", "Sem política de retenção aprovada: nada é apagado automaticamente.");
+  }
+
+  // --- MVF SCALE (Etapa 06) — só nomes/valores permitidos, nunca o conteúdo de outras variáveis ---
+  const scaleRaw = val(env, "MVF_SCALE_MODE");
+  const scaleMode = scaleRaw ?? "desligado";
+  if (!["desligado", "homologacao", "lancamento"].includes(scaleMode)) {
+    add("error", "MVF_SCALE_MODE", "Valor desconhecido (use desligado, homologacao ou lancamento). O app trata como desligado.");
+  } else if (scaleMode === "desligado") {
+    add("ok", "MVF_SCALE_MODE", "Desligado: nenhuma conta vê o MVF SCALE persistido (falha fechada).");
+  } else {
+    if (!val(env, "SUPABASE_SERVICE_ROLE_KEY")) add("error", "SUPABASE_SERVICE_ROLE_KEY", "MVF SCALE persistido grava pelo servidor: chave de serviço obrigatória.");
+    if (scaleMode === "lancamento" && target !== "producao") add("warn", "MVF_SCALE_MODE", "Modo lancamento fora do alvo producao: confira o ambiente.");
+    if (scaleMode === "homologacao" && target === "producao") add("warn", "MVF_SCALE_MODE", "Modo homologacao em producao: só o grupo controlado (scale_rollout) entra.");
+    const pending = (Object.keys(approvals) as (keyof ScaleApprovals)[]).filter((k) => approvals[k] !== "aprovado");
+    if (scaleMode === "lancamento" && pending.length > 0) {
+      add("error", "MVF_SCALE_MODE", `Lançamento com ${pending.length} aprovação(ões) pendente(s) em src/config/scale-lancamento.ts: ninguém entra (falha fechada).`);
+    } else {
+      add("ok", "MVF_SCALE_MODE", `Modo ${scaleMode} (exige a migration SCALE aplicada e conta no grupo controlado).`);
+    }
+  }
+  const legacy = val(env, "MVF_SCALE_LEGACY");
+  if (legacy && !["manter", "convite"].includes(legacy)) add("error", "MVF_SCALE_LEGACY", "Valor desconhecido (use manter ou convite). O app trata como manter.");
+  else if (legacy === "convite" && approvals.legacyTransition !== "aprovado") add("warn", "MVF_SCALE_LEGACY", "Convite às alunas antigas sem a transição aprovada (A7).");
+  const rollout = val(env, "MVF_SCALE_ROLLOUT");
+  if (rollout && rollout !== "todas") add("error", "MVF_SCALE_ROLLOUT", "Valor desconhecido (só “todas” ou vazio). Vazio = só o grupo controlado.");
+  else if (rollout === "todas") add(scaleMode === "lancamento" ? "warn" : "ok", "MVF_SCALE_ROLLOUT", scaleMode === "lancamento" ? "Abre o MVF SCALE para TODAS as alunas com acesso: confirme a autorização." : "Sem efeito fora do modo lancamento.");
+
+  // --- Gestão real (/gestao com dados reais) ---
+  const gestao = val(env, "MVF_GESTAO_MODE");
+  if (gestao && gestao !== "real") add("error", "MVF_GESTAO_MODE", "Valor desconhecido (só “real” ou vazio).");
+  else if (gestao === "real") {
+    if (val(env, "MVF_ADMIN_DEMO") === "true") add("error", "MVF_GESTAO_MODE", "Gestão real junto com o painel demonstrativo: desligue MVF_ADMIN_DEMO.");
+    else add("ok", "MVF_GESTAO_MODE", "Gestão real ligada: só equipe com papel no banco (leituras auditadas).");
   }
 
   return out;

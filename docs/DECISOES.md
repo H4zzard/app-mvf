@@ -612,10 +612,103 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - **Legado:** nenhuma equivalência comprovada com o plano antigo (`LEGACY_EQUIVALENCES = []`).
   - **Aulas citadas** ficam pendentes (`catalogLessonId: null`) até existirem no catálogo do app; prints pendentes.
 
+- **D159 · MVF SCALE Etapa 03: experiência guiada de conta, perfil, crescimento e TikTok Shop (só no desenvolvimento).**
+  - **Motor continua a fonte única:** componentes em `src/components/plano-scale/kit/` só leem o `plan` e disparam
+    ações canônicas; extensões do catálogo são campos opcionais nos itens existentes (sem segundo catálogo).
+  - **Kit do perfil:** fonte única das escolhas (nome, @, bio) = `FirstAccessState.setup.fields`; os MESMOS editores no
+    primeiro acesso e no plano. No plano, editar escolhas não invalida a entrega (não mudam regra). Escolher, salvar ou
+    copiar nunca conclui; “Está certo” conclui só as tarefas canônicas do item (tudo ou nada).
+  - **Nome e @ separados** também no contrato (`nomeConfirmado` / `arrobaConfirmado`).
+  - **B01 retido** até aprovação operacional: tarefas bloqueadas, plano segue (próxima ação pula).
+  - **B09:** passo 7 é espera real (“Fui aprovada” / “Ainda em análise” = adiar); 8–9 aguardam. Nunca muda a pergunta 7.
+  - **Prints:** manifesto próprio `src/content/scale-prints.json`, chave = ID estável, só `aprovado` aparece;
+    inventário gerado do catálogo. **Aulas:** link só com `catalogLessonId` real (todas pendentes).
+  - Títulos curtos e “Como saber que deu certo” são textos de apoio a validar pela equipe.
+
+- **D160 · MVF SCALE Etapa 04: produtos, conteúdo e rotina (B13–B24), só no desenvolvimento.**
+  - **Motor continua a fonte única;** componentes novos em `kit/` (`product-blocks`, `content-blocks`, `routine-blocks`,
+    `workbench`). B23 ganhou a variante 100% IA (`semana-ia`; `semana-3` só imagem) e `awaitingApproval` (tempo da Dani).
+  - **Espaço de trabalho** (`workspace.ts`) dentro do `ScaleRecord`: produto escolhido por perfil, análises (máx. 10),
+    preferência de estrutura e meta diária. Nunca conclui tarefa nem dá XP; preservado ao replanejar. Dia e horas
+    ficam só na triagem (nada copiado).
+  - **Análise de produto** sem nota e sem aprovação: cada critério Atende / Não atende / Ainda não informado; loja só
+    reprova com as duas condições do PDF; conversão = compras ÷ carrinho (conta inteira).
+  - **Multiplicação:** `MULTIPLICATION_PLANS` é a fonte única; reserva = produção − meta; desenho de no máximo 32 linhas.
+  - **Integrações:** atalhos validados (`safePlanHref`) com liberação decidida no servidor; Estúdio pelo `studio/seed`
+    existente; volta ao bloco de origem (`returnPoint`). Categoria → Marketplace só literal (Maquiagem, Skincare).
+  - **PostIQ:** `src/config/postiq.ts` com `url: null`; sem botão até https aprovado. NUMI: só produto oficial aprovado.
+
+- **D161 · MVF SCALE Etapa 05: metas, evolução, proteção, otimização e Início (B26–B30), só no desenvolvimento.**
+  - **O motor continua sendo a única fonte.**
+    - O motor entrega `weeks` (B26) e `levels` (B27).
+    - Componentes novos: `goal-blocks.tsx` e `protection-blocks.tsx`.
+    - Regras puras em `protecao-ajuste.ts`.
+    - Nenhum texto oficial copiado nas telas.
+  - **B28:** a conferência dos 6 cuidados fica em `workspace.protection` e não é progresso.
+    - A confirmação canônica única só vale por `confirmProtection`.
+    - `guardProgressAction` recusa o “Já fiz” genérico.
+    - A venda continua bloqueada pelo motor (`saleVideo`), e `applyProgress` recusa concluir tarefa bloqueada.
+    - O 6º cuidado aceita “não se aplica agora”.
+  - **B29:** a aluna escolhe uma das 4 situações; o app não tem limites de CTR ou retenção para vídeos.
+    - A escolha fica em `workspace.diagnosis`, a mesma nas Etapas 5 e 8, com histórico.
+    - O print das métricas tem o ID `ref-s-b29-prints`.
+  - **B30:** a situação de vendas só muda pela triagem (perguntas 7 e 9).
+    - Anotações opcionais em `workspace.optimizations`.
+    - A calculadora é a mesma do B23.
+  - **Início:** a mesma página, sem segunda página inicial.
+    - O servidor decide (`triagemActivation`, só no desenvolvimento) e o painel só aparece se há plano na aba (`scale-presence`).
+    - O painel é carregado sob demanda.
+    - Tudo vem de `scaleHomeSummary(plan)`; a porcentagem vem de `progressPercent`, a mesma do mapa.
+    - “Continuar” leva a `?tarefa=`, validado por `resolvePlanTarget`, que não abre tarefa bloqueada.
+  - **Menu “Plano”:** leva a `/meu-plano/scale` só com portão + plano na aba (`navHrefFor`); o visual não mudou; sem redirecionamento automático.
+  - **Propostas complementares de UX** (atalhos, anotações, resumo no Início) estão marcadas como tal em `docs/SCALE_METAS_EVOLUCAO_PROTECAO.md`.
+
+- **D162 · MVF SCALE Etapa 06: persistência só pelo servidor e portão de ativação no servidor.**
+  - **Escrita e leitura só pelo servidor.** Funções `scale_*` são `security definer`, `search_path` vazio e liberadas
+    só para `service_role`; tabelas com RLS ligada, sem políticas e sem privilégio para `anon`/`authenticated`.
+    - Motivo: as regras do plano (B28, tarefas bloqueadas, aplicabilidade, produto conhecido) existem só no motor
+      TypeScript; uma RPC chamável pelo navegador as contornaria.
+    - O servidor reautoriza a aluna (`authorizeScaleAction` = `authorizeMemberAction` + portão) e as funções
+      conferem de novo `private.has_active_access`.
+  - **O navegador manda intenções, não estado.** `parseDraft`/`parseCommand` validam o formato; o plano é montado no
+    servidor a partir das respostas GRAVADAS; a hora é sempre a do servidor.
+  - **Concorrência otimista por revisão.** Rascunho em conflito devolve a versão mais nova com aviso; progresso e
+    espaço de trabalho em conflito são reaplicados sobre o estado novo pelo motor (até 3 vezes). Nada sobrescrito em
+    silêncio; sem fallback para memória.
+  - **Portão `decideScaleGate` (puro) em vez de só `NODE_ENV`.** `MVF_SCALE_MODE=homologacao` liga só para contas em
+    `scale_rollout`; `lancamento` exige também todas as aprovações de `src/config/scale-lancamento.ts` e do aviso de
+    dados. Sem a migration na versão certa ou sem chave de servidor: desligado.
+  - **Alunas antigas (A7 pendente):** `MVF_SCALE_LEGACY=manter` (padrão) ou `convite` (opcional, nunca forçado).
+  - Detalhes: `docs/SCALE_PERSISTENCIA.md`.
+
+- **D163 · Gestão real: um painel, dois modos; leitura com a sessão da equipe e auditoria no banco.**
+  - `/gestao` real só com `MVF_GESTAO_MODE=real` + Supabase; nunca junto com o painel demonstrativo (as ferramentas
+    demo respondem 404 no modo real; as telas reais dizem “só na operação real” no modo demo).
+  - Três barreiras: modo real → `can()` com papel do banco → função SQL confere o papel de novo (`private.has_staff_role`)
+    e grava `admin_audit_log`. Leitura com a sessão da equipe, nunca service role (o banco precisa saber quem leu).
+  - Permissões novas `students:read` (admin, support, expert) e `students:sensitive` (admin: perguntas 3–6, com clique
+    explícito e auditoria própria). Matriz a aprovar (A10). Detalhes: `docs/SCALE_GESTAO.md`.
+
+- **D164 · Metodologia: texto separado de regra; publicação por arquivo aprovado.**
+  - Estrutura (blocos, IDs, condições) só no código com teste. Textos em `src/content/scale-editorial.json`, aplicados
+    só com `status: "publicado"`, `approvedBy` e `basedOn` = `METHODOLOGY_VERSION`.
+  - Sem edição direta em produção: painel demonstrativo exporta → `npm run scale-editorial -- diff` →
+    aprovação registrada → `import --write` → testes → deploy. Motivo: rastreabilidade pelo Git e nenhuma regra
+    alterável por formulário.
+
+- **D165 · Mídia privada do primeiro acesso e `.vercelignore`.**
+  - Vídeos do primeiro acesso podem ser `provider: "privado"` (bucket + caminho validado); o servidor gera URL
+    assinada de 1 h só depois do portão. Nada pago em `public/`.
+  - `.vercelignore` exclui `modulos/`, `produtos/`, `public/media-local/` e `.env*` também num deploy pela CLI (teste
+    compara com o `.gitignore`).
+  - Preflight conhece `MVF_SCALE_MODE`/`MVF_SCALE_LEGACY`/`MVF_SCALE_ROLLOUT`/`MVF_GESTAO_MODE` e falha em
+    `lancamento` com aprovação pendente. Homologação e lançamento: `docs/SCALE_HOMOLOGACAO.md`, `docs/SCALE_LANCAMENTO.md`.
+
 ## Em aberto (não decidir sem o operador/expert)
 
-- MVF SCALE: decisões A1–A9 de `docs/MVF_SCALE_IMPLEMENTACAO.md` (rótulos de faixas, pergunta 6 e 19, regra dos
-  vídeos, aviso de dados, alunas antigas, ativação em produção).
+- MVF SCALE: decisões A1–A11 de `docs/MVF_SCALE_IMPLEMENTACAO.md` (rótulos de faixas, pergunta 6 e 19, regra dos
+  vídeos, aviso de dados, alunas antigas, ativação em produção, matriz de permissões, publicação de textos) e as
+  três aprovações de `src/config/scale-lancamento.ts`.
 
 - Assistente MVF: autorizar a migration do suporte (portões A–E em `docs/SUPORTE_IA.md`), política de
   retenção das conversas, canal humano oficial e aprovação dos guias/base do curso.

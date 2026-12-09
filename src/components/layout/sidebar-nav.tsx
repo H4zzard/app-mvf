@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PRIMARY_NAV } from "@/config/navigation";
-import { destinationForPath } from "@/lib/navigation/destinations";
+import { destinationForPath, navHrefFor } from "@/lib/navigation/destinations";
+import { useScalePresence } from "@/components/plano-scale/scale-presence";
 import { scrollTopIfSamePath } from "@/components/layout/scroll-reset";
 import { cn } from "@/lib/cn";
 
@@ -12,8 +13,15 @@ import { cn } from "@/lib/cn";
  * com os nomes completos. Páginas secundárias (Virais, Ranking, Suporte…) são
  * acessadas dentro do destino dono, que fica ativo nas subpáginas.
  */
-export function SidebarNav({ collapsed = false }: { /** Modo trilho: apenas ícones. */ collapsed?: boolean }) {
+export function SidebarNav({
+  collapsed = false,
+  scalePlan = false,
+}: {
+  /** Modo trilho: apenas ícones. */ collapsed?: boolean;
+  /** Plano MVF SCALE autorizado no servidor (só desenvolvimento). */ scalePlan?: boolean;
+}) {
   const pathname = usePathname();
+  const scalePresent = useScalePresence();
   const activeId = destinationForPath(pathname)?.id;
 
   return (
@@ -25,12 +33,12 @@ export function SidebarNav({ collapsed = false }: { /** Modo trilho: apenas íco
           return (
             <li key={item.id}>
               <Link
-                href={item.href}
+                href={navHrefFor(item, { scaleEnabled: scalePlan, scalePresent })}
                 aria-label={item.a11yLabel}
                 aria-current={active ? "page" : undefined}
                 title={collapsed ? item.a11yLabel : undefined}
                 data-nav={item.id}
-                onClick={() => scrollTopIfSamePath(pathname, item.href)}
+                onClick={() => scrollTopIfSamePath(pathname, navHrefFor(item, { scaleEnabled: scalePlan, scalePresent }))}
                 className={cn(
                   "group relative flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors",
                   collapsed && "justify-center px-0",

@@ -24,7 +24,7 @@ com o que está escrito; por isso “Tribo, Comunidade MVF” e “Loja de produ
 | Destino | Rotas que o mantêm ativo |
 |---|---|
 | Início | `/inicio` |
-| Plano | `/meu-plano`, `/meu-plano/etapa/*`, `/onboarding`, `/primeiro-acesso` |
+| Plano | `/meu-plano`, `/meu-plano/etapa/*`, `/meu-plano/scale`, `/onboarding`, `/primeiro-acesso` |
 | Aulas | `/aulas`, `/aulas/*`, `/materiais` |
 | Estúdio | `/estudio-ia`, `/estudio-ia/personagem`, `/estudio-ia/animar`, `/estudio-ia/roteiros`, `/videos-virais` |
 | Produtos | `/marketplace`, `/marketplace/*`, `/minhas-vendas` |
@@ -34,6 +34,18 @@ com o que está escrito; por isso “Tribo, Comunidade MVF” e “Loja de produ
 `destinationForPath()` resolve o destino por prefixo (`/aulas/x` sim, `/aulas-extra` não). Um teste
 garante que **toda** pasta de `src/app/(app)/` tem destino: rota nova sem dono quebra o `npm test`.
 Para uma rota nova, acrescente o prefixo em `owns` do destino certo.
+
+### Plano MVF SCALE (só no desenvolvimento, Etapa 05)
+
+O destino “Plano” abre `/meu-plano/scale` somente quando o servidor autorizou (`triagemActivation`, só no
+desenvolvimento) E existe um plano MVF SCALE nesta aba (`useScalePresence`); senão, `/meu-plano` como sempre
+(`navHrefFor`, com teste). O visual da barra não muda. Não há redirecionamento automático entre `/meu-plano`,
+`/meu-plano/scale` e `/primeiro-acesso` (sem loop). Em produção o destino é sempre `/meu-plano`.
+
+**Etapa 06:** a decisão passou a ser do portão `decideScaleGate` (servidor). Em modo `persistido` (homologação/lançamento,
+só contas do grupo controlado) o layout entrega o estado gravado ao navegador (`ScaleBootOffer`), e “Plano” abre
+`/meu-plano/scale` quando há plano na CONTA (não só na aba). Desligado: tudo como antes. A barra continua congelada (D128).
+`/gestao` não é destino da barra; tem menu próprio (demo ou real, D163).
 
 ## O que saiu do “Mais” e onde está agora
 

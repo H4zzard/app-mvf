@@ -16,7 +16,23 @@ export function adminDemoAllowed(config: Pick<AppConfig, "adminDemo" | "authMode
   return config.adminDemo === true && config.authMode === "demo";
 }
 
-/** O Proxy deve negar (404) esta requisição? */
-export function denyAdminDemoRequest(pathname: string, config: Pick<AppConfig, "adminDemo" | "authMode">): boolean {
-  return isAdminDemoPath(pathname) && !adminDemoAllowed(config);
+/**
+ * Gestão REAL (Etapa 06): mesma rota, outro modo. Só com `config.gestaoReal`; quem entra e o que vê é
+ * decidido no layout e em cada tela (`can`) e de novo no banco (funções auditadas).
+ */
+export function gestaoRealAllowed(config: Pick<AppConfig, "gestaoReal" | "authMode">): boolean {
+  return config.gestaoReal === true && config.authMode === "supabase";
+}
+
+/** Telas que só existem na operação real (nunca com dados de exemplo). */
+export const REAL_ONLY_PATHS = ["/gestao/alunas", "/gestao/atendimentos"] as const;
+export const isRealOnlyPath = (pathname: string) => REAL_ONLY_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
+/** O Proxy deve negar (404) esta requisição? (Pré-filtro; a autorização é no servidor.) */
+export function denyAdminDemoRequest(pathname: string, config: Pick<AppConfig, "adminDemo" | "authMode" | "gestaoReal">): boolean {
+  if (!isAdminDemoPath(pathname)) return false;
+  if (adminDemoAllowed(config)) return false;
+  // Modo real: só as telas reais e a página inicial do painel; as ferramentas demonstrativas não existem.
+  if (gestaoRealAllowed(config)) return !(pathname === ADMIN_DEMO_PREFIX || isRealOnlyPath(pathname));
+  return true;
 }

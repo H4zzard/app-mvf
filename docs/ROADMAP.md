@@ -112,7 +112,22 @@ Prazo meta (não garantia) do brief: versão utilizável em 2–3 dias.
   estruturação da conta (estados), revisão e contrato para o motor. **Só no desenvolvimento** (`/primeiro-acesso`).
 - ✅ **Etapa 02 (08/12/2026):** motor determinístico B00–B30 (sem B20), “Shop liberado”, progresso (Já fiz / Fazer depois),
   tela “Gerando seu plano” e visão `/meu-plano/scale`. **Só no desenvolvimento**, em memória (`docs/MOTOR_PLANO_SCALE.md`).
-- ⏳ 03–05: conteúdo e interface dos blocos. ⏳ 06: gestão, persistência, LGPD, homologação e proxy das rotas novas.
+- ✅ **Etapa 03 (08/12/2026):** experiência guiada B00, B01 (retido), B25, B02–B12: conferência Está certo / Ajustar,
+  seletores de @ e bio, prompt da personagem, crescimento com marco, tutoriais do TikTok Shop. Só no desenvolvimento
+  (`docs/SCALE_CONTA_E_TIKTOK_SHOP.md`). **Pendente (equipe):** 33 prints, 4 aulas do Módulo 9, exemplos de foto, aprovação do B01.
+- ✅ **Etapa 04 (08/12/2026):** B13–B24: análise de produto (sem nota), produto escolhido, compra × amostra, categorias,
+  NUMI, estrutura do vídeo, formatos, PostIQ (sem link), 30-30-30 e calculadora de multiplicação, comentários que vendem,
+  atalhos para Marketplace/Virais/Estúdio com volta. Só no desenvolvimento (`docs/SCALE_PRODUTOS_CONTEUDO_ROTINA.md`).
+  **Pendente (equipe):** Módulo 4, aula de multiplicação, aula do Módulo 8, PostIQ (link + tutorial), 5 prints do B24,
+  validações editoriais.
+- ✅ **Etapa 05 (08/12/2026):** B26 roteiro de 30 dias, B27 nível, B28 conferência antes da venda, B29 diagnóstico (Etapas 5
+  e 8 com progresso único), B30 otimização; Início com a próxima ação, o progresso, o nível, a meta e a rotina do plano SCALE;
+  menu “Plano” condicional. Só no desenvolvimento (`docs/SCALE_METAS_EVOLUCAO_PROTECAO.md`). **Pendente (equipe):** aulas
+  de violação e do Módulo 9, prints das métricas, validações editoriais e das regras do TikTok.
+- 🔒 **Etapa 06 (09/12/2026), local:** persistência só pelo servidor (D162), proxy, Gestão real com auditoria (D163),
+  camada editorial (D164), mídia privada e `.vercelignore` (D165), preflight e verificação somente leitura.
+  **Não executado:** migration remota, variáveis da Vercel, grupo de homologação, deploy (`docs/SCALE_HOMOLOGACAO.md`,
+  `docs/SCALE_LANCAMENTO.md`). **Pendente (equipe):** A1–A11, três aprovações de lançamento, aulas, prints, vídeos, PostIQ.
 - **Pendente (equipe):** vídeos, texto do aviso de dados, decisões A1–A9.
 
 ## ⏭ Próximo (aguardando definição do operador)

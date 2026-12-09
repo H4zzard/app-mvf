@@ -1,8 +1,10 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { readConfig } from "../config/env.ts";
 import { isPrivatePath, sanitizeReturnTo } from "./return-to.ts";
-import { adminRequestStatus, can, parseRoles, primaryRole } from "./permissions.ts";
+import { adminRequestStatus, can, parseRoles, primaryRole, rolesWith as permissionsMatrixRoles } from "./permissions.ts";
 import { toPersistedState } from "../data/student-state.ts";
 import { sanitizeDraft } from "../../config/onboarding-questions.ts";
 import { EXAMPLE_PROFILES } from "../../demo/example-profiles.ts";
@@ -47,9 +49,31 @@ describe("returnTo", () => {
     assert.equal(isPrivatePath("/login"), false);
     assert.equal(isPrivatePath("/api/webhooks/kiwify"), false);
   });
+  test("toda rota da área interna (app) é privada no Proxy (Etapa 06: /primeiro-acesso e /meu-plano/scale)", () => {
+    const dir = fileURLToPath(new URL("../../app/(app)/", import.meta.url));
+    const routes = readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => `/${e.name}`);
+    assert.ok(routes.length > 10);
+    for (const r of routes) assert.equal(isPrivatePath(r), true, `${r} sem pré-filtro de sessão no Proxy`);
+    assert.equal(isPrivatePath("/meu-plano/scale"), true);
+    assert.equal(sanitizeReturnTo("/primeiro-acesso"), "/primeiro-acesso");
+  });
 });
 
 describe("papéis e permissões", () => {
+  test("SCALE: a matriz do app é a mesma que o banco confere (scale_admin_*)", () => {
+    const sql = readFileSync(fileURLToPath(new URL("../../../supabase/migrations/20261208120000_scale_persistencia.sql", import.meta.url)), "utf8");
+    const roles = (fn: string, marker: string) => {
+      const body = sql.slice(sql.indexOf(`function public.${fn}`));
+      const m = body.slice(body.indexOf(marker)).match(/array\[([^\]]+)\]/);
+      return (m?.[1] ?? "").split(",").map((r) => r.trim().replace(/'/g, "")).sort();
+    };
+    assert.deepEqual(roles("scale_admin_list", "has_staff_role"), [...permissionsMatrixRoles("students:read")].sort());
+    assert.deepEqual(roles("scale_admin_detail", "if v_team"), [...permissionsMatrixRoles("students:sensitive")].sort());
+    assert.equal(can(["student"], "students:read"), false);
+    assert.equal(can(["support"], "students:sensitive"), false);
+    assert.equal(can(["moderator"], "students:read"), false);
+  });
+
   test("aluna não entra em /admin; equipe entra; integração só admin/suporte", () => {
     assert.equal(can(["student"], "admin:access"), false);
     assert.equal(can([], "admin:access"), false);

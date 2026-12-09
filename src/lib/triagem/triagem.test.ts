@@ -428,5 +428,8 @@ test("vídeos: cadastro válido, sem URL externa, sem autoplay", () => {
   const player = read("src/components/primeiro-acesso/video-step.tsx");
   assert.doesNotMatch(player, /autoPlay/);
   assert.match(player, /preload="metadata"/);
-  for (const v of FIRST_ACCESS_VIDEOS) if (v.source) assert.ok(existsSync(join("public", v.source.src)), v.source.src);
+  for (const v of FIRST_ACCESS_VIDEOS) if (v.source?.provider === "local") assert.ok(existsSync(join("public", v.source.src)), v.source.src);
+  // Etapa 06: vídeo privado só por bucket + caminho seguro (URL assinada gerada no servidor).
+  assert.deepEqual(checkFirstAccessVideos([{ id: "tribo", title: "X", subtitle: "", completion: "livre", source: { provider: "privado", bucket: "midia-primeiro-acesso", key: "tribo/v1.mp4" } }]), []);
+  assert.ok(checkFirstAccessVideos([{ id: "tribo", title: "X", subtitle: "", completion: "livre", source: { provider: "privado", bucket: "midia", key: "../segredo.mp4" } }]).length > 0);
 });

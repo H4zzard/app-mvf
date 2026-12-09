@@ -1,0 +1,8 @@
+# Nunca enviar à Vercel (mesmo num deploy pela CLI a partir desta pasta):
+# materiais privados do curso, mídia paga/local, originais e variáveis de ambiente.
+/modulos/
+/Modulos/
+/produtos/
+/public/media-local/
+.env*
+!.env.example

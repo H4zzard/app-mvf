@@ -1,0 +1,3 @@
+Prints REAIS do plano MVF SCALE, por bloco: public/jornada/scale/<BLOCO>/<ID-da-tarefa>.webp
+Manifesto: src/content/scale-prints.json. Inventário (o que falta e o nome de cada arquivo): docs/SCALE_CONTA_E_TIKTOK_SHOP.md
+Sem dados pessoais nas imagens. Só aparecem para as alunas com "approval": "aprovado".

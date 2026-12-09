@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ArrowRight, Megaphone, Sparkles, Sun } from "lucide-react";
 import { useActivePlan, usePlan } from "@/components/plan/plan-provider";
 import { useOptionalDemo } from "@/components/demo/demo-provider";
@@ -17,19 +18,64 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { DEMO_ANNOUNCEMENTS } from "@/demo/session";
 import { greetingName } from "@/lib/greeting";
 import { formatMinutes, getDailySuggestion } from "@/lib/plan";
+import { useScaleOffered, useScalePresence } from "@/components/plano-scale/scale-presence";
 
+/** Início do plano MVF SCALE: carregado só quando existe (desenvolvimento + plano nesta aba). */
+const ScaleDashboard = dynamic(() => import("@/components/dashboard/scale-home").then((m) => m.ScaleDashboard), { ssr: false });
+
+/**
+ * O plano MVF SCALE aparece aqui só quando o SERVIDOR libera (o layout entrega o modo) e existe um
+ * plano; senão, o Início de sempre. Aluna antiga com transição por convite: convite opcional.
+ */
 export function DashboardView() {
   const { plan, mode, profile, persistence } = usePlan();
+  const scale = useScaleOffered();
+  const scalePresent = useScalePresence();
   const name = greetingName(profile);
   const demo = persistence === "memory";
-  if (!plan) return <FirstAccessDashboard name={name} demo={demo} />;
-  return <PlanDashboard name={name} isPersonalized={mode === "personalized"} demo={demo} />;
+  if (scale && scalePresent) return <ScaleDashboard />;
+  const note = scale ? <ScaleMissingNote memory={scale.mode === "memoria"} invite={scale.invite} /> : null;
+  if (!plan) return <FirstAccessDashboard name={name} demo={demo} note={note} />;
+  return <PlanDashboard name={name} isPersonalized={mode === "personalized"} demo={demo} note={note} />;
+}
+
+/** Sem plano MVF SCALE ainda. Memória (dev): aviso técnico. Conta real: convite para começar. */
+function ScaleMissingNote({ memory, invite }: { memory: boolean; invite: boolean }) {
+  if (memory) {
+    return (
+      <p className="rounded-xl border border-dashed border-line-strong px-3 py-2.5 text-xs text-muted">
+        Desenvolvimento: nenhum plano MVF SCALE nesta aba (ele fica só na memória e some ao recarregar).{" "}
+        <Link href="/primeiro-acesso" className="font-semibold text-brand hover:underline">
+          Responder a triagem
+        </Link>
+      </p>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="space-y-1">
+        <p className="font-semibold text-fg">{invite ? "Conheça o novo plano de ação" : "Monte o seu plano de ação"}</p>
+        <p className="text-sm text-muted">
+          {invite
+            ? "É opcional: o seu plano atual continua aqui. Responda algumas perguntas para montar o plano novo."
+            : "Responda algumas perguntas e o app monta o seu próximo passo."}
+        </p>
+      </div>
+      <Link
+        href="/primeiro-acesso"
+        className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-brand px-5 text-sm font-semibold text-paper hover:bg-brand-hover"
+      >
+        Começar
+      </Link>
+    </div>
+  );
 }
 
 /** Primeiro acesso: sem plano, o destaque é montar o plano. */
-function FirstAccessDashboard({ name }: { name: string; demo: boolean }) {
+function FirstAccessDashboard({ name, note }: { name: string; demo: boolean; note?: React.ReactNode }) {
   return (
     <div className="space-y-5 sm:space-y-8">
+      {note}
       <PageHeader
         title={`Boas-vindas, ${name}`}
         description="Comece montando o seu plano: ele vai responder qual é o seu próximo passo."
@@ -42,7 +88,7 @@ function FirstAccessDashboard({ name }: { name: string; demo: boolean }) {
   );
 }
 
-function PlanDashboard({ name, isPersonalized }: { name: string; isPersonalized: boolean; demo: boolean }) {
+function PlanDashboard({ name, isPersonalized, note }: { name: string; isPersonalized: boolean; demo: boolean; note?: React.ReactNode }) {
   const { plan, statusMap } = useActivePlan();
   // Meu Plano 2.0: o próximo passo é a próxima MICROETAPA da jornada (mesmo statusMap, mesmo progresso).
   const { journey } = useJourney();
@@ -58,6 +104,7 @@ function PlanDashboard({ name, isPersonalized }: { name: string; isPersonalized:
 
   return (
     <div className="space-y-6 sm:space-y-8">
+      {note}
       <PageHeader
         title={`Olá, ${name}`}
         description={
@@ -177,7 +224,7 @@ function PlanDashboard({ name, isPersonalized }: { name: string; isPersonalized:
   );
 }
 
-function AnnouncementsCard() {
+export function AnnouncementsCard() {
   return (
     <Card className="p-4 sm:p-6" aria-labelledby="announcements-title">
       <CardHeader

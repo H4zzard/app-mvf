@@ -1,0 +1,99 @@
+/**
+ * Gestão REAL (Etapa 06, Marco 06.4): portão, parâmetros e projeções. Dados fictícios.
+ * O papel e a auditoria no banco são testados em supabase/tests/scale.test.ts.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { readConfig } from "../config/env.ts";
+import { denyAdminDemoRequest, gestaoRealAllowed } from "./access.ts";
+import { parseListParams, toStaffMessages, toStudentDetail, toStudentRows } from "./gestao-real.ts";
+import { SCENARIOS } from "../triagem/scenarios.ts";
+import { buildSubmission } from "../triagem/contract.ts";
+import { EMPTY_ACCOUNT_SETUP } from "../triagem/account-setup.ts";
+import { composeRecord } from "../plano-scale/generation.ts";
+import { METHODOLOGY_VERSION } from "../plano-scale/catalog.ts";
+
+const SUPA = { NEXT_PUBLIC_SUPABASE_URL: "https://exemplo.supabase.co", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "chave-publica-ficticia" };
+
+test("modo real: só com MVF_GESTAO_MODE=real E Supabase; nunca em demo", () => {
+  assert.equal(readConfig({ NODE_ENV: "production", ...SUPA }).gestaoReal, false);
+  assert.equal(readConfig({ NODE_ENV: "production", ...SUPA, MVF_GESTAO_MODE: "real" }).gestaoReal, true);
+  assert.equal(readConfig({ NODE_ENV: "production", MVF_GESTAO_MODE: "real" }).gestaoReal, false, "sem Supabase");
+  assert.equal(readConfig({ NODE_ENV: "development", MVF_DEMO_MODE: "true", ...SUPA, MVF_GESTAO_MODE: "real" }).gestaoReal, false, "demo nunca é real");
+  assert.equal(gestaoRealAllowed({ gestaoReal: true, authMode: "demo" }), false);
+});
+
+test("Proxy: no modo real só existem a visão geral e as telas reais; ferramentas demonstrativas = 404", () => {
+  const real = readConfig({ NODE_ENV: "production", ...SUPA, MVF_GESTAO_MODE: "real" });
+  for (const p of ["/gestao", "/gestao/alunas", "/gestao/alunas/abc", "/gestao/atendimentos", "/gestao/atendimentos/x"]) assert.equal(denyAdminDemoRequest(p, real), false, p);
+  for (const p of ["/gestao/cursos", "/gestao/produtos", "/gestao/roteiros", "/gestao/alteracoes", "/gestao/metodologia", "/gestao/alunasx"]) assert.equal(denyAdminDemoRequest(p, real), true, p);
+  const prod = readConfig({ NODE_ENV: "production", ...SUPA });
+  assert.equal(denyAdminDemoRequest("/gestao/alunas", prod), true, "sem o modo real: 404");
+});
+
+test("parâmetros: busca limpa e limitada; página válida", () => {
+  assert.deepEqual(parseListParams({ q: "  maria\u0000 ", pagina: "2" }), { search: "maria", page: 2, offset: 20 });
+  assert.equal(parseListParams({ q: "x".repeat(500) }).search.length, 80);
+  for (const pagina of ["0", "-1", "abc", "99999"]) assert.equal(parseListParams({ pagina }).page, 1, pagina);
+});
+
+test("lista: só campos de resumo", () => {
+  const rows = toStudentRows([{ user_id: "u1", display_name: "Aluna Fictícia", email: "a@example.com", has_access: true, triage_status: "completed", record_revision: 3, rollout: true, answers: { segredo: 1 } }]);
+  assert.deepEqual(Object.keys(rows[0]).sort(), ["cohort", "email", "hasAccess", "hasPlan", "methodologyVersion", "name", "triage", "updatedAt", "userId"]);
+  assert.equal(rows[0].triage, "entregue");
+});
+
+test("detalhe: plano recalculado pelo motor; versão antiga sinalizada; dados da equipe só se vierem", () => {
+  const sub = buildSubmission(SCENARIOS.D_ja_vende, EMPTY_ACCOUNT_SETUP);
+  assert.ok(sub.ok);
+  const rec = composeRecord(null, sub.submission.planInput, "2026-12-08T10:00:00.000Z");
+  const raw = {
+    profile: { display_name: "Aluna", email: "a@example.com", has_access: true },
+    triage: { status: "completed", answers: { nome: "Aluna" }, privacy_version: "v1", privacy_ack_at: "2026-12-08T10:00:00Z" },
+    team: null,
+    record: { revision: 2, journey_id: rec.journeyId, methodology_version: "metodologia-antiga", engine_version: rec.engineVersion, plan_input: rec.input, progress: rec.progress },
+    history: [{ revision: 1, journey_id: rec.journeyId, methodology_version: "metodologia-antiga", created_at: "2026-12-08T10:00:00Z" }],
+  };
+  const d = toStudentDetail(raw, "2026-12-08T12:00:00.000Z", METHODOLOGY_VERSION);
+  assert.ok(d?.plan);
+  assert.equal(d.plan.stale, true);
+  assert.ok(d.plan.total > 0 && d.plan.next);
+  assert.equal(d.team, null);
+  assert.equal(toStudentDetail({}, "2026-12-08T12:00:00.000Z", METHODOLOGY_VERSION), null);
+});
+
+test("Nina para a equipe: só autor, texto e hora (sem provedor, modelo, tokens, fontes)", () => {
+  const msgs = toStaffMessages([
+    { sender: "student", content: "Oi", created_at: "t1", meta: { provider: "deepseek", tokens: 99 }, sources: ["x"] },
+    { sender: "assistant", content: "Olá!", created_at: "t2", meta: { model: "m" }, actions: [{ type: "lesson" }] },
+    { sender: "system", content: "Encerrado", created_at: "t3" },
+  ]);
+  assert.deepEqual(msgs.map((m) => m.author), ["Aluna", "Nina", "Sistema"]);
+  assert.ok(!/deepseek|tokens|model|sources|provider/.test(JSON.stringify(msgs)));
+});
+
+test("telas reais: leem com a sessão da equipe (nunca service role) e conferem a permissão", () => {
+  const root = fileURLToPath(new URL("../../", import.meta.url));
+  const server = readFileSync(join(root, "lib/admin/gestao-server.ts"), "utf8");
+  assert.ok(!/supabase\/admin|createSupabaseAdminClient|SERVICE_ROLE/.test(server));
+  assert.match(server, /gestaoViewer\("students:read"\)/);
+  assert.match(server, /gestaoViewer\("support:history"\)/);
+  const pages = join(root, "app/(gestao)/gestao");
+  for (const dir of ["cursos", "produtos", "roteiros", "alteracoes", "metodologia"]) {
+    assert.match(readFileSync(join(pages, dir, "page.tsx"), "utf8"), /await requireDemoGestao\(\)/, `${dir} só na demo`);
+  }
+  for (const dir of ["alunas", "atendimentos"]) {
+    const src = [readFileSync(join(pages, dir, "page.tsx"), "utf8"), ...readdirSync(join(pages, dir)).filter((d) => d.startsWith("[")).map((d) => readFileSync(join(pages, dir, d, "page.tsx"), "utf8"))].join("\n");
+    assert.ok(!/@\/demo\/|fixture|exemplo/i.test(src), `${dir}: nada de dado de exemplo`);
+    assert.match(src, /gestao-server/);
+  }
+});
+
+test("todas as páginas do /gestao leem a sessão: precisa de limite de Suspense (loading.tsx) acima delas", () => {
+  const root = fileURLToPath(new URL("../../", import.meta.url));
+  const src = readFileSync(join(root, "app/(gestao)/gestao/loading.tsx"), "utf8");
+  assert.match(src, /export default function Loading/);
+});

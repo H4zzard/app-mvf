@@ -119,7 +119,9 @@ test("cenário A: B01, B02, Etapa 2 e Etapa 3 bloqueada; sem B03", () => {
   assert.ok(s3.blocks.flatMap((b) => b.items).filter((i) => i.taskId).every((i) => i.state === "bloqueada"));
   assert.equal(p.shop.unlocked, false);
   assert.equal(p.nextAction.kind, "tarefa");
-  assert.equal(p.nextAction.kind === "tarefa" && p.nextAction.taskId, taskIdOf("B01", "1"));
+  // Etapa 03: o B01 (VPN) aguarda aprovação operacional — fica visível, mas não é a próxima ação.
+  assert.equal(p.tasks[taskIdOf("B01", "1")].state, "bloqueada");
+  assert.equal(p.nextAction.kind === "tarefa" && p.nextAction.taskId, taskIdOf("B02", "1"));
   // Etapas seguintes não ficam bloqueadas pela Etapa 3.
   assert.equal(stage(p, 4)?.locked ?? false, false);
 });
@@ -368,7 +370,7 @@ test("sem equivalência legada não comprovada; XP não é tocado", () => {
 
 test("componentes do plano não usam localStorage nem rede", () => {
   const dir = fileURLToPath(new URL("../../components/plano-scale/", import.meta.url));
-  for (const f of readdirSync(dir)) {
+  for (const f of readdirSync(dir, { recursive: true }).map(String).filter((f) => /\.tsx?$/.test(f))) {
     const src = code(readFileSync(join(dir, f), "utf8"));
     assert.ok(!/localStorage|sessionStorage|fetch\(|NEXT_PUBLIC_/.test(src), f);
   }

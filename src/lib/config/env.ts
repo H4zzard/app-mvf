@@ -22,6 +22,11 @@ export interface AppConfig {
    * homologação ou modo Supabase é sempre false (nada de chave na URL nem login fictício).
    */
   adminDemo: boolean;
+  /**
+   * Gestão REAL (Etapa 06): `/gestao` para a EQUIPE com papel, lendo dados reais pelas funções
+   * auditadas. Só com `MVF_GESTAO_MODE=real` E Supabase configurado. Cada tela confere a permissão.
+   */
+  gestaoReal: boolean;
   supabase: { url: string; publishableKey: string } | null;
   serviceRoleKey: string | null;
   appBaseUrl: string;
@@ -54,10 +59,12 @@ export function readConfig(env: Env = process.env): AppConfig {
   const clientSecret = clean(env.KIWIFY_CLIENT_SECRET);
   const accountId = clean(env.KIWIFY_ACCOUNT_ID);
 
+  const authMode: AuthMode = isDev && demoRequested ? "demo" : supabase ? "supabase" : "unconfigured";
   return {
-    authMode: isDev && demoRequested ? "demo" : supabase ? "supabase" : "unconfigured",
+    authMode,
     demoFlagIgnored: demoRequested && !isDev,
     adminDemo: isDev && demoRequested && env.MVF_ADMIN_DEMO === "true",
+    gestaoReal: authMode === "supabase" && env.MVF_GESTAO_MODE?.trim() === "real",
     supabase,
     serviceRoleKey: clean(env.SUPABASE_SERVICE_ROLE_KEY),
     appBaseUrl: (clean(env.APP_BASE_URL) ?? "http://localhost:3000").replace(/\/$/, ""),

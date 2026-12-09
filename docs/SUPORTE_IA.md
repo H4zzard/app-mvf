@@ -240,9 +240,10 @@ Status: Encerrado
   - `support_admin_get` traz a conversa com as mensagens;
   - as duas conferem o papel **no banco** e registram cada acesso em `admin_audit_log`.
 - **Servidor:** `listConversationsForStaff` e `getConversationForStaff` (`server.ts`).
-- **Ainda sem tela:**
-  - a ligação ao painel real de gestão vem depois da ativação;
-  - o `/gestao` atual é demonstrativo e local, e não foi alterado.
+- **Tela da equipe (Etapa 06, D163):** `/gestao/atendimentos` no modo `MVF_GESTAO_MODE=real` lista e abre os
+  atendimentos com a SESSÃO da equipe (`support:history`), mostrando só autor, texto e hora (sem provedor, modelo,
+  tokens, fontes). TXT só de atendimento encerrado, pela rota existente. Nada disso liga sem a operação real
+  (`docs/SCALE_GESTAO.md` §3). O painel demonstrativo continua local.
 
 ## 11. Retenção e LGPD
 

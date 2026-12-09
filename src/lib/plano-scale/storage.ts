@@ -11,6 +11,7 @@
  */
 import type { TriagemPlanInput } from "../triagem/contract.ts";
 import type { ScaleProgress } from "./types.ts";
+import { EMPTY_WORKSPACE, type ScaleWorkspace } from "./workspace.ts";
 
 export interface ScaleRecord {
   version: 1;
@@ -21,7 +22,21 @@ export interface ScaleRecord {
   journeyId: string;
   input: TriagemPlanInput;
   progress: ScaleProgress;
+  /**
+   * Escolhas práticas da Etapa 04 (produto escolhido, análises, meta diária…). Não é progresso.
+   * Opcional para registros anteriores; leia com `workspaceOf`.
+   */
+  workspace?: ScaleWorkspace;
   savedAt: string;
+}
+
+/** Lê o espaço de trabalho; registros anteriores à Etapa 05 ganham os campos novos vazios. */
+export function workspaceOf(r: Pick<ScaleRecord, "workspace">): ScaleWorkspace {
+  const ws = r.workspace;
+  if (!ws) return EMPTY_WORKSPACE;
+  // Mesmo objeto quando já está completo (a sessão compara por identidade para não salvar à toa).
+  const partial: Partial<ScaleWorkspace> = ws;
+  return partial.protection && partial.diagnosis && partial.optimizations ? ws : { ...EMPTY_WORKSPACE, ...partial };
 }
 
 export type GenerationState =

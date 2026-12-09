@@ -86,12 +86,23 @@ export function stepStatus(state: AccountSetupState, id: SetupStepId): SetupStep
   return s.declaration === "fazer_depois" ? "fazer_depois" : "pendente";
 }
 
+/**
+ * Nome e @ confirmados SEPARADAMENTE (p. 8): o dado precisa estar válido e a aluna precisa ter
+ * tocado em “Está certo” nele (ou “Já fiz” no passo, que exige os dois válidos).
+ */
+export function partConfirmed(state: AccountSetupState, part: "nome" | "arroba"): boolean {
+  const s = state.nome_arroba;
+  if (part === "nome") return validateName(state.fields.profileName) === null && (s.nameReview === "esta_certo" || s.declaration === "ja_fiz");
+  return validateHandle(state.fields.handle) === null && (s.handleReview === "esta_certo" || s.declaration === "ja_fiz");
+}
+
 export type SetupAction =
   | { type: "declare"; step: SetupStepId; declaration: Declaration }
   | { type: "review"; step: "foto" | "bio"; review: Review }
   | { type: "review-name"; review: Review }
   | { type: "review-handle"; review: Review }
   | { type: "field"; field: "profileName" | "handle" | "characterName" | "bioText"; value: string }
+  | { type: "bio-model"; modelId: string | null; text: string }
   | { type: "handle-origin"; origin: "existente" | "escolhido" | null };
 
 export function reduceAccountSetup(state: AccountSetupState, action: SetupAction): AccountSetupState {
@@ -121,6 +132,9 @@ export function reduceAccountSetup(state: AccountSetupState, action: SetupAction
       }
       return next;
     }
+    case "bio-model":
+      // Escolher/salvar um modelo de bio NÃO conclui o passo (só “Já fiz” / “Está certo”).
+      return { ...state, fields: { ...state.fields, bioModelId: action.modelId, bioText: action.text.slice(0, 160) } };
     case "handle-origin":
       return { ...state, fields: { ...state.fields, handleOrigin: action.origin } };
   }

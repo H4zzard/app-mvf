@@ -23,5 +23,5 @@ export default function PrimeiroAcessoPage() {
 async function Gate() {
   const gate = await firstAccessGate();
   if (!gate) notFound();
-  return <FirstAccessFlow allowVideoSimulation={gate.allowVideoSimulation} suggestedName={gate.suggestedName} />;
+  return <FirstAccessFlow allowVideoSimulation={gate.allowVideoSimulation} suggestedName={gate.suggestedName} persisted={gate.persisted} videos={gate.videos} />;
 }

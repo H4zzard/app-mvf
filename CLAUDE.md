@@ -223,6 +223,27 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Etapa 02: motor em `src/lib/plano-scale/` (puro, imports `.ts`; regras em `docs/MOTOR_PLANO_SCALE.md`). Catálogo só
   conteúdo; condições em `rules.ts`. IDs `t-s-<bloco>-<chave>` estáveis (nunca renomear). Shop liberado é DECLARADO.
   Sem XP, sem localStorage, sem IA. `/meu-plano/scale` só no desenvolvimento; persistência e proxy: Etapa 06.
+- Etapa 04 (`docs/SCALE_PRODUTOS_CONTEUDO_ROTINA.md`): multiplicação só de `MULTIPLICATION_PLANS` (nunca repetir
+  números); análise de produto SEM nota/aprovação; escolhas práticas em `ScaleRecord.workspace` (nunca concluem tarefa);
+  atalhos só via `safePlanHref` + servidor; PostIQ sem botão enquanto `src/config/postiq.ts` não tiver https aprovado.
+- Etapa 03 (`docs/SCALE_CONTA_E_TIKTOK_SHOP.md`): componentes em `src/components/plano-scale/kit/` NUNCA decidem regra
+  (só leem o `plan`). Editores de foto/nome/@/bio são os MESMOS na triagem e no plano; escolhas = `setup.fields`.
+  Copiar/salvar nunca conclui. Prints SCALE: `src/content/scale-prints.json`, arquivo pelo ID da tarefa. B01 retido.
+- Etapa 05 (`docs/SCALE_METAS_EVOLUCAO_PROTECAO.md`): B28 confirma SÓ por `confirmProtection` (o “Já fiz” genérico é
+  recusado por `guardProgressAction`); B29 = situação escolhida pela aluna (nunca limites de CTR/retenção); B26 sem
+  conclusão por data; nível do B27 nunca é XP/permissão. Início SCALE só lê `scaleHomeSummary`; menu “Plano” via `navHrefFor`.
+- Etapa 06 (D162–D165; `docs/SCALE_PERSISTENCIA|SEGURANCA|GESTAO|INTEGRACOES|HOMOLOGACAO|LANCAMENTO.md`):
+  - Persistência SÓ pelo servidor: funções `scale_*` definer só para `service_role`; tabelas com RLS e SEM política.
+    Navegador manda intenção (`parseDraft`/`parseCommand`), servidor aplica o motor com hora do servidor e revisão
+    otimista. Nunca fallback silencioso para memória; nunca “salvo” sem confirmação do banco.
+  - Ativação só por `decideScaleGate` (`MVF_SCALE_MODE` desligado|homologacao|lancamento + `scale_rollout` +
+    `src/config/scale-lancamento.ts`). Mudar aprovação = decisão registrada. Grupo só por `npm run scale:rollout` (portão).
+  - Gestão real (`MVF_GESTAO_MODE=real`): leitura com a sessão da equipe (nunca service role), papel conferido no banco
+    e auditado. Perguntas 3–6 só `students:sensitive`. Nunca junto com `MVF_ADMIN_DEMO`.
+  - Textos da metodologia: `src/content/scale-editorial.json` + `npm run scale-editorial -- check|diff|import`; regra/ID
+    nunca pelo editorial. Schema `private` NUNCA exposto na API. Mídia paga nunca em `public/` (`.vercelignore`).
+  - Migration `20261208120000_scale_persistencia.sql` é PROPOSTA local (não aplicada). Verificar banco só com
+    `supabase/checks/scale_estado_somente_leitura.sql`. `db push` empurra TODAS as pendentes: ver HOMOLOGACAO §3.
 
 ## Vídeos Virais 2.0
 

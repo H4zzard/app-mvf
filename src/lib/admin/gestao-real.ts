@@ -1,0 +1,176 @@
+/**
+ * Gestão REAL (Etapa 06, Marco 06.4): validação de parâmetros e projeções para as telas da equipe.
+ * Puro (imports relativos `.ts`). O que sai daqui é o que a tela mostra: nada de metadado técnico
+ * (provedor, modelo, tokens), nada de dados da equipe sem a permissão própria.
+ */
+import { buildScalePlan } from "../plano-scale/engine.ts";
+import { progressPercent } from "../plano-scale/home.ts";
+import type { TriagemPlanInput } from "../triagem/contract.ts";
+import type { ScaleProgress } from "../plano-scale/types.ts";
+
+export const STUDENTS_PAGE_SIZE = 20;
+export const SEARCH_MAX = 80;
+
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+/** `?q=&pagina=` → busca limpa (sem controle, até 80) e página ≥ 1 (até 500). */
+export function parseListParams(sp: Record<string, string | string[] | undefined>): { search: string; page: number; offset: number } {
+  const q = (first(sp.q) ?? "").replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, SEARCH_MAX);
+  const n = Number.parseInt(first(sp.pagina) ?? "1", 10);
+  const page = Number.isFinite(n) && n >= 1 && n <= 500 ? n : 1;
+  return { search: q, page, offset: (page - 1) * STUDENTS_PAGE_SIZE };
+}
+
+export const isUuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+
+export interface StudentRow {
+  userId: string;
+  name: string;
+  email: string;
+  hasAccess: boolean;
+  triage: "rascunho" | "entregue" | "sem triagem";
+  hasPlan: boolean;
+  methodologyVersion: string | null;
+  updatedAt: string | null;
+  cohort: boolean;
+}
+
+const obj = (v: unknown): Record<string, unknown> => (typeof v === "object" && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
+const str = (v: unknown) => (typeof v === "string" ? v : null);
+
+export function toStudentRows(raw: unknown): StudentRow[] {
+  return (Array.isArray(raw) ? raw : []).map((r) => {
+    const o = obj(r);
+    return {
+      userId: String(o.user_id ?? ""),
+      name: str(o.display_name) ?? "(sem nome)",
+      email: str(o.email) ?? "",
+      hasAccess: o.has_access === true,
+      triage: o.triage_status === "completed" ? "entregue" : o.triage_status === "draft" ? "rascunho" : "sem triagem",
+      hasPlan: typeof o.record_revision === "number",
+      methodologyVersion: str(o.methodology_version),
+      updatedAt: str(o.updated_at),
+      cohort: o.rollout === true,
+    };
+  });
+}
+
+export interface StudentDetail {
+  name: string;
+  email: string;
+  hasAccess: boolean;
+  triage: { status: "rascunho" | "entregue"; answers: Record<string, unknown>; privacyVersion: string | null; privacyAckAt: string | null; updatedAt: string | null } | null;
+  /** Só com `students:sensitive` (e o banco confere de novo). */
+  team: Record<string, unknown> | null;
+  plan: {
+    revision: number;
+    journeyId: string;
+    methodologyVersion: string;
+    engineVersion: string;
+    percent: number;
+    done: number;
+    total: number;
+    next: string | null;
+    stale: boolean;
+    updatedAt: string | null;
+  } | null;
+  history: { revision: number; journeyId: string; methodologyVersion: string; createdAt: string }[];
+}
+
+/**
+ * Projeta o detalhe. O plano é RECALCULADO pelo motor a partir das entradas gravadas (a mesma regra
+ * que a aluna vê). `stale` = gravado com outra versão da metodologia (replanejar decide).
+ */
+export function toStudentDetail(raw: unknown, now: string, currentMethodology: string): StudentDetail | null {
+  const d = obj(raw);
+  const p = obj(d.profile);
+  if (!d.profile) return null;
+  const t = d.triage ? obj(d.triage) : null;
+  const r = d.record ? obj(d.record) : null;
+  let plan: StudentDetail["plan"] = null;
+  if (r) {
+    try {
+      const built = buildScalePlan(obj(r.plan_input) as unknown as TriagemPlanInput, obj(r.progress) as unknown as ScaleProgress, { now });
+      plan = {
+        revision: Number(r.revision),
+        journeyId: String(r.journey_id),
+        methodologyVersion: String(r.methodology_version),
+        engineVersion: String(r.engine_version),
+        percent: progressPercent(built),
+        done: built.progress.done,
+        total: built.progress.total,
+        next: built.nextAction.kind === "tarefa" ? (built.tasks[built.nextAction.taskId]?.text ?? null) : null,
+        stale: String(r.methodology_version) !== currentMethodology,
+        updatedAt: str(r.updated_at),
+      };
+    } catch {
+      plan = null;
+    }
+  }
+  return {
+    name: str(p.display_name) ?? "(sem nome)",
+    email: str(p.email) ?? "",
+    hasAccess: p.has_access === true,
+    triage: t
+      ? {
+          status: t.status === "completed" ? "entregue" : "rascunho",
+          answers: obj(t.answers),
+          privacyVersion: str(t.privacy_version),
+          privacyAckAt: str(t.privacy_ack_at),
+          updatedAt: str(t.updated_at),
+        }
+      : null,
+    team: d.team ? obj(d.team) : null,
+    plan,
+    history: (Array.isArray(d.history) ? d.history : []).map((h) => {
+      const o = obj(h);
+      return { revision: Number(o.revision), journeyId: String(o.journey_id), methodologyVersion: String(o.methodology_version), createdAt: String(o.created_at) };
+    }),
+  };
+}
+
+/* ------------------------------ Nina ------------------------------ */
+
+export interface StaffMessage {
+  author: "Aluna" | "Nina" | "Sistema";
+  text: string;
+  at: string;
+}
+
+/** Só autor, texto e hora. Provedor, modelo, tokens, fontes e botões internos nunca saem daqui. */
+export function toStaffMessages(raw: unknown): StaffMessage[] {
+  return (Array.isArray(raw) ? raw : []).map((m) => {
+    const o = obj(m);
+    const role = o.sender ?? o.role;
+    return {
+      author: role === "student" || role === "user" ? "Aluna" : role === "assistant" ? "Nina" : "Sistema",
+      text: typeof o.content === "string" ? o.content : "",
+      at: String(o.created_at ?? ""),
+    };
+  });
+}
+
+export interface StaffConversationRow {
+  id: string;
+  status: string;
+  category: string | null;
+  handoff: boolean;
+  startedAt: string;
+  closedAt: string | null;
+  messages: number;
+}
+
+export function toConversationRows(raw: unknown): StaffConversationRow[] {
+  return (Array.isArray(raw) ? raw : []).map((r) => {
+    const o = obj(r);
+    return {
+      id: String(o.id ?? ""),
+      status: String(o.status ?? ""),
+      category: str(o.category),
+      handoff: Boolean(o.handoff_requested_at),
+      startedAt: String(o.started_at ?? ""),
+      closedAt: str(o.closed_at),
+      messages: Number(o.message_count ?? 0),
+    };
+  });
+}

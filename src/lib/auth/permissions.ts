@@ -15,7 +15,9 @@ export type Permission =
   | "support:history"
   | "content:edit"
   | "content:review"
-  | "content:publish";
+  | "content:publish"
+  | "students:read"
+  | "students:sensitive";
 
 const MATRIX: Record<Permission, UserRole[]> = {
   /** Entrar em /admin. */
@@ -34,11 +36,23 @@ const MATRIX: Record<Permission, UserRole[]> = {
   "content:review": ["admin", "expert"],
   /** Publicar conteúdo aprovado. */
   "content:publish": ["admin"],
+  /**
+   * MVF SCALE (Etapa 06): lista e detalhe da jornada das alunas (respostas que montam o plano,
+   * progresso, histórico). Toda leitura é auditada no banco (`scale_admin_*`). Proposta para aprovação.
+   */
+  "students:read": ["admin", "support", "expert"],
+  /** Perguntas 3–6 (WhatsApp, ocupação, renda, objetivo): só admin, auditado. Proposta para aprovação. */
+  "students:sensitive": ["admin"],
 };
 
 /** Permissões de um papel (para telas de explicação; a checagem continua em `can`). */
 export function permissionsOf(roles: readonly UserRole[]): Permission[] {
   return (Object.keys(MATRIX) as Permission[]).filter((p) => can(roles, p));
+}
+
+/** Papéis que têm a permissão (para conferir com as funções do banco). */
+export function rolesWith(permission: Permission): readonly UserRole[] {
+  return MATRIX[permission];
 }
 
 export function can(roles: readonly UserRole[], permission: Permission): boolean {

@@ -35,18 +35,19 @@ alter default privileges in schema public grant all on tables to anon, authentic
 alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
 `;
 
-export function migrationSql(): string {
+/** Todas as migrations em ordem; `only` restringe a um subconjunto (simula o que já está publicado). */
+export function migrationSql(only?: (file: string) => boolean): string {
   return readdirSync(MIGRATIONS_DIR)
-    .filter((f) => f.endsWith(".sql"))
+    .filter((f) => f.endsWith(".sql") && (!only || only(f)))
     .sort()
     .map((f) => readFileSync(join(MIGRATIONS_DIR, f), "utf8"))
     .join("\n");
 }
 
-export async function createTestDb(): Promise<PGlite> {
+export async function createTestDb(only?: (file: string) => boolean): Promise<PGlite> {
   const db = new PGlite();
   await db.exec(SUPABASE_STUB);
-  await db.exec(migrationSql());
+  await db.exec(migrationSql(only));
   return db;
 }
 

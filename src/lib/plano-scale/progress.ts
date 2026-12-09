@@ -8,7 +8,7 @@
  * - Nenhuma ação aqui dá XP: a tabela de XP real não muda nesta etapa.
  */
 import type { TriagemPlanInput } from "../triagem/contract.ts";
-import { taskIdOf } from "./catalog.ts";
+import { reviewTaskIds } from "./profile-kit.ts";
 import { MILESTONE_TASK } from "./engine.ts";
 import { shopUnlockedVia } from "./rules.ts";
 import type { ProgressEvent, ScalePlan, ScaleProgress } from "./types.ts";
@@ -32,6 +32,7 @@ export function applyProgress(plan: ScalePlan, p: ScaleProgress, action: Progres
   if (action.type === "concluir") {
     if (task.state === "concluida") return { ok: true, progress: p };
     if (task.state === "bloqueada") return { ok: false, reason: "Tarefa bloqueada: conclua o que falta antes." };
+    if (task.state === "aguardando_resultado") return { ok: false, reason: "Esta tarefa ainda está aguardando o passo anterior." };
     // A confirmação dos 1.000 seguidores registra o marco junto.
     let next: ScaleProgress = {
       ...p,
@@ -54,6 +55,20 @@ export function applyProgress(plan: ScalePlan, p: ScaleProgress, action: Progres
   const rest = { ...p.tasks };
   delete rest[action.taskId];
   return { ok: true, progress: { ...p, tasks: rest, events: push(p, { at: action.at, type: "reabrir", taskId: action.taskId }) } };
+}
+
+/**
+ * “Está certo” na conferência (B03): conclui as tarefas canônicas daquele item (ex.: a foto da
+ * variante atual). Tudo ou nada: se uma não puder ser concluída, nada muda.
+ */
+export function concludeMany(plan: ScalePlan, p: ScaleProgress, taskIds: readonly string[], at: string): ProgressResult {
+  let next = p;
+  for (const taskId of taskIds) {
+    const r = applyProgress(plan, next, { type: "concluir", taskId, at });
+    if (!r.ok) return r;
+    next = r.progress;
+  }
+  return { ok: true, progress: next };
 }
 
 /**
@@ -80,11 +95,13 @@ export function startGrowthIfNeeded(p: ScaleProgress, input: TriagemPlanInput, a
  */
 export function seedFromTriagem(p: ScaleProgress, input: TriagemPlanInput, at: string): ScaleProgress {
   const ids: string[] = [];
-  const img = input.perfil.modo === "minha_imagem";
+  const ai = input.perfil.modo === "ia_100";
   const s = input.estruturaConta;
-  if (s.foto === "concluido") ids.push(...(img ? ["img-1", "img-2"] : ["ia-1", "ia-2", "ia-3"]).map((k) => taskIdOf("B04", k)));
-  if (s.nomeArroba === "concluido") ids.push(taskIdOf("B05", img ? "nome-img" : "nome-ia"), taskIdOf("B05", "arroba"));
-  if (s.bio === "concluido") ids.push(taskIdOf("B06", "1"));
+  if (s.foto === "concluido") ids.push(...reviewTaskIds("foto", ai));
+  // Nome e @ separados (p. 8): cada confirmação conclui só a sua tarefa.
+  if (s.nomeConfirmado || s.nomeArroba === "concluido") ids.push(...reviewTaskIds("nome", ai));
+  if (s.arrobaConfirmado || s.nomeArroba === "concluido") ids.push(...reviewTaskIds("arroba", ai));
+  if (s.bio === "concluido") ids.push(...reviewTaskIds("bio", ai));
   let next = p;
   for (const id of ids) {
     if (next.tasks[id]) continue;
