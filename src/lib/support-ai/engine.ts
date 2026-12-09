@@ -31,6 +31,8 @@ export interface EngineDeps {
   humanChannel?: boolean;
   /** Modo demonstração (mostra rascunhos rotulados). */
   demo: boolean;
+  /** Fase da jornada da aluna, sem dado pessoal (`journeyContext`, D173). */
+  studentContext?: string;
 }
 
 export type ReplyResult =
@@ -116,7 +118,7 @@ export async function generateReply(deps: EngineDeps, ownerId: string, conversat
       deps.humanChannel
         ? "Canal humano oficial: configurado. Ao tocar em Falar com a equipe, o app mostra o link do canal oficial."
         : "Canal humano oficial: AINDA NÃO EXISTE. O botão Falar com a equipe só registra o pedido no atendimento. Não diga que a aluna vai falar com uma pessoa, que a equipe vai ajudar ou responder, nem que algo foi encaminhado. Diga que os canais oficiais ainda vão ser divulgados pela equipe."
-    }\n</contexto_sistema>`,
+    }${deps.studentContext ? `\n${deps.studentContext}` : ""}\n</contexto_sistema>`,
   });
   const started = Date.now();
   const res = await withTimeout(deps.timeoutMs, (signal) => deps.provider.complete(turns, { userKey: ownerId, signal }), {

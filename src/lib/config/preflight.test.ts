@@ -118,3 +118,11 @@ describe("preflight: MVF SCALE e Gestão real (Etapa 06)", () => {
     for (const v of ["sb_secret_ficticia", "segredo-ficticio", "token-ficticio-bem-longo-123", "sb_publishable_ficticia"]) assert.ok(!text.includes(v), `vazou ${v}`);
   });
 });
+
+test("produção: prévia de módulos para todas é erro; canal oficial vem de legal.ts (D172)", () => {
+  const prod = { NODE_ENV: "production", NEXT_PUBLIC_SUPABASE_URL: "https://exemplo.supabase.co", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_x", SUPABASE_SERVICE_ROLE_KEY: "x", APP_BASE_URL: "https://app.exemplo.com" };
+  const r = checkEnv({ ...prod, MVF_PREVIEW_MODULES: "all" }, "producao");
+  assert.ok(r.some((c) => c.key === "MVF_PREVIEW_MODULES" && c.level === "error"));
+  const legal = checkEnv(prod, "producao").find((c) => c.key === "legal.ts › supportChannel");
+  assert.equal(legal?.level, "warn", "enquanto o canal oficial não for definido");
+});

@@ -21,7 +21,7 @@ async function StepPage({ params }: { params: PageProps<"/meu-plano/etapa/[stepI
   const { stepId } = await params;
   if (!JOURNEY_STEPS.some((s) => s.id === stepId)) notFound();
   return (
-    <OnboardingGate>
+    <OnboardingGate route="meu-plano-etapa">
       <JourneyStepView stepId={stepId} />
     </OnboardingGate>
   );

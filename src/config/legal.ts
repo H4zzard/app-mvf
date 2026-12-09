@@ -38,6 +38,8 @@ export const POLICIES = {
   retentionAccountData: null as string | null,
   retentionSupportConversations: null as string | null,
   retentionAfterRefund: null as string | null,
+  /** Prazo para responder pedidos de titular (acesso, correção, exclusão…). */
+  rightsResponseTime: null as string | null,
   /** Bases legais de cada finalidade e mecanismo de transferência internacional. */
   legalBases: null as string | null,
   internationalTransfer: null as string | null,
@@ -66,10 +68,51 @@ export const DATA_INVENTORY: readonly DataItem[] = [
   { data: "Dados do pedido: número, produto, situação (pago, reembolsado, estornado) e datas", purpose: "Liberar ou encerrar o acesso", source: "Kiwify" },
   { data: "Como prefere ser chamada (primeiro nome ou apelido; pedido no primeiro acesso)", purpose: "Personalizar as mensagens e o plano", source: "Você" },
   { data: "Respostas do questionário: momento no TikTok Shop, formatos, uso de IA, tempo, equipamento, dificuldades e objetivo", purpose: "Montar o seu plano", source: "Você" },
+  {
+    data:
+      "Respostas da triagem do plano de ação (MVF SCALE): nome, se mora no Brasil ou no exterior, situação da conta do TikTok e do cadastro de afiliada, seguidores, faixa de comissão mensal declarada, se já publica, perfil com a sua imagem ou 100% IA, formatos, produtos que tem em casa (texto que você escreve), compra de amostra, categorias, horas e dia de produção, maior trava e meta de 30 dias",
+    purpose: "Montar o seu plano de ação e mostrar o seu próximo passo. A faixa de comissão define o nível do método no seu plano (só você vê o nível)",
+    source: "Você",
+  },
+  {
+    data: "WhatsApp, ocupação, faixa de renda pessoal e objetivo (perguntas 3 a 6 da triagem)",
+    purpose: "Acompanhamento pela equipe MVF. Não mudam o plano e não aparecem nas telas do plano",
+    source: "Você",
+  },
+  { data: "Nome, @ e bio que você escolher para o perfil do TikTok, e o que você declarou sobre a foto", purpose: "Guardar as suas escolhas para você copiar e conferir o perfil", source: "Você" },
+  { data: "Versão e data em que você aceitou o aviso de uso de dados", purpose: "Registrar o seu aceite", source: "Você (uso do app)" },
+  { data: "Situação dos vídeos de boas-vindas (pendente ou assistido)", purpose: "Mostrar o que falta no primeiro acesso", source: "Você (uso do app)" },
   { data: "Progresso nas etapas do plano", purpose: "Mostrar o próximo passo e o que você já concluiu", source: "Você (uso do app)" },
+  {
+    data:
+      "Plano de ação gerado e o seu progresso nele: tarefas concluídas, “fazer depois” e “não se aplica”, data do marco de 1.000 seguidores, confirmação dos cuidados antes da primeira venda e registro de cada ação com data e hora",
+    purpose: "Mostrar o próximo passo, o que você já fez e manter o plano igual em qualquer aparelho",
+    source: "Você (uso do app) e o servidor (data e hora)",
+  },
+  {
+    data:
+      "Espaço de trabalho do plano: produto escolhido, análises de produto com os números que você digita (CTR, conversão, criadores, vendas da loja), peça e referências do perfil 100% IA, meta de vídeos por dia, situação escolhida no diagnóstico de métricas e as anotações da otimização semanal",
+    purpose: "Guardar as suas escolhas e anotações dentro do plano. Não concluem tarefas e não são avaliadas pelo app",
+    source: "Você",
+  },
+  { data: "Histórico de planos: data de cada montagem ou replanejamento e a versão da metodologia", purpose: "Manter o histórico do seu plano e mostrar se ele é de uma versão anterior", source: "O servidor" },
+  { data: "Registro de consultas da equipe (quem consultou, quando e se viu os dados das perguntas 3 a 6)", purpose: "Segurança e prestação de contas", source: "O servidor" },
   { data: "Conversas com a Nina: mensagens, horários, pedido de atendimento humano e o registro do atendimento encerrado", purpose: "Responder dúvidas, dar continuidade, encaminhar à equipe e melhorar o atendimento", source: "Você" },
   { data: "Registros técnicos de acesso (por exemplo, endereço IP e páginas acessadas)", purpose: "Segurança e funcionamento", source: "Hospedagem do app" },
 ];
+
+/**
+ * Quem da equipe vê o quê no plano de ação (matriz ATUAL, proposta A10 aguardando revisão). Conferido
+ * com `permissions.ts` e com as funções do banco (`scale_admin_list`/`scale_admin_detail`) por teste.
+ */
+export const TEAM_ACCESS = {
+  /** Papéis que consultam respostas da triagem (inclui a faixa de comissão), plano e progresso. */
+  planReaders: ["admin", "support", "expert"] as const,
+  /** Papéis que consultam WhatsApp, ocupação, renda pessoal e objetivo (perguntas 3–6). */
+  sensitiveReaders: ["admin"] as const,
+  /** Toda consulta pelo painel da equipe é registrada no banco. */
+  audited: true,
+} as const;
 
 export interface Vendor {
   name: string;
@@ -82,7 +125,12 @@ export const VENDORS: readonly Vendor[] = [
   { name: "Supabase", role: "Login e banco de dados", receives: "E-mail, dados da conta, do plano, do progresso e das conversas" },
   { name: "Vercel", role: "Hospedagem do app", receives: "Registros técnicos de acesso" },
   { name: "Kiwify", role: "Venda e pagamento da formação", receives: "Dados da compra (o app recebe deles o pedido; não recebe dados de cartão)" },
-  { name: "DeepSeek", role: "Inteligência artificial que gera as respostas da Nina", receives: "O texto da conversa e um identificador anônimo (sem seu e-mail ou nome de conta)" },
+  {
+    name: "DeepSeek",
+    role: "Inteligência artificial que gera as respostas da Nina",
+    receives:
+      "O texto da conversa, um identificador anônimo (sem seu e-mail ou nome de conta) e, se você usa o plano de ação, só em que fase dele você está (nunca as respostas da triagem, renda, comissão, WhatsApp ou anotações)",
+  },
   { name: "YouTube e Vimeo", role: "Player das aulas, quando houver vídeo publicado", receives: "Dados técnicos do navegador ao reproduzir, em modo de privacidade reforçada" },
   { name: "Provedor de e-mail do link de acesso", role: "Envio do link para entrar", receives: "Seu e-mail" },
 ];

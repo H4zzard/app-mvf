@@ -5,12 +5,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { COMPANY, COOKIES, DATA_INVENTORY, LEGAL_PAGES, POLICIES, VENDORS, orConfirm } from "../../config/legal.ts";
+import { COMPANY, COOKIES, DATA_INVENTORY, LEGAL_PAGES, POLICIES, TEAM_ACCESS, VENDORS, orConfirm } from "../../config/legal.ts";
+import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
 import { isPrivatePath } from "../auth/return-to.ts";
 import { RETURN_TO_COOKIE } from "../auth/confirm-params.ts";
 
 const read = (f: string) => readFileSync(f, "utf8");
 const page = (href: string) => `src/app/(public)${href}/page.tsx`;
+const page_ = page;
 
 test("as quatro páginas existem e são públicas (sem login)", () => {
   assert.deepEqual(LEGAL_PAGES.map((p) => p.href), ["/privacidade", "/termos", "/reembolso", "/cookies"]);
@@ -68,4 +70,48 @@ test("inventário bate com o código: fornecedores, dados e cookies", () => {
 
 test("Preferências opcionais nunca vêm pré-marcadas", () => {
   assert.match(read("src/components/extras/profile-view.tsx"), /useState\(\{ lives: false, weekly: false \}\)/);
+});
+
+/* ------------------------------ MVF SCALE (D172) ------------------------------ */
+
+test("privacidade descreve toda a jornada SCALE (inventário)", () => {
+  const inv = DATA_INVENTORY.map((d) => `${d.data} ${d.purpose}`).join(" ");
+  for (const re of [
+    /nome/, /WhatsApp/, /ocupação/, /faixa de renda pessoal/, /objetivo/, /mora no Brasil ou no exterior/, /situação da conta do TikTok/,
+    /seguidores/, /faixa de comissão mensal declarada/, /produtos que tem em casa/, /horas e dia de produção/, /meta de 30 dias/,
+    /Nome, @ e bio/, /triagem/, /Histórico de planos/, /progresso/, /Espaço de trabalho/, /diagnóstico de métricas/, /anotações/,
+    /Versão e data em que você aceitou o aviso/, /consultas da equipe/,
+  ]) assert.match(inv, re, String(re));
+});
+
+test("a matriz da política é a mesma do código e do banco (renda pessoal × comissão)", () => {
+  const matrix = read("src/lib/auth/permissions.ts");
+  const roles = (perm: string) => JSON.parse(new RegExp(`"${perm}": (\\[[^\\]]*\\])`).exec(matrix)![1]) as string[];
+  assert.deepEqual(roles("students:read"), [...TEAM_ACCESS.planReaders]);
+  assert.deepEqual(roles("students:sensitive"), [...TEAM_ACCESS.sensitiveReaders]);
+  const sql = read("supabase/migrations/20261208120000_scale_persistencia.sql");
+  assert.match(sql, /has_staff_role\(v_actor, array\['admin', 'support', 'expert'\]\)/);
+  assert.match(sql, /if v_team and not private\.has_staff_role\(v_actor, array\['admin'\]\)/);
+  assert.match(sql, /insert into public\.admin_audit_log/);
+  const page = read(page_("/privacidade"));
+  assert.match(page, /TEAM_ACCESS\.planReaders/);
+  assert.match(page, /A renda pessoal tem regra diferente da comissão/);
+});
+
+test("pendências legais centralizadas em legal.ts (nada de “A confirmar” fixo nas páginas)", () => {
+  for (const p of LEGAL_PAGES) assert.doesNotMatch(read(page_(p.href)), /value=\{null\}/, p.href);
+  assert.equal(POLICIES.rightsResponseTime === null || typeof POLICIES.rightsResponseTime === "string", true);
+});
+
+test("aviso de dados bate com a política e não inventa canal, prazo ou base legal", () => {
+  const text = PRIVACY_NOTICE.paragraphs.join(" ");
+  assert.match(text, /faixa de comissão/);
+  assert.match(text, /renda pessoal e objetivo ficam restritos à administração/);
+  assert.match(text, /Administração, suporte e especialistas veem as respostas do plano, inclusive a faixa de comissão/);
+  assert.match(text, /O nome, o @ e a bio/);
+  assert.match(text, /A Nina, assistente de suporte, não recebe as suas respostas/);
+  assert.match(text, /contato informado na política de privacidade/);
+  assert.doesNotMatch(text, /https?:|@\w+\.|\b\d+\s*(dias|meses|anos)\b|LGPD|base legal|apagad|exclu/i);
+  assert.equal(PRIVACY_NOTICE.policyHref, "/privacidade");
+  assert.match(VENDORS.find((v) => v.name === "DeepSeek")!.receives, /nunca as respostas da triagem/);
 });

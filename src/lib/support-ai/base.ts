@@ -21,6 +21,8 @@ export interface AppGuide {
   routes: string[];
   /** "todas" = funciona para alunas reais; "demonstracao" = hoje aparece como Em breve para alunas. */
   availability: "todas" | "demonstracao";
+  /** Para quem o guia vale: só plano anterior, só plano de ação MVF SCALE, ou todas (ausente). D173. */
+  para?: "plano_antigo" | "scale";
   access: string;
   steps: string[];
   faq: { q: string; a: string }[];
@@ -33,6 +35,13 @@ export interface AppGuide {
 
 export const APP_GUIDES: AppGuide[] = guidesFile.guides as AppGuide[];
 
+const AUDIENCE = new Map(APP_GUIDES.map((g) => [g.id, g.para]));
+/** Público de um documento da base (só guias do app têm; o resto vale para todas). */
+export const guideAudienceOf = (documentId: string) => AUDIENCE.get(documentId);
+
+/** Só os guias novos ganham a frase (os do plano anterior ficam com o texto já publicado, sem reenvio). */
+const SCALE_AUDIENCE_TEXT = "Vale para quem tem o plano de ação MVF SCALE.";
+
 const AVAILABILITY_TEXT: Record<AppGuide["availability"], string> = {
   todas: "Disponível para todas as alunas.",
   demonstracao: "Para alunas, ainda em preparação: aparece como Em breve. Funciona só na demonstração.",
@@ -44,6 +53,7 @@ export function guideToDocument(g: AppGuide): KnowledgeDocument {
     `${g.title}. ${g.description}`,
     `Onde fica no app. ${g.navigation}.`,
     AVAILABILITY_TEXT[g.availability],
+    g.para === "scale" ? SCALE_AUDIENCE_TEXT : "",
     `Quem pode usar. ${g.access}`,
     g.steps.length ? `Passo a passo. ${g.steps.join(" ")}` : "",
     ...g.faq.map((f) => `Pergunta frequente. ${f.q}? ${f.a}`),

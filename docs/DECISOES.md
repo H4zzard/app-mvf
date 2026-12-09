@@ -742,6 +742,54 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     perguntas, finalidade, guarda na conta, acesso restrito e auditado da equipe, correção por “Editar respostas”.
     Não menciona prazo de retenção, base legal, exclusão nem canal específico (ainda `null` em `legal.ts`).
   - O preflight passou a exigir também essa aprovação no modo `lancamento` (igual ao portão).
+  - Substituída pela versão `proposta-2026-12-09-v2` (D172).
+
+- **D170 · Porta de entrada das telas do plano com o MVF SCALE (autorizada pelo operador em 09/12/2026).**
+  - Regra pura `decideEntry` (`src/lib/plano-scale/entry.ts`), aplicada no servidor por `guardPlanEntry` em Início,
+    Meu Plano, etapa antiga e `/onboarding` (`<OnboardingGate route=…>`).
+  - SCALE persistido + aluna NOVA (sem questionário nem plano antigo): sem plano SCALE → `/primeiro-acesso` (retoma o
+    rascunho ou a montagem); com plano SCALE → Início personalizado; Meu Plano/etapa antigos → `/meu-plano/scale`;
+    `/onboarding` → `/inicio`. Ela nunca é obrigada a responder o questionário antigo.
+  - Aluna ANTIGA: nada é redirecionado (convite voluntário; plano anterior sempre acessível; o cartão do Início vira
+    “Continue o seu plano de ação” quando há rascunho).
+  - SCALE desligado/memória, sem matrícula, revogada ou anônima: comportamento anterior intacto.
+  - Falha de consulta (banco, rede, tempo) SOBE como erro; só “função SCALE ausente” (`PGRST202`/`42883`) desliga
+    (`isMissingScaleFunction`). Antes, qualquer erro em `scale_schema_version` desligava o SCALE em silêncio.
+  - Contexto extraído para `resolveScaleContext` (puro, dependências injetadas) e testado contra Postgres com todas as
+    migrations (`supabase/tests/scale-entry.test.ts`): sessão por `my_access()`, fluxo antigo lido com RLS como a aluna.
+
+- **D171 · Adequações editoriais para produção (autorizadas pelo operador em 09/12/2026; `methodology` continua pendente).**
+  - Só TEXTO no catálogo estrutural; IDs, condições, itens e progresso iguais (teste `adequacoes.test.ts`).
+  - B02/B03: tipo de conta como recomendação do método (não requisito universal); segurança preservada.
+  - B07: marco de 1.000 e meta de 7 dias mantidos; “não garante a liberação”.
+  - B09/B10/B11: caminhos como referência que pode mudar; sem garantia de aprovação, prazo ou elegibilidade
+    (o B09 não promete mais print ao lado).
+  - B12: removida a afirmação sobre pagamento às quartas; texto: “Veja o saldo e os prazos na área de saque do TikTok Shop.”
+  - B13: critérios exatos como “critérios do método MVF (não são exigências do TikTok)”.
+  - B16: sem R$ 10 mil de GMV como requisito; condições da marca e da campanha (publicação, prazo, reembolso).
+  - B28: seis cuidados e confirmação mantidos; “diminuem o risco, mas não garantem que não haverá punição”.
+  - Ortografia (B21 “você”, B25, B17, roteiro de 30 dias) sem mudar sentido. B01 e o exemplo da Dani seguem ocultos.
+  - Interpretações preservadas: B21 uma tarefa por formato; multiplicação como consulta/planejamento; B29 determinístico;
+    B30 “aguardando resultado” sem vendas.
+
+- **D172 · Privacidade da jornada SCALE (texto pronto; `privacyNotice` e `LEGAL_STATUS` NÃO aprovados).**
+  - `DATA_INVENTORY` cobre triagem, perguntas 3–6, nome/@/bio, aceite, vídeos, plano e progresso, workspace (análises,
+    diagnóstico, anotações), histórico e registro de consultas. `TEAM_ACCESS` = matriz atual (admin/suporte/expert
+    veem respostas do plano e a comissão; perguntas 3–6 só admin; consultas auditadas), conferida por teste com
+    `permissions.ts` e com o SQL. A página explica que renda pessoal e comissão têm regras diferentes.
+  - Pendências legais só em `legal.ts` (novo `POLICIES.rightsResponseTime`; nada de `value={null}` nas páginas).
+  - Aviso `proposta-2026-12-09-v2` (nova versão: a ciência anterior deixa de valer). O canal de contato é o da política.
+  - Preflight: aviso em produção enquanto `COMPANY.supportChannel` estiver vazio ou diferente de
+    `MVF_SUPPORT_CONTACT_URL`; `MVF_PREVIEW_MODULES=all` em produção passou a ser ERRO (não mascarar módulo incompleto).
+
+- **D173 · Nina conhece o MVF SCALE com contexto mínimo.**
+  - O servidor calcula só a FASE (`antigo`, `convite`, `triagem`, `scale`, `desconhecido`) e se há plano anterior,
+    com a mesma leitura da porta de entrada. Nada de resposta da triagem, nome, comissão, renda ou anotações vai à
+    DeepSeek. Falha de leitura → “desconhecido” (a Nina pergunta qual tela a aluna vê).
+  - Guias com `para: "plano_antigo" | "scale"`: a busca entrega à Nina só os da jornada da aluna; trechos sobre VPN
+    (B01 retido) nunca chegam ao modelo. System prompt, identidade, provedor e histórico privado sem mudança.
+  - 13 guias SCALE novos em `aplicativo.json`, em `rascunho` até o operador aprovar; carimbo `docs-stamp` atualizado.
+    Importação no banco real só pelo comando com prévia (`docs/SCALE_LANCAMENTO.md`).
 
 ## Em aberto (não decidir sem o operador/expert)
 

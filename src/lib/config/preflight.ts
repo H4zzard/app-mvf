@@ -19,6 +19,7 @@ export interface Finding {
 
 import { SCALE_APPROVALS, type ScaleApprovals } from "../../config/scale-lancamento.ts";
 import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
+import { COMPANY } from "../../config/legal.ts";
 
 /** As MESMAS aprovações que o portão (`decideScaleGate`) exige, incluindo o aviso de dados (A6). */
 export type LaunchApprovals = ScaleApprovals & { privacyNotice: ScaleApprovals["methodology"] };
@@ -150,6 +151,11 @@ export function checkEnv(env: Env, target: PreflightTarget, approvals: LaunchApp
   const support = val(env, "MVF_SUPPORT_CONTACT_URL");
   if (support && !/^https:\/\//.test(support)) add("warn", "MVF_SUPPORT_CONTACT_URL", "Use um link https.");
   if (!support && remote) add("warn", "MVF_SUPPORT_CONTACT_URL", "Vazio: a tela “Acesso indisponível” fica sem contato de suporte.");
+  // Fonte única do canal oficial: src/config/legal.ts (política e aviso de dados). O env só leva o link às telas.
+  if (target === "producao" && !COMPANY.supportChannel) add("warn", "legal.ts › supportChannel", "Canal oficial ainda vazio: a política e o aviso de dados mostram “A confirmar”.");
+  if (support && COMPANY.supportChannel && support !== COMPANY.supportChannel) {
+    add("warn", "MVF_SUPPORT_CONTACT_URL", "Diferente do canal oficial em src/config/legal.ts (COMPANY.supportChannel): use o mesmo.");
+  }
 
   // --- Prévia de módulos (dados de exemplo para contas reais) ---
   const preview = val(env, "MVF_PREVIEW_MODULES");
@@ -157,7 +163,8 @@ export function checkEnv(env: Env, target: PreflightTarget, approvals: LaunchApp
     const all = preview.toLowerCase() === "all";
     const count = preview.split(",").filter((e) => e.includes("@")).length;
     add(
-      target === "producao" && all ? "warn" : "ok",
+      // Dados de exemplo para TODAS as alunas reais em produção mascarariam módulos incompletos: erro.
+      target === "producao" && all ? "error" : "ok",
       "MVF_PREVIEW_MODULES",
       all ? "Prévia ligada para TODAS as alunas (telas com dados de exemplo rotulados)." : `Prévia ligada para ${count} conta(s) (e-mails não exibidos).`,
     );

@@ -86,7 +86,8 @@ test("B13: sempre aplicável (imagem, IA, com e sem Shop) com os 6 critérios of
   for (const i of [A, B, C, D, K]) assert.deepEqual(taskKeys(plan(i), "B13"), ["1", "2", "3", "4", "5", "6"]);
   const b = block(plan(A), "B13");
   assert.equal(b.items.find((i) => i.key === "conjunto")?.text, CONJUNTO_TEXT);
-  assert.match(b.items.find((i) => i.key === "5")!.text, /Menos de 50 vendas e nenhum review, não afilie\./);
+  assert.match(b.items.find((i) => i.key === "5")!.text, /Pelo método, menos de 50 vendas e nenhum review, não afilie\./);
+  assert.match(b.items.find((i) => i.key === "4")!.text, /^Critérios do método MVF \(não são exigências do TikTok\)\./, "critério do método, não regra do TikTok (D171)");
   assert.match(b.items.find((i) => i.key === "6")!.text, /o mais barato, depois o anunciado, depois o da loja mais forte/);
 });
 
@@ -212,7 +213,11 @@ test("B15 só no 100% IA (substitui o B14); B16 nunca no 100% IA", () => {
 test("B16: 4 itens oficiais; preferência da pergunta 16 só destaca (não muda regra)", () => {
   assert.deepEqual(taskKeys(plan(A), "B16"), ["1", "2", "3", "4"]);
   assert.deepEqual(taskKeys(plan(C), "B16"), ["1", "2", "3", "4"]);
-  assert.match(block(plan(A), "B16").items.find((i) => i.key === "3")!.text, /a partir de R\$ 10 mil em vendas \(GMV\)/);
+  const b16 = block(plan(A), "B16").items;
+  // D171: R$ 10 mil de GMV não é apresentado como requisito universal; condições são da marca/campanha.
+  assert.doesNotMatch(JSON.stringify(b16), /10 mil/);
+  assert.match(b16.find((i) => i.key === "2")!.text, /condições da marca e da campanha: o que você precisa publicar, em quanto tempo e como funciona o reembolso/);
+  assert.match(b16.find((i) => i.key === "3")!.text, /depende de cada marca e campanha/);
   assert.ok(getBlock("B16").externalReview);
   assert.deepEqual(highlightedSampleOptions("comprar"), ["compra"]);
   assert.deepEqual(highlightedSampleOptions("pedir_amostra"), ["reembolsavel", "gratuita"]);

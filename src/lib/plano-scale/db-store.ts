@@ -129,6 +129,17 @@ export async function schemaVersion(rpc: ScaleRpc): Promise<number> {
   return Number(await rpc("scale_schema_version", {}));
 }
 
+/**
+ * A função SCALE não existe no banco (migration não aplicada) — o ÚNICO erro que vira “desligado”.
+ * Qualquer outro (rede, tempo esgotado, permissão) é falha de consulta e precisa aparecer como erro,
+ * nunca como “sem SCALE” (D170).
+ */
+export function isMissingScaleFunction(e: unknown): boolean {
+  const code = typeof e === "object" && e !== null && "code" in e ? String((e as { code: unknown }).code) : "";
+  const message = e instanceof Error ? e.message : String(e);
+  return code === "PGRST202" || code === "42883" || /Could not find the function|function [\w.]*scale_schema_version[^ ]* does not exist/i.test(message);
+}
+
 export async function loadScaleState(rpc: ScaleRpc, userId: string): Promise<ScaleServerState> {
   return readState(await rpc("scale_load", { p_user: userId }));
 }

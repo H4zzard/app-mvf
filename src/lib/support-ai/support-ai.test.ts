@@ -407,6 +407,17 @@ describe("orquestração da resposta", () => {
     assert.equal(lastTurns.filter((t) => t.role !== "system").length, 6);
   });
 
+  test("a fase da jornada (D173) entra no contexto do sistema, sem nada mais", async () => {
+    const store = createMemoryStore();
+    let turns: { role: string; content: string }[] = [];
+    const spy: SupportProvider = { label: "x", kind: "local", complete: async (t) => ((turns = t), { ok: true, text: "ok" }) };
+    const id = (await store.start("ana", "Ana", "Oi!")).conversation.id;
+    await store.appendStudent("ana", id, "Onde vejo o meu plano?", LIMITS);
+    await generateReply(deps({ store, provider: spy, studentContext: "Jornada da aluna: usa o plano de ação MVF SCALE já montado." }), "ana", id);
+    const ctx = turns.find((t) => t.content.startsWith("<contexto_sistema>"))!.content;
+    assert.match(ctx, /Jornada da aluna: usa o plano de ação MVF SCALE já montado\./);
+  });
+
   test("atendimento encerrado não recebe resposta; encaminhamento detectado", async () => {
     const store = createMemoryStore();
     const id = (await store.start("ana", "Ana", "Oi!")).conversation.id;

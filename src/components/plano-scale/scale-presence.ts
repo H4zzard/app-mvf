@@ -62,12 +62,12 @@ export function onScaleBoot(l: (b: OfferedBoot) => void) {
 }
 
 /** Modo entregue pelo servidor (null = MVF SCALE desligado para esta conta). Leve: sem motor. */
-export function useScaleOffered(): { mode: ScaleBoot["mode"]; invite: boolean } | null {
+export function useScaleOffered(): { mode: ScaleBoot["mode"]; invite: boolean; started: boolean } | null {
   const b = useSyncExternalStore(
     (l) => onScaleBoot(() => l()),
     () => offered?.boot ?? null,
     () => null,
   );
   if (!b) return null;
-  return { mode: b.mode, invite: b.mode === "persistido" && b.invite };
+  return { mode: b.mode, invite: b.mode === "persistido" && b.invite, started: b.mode === "persistido" && b.triage !== null };
 }

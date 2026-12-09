@@ -248,6 +248,15 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
     (`aguarda_aprovacao_operacional`) fica fora do plano das alunas (`previewHeld` só na memória do dev). Nota interna
     (“a validar”, “desenvolvimento”, “prévia”) só atrás de `preview`/`memoria` (há teste). Preflight e portão exigem as
     MESMAS aprovações (inclui `PRIVACY_NOTICE.status`). Nunca marcar aprovação sem confirmação do operador.
+  - Porta de entrada (D170): Início, Meu Plano, etapa e `/onboarding` usam `<OnboardingGate route=…>` → `decideEntry`
+    (puro). Aluna NOVA com SCALE nunca vai ao questionário antigo; aluna ANTIGA nunca é redirecionada. Falha de banco
+    é erro, nunca “sem plano”; só função SCALE ausente desliga (`isMissingScaleFunction`). Teste em banco real:
+    `supabase/tests/scale-entry.test.ts` (sem modo demo).
+  - Textos ajustados para produção (D171) só no catálogo, sem mudar ID/condição. Privacidade (D172): inventário e
+    `TEAM_ACCESS` em `legal.ts` conferidos com `permissions.ts` e o SQL; pendências legais só em `legal.ts`.
+  - Nina (D173): só a FASE da jornada vai ao modelo (`src/lib/support-ai/journey.ts`); guias com `para`; VPN nunca
+    chega à Nina. Guias SCALE em `rascunho` até o operador aprovar. Inventário de módulos demo:
+    `docs/INVENTARIO_DEMONSTRATIVOS.md`.
 
 ## Vídeos Virais 2.0
 

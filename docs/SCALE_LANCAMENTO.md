@@ -12,7 +12,8 @@ e da autorização expressa do operador. Cada passo 🔒 é um portão separado.
       O preflight e o portão exigem as quatro.
 - [ ] Decisões A1–A4, A8 confirmadas (ou mantidos os padrões registrados em `MVF_SCALE_IMPLEMENTACAO.md`).
 - [ ] Aulas ligadas ou pendência aceita (11 referências), prints (39) ou pendência aceita, PostIQ (link ou sem botão).
-- [ ] Guia da Nina para as telas SCALE escrito + `npm run nina -- docs-stamp` + prévia `support-kb preview`.
+- [x] Guias da Nina para as telas SCALE escritos (13, D173) + `docs-stamp`. Falta: aprovação do operador e importação (§6).
+- [x] Porta de entrada: aluna nova vai direto ao `/primeiro-acesso` (D170).
 - [ ] `npm test`, `npm run lint`, `npm run build` verdes no commit que vai para produção.
 
 ## 2. Passo a passo (17)
@@ -77,3 +78,19 @@ chave de serviço, Gestão real junto com o painel demonstrativo, demo ligado fo
 - [ ] Fumaça do passo 11 OK antes de ligar.
 - [ ] Equipe de suporte avisada; Nina com o guia novo publicado.
 - [ ] Plano de reversão (§3) aberto e com quem pode executar.
+
+## 6. Nina: importar só os guias necessários na base real (🔒)
+
+Depois de aprovar os textos (trocar `"status": "rascunho"` por `"aprovado"` nos 13 guias `app-scale-*` de
+`src/content/nina/aplicativo.json`), rodar `npm test`, fazer o deploy e então, com o ambiente de produção carregado
+(o nome do arquivo não prova o banco: confira o ref que o comando imprime):
+
+```bash
+mkdir -p ~/mvf-vazia   # pasta vazia FORA do repositório: só os guias do app entram
+node --env-file=<arquivo de produção> --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/support-knowledge.ts \
+  push ~/mvf-vazia --app --only app-scale-primeiro-acesso,app-scale-perguntas,app-scale-editar-respostas,app-scale-plano,app-scale-conta-perfil,app-scale-crescimento,app-scale-tiktok-shop,app-scale-produtos,app-scale-conteudo-rotina,app-scale-meta-nivel,app-scale-protecao-diagnostico,app-scale-inicio,app-scale-convite-plano-anterior
+# prévia: deve listar 13 “novo” e “! 13 documento(s) passariam a APROVADO”. Nada é gravado.
+# mesmo comando + --execute  → grava só esses 13 (o resto da base, inclusive as transcrições, fica intocado)
+```
+
+Os guias antigos não precisam ser reenviados: o filtro por jornada é feito no código (D173).

@@ -210,6 +210,11 @@ test("B27: o nível não chega à Tribo, ao Ranking nem a áreas públicas (só 
     // Etapa 06: portão e estado inicial decididos no servidor (só lê o modo e o estado da própria aluna).
     /^app\/\(app\)\/layout\.tsx$/,
     /^lib\/triagem\/access\.ts$/,
+    // D170: porta de entrada das telas do plano (só modo do portão e presença de triagem/plano; nada de nível ou comissão).
+    /^lib\/data\/onboarding-guard\.ts$/,
+    /^components\/auth\/onboarding-gate\.tsx$/,
+    // D173: a Nina recebe só a FASE da jornada (nada de nível, comissão ou respostas).
+    /^lib\/support-ai\/server\.ts$/,
     // Etapa 06: Gestão da EQUIPE (permissão + auditoria), nunca área pública da aluna.
     /^lib\/admin\/gestao-(real|server)(\.test)?\.ts$/,
     /^app\/\(gestao\)\/gestao\/metodologia\/page\.tsx$/,

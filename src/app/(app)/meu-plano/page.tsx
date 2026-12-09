@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Meu Plano" };
 
 export default function MeuPlanoPage() {
   return (
-    <OnboardingGate>
+    <OnboardingGate route="meu-plano">
       <PlanView />
     </OnboardingGate>
   );

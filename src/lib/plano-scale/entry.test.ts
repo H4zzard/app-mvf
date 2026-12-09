@@ -1,0 +1,119 @@
+/**
+ * Porta de entrada das telas do plano (D170): regra pura + ausência de laços. O teste integrado
+ * (sessão, matrícula, portão, banco) está em supabase/tests/scale-entry.test.ts.
+ */
+import { describe, test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { decideEntry, ROUTE_OF_HREF, TERMINAL_HREFS, type EntryFacts, type EntryRoute } from "./entry.ts";
+import { entryFactsOf, type ScaleContext } from "./context.ts";
+
+const ROUTES: EntryRoute[] = ["inicio", "meu-plano", "meu-plano-etapa", "onboarding"];
+const base: EntryFacts = { viewer: "member", scale: "persistido", hasOldProfile: false, hasOldPlan: false, scaleTriage: "nenhuma", scaleRecord: false };
+const go = (to: string) => ({ kind: "ir", to });
+const OPEN = { kind: "abrir" };
+
+describe("porta de entrada com o SCALE liberado (D170)", () => {
+  test("aluna nova nunca é mandada ao questionário antigo: vai ao primeiro acesso", () => {
+    for (const r of ROUTES) assert.deepEqual(decideEntry(r, base), go("/primeiro-acesso"), r);
+  });
+
+  test("triagem incompleta (rascunho ou entregue sem plano): volta ao primeiro acesso, que retoma de onde parou", () => {
+    for (const scaleTriage of ["rascunho", "entregue"] as const) {
+      for (const r of ROUTES) assert.deepEqual(decideEntry(r, { ...base, scaleTriage }), go("/primeiro-acesso"), `${scaleTriage}/${r}`);
+    }
+  });
+
+  test("plano SCALE montado: Início personalizado abre; telas antigas levam ao plano novo", () => {
+    const f = { ...base, scaleTriage: "entregue" as const, scaleRecord: true };
+    assert.deepEqual(decideEntry("inicio", f), OPEN);
+    assert.deepEqual(decideEntry("meu-plano", f), go("/meu-plano/scale"));
+    assert.deepEqual(decideEntry("meu-plano-etapa", f), go("/meu-plano/scale"));
+    assert.deepEqual(decideEntry("onboarding", f), go("/inicio"));
+  });
+
+  test("aluna antiga: nada é redirecionado (convite voluntário, plano anterior sempre acessível)", () => {
+    const states: Partial<EntryFacts>[] = [
+      { scaleTriage: "nenhuma" },
+      { scaleTriage: "rascunho" },
+      { scaleTriage: "entregue" },
+      { scaleTriage: "entregue", scaleRecord: true },
+    ];
+    for (const s of states) {
+      for (const r of ROUTES) assert.deepEqual(decideEntry(r, { ...base, hasOldProfile: true, hasOldPlan: true, ...s }), OPEN, `${JSON.stringify(s)}/${r}`);
+    }
+  });
+
+  test("plano antigo sem questionário válido (versão antiga): mantém o comportamento anterior", () => {
+    const f = { ...base, hasOldPlan: true };
+    assert.deepEqual(decideEntry("inicio", f), go("/onboarding"));
+    assert.deepEqual(decideEntry("onboarding", f), OPEN);
+  });
+});
+
+describe("porta de entrada sem SCALE (comportamento anterior intacto)", () => {
+  for (const scale of ["desligado", "memoria"] as const) {
+    test(`${scale}: sem questionário antigo → /onboarding; com questionário → abre`, () => {
+      for (const r of ["inicio", "meu-plano", "meu-plano-etapa"] as const) {
+        assert.deepEqual(decideEntry(r, { ...base, scale }), go("/onboarding"), r);
+        assert.deepEqual(decideEntry(r, { ...base, scale, hasOldProfile: true }), OPEN, r);
+      }
+      assert.deepEqual(decideEntry("onboarding", { ...base, scale }), OPEN);
+    });
+  }
+
+  test("sem sessão de aluna com matrícula (anônima, sem matrícula, revogada, demo): a regra não age; o layout decide", () => {
+    for (const r of ROUTES) assert.deepEqual(decideEntry(r, { ...base, viewer: "outro" }), OPEN);
+  });
+});
+
+describe("sem laços de redirecionamento", () => {
+  test("todo estado chega a uma tela que abre em no máximo 2 saltos", () => {
+    const bools = [false, true];
+    for (const scale of ["persistido", "memoria", "desligado"] as const)
+      for (const hasOldProfile of bools)
+        for (const hasOldPlan of bools)
+          for (const scaleTriage of ["nenhuma", "rascunho", "entregue"] as const)
+            for (const scaleRecord of bools)
+              for (const start of ROUTES) {
+                const f: EntryFacts = { viewer: "member", scale, hasOldProfile, hasOldPlan, scaleTriage, scaleRecord };
+                let route: EntryRoute | null = start;
+                let hops = 0;
+                const seen = new Set<string>();
+                while (route) {
+                  const d = decideEntry(route, f);
+                  if (d.kind === "abrir") break;
+                  hops++;
+                  assert.ok(!seen.has(d.to), `laço em ${JSON.stringify(f)} a partir de ${start}`);
+                  seen.add(d.to);
+                  if (TERMINAL_HREFS.includes(d.to)) break;
+                  route = ROUTE_OF_HREF[d.to] ?? null;
+                  assert.ok(route, `destino desconhecido ${d.to}`);
+                }
+                assert.ok(hops <= 2, `${hops} saltos`);
+              }
+  });
+
+  test("os destinos terminais não passam pela porta (senão haveria laço)", () => {
+    for (const file of ["src/app/(app)/primeiro-acesso/page.tsx", "src/app/(app)/meu-plano/scale/page.tsx"]) {
+      assert.doesNotMatch(readFileSync(file, "utf8"), /OnboardingGate|guardPlanEntry/, file);
+    }
+  });
+
+  test("todas as telas do plano antigo passam pela porta com a rota certa", () => {
+    const pages: Record<string, EntryRoute> = {
+      "src/app/(app)/inicio/page.tsx": "inicio",
+      "src/app/(app)/meu-plano/page.tsx": "meu-plano",
+      "src/app/(app)/meu-plano/etapa/[stepId]/page.tsx": "meu-plano-etapa",
+      "src/app/(app)/onboarding/page.tsx": "onboarding",
+    };
+    for (const [file, route] of Object.entries(pages)) assert.match(readFileSync(file, "utf8"), new RegExp(`<OnboardingGate route="${route}">`), file);
+  });
+});
+
+describe("fatos da porta a partir do contexto", () => {
+  test("persistido sem estado lido é erro, nunca “sem plano”", () => {
+    const ctx: ScaleContext = { gate: { mode: "persistido", envMode: "lancamento", allowVideoSimulation: false, invite: false, pending: [] }, member: null };
+    assert.throws(() => entryFactsOf(ctx, { hasOldProfile: false, hasOldPlan: false }));
+  });
+});

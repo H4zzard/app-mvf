@@ -13,7 +13,7 @@
  */
 import type { ApprovalStatus, ScaleApprovals } from "../../config/scale-lancamento.ts";
 
-type Env = Record<string, string | undefined>;
+export type Env = Record<string, string | undefined>;
 
 export type ScaleEnvMode = "desligado" | "homologacao" | "lancamento";
 

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fact, ItemList, LegalPage, LegalSection } from "@/components/legal/legal-page";
-import { COMPANY, DATA_INVENTORY, POLICIES, VENDORS } from "@/config/legal";
+import { COMPANY, DATA_INVENTORY, POLICIES, TEAM_ACCESS, VENDORS } from "@/config/legal";
+
+const ROLE_LABEL: Record<string, string> = { admin: "administração", support: "suporte", expert: "especialista" };
+const roleList = (roles: readonly string[]) => {
+  const names = roles.map((r) => ROLE_LABEL[r] ?? r);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} ou ${names[names.length - 1]}` : names[0];
+};
 
 export const metadata: Metadata = { title: "Política de privacidade" };
 
@@ -55,6 +61,16 @@ export default function PrivacyPage() {
           Cada aluna só vê os próprios dados. A transcrição dos atendimentos com a Nina não fica disponível no app: só a equipe
           autorizada de suporte pode consultá-la, e cada consulta fica registrada.
         </p>
+        <p>
+          No plano de ação, as pessoas da equipe MVF com papel de {roleList(TEAM_ACCESS.planReaders)} podem consultar, pelo painel
+          da equipe, as respostas da triagem (inclusive a faixa de comissão que você declarou), o seu plano e o seu progresso,
+          para acompanhar e ajudar você.
+        </p>
+        <p>
+          A renda pessoal tem regra diferente da comissão: WhatsApp, ocupação, faixa de renda pessoal e objetivo (perguntas 3 a 6)
+          ficam restritos à {roleList(TEAM_ACCESS.sensitiveReaders)} e só aparecem quando ela pede para vê-los. Cada consulta pelo
+          painel fica registrada, com quem consultou, quando e se viu esses dados.
+        </p>
       </LegalSection>
 
       <LegalSection id="guarda" title="Por quanto tempo guardamos">
@@ -86,7 +102,7 @@ export default function PrivacyPage() {
           <li>Respondemos informando o que foi feito e, se algum dado precisar ser mantido por obrigação legal, qual e por quê.</li>
         </ol>
         <dl>
-          <Fact label="Prazo de resposta" value={null} />
+          <Fact label="Prazo de resposta" value={POLICIES.rightsResponseTime} />
         </dl>
       </LegalSection>
 

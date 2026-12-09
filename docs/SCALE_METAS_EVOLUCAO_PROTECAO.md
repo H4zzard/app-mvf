@@ -44,10 +44,10 @@ O motor escolhe uma das 4 linhas da tabela da p. 16 pela **pergunta 21** e entre
 |---|---|---|---|---|
 | Primeira venda | Perfil e produto | 20 vídeos em andamento | Completar 20 e ler os números | Repetir o que funcionou ou ver o que precisa mudar |
 | Chegar a 2 mil seguidores | Perfil e lives de seguidor todos os dias: chegar a 2 mil | Começar os 20 vídeos do produto | Completar 20 e ler os números | Repetir o que funcionou ou ver o que precisa mudar |
-| Vender com constância | Ler números dos produtos atuais | Mais vídeos do que vende | Repost e comentários | Testar um segundo produto pra achar produto campeao |
-| Aumentar comissão | Achar o vídeo que mais vendeu | Multiplicar pelo menos 20 videos dele com ganchos e conteudo diferente | Ver o que esta performando melhor | Novo produto candidato a campeão |
+| Vender com constância | Ler números dos produtos atuais | Mais vídeos do que vende | Repost e comentários | Testar um segundo produto pra achar produto campeão |
+| Aumentar comissão | Achar o vídeo que mais vendeu | Multiplicar pelo menos 20 vídeos dele com ganchos e conteúdos diferentes | Ver o que está performando melhor | Novo produto candidato a campeão |
 
-Os textos são os do PDF, inclusive os acentos que faltam nele (“campeao”, “videos”, “conteudo”, “esta”). A correção é uma **validação editorial pendente**.
+Os textos são os do PDF, com os acentos corrigidos em 09/12/2026 por autorização do operador (D171), sem mudar o sentido.
 
 **Na tela:** a meta escolhida, o botão “Trocar meta” (que abre a triagem) e uma linha vertical com as 4 semanas. Não é uma tabela.
 
@@ -270,7 +270,7 @@ Ao recarregar a página, o plano, o espaço de trabalho e a conferência do B28 
 
 ## Pendências editoriais e de regras externas
 
-- Acentos que faltam no roteiro de 30 dias (“campeao”, “videos”, “conteudo”, “esta”).
+- ~~Acentos que faltam no roteiro de 30 dias~~ corrigidos (D171).
 - Orientação sobre lives na meta “2 mil seguidores”.
 - Fronteiras da pergunta 9 (decisão A2), que definem os níveis.
 - B28: as 6 regras e o procedimento de punição precisam ser validados com as políticas do TikTok (`externalReview`). Também falta definir as condições reais de postagem das amostras.

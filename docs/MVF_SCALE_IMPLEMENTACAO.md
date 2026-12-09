@@ -242,7 +242,7 @@ Nenhum bloco usa mais o renderizador genérico por falta de interface. Ele só s
 | Item | Risco para a aluna | Tratamento em produção |
 |---|---|---|
 | B01 (VPN para quem mora fora) | orientação operacional não aprovada | **fora do plano** até aprovar (não conta no progresso) |
-| `externalReview` em B01, B02, B03, B07, B09, B10, B11, B12, B13, B16, B22, B28 | regras/telas do TikTok podem ter mudado | texto do PDF + aviso neutro (“confira no TikTok e nas aulas oficiais”); aprovar com a metodologia |
+| `externalReview` em B01, B02, B03, B07, B09, B10, B11, B12, B13, B16, B22, B28 | regras/telas do TikTok podem ter mudado | aviso neutro + adequações de texto D171 (B12 sem “quartas”, B16 sem R$ 10 mil, B13 como critério do método, B07/B09–B11/B28 sem garantia, B02/B03 como recomendação); B01 retido; aprovar com a metodologia |
 | B21, B23, B28, B29, B30 (`texto_pdf_a_validar`) e `devNotes` (interpretações) | interpretação do PDF | aprovar com a metodologia |
 | 11 aulas de apoio sem ID | nenhum (link nunca quebrado) | “Ainda não disponível no app” |
 | 39 prints | nenhum | “Imagem de apoio deste passo em breve” (sem imagem inventada) |

@@ -5,8 +5,8 @@ import { readConfig } from "@/lib/config/env";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { PRIVACY_NOTICE } from "@/config/primeiro-acesso";
 import { SCALE_APPROVALS } from "@/config/scale-lancamento";
-import { decideScaleGate, scaleEnvMode, type ScaleGate } from "./activation.ts";
-import { loadScaleState, schemaVersion, SCALE_SCHEMA_VERSION, type ScaleRpc, type ScaleServerState } from "./db-store.ts";
+import type { ScaleRpc } from "./db-store.ts";
+import { resolveScaleContext, type ScaleContext } from "./context.ts";
 import { bootFromState, type ScaleBoot } from "./boot.ts";
 
 /**
@@ -21,7 +21,7 @@ function rpcFromAdmin(): ScaleRpc | null {
   return async (fn, args) => {
     const { data, error } = await admin.rpc(fn, args);
     // Só a mensagem do banco (ex.: revision_conflict); nunca payload em log.
-    if (error) throw new Error(error.message);
+    if (error) throw Object.assign(new Error(error.message), { code: error.code });
     return data;
   };
 }
@@ -34,51 +34,22 @@ async function hasLegacyPlan(userId: string): Promise<boolean> {
   return (count ?? 0) > 0;
 }
 
-export interface ScaleContext {
-  gate: ScaleGate;
-  /** Só no modo persistido: identidade verificada + rpc + estado lido do banco. */
-  member: { userId: string; rpc: ScaleRpc; state: ScaleServerState } | null;
-}
+export type { ScaleContext } from "./context.ts";
 
 /**
- * Decide o modo POR REQUISIÇÃO. Falha de banco no modo persistido → erro (a página mostra a
- * falha), nunca troca silenciosa para memória.
+ * Decide o modo POR REQUISIÇÃO (`resolveScaleContext`). Falha de banco no modo persistido → erro (a
+ * página mostra a falha), nunca troca silenciosa para memória nem “sem SCALE”.
  */
 export const getScaleContext = cache(async (): Promise<ScaleContext> => {
   const viewer = await getViewer();
-  const env = process.env;
-  const base = {
-    env,
-    viewer: viewer.kind === "demo" ? ("demo" as const) : viewer.kind === "member" ? ("member" as const) : ("outro" as const),
-    expectedSchemaVersion: SCALE_SCHEMA_VERSION,
-    approvals: { ...SCALE_APPROVALS, privacyNotice: PRIVACY_NOTICE.status },
-  };
-  if (scaleEnvMode(env) === "desligado" || viewer.kind !== "member") {
-    return { gate: decideScaleGate({ ...base, serverStore: false, schemaVersion: null, cohort: null, hasLegacyPlan: false, hasScaleData: false }), member: null };
-  }
   const config = readConfig();
-  const rpc = config.authMode === "supabase" ? rpcFromAdmin() : null;
-  if (!rpc) return { gate: decideScaleGate({ ...base, serverStore: false, schemaVersion: null, cohort: null, hasLegacyPlan: false, hasScaleData: false }), member: null };
-
-  let version: number | null = null;
-  try {
-    version = await schemaVersion(rpc);
-  } catch {
-    version = null; // função ausente = migration não aplicada → desligado
-  }
-  if (version !== SCALE_SCHEMA_VERSION) {
-    return { gate: decideScaleGate({ ...base, serverStore: true, schemaVersion: version, cohort: null, hasLegacyPlan: false, hasScaleData: false }), member: null };
-  }
-  const [state, legacy] = await Promise.all([loadScaleState(rpc, viewer.userId), hasLegacyPlan(viewer.userId)]);
-  const gate = decideScaleGate({
-    ...base,
-    serverStore: true,
-    schemaVersion: version,
-    cohort: state.rollout,
-    hasLegacyPlan: legacy,
-    hasScaleData: Boolean(state.triage || state.record),
+  return resolveScaleContext({
+    env: process.env,
+    viewer: viewer.kind === "member" ? { kind: "member", userId: viewer.userId } : viewer.kind === "demo" ? { kind: "demo" } : { kind: "outro" },
+    approvals: { ...SCALE_APPROVALS, privacyNotice: PRIVACY_NOTICE.status },
+    rpc: viewer.kind === "member" && config.authMode === "supabase" ? rpcFromAdmin() : null,
+    hasLegacyPlan,
   });
-  return { gate, member: gate.mode === "persistido" ? { userId: viewer.userId, rpc, state } : null };
 });
 
 export type ScaleActionAuth = { ok: true; userId: string; rpc: ScaleRpc } | { ok: false; message: string };

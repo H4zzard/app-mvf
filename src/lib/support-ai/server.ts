@@ -17,7 +17,11 @@ import { adminRequestStatus, can } from "@/lib/auth/permissions";
 import { readConfig } from "@/lib/config/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { allRepoKnowledge, lessonHref, resolveLessonForSession } from "./base";
+import { allRepoKnowledge, guideAudienceOf, lessonHref, resolveLessonForSession } from "./base";
+import { journeyContext, journeyOf, journeyRetriever, type StudentJourney } from "./journey";
+import { loadStudentState } from "@/lib/data/student-repo";
+import { getScaleContext } from "@/lib/plano-scale/server";
+import { entryFactsOf } from "@/lib/plano-scale/context";
 import { chatAvailability, providerStatus, readSupportConfig, remoteModelEnabled, type SupportConfig } from "./config";
 import { createDeepSeekProvider } from "./deepseek";
 import type { EngineDeps } from "./engine";
@@ -103,6 +107,21 @@ function supabaseRetriever(service: ReturnType<typeof createSupabaseAdminClient>
   };
 }
 
+/**
+ * Fase da jornada da aluna para a Nina (D173), com a MESMA leitura da porta de entrada (sessão já
+ * autorizada). Só a fase e se há plano anterior; nenhuma resposta ou dado pessoal. Falha de leitura
+ * vira “desconhecido” (a Nina pergunta qual tela a aluna vê), nunca “sem plano”.
+ */
+async function studentJourney(userId: string): Promise<StudentJourney> {
+  try {
+    const [ctx, state] = await Promise.all([getScaleContext(), loadStudentState(userId)]);
+    const facts = entryFactsOf(ctx, { hasOldProfile: state.profile !== null, hasOldPlan: state.revision > 0 });
+    return journeyOf({ ...facts, invite: ctx.gate.mode === "persistido" && ctx.gate.invite });
+  } catch {
+    return { phase: "desconhecido", hasOldPlan: false };
+  }
+}
+
 /** Limitador de frequência por usuária no processo (1ª barreira; o banco aplica os limites reais). */
 export function rateLimited(ownerId: string, now = Date.now()): boolean {
   g.__mvfSupportRate ??= new Map();
@@ -144,7 +163,15 @@ export async function getSupportRuntime(tabId: string | null): Promise<{ ok: tru
         store,
         limits,
         config,
-        engine: { ...base, store, provider, retriever: demoRetriever(), demo: true, resolveLesson: (id) => resolveLessonForSession(id, { demo: true }) },
+        engine: {
+          ...base,
+          store,
+          provider,
+          retriever: journeyRetriever(demoRetriever(), null, guideAudienceOf),
+          demo: true,
+          resolveLesson: (id) => resolveLessonForSession(id, { demo: true }),
+          studentContext: journeyContext(null),
+        },
         providerLabel: provider.label,
         contactUrl: app.supportContactUrl,
       },
@@ -156,6 +183,7 @@ export async function getSupportRuntime(tabId: string | null): Promise<{ ok: tru
   const service = createSupabaseAdminClient();
   if (!service) return { ok: false, error: "unavailable" };
   const store = createSupabaseStore(await createSupabaseServerClient(), service);
+  const journey = await studentJourney(viewer.userId);
   return {
     ok: true,
     runtime: {
@@ -166,7 +194,15 @@ export async function getSupportRuntime(tabId: string | null): Promise<{ ok: tru
       store,
       limits,
       config,
-      engine: { ...base, store, provider, retriever: supabaseRetriever(service), demo: false, resolveLesson: (id) => resolveLessonForSession(id, { demo: false }) },
+      engine: {
+        ...base,
+        store,
+        provider,
+        retriever: journeyRetriever(supabaseRetriever(service), journey, guideAudienceOf),
+        demo: false,
+        resolveLesson: (id) => resolveLessonForSession(id, { demo: false }),
+        studentContext: journeyContext(journey),
+      },
       providerLabel: provider.label,
       contactUrl: app.supportContactUrl,
     },

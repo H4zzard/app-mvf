@@ -102,18 +102,20 @@ export const ACCOUNT_SETUP_INTRO = {
  * fica em /privacidade. Com `status` diferente de "aprovado", o modo `lancamento` não liga.
  */
 export const PRIVACY_NOTICE = {
-  // PROPOSTA (09/12/2026) para aprovação do operador. Só descreve o que o app faz hoje:
-  // nada de prazo de retenção, base legal, exclusão ou canal que ainda não foram definidos
-  // (`src/config/legal.ts`). Mudar o texto = nova `version` (a ciência anterior deixa de valer).
-  version: "proposta-2026-12-09",
+  // PROPOSTA v2 (09/12/2026, D172) para aprovação do operador. Só descreve o que o app faz hoje,
+  // com a matriz de acesso ATUAL (`TEAM_ACCESS` em src/config/legal.ts, conferida por teste).
+  // Nada de prazo, base legal, exclusão ou canal ainda não definidos: o canal vem da política
+  // (`COMPANY.supportChannel`). Mudar o texto = nova `version` (a ciência anterior deixa de valer).
+  version: "proposta-2026-12-09-v2",
   status: "aguardando_aprovacao" as "aguardando_aprovacao" | "aprovado",
   title: "Como usamos as suas respostas",
   paragraphs: [
-    "Vamos fazer algumas perguntas sobre você e o seu momento no TikTok: nome, se mora no Brasil, como está a sua conta, seguidores, faixa de comissão, rotina, produtos e metas. Também perguntamos WhatsApp, ocupação, faixa de renda e objetivo.",
-    "As respostas servem para montar o seu plano de ação e mostrar o seu próximo passo. WhatsApp, ocupação, renda e objetivo não mudam o plano: servem só para a equipe MVF acompanhar você.",
-    "As respostas, o seu plano e o seu progresso ficam guardados na sua conta, e não só neste aparelho. Assim você continua de onde parou em qualquer aparelho.",
-    "Só pessoas autorizadas da equipe MVF podem consultar esses dados, e cada consulta feita pelo painel da equipe fica registrada. WhatsApp, ocupação, renda e objetivo ficam restritos à administração.",
-    "Você pode corrigir as suas respostas a qualquer momento em “Editar respostas”, no seu plano. Para pedir informações sobre os seus dados ou outra correção, fale com a equipe MVF pelos canais oficiais de atendimento.",
+    "Vamos fazer algumas perguntas sobre você e o seu momento no TikTok: nome, se mora no Brasil, como está a sua conta, seguidores, faixa de comissão, rotina, produtos e metas. Também perguntamos WhatsApp, ocupação, faixa de renda pessoal e objetivo. O nome, o @ e a bio que você escolher para o perfil também ficam guardados.",
+    "As respostas servem para montar o seu plano de ação e mostrar o seu próximo passo. WhatsApp, ocupação, renda pessoal e objetivo não mudam o plano: servem só para a equipe MVF acompanhar você.",
+    "As respostas, o seu plano, o seu progresso e as anotações que você fizer no plano ficam guardados na sua conta, e não só neste aparelho. Assim você continua de onde parou em qualquer aparelho.",
+    "Só pessoas autorizadas da equipe MVF consultam esses dados, e cada consulta pelo painel da equipe fica registrada. Administração, suporte e especialistas veem as respostas do plano, inclusive a faixa de comissão. WhatsApp, ocupação, renda pessoal e objetivo ficam restritos à administração.",
+    "A Nina, assistente de suporte, não recebe as suas respostas: ela só sabe em que fase do plano você está.",
+    "Você pode corrigir as suas respostas a qualquer momento em “Editar respostas”, no seu plano. Para pedir informações sobre os seus dados ou outra correção, use o contato informado na política de privacidade.",
   ],
   checkboxLabel: "Li e concordo com o uso das minhas respostas",
   policyHref: "/privacidade",
