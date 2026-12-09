@@ -51,6 +51,29 @@ describe("porta de entrada com o SCALE liberado (D170)", () => {
   });
 });
 
+describe("classificação das alunas com o SCALE liberado e A7 = manter (D176)", () => {
+  test("plano anterior válido: permanece no plano anterior (nada redirecionado)", () => {
+    for (const r of ROUTES) assert.deepEqual(decideEntry(r, { ...base, hasOldProfile: true, hasOldPlan: true }), OPEN, r);
+  });
+  test("plano SCALE: continua no SCALE (com ou sem plano anterior)", () => {
+    assert.deepEqual(decideEntry("meu-plano", { ...base, scaleTriage: "entregue", scaleRecord: true }), go("/meu-plano/scale"));
+    assert.deepEqual(decideEntry("inicio", { ...base, hasOldProfile: true, hasOldPlan: true, scaleTriage: "entregue", scaleRecord: true }), OPEN, "Início mostra o plano novo");
+  });
+  test("triagem SCALE incompleta: retoma no primeiro acesso", () => {
+    for (const r of ROUTES) assert.deepEqual(decideEntry(r, { ...base, hasOldProfile: true, scaleTriage: "rascunho" }), go("/primeiro-acesso"), r);
+  });
+  test("questionário antigo SEM plano: inicia o SCALE (não é aluna antiga); nunca volta ao questionário antigo", () => {
+    for (const r of ROUTES) assert.deepEqual(decideEntry(r, { ...base, hasOldProfile: true }), go("/primeiro-acesso"), r);
+    const done = { ...base, hasOldProfile: true, scaleTriage: "entregue" as const, scaleRecord: true };
+    assert.deepEqual(decideEntry("inicio", done), OPEN);
+    assert.deepEqual(decideEntry("meu-plano", done), go("/meu-plano/scale"));
+    assert.deepEqual(decideEntry("onboarding", done), go("/inicio"));
+  });
+  test("aluna nova: direto ao primeiro acesso", () => {
+    for (const r of ROUTES) assert.deepEqual(decideEntry(r, base), go("/primeiro-acesso"), r);
+  });
+});
+
 describe("porta de entrada sem SCALE (comportamento anterior intacto)", () => {
   for (const scale of ["desligado", "memoria"] as const) {
     test(`${scale}: sem questionário antigo → /onboarding; com questionário → abre`, () => {

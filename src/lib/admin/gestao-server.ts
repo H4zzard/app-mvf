@@ -4,7 +4,7 @@ import { can, type Permission } from "@/lib/auth/permissions";
 import { readConfig } from "@/lib/config/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { gestaoRealAllowed } from "./access.ts";
-import { STUDENTS_PAGE_SIZE, isUuid, toConversationRows, toStaffMessages, toStudentDetail, toStudentRows, type StudentDetail, type StudentRow } from "./gestao-real.ts";
+import { RESET_REASON_MAX, RESET_REASON_MIN, STUDENTS_PAGE_SIZE, isUuid, toConversationRows, toResetPreview, toStaffMessages, toStudentDetail, toStudentRows, type ResetPreview, type StudentDetail, type StudentRow } from "./gestao-real.ts";
 import { METHODOLOGY_VERSION } from "@/lib/plano-scale/catalog";
 
 /**
@@ -76,4 +76,53 @@ export async function getNinaConversation(id: string) {
     conversation: { status: String(d.conversation?.status ?? ""), startedAt: String(d.conversation?.started_at ?? ""), closedAt: d.conversation?.closed_at ?? null },
     messages: toStaffMessages(d.messages),
   };
+}
+
+/* ---------------- Reinício da triagem de contas de teste (D178) ---------------- */
+
+/** Prévia: só admin (`students:reset`); o banco confere o papel de novo e registra a consulta. */
+export async function getResetPreview(id: string): Promise<{ ok: true; preview: ResetPreview } | { ok: false; error: GestaoError }> {
+  const auth = await gestaoViewer("students:reset");
+  if (!auth.ok) return auth;
+  if (!isUuid(id)) return { ok: false, error: "nao_encontrado" };
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("scale_admin_reset_preview", { p_student: id });
+  if (error) return { ok: false, error: error.code === "42501" ? "sem_permissao" : error.code === "P0002" ? "nao_encontrado" : "falha" };
+  const preview = toResetPreview(data);
+  return preview ? { ok: true, preview } : { ok: false, error: "falha" };
+}
+
+export type ResetOutcome =
+  | { ok: true; archiveId: number }
+  | { ok: false; error: GestaoError | "nao_teste" | "mudou" | "nada" | "invalido" };
+
+/**
+ * Reinicia a triagem de UMA conta de teste. Reautoriza no servidor; o banco confere papel, lista de
+ * teste, revisões (da prévia) e grava tudo numa transação, com arquivo e auditoria. Sessão da equipe.
+ */
+export async function resetTestTriage(input: { id: string; triageRevision: number; recordRevision: number; reason: string }): Promise<ResetOutcome> {
+  const auth = await gestaoViewer("students:reset");
+  if (!auth.ok) return auth;
+  const reason = input.reason.trim();
+  if (!isUuid(input.id) || !Number.isInteger(input.triageRevision) || !Number.isInteger(input.recordRevision) || input.triageRevision < 0 || input.recordRevision < 0) {
+    return { ok: false, error: "invalido" };
+  }
+  if (reason.length < RESET_REASON_MIN || reason.length > RESET_REASON_MAX) return { ok: false, error: "invalido" };
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("scale_admin_reset_triage", {
+    p_student: input.id,
+    p_expected_triage_revision: input.triageRevision,
+    p_expected_record_revision: input.recordRevision,
+    p_reason: reason,
+  });
+  if (error) {
+    const msg = error.message ?? "";
+    if (/not_test_account/.test(msg)) return { ok: false, error: "nao_teste" };
+    if (error.code === "40001" || /revision_conflict/.test(msg)) return { ok: false, error: "mudou" };
+    if (/nothing_to_reset/.test(msg)) return { ok: false, error: "nada" };
+    if (error.code === "42501") return { ok: false, error: "sem_permissao" };
+    return { ok: false, error: "falha" };
+  }
+  const archiveId = Number((data as { archive_id?: unknown } | null)?.archive_id);
+  return Number.isFinite(archiveId) ? { ok: true, archiveId } : { ok: false, error: "falha" };
 }

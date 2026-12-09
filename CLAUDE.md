@@ -257,9 +257,25 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   - Decisões finais (D174/D175): metodologia aprovada; A7 = MANTER (`SCALE_LEGACY_DECISION` + `MVF_SCALE_LEGACY=manter`;
     convite só com nova decisão versionada E a variável). Canal oficial único em `COMPANY.supportChannel` (= `MVF_SUPPORT_CONTACT_URL`).
     `privacyNotice` e `LEGAL_STATUS` continuam pendentes: não aprovar sem o operador.
+  - Aluna antiga = plano anterior VÁLIDO (D176); questionário sem plano inicia o SCALE. Aviso v4→v5 (D177/D180): aceite é
+    CIÊNCIA, nunca consentimento genérico; base legal só depois do jurídico (`docs/PRIVACIDADE_MATRIZ.md`).
   - Nina (D173): só a FASE da jornada vai ao modelo (`src/lib/support-ai/journey.ts`); guias com `para`; VPN nunca
     chega à Nina. Guias SCALE em `rascunho` até o operador aprovar. Inventário de módulos demo:
     `docs/INVENTARIO_DEMONSTRATIVOS.md`.
+
+## Reinício de contas de teste e atualização do app (D178–D180)
+
+- Procedimentos em `docs/ATUALIZACAO_E_REINICIO.md`. “Reiniciar triagem” só admin E só contas de `scale_test_accounts`
+  (CLI `npm run scale:test-account`, dry-run, auditado); arquiva em `scale_journey_archive`; nunca em massa.
+  Migration `20261210120000_scale_reinicio_triagem.sql` é PROPOSTA local. Comandos do plano levam a revisão conhecida
+  (`isStaleDevice`); nunca remover essa checagem.
+- Versão do app: id DETERMINÍSTICO em `next.config.ts` (nada de relógio fora da Vercel: laço de recarga). `/api/versao`
+  e `/sw.js` sem cache e fora do Proxy. SW só guarda `/_next/static`; nunca página, API, RSC ou dado da aluna.
+- Atualização só pela política pura `src/lib/app-update/policy.ts`. Trabalho importante registra-se em
+  `src/lib/app-update/busy.ts` (`whileBusy`/`registerBusySource`/`setBusy`) ou marca `data-mvf-unsaved` na tela.
+- Mudou armazenamento no aparelho? Atualize `DEVICE_STORAGE` em `legal.ts` (há teste). Aviso de dados agora v5 (D180).
+- PWA (D181): manifesto em `src/config/pwa.ts`; nunca trocar `id`/`scope`; ícones só da logo oficial (`public/pwa/`).
+  Na Vercel NÃO definir `deploymentId` no config (a Skew Protection define; valor diferente aborta o build).
 
 ## Vídeos Virais 2.0
 

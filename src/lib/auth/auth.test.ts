@@ -74,6 +74,17 @@ describe("papéis e permissões", () => {
     assert.equal(can(["moderator"], "students:read"), false);
   });
 
+  test("Reiniciar triagem (D178): só admin no app e no banco (prévia e execução)", () => {
+    const sql = readFileSync(fileURLToPath(new URL("../../../supabase/migrations/20261210120000_scale_reinicio_triagem.sql", import.meta.url)), "utf8");
+    for (const fn of ["scale_admin_reset_preview", "scale_admin_reset_triage"]) {
+      const body = sql.slice(sql.indexOf(`function public.${fn}`));
+      const m = body.slice(body.indexOf("has_staff_role")).match(/array\[([^\]]+)\]/);
+      assert.deepEqual((m?.[1] ?? "").split(",").map((r) => r.trim().replace(/'/g, "")).sort(), [...permissionsMatrixRoles("students:reset")].sort(), fn);
+    }
+    for (const r of ["student", "support", "expert", "moderator"] as const) assert.equal(can([r], "students:reset"), false, r);
+    assert.equal(can(["admin"], "students:reset"), true);
+  });
+
   test("aluna não entra em /admin; equipe entra; integração só admin/suporte", () => {
     assert.equal(can(["student"], "admin:access"), false);
     assert.equal(can([], "admin:access"), false);

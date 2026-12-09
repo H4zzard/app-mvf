@@ -822,19 +822,71 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - Nina: guia `app-scale-convite-plano-anterior` reescrito para `manter` (ID preservado); a nota da fase “plano
     anterior” proíbe oferecer convite, troca ou migração. Guias seguem `rascunho`; nada importado.
 
+- **D176 · Classificação das alunas com o SCALE liberado (A7 = manter), corrige a régua da D175.**
+  - Aluna antiga = tem plano anterior VÁLIDO (snapshot ativo). Mesma régua no portão (`hasLegacyPlan`, servidor), na
+    porta (`isLegacyStudent`) e na Nina (`journeyOf`). A D175 contava também “questionário antigo sem plano”: desfeito.
+  - Plano anterior válido → continua no plano anterior (portão desligado; nada redirecionado).
+  - Plano SCALE → continua no SCALE. Triagem SCALE incompleta → retoma em `/primeiro-acesso` (aluna antiga com
+    rascunho preservado: nada forçado, plano anterior intacto).
+  - Questionário antigo respondido SEM plano → inicia o SCALE (vai ao `/primeiro-acesso`, nunca volta ao questionário
+    antigo); o questionário fica guardado. “Ver o meu plano anterior” só aparece com plano GRAVADO (`savedPlan`).
+  - Aluna nova → `/primeiro-acesso`. Falha de banco continua sendo erro, nunca “sem plano”. Sem convite.
+  - Testes: `entry.test.ts` (regra pura) e `supabase/tests/scale-entry.test.ts` (Postgres com todas as migrations).
+
+- **D177 · Perguntas 3–6 obrigatórias (decisão empresarial, opção B) e aviso de dados v4 (PROPOSTA).**
+  - Decisão EMPRESARIAL do responsável: WhatsApp, ocupação, faixa de renda pessoal e objetivo principal continuam
+    obrigatórios, conforme a metodologia; restritos à administração; fora do motor do plano. Finalidades:
+    acompanhamento individual, compreensão do contexto profissional e financeiro, identificação das expectativas.
+    Não usar para publicidade nem enviar à DeepSeek sem finalidade e base legal próprias.
+  - Isso NÃO é validação jurídica: necessidade da coleta e base legal estão em `docs/PRIVACIDADE_MATRIZ.md` §2.
+  - Aviso `proposta-2026-12-09-v4` em seções: obrigatoriedade, finalidade por grupo (motor × administração),
+    guarda, quem vê, registro de consultas, direitos e canal oficial. O aceite é CIÊNCIA (“Li e entendi…”), nunca
+    consentimento genérico. Sem base legal, prazo, porte ou transferência internacional. `privacyNotice` pendente.
+
+- **D178 · “Reiniciar triagem” só para CONTAS DE TESTE (Gestão, admin).** Migration PROPOSTA
+  `20261210120000_scale_reinicio_triagem.sql` (não aplicada).
+  - Lista `scale_test_accounts` mantida só por CLI (`npm run scale:test-account`, dry-run, auditada). Conta fora da
+    lista: o banco recusa (`not_test_account`), inclusive para admin. Sem reinício em massa.
+  - `scale_admin_reset_preview` / `scale_admin_reset_triage`: sessão da equipe, papel admin conferido no banco,
+    auditadas; transação única, trava por conta e revisões esperadas da prévia (repetição/concorrência = conflito).
+  - Arquiva triagem, perguntas 3–6 e plano SCALE em `scale_journey_archive` (sem acesso pela API; recuperável por SQL)
+    e devolve a conta ao início do primeiro acesso (vídeos, aviso, todas as perguntas, estrutura, geração).
+  - Preserva: conta Auth, compra, papéis, grupo, plano anterior, histórico de planos SCALE, Nina, outras alunas.
+  - Aparelho antigo: a revisão da triagem só cresce; o plano novo começa acima do arquivado (`base_revision`);
+    comando com revisão antiga (ou sem revisão, código antigo) é recusado com o estado atual; a aba descarta o
+    rascunho local ao ver a marca de reinício (`resetMark`). Rascunho com pergunta removida é limpo ao restaurar.
+
+- **D179 · Versão do app, service worker e atualização automática.**
+  - Identidade do build DETERMINÍSTICA: Vercel = id do deployment; fora dela `local-<commit>` (ou `MVF_BUILD_ID`).
+    Nada de horário fora da Vercel (o config é avaliado mais de uma vez: causaria laço de recarga). `deploymentId`
+    ligado (assets `?dpl=`, recarga completa se o servidor mudou), exceto no desenvolvimento.
+  - `/api/versao` (build + versões de dados, sem sessão) e `/sw.js` com `no-store`, fora do Proxy.
+  - SW só guarda `/_next/static/*` em `mvf-static-<build>`; navegação sempre na rede (página curta sem internet);
+    nada de API/RSC/páginas/Gestão/Nina. Versão nova espera a página (`SKIP_WAITING`); ao ativar, apaga só
+    caches `mvf-*` antigos. Interruptor `MVF_SW=desligado` (SW que se remove).
+  - Política pura (`src/lib/app-update/policy.ts`): aplica ao abrir, ao navegar, em segundo plano e no botão;
+    em uso só avisa; adia com gravação/geração/envio/vídeo/texto não salvo; uma recarga por versão por aba (sem
+    laço); ChunkLoadError recarrega no máximo 1× a cada 5 min. Perfil → “Sobre o aplicativo”.
+  - Não existe manifest: o app instalado é um atalho da tela inicial. Criar manifest (modo app) é decisão separada.
+
+- **D180 · Aviso de dados v5 (PROPOSTA): obrigação ≠ necessidade técnica.** `proposta-2026-12-10-v5`: todas as
+  perguntas são obrigatórias para concluir o primeiro acesso (D177 mantida); o plano usa só as respostas do plano;
+  as perguntas 3–6 não mudam o plano. Regra de ciência inalterada. `privacyNotice` continua pendente.
+
+- **D181 · Instalação (PWA) e compatibilidade com a Skew Protection.**
+  - Manifesto em `src/config/pwa.ts` (`id` e `scope` `/` fixos, standalone, `#800020` e `#FAF9F6`, abre em `/inicio`).
+  - Ícones 192, 512 e Apple 180: a logo oficial apenas redimensionada.
+  - iPhone com `statusBarStyle: "default"`: layout inalterado.
+  - Na Vercel o `next.config` não define `deploymentId`: a Skew Protection injeta `NEXT_DEPLOYMENT_ID`, e um valor
+    diferente aborta o build. A versão do app segue esse id.
+  - Login por link no iPhone instalado: validar no aparelho. Um login por código é uma decisão separada, não tomada.
+
 ## Em aberto (não decidir sem o operador/expert)
 
 - MVF SCALE: decisões A1–A11 de `docs/MVF_SCALE_IMPLEMENTACAO.md` ainda abertas e a aprovação do aviso de dados
   (`privacyNotice`), única aprovação pendente do lançamento (D175).
-- Pendências jurídicas (D175), separadas:
-  - Para aprovar o aviso de dados: decisão do operador/jurídico sobre o texto v3 e sobre a base legal de tratamento
-    das respostas da triagem (inclusive renda pessoal e WhatsApp); se a política deve informar o encarregado ou a
-    dispensa antes do aceite.
-  - De outras funcionalidades: retenção das conversas da Nina (`MVF_SUPPORT_RETENTION_DAYS`), regulamento de
-    prêmios/desafios, uso do conteúdo das aulas, foro.
-  - Podem ficar “A confirmar” sem prejudicar a jornada SCALE: retenções de conta e pós-reembolso, prazo de resposta a
-    direitos, transferência internacional (a página já lista os fornecedores), nome/canal do encarregado (os pedidos
-    vão pelo canal oficial).
+- Pendências jurídicas, separadas (D177): ver `docs/PRIVACIDADE_MATRIZ.md` §3. Para aprovar o aviso: texto v5 (D180),
+  necessidade e base legal das perguntas 3–6, aceite como ciência.
 
 - Assistente MVF: autorizar a migration do suporte (portões A–E em `docs/SUPORTE_IA.md`), política de
   retenção das conversas, canal humano oficial e aprovação dos guias/base do curso.

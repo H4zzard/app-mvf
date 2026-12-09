@@ -17,6 +17,11 @@ export type ScaleBoot =
       generatedJourneyId: string | null;
       record: ScaleRecord | null;
       recordRevision: number;
+      /**
+       * Marca de reinício da jornada (D178): sobe a cada reinício feito pela equipe. Um aparelho que
+       * conhecia uma marca menor descarta o que tem na tela (inclusive rascunho não salvo).
+       */
+      resetMark: number;
       /** Aluna do fluxo antigo com transição por convite (A7): convite opcional, nunca forçado. */
       invite: boolean;
     };
@@ -42,6 +47,7 @@ export function bootFromState(s: ScaleServerState, invite = false): ScaleBoot {
     generatedJourneyId: t?.generation.status === "concluida" ? t.generation.journeyId : null,
     record: s.record,
     recordRevision: s.recordRevision,
+    resetMark: t?.recordFloor ?? 0,
     invite,
   };
 }

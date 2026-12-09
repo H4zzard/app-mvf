@@ -31,6 +31,9 @@ const AUTHENTICATED_DEFINERS = new Set([
   "private.has_staff_role",
   "public.scale_admin_detail",
   "public.scale_admin_list",
+  // D178: reinício de CONTA DE TESTE (só admin, conferido no banco; auditado).
+  "public.scale_admin_reset_preview",
+  "public.scale_admin_reset_triage",
 ]);
 
 interface Fn {

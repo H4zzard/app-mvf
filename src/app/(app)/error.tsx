@@ -1,11 +1,17 @@
 "use client";
 
+import { useEffect } from "react";
 import { TriangleAlert } from "lucide-react";
+import { recoverFromFileError } from "@/lib/app-update/client";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button, ButtonLink } from "@/components/ui/button";
 
 /** Estado de erro das telas internas. */
-export default function ErrorPage({ retry }: { error: unknown; retry: () => void }) {
+export default function ErrorPage({ error, retry }: { error: unknown; retry: () => void }) {
+  // Arquivo de outra versão do app (ChunkLoadError): recarrega no máximo uma vez a cada 5 min (D179).
+  useEffect(() => {
+    recoverFromFileError(error);
+  }, [error]);
   return (
     <div role="alert" className="mx-auto max-w-xl py-10">
       <EmptyState

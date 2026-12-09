@@ -5,8 +5,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { COMPANY, COOKIES, DATA_INVENTORY, LEGAL_PAGES, LEGAL_STATUS, POLICIES, TEAM_ACCESS, VENDORS, orConfirm } from "../../config/legal.ts";
-import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
+import { COMPANY, COOKIES, DATA_INVENTORY, DEVICE_STORAGE, LEGAL_PAGES, LEGAL_STATUS, POLICIES, TEAM_ACCESS, VENDORS, orConfirm } from "../../config/legal.ts";
+import { PRIVACY_CONTACT, PRIVACY_NOTICE, privacyNoticeText } from "../../config/primeiro-acesso.ts";
+import { QUESTIONS } from "../triagem/questions.ts";
 import { isPrivatePath } from "../auth/return-to.ts";
 import { RETURN_TO_COOKIE } from "../auth/confirm-params.ts";
 
@@ -68,6 +69,18 @@ test("inventário bate com o código: fornecedores, dados e cookies", () => {
   assert.doesNotMatch(DATA_INVENTORY.find((d) => /chamada/.test(d.data))!.data, /opcional/i);
 });
 
+test("armazenamento no aparelho (D179) bate com o código e não guarda dado pessoal", () => {
+  const sw = read("src/lib/app-update/sw-script.ts");
+  const policy = read("src/lib/app-update/policy.ts");
+  assert.match(sw, /SW_CACHE_PREFIX = "mvf-static-"/);
+  assert.ok(DEVICE_STORAGE.some((d) => d.name.startsWith("mvf-static-")));
+  for (const key of ["mvf-atualizacao", "mvf-falha-arquivo"]) {
+    assert.match(policy, new RegExp(`"${key}"`));
+    assert.ok(DEVICE_STORAGE.some((d) => d.name.includes(key)), key);
+  }
+  assert.match(read("src/app/(public)/cookies/page.tsx"), /DEVICE_STORAGE/);
+});
+
 test("Preferências opcionais nunca vêm pré-marcadas", () => {
   assert.match(read("src/components/extras/profile-view.tsx"), /useState\(\{ lives: false, weekly: false \}\)/);
 });
@@ -103,17 +116,43 @@ test("pendências legais centralizadas em legal.ts (nada de “A confirmar” fi
   assert.equal(POLICIES.rightsResponseTime === null || typeof POLICIES.rightsResponseTime === "string", true);
 });
 
-test("aviso de dados bate com a política e não inventa canal, prazo ou base legal", () => {
-  const text = PRIVACY_NOTICE.paragraphs.join(" ");
+test("aviso de dados bate com a política e não inventa prazo, base legal, porte ou transferência (D177)", () => {
+  const text = privacyNoticeText();
+  const titles = PRIVACY_NOTICE.sections.map((x) => x.title);
+  assert.deepEqual(titles, [
+    "As perguntas são obrigatórias",
+    "Respostas que montam o seu plano",
+    "Respostas que ficam só com a administração",
+    "Onde fica guardado",
+    "Quem pode ver",
+    "Os seus direitos",
+    "O que este aceite significa",
+  ]);
+  assert.match(text, /Todas as perguntas da triagem precisam de resposta para você concluir o primeiro acesso/);
+  // D180: obrigação de responder ≠ necessidade técnica. O aviso nunca diz que o plano depende das perguntas 3–6.
+  assert.doesNotMatch(text, /Sem as respostas, o app não consegue montar o seu plano/);
+  assert.match(text, /o app monta o seu plano de ação com as respostas da próxima parte/);
+  assert.match(text, /não mudam o plano; elas são pedidas para o acompanhamento feito pela equipe MVF/);
   assert.match(text, /faixa de comissão/);
   assert.match(text, /renda pessoal e objetivo ficam restritos à administração/);
+  assert.match(text, /acompanhar você individualmente, entender o seu contexto profissional e financeiro e conhecer as suas expectativas/);
+  assert.match(text, /Essas quatro respostas não mudam o seu plano/);
+  assert.match(text, /Não são usadas para publicidade e não vão para a Nina/);
   assert.match(text, /Administração, suporte e especialistas veem as respostas do plano, inclusive a faixa de comissão/);
+  assert.match(text, /Cada consulta pelo painel da equipe fica registrada/);
+  assert.match(text, /progresso/);
   assert.match(text, /O nome, o @ e a bio/);
   assert.match(text, /A Nina, assistente de suporte, não recebe as suas respostas/);
   assert.match(text, /contato informado na política de privacidade/);
-  assert.doesNotMatch(text, /https?:|@\w+\.|\b\d+\s*(dias|meses|anos)\b|LGPD|base legal|apagad|exclu/i);
+  assert.match(text, /não autoriza nenhum uso dos seus dados além do que está descrito aqui/, "aceite = ciência, não consentimento genérico");
+  assert.doesNotMatch(PRIVACY_NOTICE.checkboxLabel, /concordo|autorizo|consinto/i);
+  assert.doesNotMatch(text, /https?:|(?<!meta de )\b\d+\s*(dias|meses|anos)\b|LGPD|base legal|consentimento|pequeno porte|transfer[eê]ncia internacional/i);
+  assert.equal(PRIVACY_CONTACT.href, COMPANY.privacyChannel, "canal do aviso = canal de privacidade da política");
+  assert.equal(PRIVACY_CONTACT.label, COMPANY.supportChannelLabel);
   assert.equal(PRIVACY_NOTICE.policyHref, "/privacidade");
   assert.match(VENDORS.find((v) => v.name === "DeepSeek")!.receives, /nunca as respostas da triagem/);
+  // As perguntas 3–6 continuam fora do motor (usage "equipe").
+  for (const id of ["whatsapp", "ocupacao", "renda", "objetivo"]) assert.equal(QUESTIONS.find((q) => q.id === id)?.usage, "equipe", id);
 });
 
 test("dados oficiais informados pelo operador (09/12/2026, D174/D175); o resto continua “A confirmar”", () => {
@@ -147,6 +186,7 @@ test("canal oficial (D175): WhatsApp confirmado, o mesmo para atendimento e priv
   // Páginas mostram o canal como link (nada de valor fixo).
   for (const href of ["/privacidade", "/termos", "/reembolso"]) assert.match(read(page(href)), /href=\{COMPANY\.(supportChannel|privacyChannel)\}/, href);
   // Aviso de dados: o mesmo número, sem link nem prazo.
-  assert.match(PRIVACY_NOTICE.paragraphs.join(" "), /WhatsApp \+55 \(48\) 99813-8056, o mesmo contato informado na política de privacidade/);
-  assert.equal(PRIVACY_NOTICE.version, "proposta-2026-12-09-v3");
+  assert.match(privacyNoticeText(), /WhatsApp \+55 \(48\) 99813-8056, o mesmo contato informado na política de privacidade/);
+  assert.equal(PRIVACY_NOTICE.version, "proposta-2026-12-10-v5");
+  assert.equal(PRIVACY_NOTICE.status, "aguardando_aprovacao", "privacidade continua pendente (não aprovar sem o operador)");
 });

@@ -33,8 +33,10 @@ export interface JourneyFacts {
 }
 
 export function journeyOf(f: JourneyFacts): StudentJourney {
-  const hasOldPlan = f.hasOldPlan || f.hasOldProfile;
-  if (f.scale !== "persistido") return { phase: "antigo", hasOldPlan };
+  // Fluxo antigo: o questionário respondido já monta o plano anterior. Com o SCALE, só o plano anterior
+  // gravado conta (D176): questionário sem plano não tem “Ver o meu plano anterior”.
+  if (f.scale !== "persistido") return { phase: "antigo", hasOldPlan: f.hasOldPlan || f.hasOldProfile };
+  const hasOldPlan = f.hasOldPlan;
   if (f.scaleRecord) return { phase: "scale", hasOldPlan };
   if (f.invite) return { phase: "convite", hasOldPlan };
   return { phase: "triagem", hasOldPlan };

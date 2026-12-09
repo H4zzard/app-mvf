@@ -26,6 +26,7 @@ import { DEMO_INITIAL_STATUS, EXAMPLE_PROFILE } from "@/demo/plan";
 import { buildPlan } from "@/lib/personalization/engine";
 import { getStatus } from "@/lib/plan";
 import type { PersistedPlanState } from "@/lib/data/student-state";
+import { whileBusy } from "@/lib/app-update/busy";
 import { applyProfileAction, saveOnboardingDraftAction, setTaskStatusAction } from "@/app/(app)/plan-actions";
 
 /**
@@ -163,6 +164,8 @@ interface PlanContextValue {
   statusMap: TaskStatusMap;
   history: TaskStatusEvent[];
   revision: number;
+  /** Existe plano anterior GRAVADO no servidor (snapshot ativo). Na demo: existe plano. */
+  savedPlan: boolean;
   persistence: Persistence["kind"];
   /** true no modo demo (memória). */
   isDemo: boolean;
@@ -205,7 +208,7 @@ export function PlanProvider({
   const track = useCallback(async <T,>(op: () => Promise<T>): Promise<T> => {
     setSync((s) => ({ ...s, pending: s.pending + 1 }));
     try {
-      return await op();
+      return await whileBusy("plano", op);
     } finally {
       setSync((s) => ({ ...s, pending: Math.max(0, s.pending - 1) }));
     }
@@ -309,6 +312,7 @@ export function PlanProvider({
       statusMap: state.statusMap,
       history: state.history,
       revision: state.revision,
+      savedPlan: server ? state.serverRevision > 0 : plan !== null,
       persistence: persistence.kind,
       isDemo: !server,
       sync,

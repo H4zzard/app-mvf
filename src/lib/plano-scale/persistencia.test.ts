@@ -10,6 +10,7 @@ import { join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { decideScaleGate, scaleEnvMode, type ScaleGateFacts } from "./activation.ts";
 import { draftPayload, parseDraft, restoreFirstAccess } from "./commands.ts";
+import { isStaleDevice } from "./db-store.ts";
 import { initialFirstAccessState, reduceFirstAccess, type FirstAccessState } from "../triagem/flow.ts";
 import { SCENARIOS } from "../triagem/scenarios.ts";
 import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
@@ -139,6 +140,29 @@ test("rascunho: tela que não existe mais no fluxo volta para a revisão; simula
   const back = restoreFirstAccess({ status: "draft", answers: {}, team: null, setup: null, videos: {}, cursor: "pergunta:inexistente" as never, privacyVersion: null, privacyAckAt: null, updatedAt: AT });
   assert.equal(back.cursor, "revisao");
   assert.equal(back.videos.boas_vindas, "pendente");
+});
+
+test("rascunho guardado com pergunta removida ou opção que deixou de existir: descarta só essas e não trava (D178/§7)", () => {
+  const s = filled(SCENARIOS.D_ja_vende as Record<string, string | string[]>);
+  const d = parseDraft(draftPayload(s))!;
+  const first = "publica";
+  const answers = { ...d.answers, pergunta_removida: "sim", [first]: "opcao-que-nao-existe-mais" } as never;
+  const back = restoreFirstAccess({ status: "draft", answers, team: d.team, setup: d.setup, videos: d.videos, cursor: d.cursor, privacyVersion: PRIVACY_NOTICE.version, privacyAckAt: AT, updatedAt: AT });
+  assert.equal("pergunta_removida" in back.answers, false, "pergunta removida não volta");
+  const expected = { ...s.answers } as Record<string, unknown>;
+  const kept = back.answers as Record<string, unknown>;
+  assert.equal(kept[first], undefined, "opção inexistente vira pergunta a responder de novo");
+  for (const k of Object.keys(expected)) if (k !== first) assert.deepEqual(kept[k], expected[k], `${k} preservada`);
+  assert.ok(parseDraft(draftPayload({ ...s, answers: back.answers })), "o rascunho restaurado volta a ser aceito pelo servidor");
+});
+
+test("aparelho antigo depois de um reinício (D178): conta nunca reiniciada não muda nada", () => {
+  assert.equal(isStaleDevice({ recordBase: 0 }, undefined), false);
+  assert.equal(isStaleDevice({ recordBase: 0 }, 3), false);
+  assert.equal(isStaleDevice({ recordBase: 5 }, undefined), true, "código antigo sem revisão é recusado");
+  assert.equal(isStaleDevice({ recordBase: 5 }, 5), true, "revisão do plano arquivado é recusada");
+  assert.equal(isStaleDevice({ recordBase: 5 }, 4), true);
+  assert.equal(isStaleDevice({ recordBase: 5 }, 6), false, "plano novo segue normal");
 });
 
 /* ------------------------------ Proteções ------------------------------ */

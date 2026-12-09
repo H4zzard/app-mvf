@@ -145,3 +145,22 @@ describe("A7 = manter (D175): a Nina não oferece convite nem migração", () =>
     assert.doesNotMatch(text, /Conheça o novo plano de ação|convite opcional|migr(ar|ação) para o plano de ação/i);
   });
 });
+
+test("D176: questionário antigo sem plano gravado não tem “plano anterior” na jornada SCALE", () => {
+  assert.deepEqual(journeyOf(f({ hasOldProfile: true })), { phase: "triagem", hasOldPlan: false });
+  assert.deepEqual(journeyOf(f({ hasOldProfile: true, scaleRecord: true })), { phase: "scale", hasOldPlan: false });
+  assert.match(journeyContext({ phase: "scale", hasOldPlan: false }), /não fale do questionário antigo/);
+  assert.deepEqual(journeyOf(f({ scale: "desligado", hasOldProfile: true })), { phase: "antigo", hasOldPlan: true }, "fluxo antigo intacto");
+});
+
+test("guias SCALE para revisão final (D176/D177): aceite como ciência, canal oficial, classificação atual", () => {
+  const scale = APP_GUIDES.filter((g) => g.para === "scale");
+  assert.equal(scale.length, 13);
+  const all = scale.map((g) => guideToDocument(g).text).join("\n");
+  assert.doesNotMatch(all, /Li e concordo/, "o aceite é ciência do aviso");
+  assert.match(all, /Li e entendi como as minhas respostas são usadas/);
+  assert.match(all, /questionário antigo, mas nunca recebeu um plano, começa pela triagem/);
+  const phones = new Set([...all.matchAll(/\+55 \(\d{2}\) [\d-]+/g)].map((m) => m[0]));
+  assert.deepEqual([...phones], ["+55 (48) 99813-8056"], "só o canal oficial");
+  assert.doesNotMatch(all, /convite opcional|Conheça o novo plano|migra/i);
+});

@@ -339,7 +339,8 @@ describe("verificação somente leitura (supabase/checks/scale_estado_somente_le
           return (await tx.query<{ item: string; valor: string }>(check)).rows;
         })).map((r) => [r.item.split(" (")[0], r.valor]),
       );
-    const before = await createTestDb((f) => !f.startsWith("20261208120000"));
+    // Sem a migration SCALE e sem a que depende dela (D178, reinício de contas de teste).
+    const before = await createTestDb((f) => !f.startsWith("20261208120000") && !f.startsWith("20261210120000"));
     const b = await run(before);
     assert.match(b["versão do esquema SCALE"], /ausente/);
     assert.equal(b["tabelas scale_*"], "nenhuma");
@@ -347,6 +348,11 @@ describe("verificação somente leitura (supabase/checks/scale_estado_somente_le
 
     const r = await run(db); // banco do teste, com dados fictícios gravados acima
     assert.equal(r["versão do esquema SCALE"], "1");
+    assert.match(b["reinício de contas de teste, D178"], /ausente/);
+    assert.match(r["reinício de contas de teste, D178"], /^\d+ \/ \d+$/);
+    assert.equal(b["colunas de proteção do reinício"], "0 de 2");
+    assert.equal(r["colunas de proteção do reinício"], "2 de 2");
+    assert.ok("migration 20261210120000 registrada" in r);
     assert.equal(r["RLS ligada em todas as scale_*"], "true");
     assert.equal(r["políticas nas scale_*"], "0");
     assert.equal(r["tabelas scale_* legíveis por anon/authenticated"], "nenhuma");

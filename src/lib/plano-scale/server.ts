@@ -27,18 +27,16 @@ function rpcFromAdmin(): ScaleRpc | null {
 }
 
 /**
- * Aluna do fluxo antigo (A7): plano anterior ativo OU questionário antigo concluído (a mesma régua da porta de
- * entrada). Assim, com `manter`, quem já respondeu o questionário antigo nunca recebe o cartão do plano novo.
+ * Aluna do fluxo antigo (A7, D176): tem plano anterior VÁLIDO (snapshot ativo). Questionário antigo sem plano
+ * não conta: essa aluna começa o SCALE, se elegível. Mesma régua da porta de entrada (`isLegacyStudent`).
+ * Falha de consulta LANÇA (nunca vira “sem plano”).
  */
 async function hasLegacyPlan(userId: string): Promise<boolean> {
   const admin = createSupabaseAdminClient();
   if (!admin) return false;
-  const [plan, sub] = await Promise.all([
-    admin.from("user_plan_snapshots").select("user_id", { count: "exact", head: true }).eq("user_id", userId).eq("is_active", true),
-    admin.from("onboarding_submissions").select("user_id", { count: "exact", head: true }).eq("user_id", userId).eq("status", "completed"),
-  ]);
-  if (plan.error || sub.error) throw new Error("Falha ao verificar o plano anterior.");
-  return (plan.count ?? 0) > 0 || (sub.count ?? 0) > 0;
+  const { count, error } = await admin.from("user_plan_snapshots").select("user_id", { count: "exact", head: true }).eq("user_id", userId).eq("is_active", true);
+  if (error) throw new Error("Falha ao verificar o plano anterior.");
+  return (count ?? 0) > 0;
 }
 
 export type { ScaleContext } from "./context.ts";

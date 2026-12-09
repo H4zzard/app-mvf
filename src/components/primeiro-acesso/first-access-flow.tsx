@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Pencil } from "lucide-react";
-import { PLAN_INTRO, PRIVACY_NOTICE, ACCOUNT_SETUP_INTRO, firstAccessVideo, type FirstAccessVideoId, type ResolvedVideoSource } from "@/config/primeiro-acesso";
+import { PLAN_INTRO, PRIVACY_CONTACT, PRIVACY_NOTICE, ACCOUNT_SETUP_INTRO, firstAccessVideo, type FirstAccessVideoId, type ResolvedVideoSource } from "@/config/primeiro-acesso";
 import {
   blockReason,
   buildFlow,
@@ -210,15 +210,24 @@ function Screen({
           <h2 id="aviso-dados" className="font-semibold text-fg">
             {PRIVACY_NOTICE.title}
           </h2>
-          {PRIVACY_NOTICE.paragraphs.map((p) => (
-            <p key={p} className="text-sm leading-relaxed text-muted">
-              {p}
-            </p>
+          <p className="text-sm leading-relaxed text-muted">{PRIVACY_NOTICE.intro}</p>
+          {PRIVACY_NOTICE.sections.map((s) => (
+            <div key={s.title} className="space-y-1 pt-1">
+              <h3 className="text-sm font-semibold text-fg">{s.title}</h3>
+              {s.paragraphs.map((p) => (
+                <p key={p} className="text-sm leading-relaxed text-muted">
+                  {p}
+                </p>
+              ))}
+            </div>
           ))}
-          <p className="text-sm">
-            <Link href={PRIVACY_NOTICE.policyHref} className="font-medium text-brand underline underline-offset-2">
+          <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">
+            <Link href={PRIVACY_NOTICE.policyHref} className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-2">
               Política de privacidade
             </Link>
+            <a href={PRIVACY_CONTACT.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-2">
+              Falar sobre os meus dados ({PRIVACY_CONTACT.label})
+            </a>
           </p>
           <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium text-fg">
             <input

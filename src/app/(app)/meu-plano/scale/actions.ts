@@ -42,15 +42,20 @@ export async function generateScalePlanAction(): Promise<RecordActionResult> {
   return { ok: false, message: r.message };
 }
 
-export async function scaleCommandAction(raw: unknown): Promise<RecordActionResult> {
+/**
+ * `knownRevision`: última revisão do plano que ESTE aparelho leu. Depois de um reinício (D178), um
+ * aparelho com a jornada anterior recebe o estado atual em vez de alterar o plano novo.
+ */
+export async function scaleCommandAction(raw: unknown, knownRevision?: number): Promise<RecordActionResult> {
   const auth = await authorizeScaleAction();
   if (!auth.ok) return { ok: false, message: auth.message };
   const cmd = parseCommand(raw);
   if (!cmd) return { ok: false, message: "Pedido inválido." };
+  if (knownRevision !== undefined && (!Number.isInteger(knownRevision) || knownRevision < 0)) return { ok: false, message: "Pedido inválido." };
   // Produtos que ESTA aluna pode ver (mesma regra do Marketplace), decididos aqui.
   const access = await marketplaceAccess();
   const known = new Set(access ? productCatalog.all().filter((p) => isVisibleIn(p, access.scope)).map((p) => p.id) : []);
-  const r = await runScaleCommand(auth.rpc, auth.userId, cmd, new Date().toISOString(), known);
+  const r = await runScaleCommand(auth.rpc, auth.userId, cmd, new Date().toISOString(), known, knownRevision);
   if (r.ok) return r;
-  return { ok: false, message: r.message };
+  return { ok: false, message: r.message, boot: "state" in r && r.state ? bootFromState(r.state) : undefined };
 }

@@ -34,6 +34,7 @@ Documentos de apoio: `SCALE_PERSISTENCIA.md` (dados), `SCALE_SEGURANCA.md` (aces
 | 2 | `20261208120000_scale_persistencia.sql` | **MVF SCALE persistido e Gestão real de alunas** | 🔒 aplicar na homologação |
 | 3 | `20261127150000_nina_historico_privado.sql` | TXT só equipe, leitura por coluna | decisão separada (ATIVACAO_NINA.md) |
 | 4 | `20261129120000_plano_so_por_funcao.sql` | endurecer o plano antigo | decisão separada (SCALE_SEGURANCA.md §5) |
+| 5 | `20261210120000_scale_reinicio_triagem.sql` | “Reiniciar triagem” de contas de teste (D178) | 🔒 depois da 2; ver `ATUALIZACAO_E_REINICIO.md` §3 |
 
 - A SCALE **não depende** de 3 e 4: teste `scale.test.ts › ordem de aplicação na homologação` aplica a SCALE só sobre
   1 (+ base) e depois as propostas, e reaplica tudo (idempotente).

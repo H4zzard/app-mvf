@@ -5,13 +5,14 @@ import { History } from "lucide-react";
 import { usePlan } from "@/components/plan/plan-provider";
 
 /**
- * Aluna antiga que montou o plano MVF SCALE (convite, D167): o plano anterior continua dela,
- * com o progresso e o histórico intactos, em `/meu-plano`. Só aparece se existir plano anterior.
+ * Aluna com plano anterior VÁLIDO que também tem o plano MVF SCALE: o plano anterior continua dela,
+ * com o progresso e o histórico intactos, em `/meu-plano`. Só aparece se existir plano anterior GRAVADO
+ * (questionário antigo sem plano não conta, D176: `/meu-plano` a levaria ao plano novo).
  * Não altera nada: é só o caminho de volta.
  */
 export function LegacyPlanLink() {
-  const { plan } = usePlan();
-  if (!plan) return null;
+  const { plan, savedPlan } = usePlan();
+  if (!plan || !savedPlan) return null;
   return (
     <Link
       href="/meu-plano"

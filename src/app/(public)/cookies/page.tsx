@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ItemList, LegalPage, LegalSection } from "@/components/legal/legal-page";
-import { COOKIES } from "@/config/legal";
+import { COOKIES, DEVICE_STORAGE } from "@/config/legal";
 
 export const metadata: Metadata = { title: "Cookies" };
 
@@ -20,6 +20,19 @@ export default function CookiesPage() {
             ["Para quê", c.purpose],
             ["Duração", c.duration],
             ["Tipo", "Essencial (sem ele o login não funciona)"],
+          ]}
+        />
+      </LegalSection>
+
+      <LegalSection id="aparelho" title="Outros itens guardados no aparelho">
+        <p>Não são cookies e não guardam dados pessoais: servem só para o app abrir e se atualizar.</p>
+        <ItemList
+          items={DEVICE_STORAGE}
+          title={(d) => d.name}
+          rows={(d) => [
+            ["Onde", d.where],
+            ["Para quê", d.purpose],
+            ["Duração", d.duration],
           ]}
         />
       </LegalSection>

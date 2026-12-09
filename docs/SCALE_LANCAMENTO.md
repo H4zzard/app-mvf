@@ -8,7 +8,7 @@ e da autorização expressa do operador. Cada passo 🔒 é um portão separado.
 - [ ] Homologação H1–H19 com evidência e sem falha aberta; mobile físico registrado.
 - [ ] Aprovações em `src/config/scale-lancamento.ts` = `aprovado` (decisão registrada em `docs/DECISOES.md`).
       Situação em 09/12/2026: `firstAccessVideos` ✅ (D166); `methodology` ✅ (D174); `legacyTransition` ✅ (D175: `manter`).
-- [ ] Aviso de dados (A6): proposta `proposta-2026-12-09-v3` (D175, canal confirmado) ⏳ → `PRIVACY_NOTICE.status: "aprovado"`.
+- [ ] Aviso de dados (A6): proposta `proposta-2026-12-09-v4` (D177; matriz para o jurídico em `PRIVACIDADE_MATRIZ.md`) ⏳ → `PRIVACY_NOTICE.status: "aprovado"`.
       O preflight e o portão exigem as quatro.
 - [ ] Decisões A1–A4, A8 confirmadas (ou mantidos os padrões registrados em `MVF_SCALE_IMPLEMENTACAO.md`).
 - [ ] Aulas ligadas ou pendência aceita (11 referências), prints (39) ou pendência aceita, PostIQ (link ou sem botão).

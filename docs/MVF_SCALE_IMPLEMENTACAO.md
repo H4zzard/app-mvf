@@ -227,7 +227,7 @@ Nenhum bloco usa mais o renderizador genérico por falta de interface. Ele só s
 | A3 | Formato da pergunta 6 | Texto livre (até 280 caracteres) |
 | A4 | Pergunta 19: um dia ou vários | Um dia |
 | A5 | Regra de conclusão dos vídeos | ✅ **Aprovado (D166):** sem mídia, continua; com mídia, regra `completion` (“livre” hoje) |
-| A6 | Texto e fundamento do aviso de dados, e posição do aceite | Proposta `proposta-2026-12-09-v3` em `PRIVACY_NOTICE` (D175: canal de atendimento confirmado), aguarda aprovação; base legal e encarregado ainda `null` em `legal.ts` |
+| A6 | Texto e fundamento do aviso de dados, e posição do aceite | Proposta `proposta-2026-12-09-v4` em `PRIVACY_NOTICE` (D177), aguarda aprovação e revisão jurídica (`docs/PRIVACIDADE_MATRIZ.md`); perguntas 3–6 obrigatórias por decisão empresarial |
 | A7 | Alunas antigas: convidar para a nova triagem ou não | ✅ **manter** (D175, substitui a proposta D167): plano anterior, sem convite nem migração; `SCALE_LEGACY_DECISION` + `MVF_SCALE_LEGACY=manter` |
 | A8 | WhatsApp obrigatório | Obrigatório, como no formulário |
 | A9 | Ativação em produção | Só depois da homologação (`SCALE_HOMOLOGACAO.md`) e das aprovações em `src/config/scale-lancamento.ts` |

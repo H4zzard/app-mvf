@@ -872,7 +872,7 @@
       "id": "app-scale-primeiro-acesso",
       "title": "Como funciona o primeiro acesso do plano de ação",
       "description": "No primeiro acesso você vê dois vídeos de boas-vindas, aceita o aviso de uso de dados, responde a triagem e o app monta o seu plano de ação.",
-      "navigation": "Abre sozinho quando você entra pela primeira vez. Também pelo cartão do Início",
+      "navigation": "Abre sozinho quando você entra e ainda não montou o plano de ação",
       "routes": [
         "/primeiro-acesso"
       ],
@@ -881,12 +881,16 @@
       "access": "Ter acesso ativo e o plano de ação liberado para a sua conta.",
       "steps": [
         "Veja o vídeo de Boas-vindas e o vídeo da Tribo e toque em Continuar. Se um vídeo ainda não estiver disponível, a tela mostra que ele estará disponível em breve e você pode continuar normalmente.",
-        "Na tela Agora vamos montar o seu plano, leia o aviso Como usamos as suas respostas e marque Li e concordo com o uso das minhas respostas.",
+        "Na tela Agora vamos montar o seu plano, leia o aviso Como usamos as suas respostas e marque Li e entendi como as minhas respostas são usadas.",
         "Responda as perguntas, uma por tela, e toque em Continuar. Algumas perguntas só aparecem conforme as suas respostas.",
         "No meio da triagem vem a estrutura da conta: foto, nome e @, e bio. Em cada uma, toque em Já fiz ou em Fazer depois. O que ficar para depois continua no plano.",
         "Na revisão, confira as respostas e toque em Concluir triagem. O app monta o plano e mostra Ver meu plano."
       ],
       "faq": [
+        {
+          "q": "As perguntas são obrigatórias",
+          "a": "Sim, todas precisam de resposta para concluir o primeiro acesso. O plano é montado com as respostas sobre a sua conta, rotina e metas; WhatsApp, ocupação, renda pessoal e objetivo não mudam o plano e ficam só com a administração, para o acompanhamento da equipe. Algumas perguntas só aparecem quando fazem sentido para a sua situação."
+        },
         {
           "q": "Minhas respostas se perdem se eu fechar o app",
           "a": "Não. As respostas ficam guardadas na sua conta e você continua de onde parou, inclusive em outro aparelho."
@@ -898,6 +902,14 @@
         {
           "q": "Errei uma resposta",
           "a": "Na revisão, toque em Alterar na resposta. Depois de montar o plano, use Editar respostas no seu plano."
+        },
+        {
+          "q": "Já respondi o questionário antigo, mas nunca recebi um plano",
+          "a": "Você começa pela triagem do plano de ação. As respostas antigas continuam guardadas."
+        },
+        {
+          "q": "Tenho dúvida sobre os meus dados",
+          "a": "Leia o aviso Como usamos as suas respostas e a política de privacidade. Para pedir informações, correção, cópia ou exclusão, fale com o atendimento MVF pelo WhatsApp +55 (48) 99813-8056."
         }
       ],
       "limitations": [
@@ -930,7 +942,7 @@
       "faq": [
         {
           "q": "Por que pedem WhatsApp, ocupação, renda e objetivo",
-          "a": "Essas quatro respostas não mudam o plano. Servem só para a equipe MVF acompanhar você e ficam restritas à administração."
+          "a": "Essas quatro respostas são obrigatórias, mas não mudam o plano. Servem para a equipe MVF acompanhar você individualmente, entender o seu contexto profissional e financeiro e conhecer as suas expectativas. Ficam restritas à administração, não são usadas para publicidade e não vão para a Nina."
         },
         {
           "q": "A comissão que eu informo é conferida",
@@ -1343,7 +1355,8 @@
       "access": "Ter o plano anterior e o plano de ação na mesma conta.",
       "steps": [
         "Quem tem o plano anterior continua usando o plano anterior. O plano de ação é para quem está começando agora.",
-        "Se a sua conta já tem o plano de ação, o Início e o Plano mostram o link Ver o meu plano anterior.",
+        "Quem respondeu o questionário antigo, mas nunca recebeu um plano, começa pela triagem do plano de ação. As respostas antigas continuam guardadas.",
+        "Se a sua conta já tem o plano de ação e o plano anterior, o Início e o Plano mostram o link Ver o meu plano anterior.",
         "O plano anterior, o progresso e as respostas antigas continuam guardados."
       ],
       "faq": [

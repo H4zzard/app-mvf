@@ -11,8 +11,11 @@
  *   sem plano SCALE → `/primeiro-acesso` (retoma o rascunho, ou a montagem se já entregou);
  *   com plano SCALE → Início personalizado; Meu Plano/etapa antigos → `/meu-plano/scale`;
  *   `/onboarding` (questionário antigo) nunca abre para ela.
- * - SCALE persistido + aluna ANTIGA: nada é redirecionado. O Início mostra o convite (ou “continuar”)
- *   e o plano anterior segue em `/meu-plano` (D167).
+ * - SCALE persistido + aluna ANTIGA (= tem plano anterior VÁLIDO, D176): nada é redirecionado; o plano
+ *   anterior segue em `/meu-plano`. Com A7 = manter (D175) o portão nem libera o SCALE para ela, salvo se
+ *   ela já tiver dados SCALE (preservados: continua no plano novo ou retoma a triagem pelo Início).
+ * - Questionário antigo respondido SEM plano anterior não é aluna antiga: segue a regra da aluna nova (D176).
+ *   O questionário fica guardado (nada é apagado).
  * Sem laços: os destinos `/primeiro-acesso` e `/meu-plano/scale` não passam por esta regra, e
  * `/inicio` só é destino quando a própria regra o libera.
  */
@@ -44,8 +47,11 @@ export const HOME_HREF = "/inicio";
 const OPEN: EntryDecision = { kind: "abrir" };
 const go = (to: string): EntryDecision => ({ kind: "ir", to });
 
-/** Aluna do fluxo antigo: tem questionário ou plano anterior. */
-export const isLegacyStudent = (f: Pick<EntryFacts, "hasOldProfile" | "hasOldPlan">) => f.hasOldProfile || f.hasOldPlan;
+/**
+ * Aluna do fluxo antigo, com o SCALE liberado: tem plano anterior VÁLIDO (snapshot ativo). Só ter respondido
+ * o questionário antigo não basta (D176). Mesma régua do portão (`hasLegacyPlan` no servidor).
+ */
+export const isLegacyStudent = (f: Pick<EntryFacts, "hasOldPlan">) => f.hasOldPlan;
 
 export function decideEntry(route: EntryRoute, f: EntryFacts): EntryDecision {
   if (f.viewer !== "member") return OPEN;
@@ -56,10 +62,10 @@ export function decideEntry(route: EntryRoute, f: EntryFacts): EntryDecision {
     return f.hasOldProfile ? OPEN : go(OLD_ONBOARDING_HREF);
   }
 
-  // Aluna antiga: convite voluntário, plano anterior sempre acessível, nada forçado.
+  // Aluna antiga (plano anterior válido): plano anterior sempre acessível, nada forçado.
   if (isLegacyStudent(f)) {
     if (route === "onboarding") return OPEN; // “Ajustar meu plano” do plano anterior
-    return f.hasOldProfile ? OPEN : go(OLD_ONBOARDING_HREF);
+    return f.hasOldProfile ? OPEN : go(OLD_ONBOARDING_HREF); // questionário de versão antiga: refazer, como antes
   }
 
   // Aluna nova com o SCALE liberado.

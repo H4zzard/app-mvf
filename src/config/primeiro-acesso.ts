@@ -98,28 +98,87 @@ export const ACCOUNT_SETUP_INTRO = {
 
 /**
  * Aviso de uso de dados (PDF p. 4: “Aceite uso de dados antes de entrar no app (LGPD)”).
- * PROPOSTA aguardando aprovação do operador (A6). Não é documento jurídico; a política completa
- * fica em /privacidade. Com `status` diferente de "aprovado", o modo `lancamento` não liga.
+ * PROPOSTA aguardando aprovação do operador e revisão jurídica (A6). Não é documento jurídico; a política
+ * completa fica em /privacidade e a matriz para revisão em docs/PRIVACIDADE_MATRIZ.md.
+ * Com `status` diferente de "aprovado", o modo `lancamento` não liga.
+ *
+ * O aceite é CIÊNCIA deste aviso (a triagem é necessária para montar o plano), nunca consentimento
+ * genérico para outros usos. Nada de base legal, prazo de guarda, porte da empresa ou transferência
+ * internacional aqui: isso depende da revisão jurídica (`legal.ts`).
  */
+export interface PrivacyNoticeSection {
+  title: string;
+  paragraphs: readonly string[];
+}
+
+/** Canal oficial de privacidade: o MESMO de `COMPANY.privacyChannel` (teste em legal.test.ts). */
+export const PRIVACY_CONTACT = { href: "https://wa.me/5548998138056", label: "WhatsApp +55 (48) 99813-8056" } as const;
+
 export const PRIVACY_NOTICE = {
-  // PROPOSTA v3 (09/12/2026, D175: canal de atendimento confirmado) para aprovação do operador. v2 = D172. Só descreve o que o app faz hoje,
-  // com a matriz de acesso ATUAL (`TEAM_ACCESS` em src/config/legal.ts, conferida por teste).
-  // Nada de prazo, base legal, exclusão ou encarregado ainda não definidos. O canal é o da política
-  // (`COMPANY.privacyChannel`, igual ao atendimento; teste em legal.test.ts). Mudar o texto = nova `version` (a ciência anterior deixa de valer).
-  version: "proposta-2026-12-09-v3",
+  // PROPOSTA v5 (10/12/2026, D180): separa a obrigação de responder (decisão da MVF, D177) da necessidade
+  // técnica (só as respostas do plano alimentam o motor). v4 = D177; v3 = D175; v2 = D172. Mudar o texto =
+  // nova `version` (a ciência anterior deixa de valer). Só descreve o que o app faz hoje (`DATA_INVENTORY`/`TEAM_ACCESS`).
+  version: "proposta-2026-12-10-v5",
   status: "aguardando_aprovacao" as "aguardando_aprovacao" | "aprovado",
   title: "Como usamos as suas respostas",
-  paragraphs: [
-    "Vamos fazer algumas perguntas sobre você e o seu momento no TikTok: nome, se mora no Brasil, como está a sua conta, seguidores, faixa de comissão, rotina, produtos e metas. Também perguntamos WhatsApp, ocupação, faixa de renda pessoal e objetivo. O nome, o @ e a bio que você escolher para o perfil também ficam guardados.",
-    "As respostas servem para montar o seu plano de ação e mostrar o seu próximo passo. WhatsApp, ocupação, renda pessoal e objetivo não mudam o plano: servem só para a equipe MVF acompanhar você.",
-    "As respostas, o seu plano, o seu progresso e as anotações que você fizer no plano ficam guardados na sua conta, e não só neste aparelho. Assim você continua de onde parou em qualquer aparelho.",
-    "Só pessoas autorizadas da equipe MVF consultam esses dados, e cada consulta pelo painel da equipe fica registrada. Administração, suporte e especialistas veem as respostas do plano, inclusive a faixa de comissão. WhatsApp, ocupação, renda pessoal e objetivo ficam restritos à administração.",
-    "A Nina, assistente de suporte, não recebe as suas respostas: ela só sabe em que fase do plano você está.",
-    "Você pode corrigir as suas respostas a qualquer momento em “Editar respostas”, no seu plano. Para pedir informações sobre os seus dados ou outra correção, fale com o atendimento MVF pelo WhatsApp +55 (48) 99813-8056, o mesmo contato informado na política de privacidade.",
-  ],
-  checkboxLabel: "Li e concordo com o uso das minhas respostas",
+  intro: "Antes de começar, veja como o app usa o que você responder. Este é um resumo: a política de privacidade tem os detalhes.",
+  sections: [
+    {
+      title: "As perguntas são obrigatórias",
+      paragraphs: [
+        "Todas as perguntas da triagem precisam de resposta para você concluir o primeiro acesso. Algumas só aparecem quando fazem sentido para a sua situação.",
+        "Elas não têm todas o mesmo uso: o app monta o seu plano de ação com as respostas da próxima parte. As quatro respostas que ficam só com a administração não mudam o plano; elas são pedidas para o acompanhamento feito pela equipe MVF.",
+      ],
+    },
+    {
+      title: "Respostas que montam o seu plano",
+      paragraphs: [
+        "Nome, se mora no Brasil, situação da conta do TikTok e do cadastro de afiliada, seguidores, faixa de comissão, se já publica, perfil com a sua imagem ou 100% IA, formatos, produtos, categorias, rotina, maior trava e meta de 30 dias.",
+        "Elas servem para montar o seu plano de ação e mostrar o seu próximo passo. O nome, o @ e a bio que você escolher para o perfil também ficam guardados, para você copiar e conferir.",
+      ],
+    },
+    {
+      title: "Respostas que ficam só com a administração",
+      paragraphs: [
+        "WhatsApp, ocupação, faixa de renda pessoal e objetivo principal. Essas quatro respostas não mudam o seu plano.",
+        "Elas servem para a equipe MVF acompanhar você individualmente, entender o seu contexto profissional e financeiro e conhecer as suas expectativas. Não são usadas para publicidade e não vão para a Nina.",
+      ],
+    },
+    {
+      title: "Onde fica guardado",
+      paragraphs: [
+        "As respostas, o seu plano, o seu progresso e as anotações que você fizer no plano ficam guardados na sua conta, e não só neste aparelho. Assim você continua de onde parou em qualquer aparelho.",
+      ],
+    },
+    {
+      title: "Quem pode ver",
+      paragraphs: [
+        "Só pessoas autorizadas da equipe MVF. Administração, suporte e especialistas veem as respostas do plano, inclusive a faixa de comissão. WhatsApp, ocupação, renda pessoal e objetivo ficam restritos à administração.",
+        "Cada consulta pelo painel da equipe fica registrada.",
+        "A Nina, assistente de suporte, não recebe as suas respostas: ela só sabe em que fase do plano você está.",
+      ],
+    },
+    {
+      title: "Os seus direitos",
+      paragraphs: [
+        "Você pode corrigir as suas respostas a qualquer momento em “Editar respostas”, no seu plano.",
+        "Você também pode pedir para saber quais dados temos sobre você, corrigir, receber uma cópia ou pedir a exclusão. Para isso, ou para qualquer dúvida sobre os seus dados, fale com o atendimento MVF pelo WhatsApp +55 (48) 99813-8056, o mesmo contato informado na política de privacidade.",
+      ],
+    },
+    {
+      title: "O que este aceite significa",
+      paragraphs: [
+        "Marcar a caixa abaixo confirma que você leu e entendeu este aviso. Ela não autoriza nenhum uso dos seus dados além do que está descrito aqui.",
+      ],
+    },
+  ] as readonly PrivacyNoticeSection[],
+  checkboxLabel: "Li e entendi como as minhas respostas são usadas",
   policyHref: "/privacidade",
 } as const;
+
+/** Texto corrido do aviso (testes e conferências). */
+export const privacyNoticeText = () =>
+  [PRIVACY_NOTICE.intro, ...PRIVACY_NOTICE.sections.flatMap((s) => [s.title, ...s.paragraphs])].join(" ");
 
 export function firstAccessVideo(id: FirstAccessVideoId): FirstAccessVideo {
   const v = FIRST_ACCESS_VIDEOS.find((x) => x.id === id);

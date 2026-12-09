@@ -25,6 +25,7 @@ import type { BlockId, ScalePlan } from "@/lib/plano-scale/types";
 import type { WorkspaceAction } from "@/lib/plano-scale/workspace";
 import { generateScalePlanAction, saveScaleDraftAction, scaleCommandAction, type RecordActionResult } from "@/app/(app)/meu-plano/scale/actions";
 import type { ScaleBoot } from "@/lib/plano-scale/boot";
+import { registerBusySource, whileBusy } from "@/lib/app-update/busy";
 import { currentScaleBoot, onScaleBoot, setScalePresence, type OfferedBoot } from "./scale-presence";
 
 const store = createMemoryStore();
@@ -52,6 +53,8 @@ let snapshot: Snapshot = EMPTY;
 let triageRevision = 0;
 let recordRevision = 0;
 let generatedJourneyId: string | null = null;
+/** Marca de reinício da jornada que esta aba conhece (D178). */
+let knownResetMark = 0;
 let owner: string | null = null;
 let ingestedSeq = 0;
 /* Autosalvamento (declarado antes da leitura inicial do estado, que já usa estas variáveis). */
@@ -60,6 +63,8 @@ let pendingDraft = false;
 let saving: Promise<boolean> | null = null;
 let timer: ReturnType<typeof setTimeout> | null = null;
 const listeners = new Set<() => void>();
+// Atualização do app (D179) espera o rascunho da triagem ser gravado.
+registerBusySource("triagem", () => pendingDraft || saving !== null || timer !== null);
 
 function set(next: Partial<Snapshot>) {
   snapshot = { ...snapshot, ...next };
@@ -78,6 +83,7 @@ function applyBoot(boot: Extract<ScaleBoot, { mode: "persistido" }>) {
   triageRevision = boot.triageRevision;
   recordRevision = boot.recordRevision;
   generatedJourneyId = boot.generatedJourneyId;
+  knownResetMark = boot.resetMark;
 }
 
 function ingest(offer: OfferedBoot) {
@@ -87,7 +93,7 @@ function ingest(offer: OfferedBoot) {
   if (owner !== offer.owner) {
     // Outra conta nesta aba: nada da anterior pode aparecer.
     owner = offer.owner;
-    triageRevision = recordRevision = 0;
+    triageRevision = recordRevision = knownResetMark = 0;
     generatedJourneyId = null;
     pendingDraft = false;
     snapshot = EMPTY;
@@ -96,9 +102,17 @@ function ingest(offer: OfferedBoot) {
     if (snapshot.backend !== "memoria") set({ backend: "memoria" });
     return;
   }
+  // Jornada reiniciada pela equipe (D178): o que esta aba tem é da jornada anterior e nunca volta,
+  // nem o rascunho ainda não salvo.
+  const reset = snapshot.backend === "servidor" && boot.resetMark > knownResetMark;
+  if (reset) {
+    if (timer) clearTimeout(timer);
+    timer = null;
+    pendingDraft = false;
+  }
   // Mesma conta: só aceita o estado do servidor se não houver gravação pendente nesta aba e se ele
   // não for mais antigo do que o que a aba já tem.
-  if (snapshot.backend === "servidor" && (pendingDraft || saving || boot.triageRevision < triageRevision || boot.recordRevision < recordRevision)) return;
+  if (!reset && snapshot.backend === "servidor" && (pendingDraft || saving || boot.triageRevision < triageRevision || boot.recordRevision < recordRevision)) return;
   applyBoot(boot);
   set({ backend: "servidor", triage: boot.triage, record: boot.record, sync: { status: boot.triage ? "ok" : "novo", message: null } });
 }
@@ -202,7 +216,11 @@ export type DevSimulation = "lento" | "erro" | null;
  * erro na gravação. No modo servidor, grava o rascunho e pede ao SERVIDOR para montar o plano a
  * partir das respostas gravadas (o navegador nunca envia plano).
  */
-export async function runGeneration(submission: TriagemSubmission, simulation: DevSimulation): Promise<GenerationResult> {
+export function runGeneration(submission: TriagemSubmission, simulation: DevSimulation): Promise<GenerationResult> {
+  return whileBusy("geracao", () => generate(submission, simulation));
+}
+
+async function generate(submission: TriagemSubmission, simulation: DevSimulation): Promise<GenerationResult> {
   if (snapshot.backend === "servidor") {
     const saved = await flushDraft();
     if (!saved) return { ok: false, message: GENERATION_ERROR };
@@ -242,7 +260,11 @@ export function planOf(record: ScaleRecord): ScalePlan {
  * Aplica um comando: primeiro a mesma regra localmente (resposta imediata a erros), depois — no
  * modo servidor — a confirmação do servidor, que revalida tudo sobre o estado gravado.
  */
-async function command(cmd: ScaleCommand, knownProductIds: ReadonlySet<string> = new Set()): Promise<{ error: string | null; analysisId?: string }> {
+function command(cmd: ScaleCommand, knownProductIds: ReadonlySet<string> = new Set()): Promise<{ error: string | null; analysisId?: string }> {
+  return whileBusy("plano_scale", () => runCommand(cmd, knownProductIds));
+}
+
+async function runCommand(cmd: ScaleCommand, knownProductIds: ReadonlySet<string>): Promise<{ error: string | null; analysisId?: string }> {
   const record = snapshot.record;
   if (!record) return { error: "Nenhum plano nesta sessão." };
   const local = applyCommand(record, cmd, new Date().toISOString(), knownProductIds);
@@ -251,11 +273,19 @@ async function command(cmd: ScaleCommand, knownProductIds: ReadonlySet<string> =
     if (!local.changed) return { error: null, analysisId: local.analysisId };
     let r: RecordActionResult;
     try {
-      r = await scaleCommandAction(cmd);
+      r = await scaleCommandAction(cmd, recordRevision);
     } catch {
       return { error: "Sem conexão. Nada foi salvo; tente de novo." };
     }
-    if (!r.ok) return { error: r.message };
+    if (!r.ok) {
+      // Jornada reiniciada ou plano trocado em outro lugar: mostra o estado atual (nada é aplicado).
+      if (r.boot && r.boot.mode === "persistido") {
+        applyBoot(r.boot);
+        pendingDraft = false;
+        set({ triage: r.boot.triage, record: r.boot.record, sync: { status: "conflito", message: r.message } });
+      }
+      return { error: r.message };
+    }
     recordRevision = r.revision;
     set({ record: r.record });
     return { error: null, analysisId: r.analysisId };

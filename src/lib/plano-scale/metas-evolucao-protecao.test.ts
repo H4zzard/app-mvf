@@ -219,6 +219,8 @@ test("B27: o nível não chega à Tribo, ao Ranking nem a áreas públicas (só 
     /^lib\/admin\/gestao-(real|server)(\.test)?\.ts$/,
     /^app\/\(gestao\)\/gestao\/metodologia\/page\.tsx$/,
     /^components\/gestao\/methodology-editor\.tsx$/,
+    // D179: `/api/versao` lê só as CONSTANTES de versão (metodologia e motor); nada da aluna.
+    /^lib\/app-update\/server\.ts$/,
   ];
   const importers = files
     .map((f) => f.slice(root.length).split(sep).join("/"))

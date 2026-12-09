@@ -88,7 +88,7 @@ export const DATA_INVENTORY: readonly DataItem[] = [
   },
   {
     data: "WhatsApp, ocupação, faixa de renda pessoal e objetivo (perguntas 3 a 6 da triagem)",
-    purpose: "Acompanhamento pela equipe MVF. Não mudam o plano e não aparecem nas telas do plano",
+    purpose: "Acompanhamento individual pela equipe MVF, compreensão do seu contexto profissional e financeiro e das suas expectativas. Não mudam o plano, não aparecem nas telas do plano, não são usadas para publicidade e não vão para a Nina",
     source: "Você",
   },
   { data: "Nome, @ e bio que você escolher para o perfil do TikTok, e o que você declarou sobre a foto", purpose: "Guardar as suas escolhas para você copiar e conferir o perfil", source: "Você" },
@@ -170,6 +170,32 @@ export const COOKIES: readonly CookieItem[] = [
     purpose: "Lembrar a página que você tentava abrir antes de entrar",
     duration: "1 hora (só usado na confirmação do login)",
     kind: "essencial",
+  },
+];
+
+/**
+ * Outros itens guardados no aparelho, que NÃO são cookies e não têm dado pessoal (D179).
+ * Conferidos com o código (`src/lib/app-update/`) por teste.
+ */
+export interface DeviceStorageItem {
+  name: string;
+  where: string;
+  purpose: string;
+  duration: string;
+}
+
+export const DEVICE_STORAGE: readonly DeviceStorageItem[] = [
+  {
+    name: "mvf-static-<versão>",
+    where: "Cache do navegador (service worker do app)",
+    purpose: "Guardar os arquivos do próprio app (código e estilos) para abrir mais rápido. Nenhuma resposta, plano ou conversa.",
+    duration: "Até a próxima versão do app (a anterior é apagada na atualização)",
+  },
+  {
+    name: "mvf-atualizacao e mvf-falha-arquivo",
+    where: "Armazenamento da aba (sessionStorage)",
+    purpose: "Evitar que o app recarregue mais de uma vez seguida ao se atualizar.",
+    duration: "Some ao fechar a aba ou o app",
   },
 ];
 

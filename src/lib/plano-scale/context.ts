@@ -27,7 +27,7 @@ export interface ScaleContextDeps {
   legacyDecision: ScaleGateFacts["legacyDecision"];
   /** null = persistência do servidor não configurada. */
   rpc: ScaleRpc | null;
-  /** Aluna do fluxo antigo: plano ativo OU questionário antigo concluído. Deve LANÇAR em falha de consulta. */
+  /** Aluna do fluxo antigo: plano anterior válido (snapshot ativo, D176). Deve LANÇAR em falha de consulta. */
   hasLegacyPlan: (userId: string) => Promise<boolean>;
 }
 

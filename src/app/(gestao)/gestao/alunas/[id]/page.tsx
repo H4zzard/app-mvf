@@ -6,7 +6,8 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { GestaoErrorNote } from "@/components/gestao/gestao-error";
 import { fmtDateTime } from "@/components/gestao/fmt";
-import { getScaleStudent } from "@/lib/admin/gestao-server";
+import { getResetPreview, getScaleStudent } from "@/lib/admin/gestao-server";
+import { ResetTriageCard } from "@/components/gestao/reset-triage";
 import { ALL_FIELDS, QUESTIONS, type FieldId, type TriagemAnswers } from "@/lib/triagem/questions";
 import { answerLabel } from "@/lib/triagem/rules";
 
@@ -38,6 +39,8 @@ export default async function Page({ params, searchParams }: PageProps<"/gestao/
     );
   }
   const { detail: d, canSensitive } = r;
+  // Reinício (D178): só admin vê a prévia; só contas da lista de teste mostram a ação.
+  const reset = await getResetPreview(id);
   const answers = (d.triage?.answers ?? {}) as TriagemAnswers;
   const answered = ALL_FIELDS.filter((f) => !TEAM.has(f.id) && answers[f.id as FieldId] !== undefined);
   return (
@@ -108,6 +111,21 @@ export default async function Page({ params, searchParams }: PageProps<"/gestao/
             </Link>
           )}
         </Card>
+      ) : null}
+
+      {reset.ok ? (
+        reset.preview.isTestAccount ? (
+          <ResetTriageCard id={id} account={d.email} preview={reset.preview} />
+        ) : (
+          <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted">
+            Reiniciar triagem: disponível só para contas de teste (a lista é mantida pela equipe técnica com `npm run scale:test-account`).
+          </p>
+        )
+      ) : reset.error === "falha" ? (
+        // Só chega aqui quem já passou pela permissão (admin): função ausente ou banco indisponível.
+        <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted">
+          Reiniciar triagem indisponível neste banco agora. Confira se a migration `20261210120000_scale_reinicio_triagem.sql` foi aplicada.
+        </p>
       ) : null}
 
       <Card className="space-y-3 p-5">

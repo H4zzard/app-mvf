@@ -174,3 +174,62 @@ export function toConversationRows(raw: unknown): StaffConversationRow[] {
     };
   });
 }
+
+/* ---------------- Reinício da triagem de contas de teste (D178) ---------------- */
+
+export interface ResetPreview {
+  isTestAccount: boolean;
+  testLabel: string | null;
+  triageStatus: "draft" | "completed" | null;
+  triageAnswered: number;
+  triageRevision: number;
+  privacyVersion: string | null;
+  hasTeamAnswers: boolean;
+  hasRecord: boolean;
+  recordRevision: number;
+  historyCount: number;
+  hasOldPlan: boolean;
+  archives: number;
+}
+
+const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : Number(v ?? 0) || 0);
+
+export function toResetPreview(raw: unknown): ResetPreview | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const r = raw as Record<string, unknown>;
+  return {
+    isTestAccount: r.is_test_account === true,
+    testLabel: typeof r.test_label === "string" ? r.test_label : null,
+    triageStatus: r.triage_status === "completed" ? "completed" : r.triage_status === "draft" ? "draft" : null,
+    triageAnswered: num(r.triage_answered),
+    triageRevision: num(r.triage_revision),
+    privacyVersion: typeof r.privacy_version === "string" ? r.privacy_version : null,
+    hasTeamAnswers: r.has_team_answers === true,
+    hasRecord: r.has_record === true,
+    recordRevision: num(r.record_revision),
+    historyCount: num(r.history_count),
+    hasOldPlan: r.has_old_plan === true,
+    archives: num(r.archives),
+  };
+}
+
+/** O que o reinício faz e o que preserva (texto da tela; o banco é a fonte da regra). */
+export const RESET_RESTARTS = [
+  "Respostas da triagem e da estruturação do perfil",
+  "Vídeos do primeiro acesso (voltam a pendentes)",
+  "Ciência do aviso de dados (será pedida de novo)",
+  "Perguntas 3 a 6 desta conta",
+  "Plano de ação SCALE, progresso e anotações do plano",
+] as const;
+
+export const RESET_PRESERVES = [
+  "Conta de login, matrícula e compra",
+  "Papéis e grupo de ativação",
+  "Plano anterior (questionário antigo) e o progresso dele",
+  "Histórico de planos SCALE e a cópia arquivada desta jornada",
+  "Conversas com a Nina e as demais funcionalidades",
+  "Dados de todas as outras alunas",
+] as const;
+
+export const RESET_REASON_MIN = 3;
+export const RESET_REASON_MAX = 200;

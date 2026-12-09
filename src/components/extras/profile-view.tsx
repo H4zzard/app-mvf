@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AppAbout } from "./app-about";
 import { useState } from "react";
 import { Award, Bell, BookOpen, ChevronRight, FileText, Gift, KeyRound, LifeBuoy, LogOut, Mail, ShieldCheck, SlidersHorizontal, Target, Trophy, UserRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -142,6 +143,8 @@ export function ProfileView() {
           </li>
         ) : null}
       </Section>
+
+      <AppAbout />
 
       {/* No desktop os controles da demo ficam na lateral; no celular, aqui. */}
       {demo ? (

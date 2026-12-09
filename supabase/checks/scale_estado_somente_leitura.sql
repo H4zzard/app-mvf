@@ -61,5 +61,19 @@ checks(ord, item, valor) as (
            'select (select count(*) from public.scale_records) || '' / '' || (select count(*) from public.scale_plan_history) as v', false, true, '')))[1]::text, '0') end
   union all
   select 14, 'papéis da equipe (só contagem)', coalesce((select string_agg(role || '=' || n, ', ' order by role) from (select role, count(*) n from public.user_roles group by 1) s), 'nenhum')
+  union all
+  select 15, 'reinício de contas de teste, D178 (contas de teste / jornadas arquivadas)',
+    case when to_regclass('public.scale_test_accounts') is null then 'ausente (migration 20261210120000 não aplicada)'
+         else coalesce((xpath('/row/v/text()', query_to_xml(
+           'select (select count(*) from public.scale_test_accounts) || '' / '' || (select count(*) from public.scale_journey_archive) as v', false, true, '')))[1]::text, '0') end
+  union all
+  select 16, 'migration 20261210120000 registrada',
+    case when to_regclass('supabase_migrations.schema_migrations') is null then 'tabela ausente (aplicada pelo SQL Editor não fica registrada)'
+         else coalesce((xpath('/row/v/text()', query_to_xml(
+           'select count(*) as v from supabase_migrations.schema_migrations where version = ''20261210120000''', false, true, '')))[1]::text, '0') end
+  union all
+  select 17, 'colunas de proteção do reinício (record_revision_floor, base_revision)',
+    (select count(*)::text from information_schema.columns where table_schema = 'public'
+       and ((table_name = 'scale_triage' and column_name = 'record_revision_floor') or (table_name = 'scale_records' and column_name = 'base_revision'))) || ' de 2'
 )
 select item, valor from checks order by ord;

@@ -56,14 +56,9 @@ async function oldStateOf(uid: string) {
   });
 }
 
-/** Mesma régua do servidor (`hasLegacyPlan`): plano anterior ativo OU questionário antigo concluído. */
+/** Mesma régua do servidor (`hasLegacyPlan`, D176): plano anterior VÁLIDO (snapshot ativo). */
 const legacyPlanOf = async (uid: string) =>
-  (
-    await db.query<{ n: number }>(
-      "select (select count(*) from public.user_plan_snapshots where user_id = $1 and is_active) + (select count(*) from public.onboarding_submissions where user_id = $1 and status = 'completed') as n",
-      [uid],
-    )
-  ).rows[0].n > 0;
+  (await db.query<{ n: number }>("select count(*)::int as n from public.user_plan_snapshots where user_id = $1 and is_active", [uid])).rows[0].n > 0;
 
 const ctxOf = (uid: string, o: { env?: Record<string, string>; legacyDecision?: LegacyDecision } = {}) =>
   resolveScaleContext({ env: o.env ?? PROD_ENV, viewer: { kind: "member", userId: uid }, approvals: APPROVED, legacyDecision: o.legacyDecision ?? SCALE_LEGACY_DECISION, rpc: rpcOf(db), hasLegacyPlan: legacyPlanOf });
@@ -191,10 +186,31 @@ describe("decisão A7 = manter (D175), configuração final de produção", () =
     assert.equal(w.rows[0].n, 0, "entrar não cria nada do SCALE");
   });
 
-  test("questionário antigo concluído sem plano ativo também é aluna antiga (sem cartão do plano novo)", async () => {
+  test("questionário antigo respondido SEM plano: inicia o SCALE; o questionário fica guardado (D176)", async () => {
     const uid = await student();
     await db.query("insert into public.onboarding_submissions (user_id, answers, onboarding_version, status, completed_at) values ($1, $2::jsonb, 1, 'completed', now())", [uid, JSON.stringify(EXAMPLE_PROFILES[0].profile)]);
-    assert.equal((await ctxOf(uid)).gate.mode, "desligado");
+    const ctx = await ctxOf(uid);
+    assert.equal(ctx.gate.mode, "persistido");
+    assert.equal(ctx.gate.mode === "persistido" && ctx.gate.invite, false, "sem convite");
+    for (const r of ROUTES) assert.deepEqual(await enter(uid, r), go("/primeiro-acesso"), r);
+    await draft(uid, "pergunta:seguidores");
+    assert.deepEqual(await enter(uid, "inicio"), go("/primeiro-acesso"), "retoma a triagem");
+    const g = await generateFromStoredDraft(rpcOf(db), uid, NOW);
+    assert.ok(g.ok, "plano SCALE montado");
+    assert.deepEqual(await enter(uid, "inicio"), OPEN);
+    assert.deepEqual(await enter(uid, "meu-plano"), go("/meu-plano/scale"));
+    assert.deepEqual(await enter(uid, "onboarding"), go("/inicio"), "nunca volta ao questionário antigo");
+    const kept = await db.query<{ n: number }>("select count(*)::int as n from public.onboarding_submissions where user_id = $1 and status = 'completed'", [uid]);
+    assert.equal(kept.rows[0].n, 1, "questionário antigo preservado");
+  });
+
+  test("aluna antiga com triagem SCALE incompleta (dado preservado): plano anterior intacto, nada forçado", async () => {
+    const uid = await student();
+    await makeLegacy(uid);
+    await draft(uid, "pergunta:seguidores");
+    const ctx = await ctxOf(uid);
+    assert.equal(ctx.gate.mode === "persistido" && ctx.gate.invite, false, "sem convite; o rascunho é lido");
+    assert.equal(ctx.member?.state.triage?.cursor, "pergunta:seguidores");
     for (const r of ROUTES) assert.deepEqual(await enter(uid, r), OPEN, r);
   });
 

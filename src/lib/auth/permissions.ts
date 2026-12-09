@@ -17,7 +17,8 @@ export type Permission =
   | "content:review"
   | "content:publish"
   | "students:read"
-  | "students:sensitive";
+  | "students:sensitive"
+  | "students:reset";
 
 const MATRIX: Record<Permission, UserRole[]> = {
   /** Entrar em /admin. */
@@ -43,6 +44,11 @@ const MATRIX: Record<Permission, UserRole[]> = {
   "students:read": ["admin", "support", "expert"],
   /** Perguntas 3–6 (WhatsApp, ocupação, renda, objetivo): só admin, auditado. Proposta para aprovação. */
   "students:sensitive": ["admin"],
+  /**
+   * Reiniciar a triagem de uma conta de TESTE (D178): só admin, só contas da lista de teste
+   * (`scale_test_accounts`, mantida por CLI), uma conta por vez, arquivada e auditada no banco.
+   */
+  "students:reset": ["admin"],
 };
 
 /** Permissões de um papel (para telas de explicação; a checagem continua em `can`). */

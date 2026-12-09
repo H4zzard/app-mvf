@@ -12,6 +12,7 @@ import { QUESTIONS, ALL_FIELDS, type FieldId, type TriagemAnswers } from "../tri
 import { EMPTY_ACCOUNT_SETUP, HANDLE_MAX, type AccountSetupState, type Declaration, type Review } from "../triagem/account-setup.ts";
 import { buildFlow, initialFirstAccessState, type FirstAccessState, type FlowStepId, type VideoStatus } from "../triagem/flow.ts";
 import { buildSubmission } from "../triagem/contract.ts";
+import { sanitizeTriagemDraft } from "../triagem/rules.ts";
 import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
 import { buildScalePlan } from "./engine.ts";
 import { applyProgress, concludeMany, type ProgressAction } from "./progress.ts";
@@ -288,7 +289,9 @@ export interface StoredTriageView {
  */
 export function restoreFirstAccess(t: StoredTriageView): FirstAccessState {
   const base = initialFirstAccessState();
-  const answers = { ...t.answers, ...(t.team ?? {}) };
+  // Compatibilidade entre versões da triagem (D178): só ficam respostas de perguntas que ainda existem,
+  // com opção ainda válida. Pergunta removida não bloqueia; alternativa que mudou volta a ser pedida.
+  const answers = sanitizeTriagemDraft({ ...t.answers, ...(t.team ?? {}) });
   const setup = t.setup ?? EMPTY_ACCOUNT_SETUP;
   const consent = t.privacyAckAt && t.privacyVersion === PRIVACY_NOTICE.version ? { noticeVersion: t.privacyVersion, acceptedAt: t.privacyAckAt } : null;
   const videos = { ...base.videos };

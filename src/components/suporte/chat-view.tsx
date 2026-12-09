@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { ASSISTANT } from "@/lib/support-ai/persona";
 import type { ChatAction } from "@/lib/support-ai/types";
 import { cn } from "@/lib/cn";
+import { setBusy } from "@/lib/app-update/busy";
 
 /**
  * Atendimento do Assistente MVF (tela cheia).
@@ -90,6 +91,11 @@ export function ChatView() {
   const [handoff, setHandoff] = useState<{ topic: string | null; label: string | null; state: "offer" | "sent"; contactUrl: string | null } | null>(null);
   const [confirmClose, setConfirmClose] = useState(false);
   const [closed, setClosed] = useState<ClosedInfo | null>(null);
+  // Atualização do app (D179) espera a resposta da Nina e o encerramento terminarem.
+  useEffect(() => {
+    setBusy("nina", waiting || phase === "closing");
+    return () => setBusy("nina", false);
+  }, [waiting, phase]);
   const scroller = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const stick = useRef(true);
@@ -367,6 +373,7 @@ export function ChatView() {
               <textarea
                 id="chat-input"
                 ref={input}
+                data-mvf-unsaved={text.trim() ? "" : undefined}
                 rows={1}
                 value={text}
                 maxLength={maxChars}

@@ -42,6 +42,8 @@ export interface StoredTriage {
   privacyAckAt: string | null;
   generation: GenerationState;
   revision: number;
+  /** Revisão do último plano antes do reinício (0 = nunca reiniciada). D178. */
+  recordFloor: number;
   updatedAt: string;
 }
 
@@ -51,6 +53,11 @@ export interface ScaleServerState {
   team: TriagemAnswers | null;
   record: ScaleRecord | null;
   recordRevision: number;
+  /**
+   * Revisão a partir da qual o plano ATUAL existe (D178). 0 = nunca reiniciado. Um aparelho que só
+   * conhece revisões ≤ base está com a jornada anterior (reiniciada): seus comandos são recusados.
+   */
+  recordBase: number;
   /** Conta no grupo de ativação controlada (null = não está). */
   rollout: { cohort: string; enabled: boolean } | null;
 }
@@ -100,6 +107,7 @@ function readState(raw: unknown): ScaleServerState {
         privacyAckAt: (t.privacy_ack_at as string | null) ?? null,
         generation: readGeneration(t.generation),
         revision: Number(t.revision ?? 0),
+        recordFloor: Number(t.record_revision_floor ?? 0) || 0,
         updatedAt: String(t.updated_at ?? ""),
       }
     : null;
@@ -121,6 +129,7 @@ function readState(raw: unknown): ScaleServerState {
     team: s.team ? (obj(s.team) as TriagemAnswers) : null,
     record,
     recordRevision: r ? Number(r.revision) : 0,
+    recordBase: r ? Number(r.base_revision ?? 0) || 0 : 0,
     rollout: o ? { cohort: String(o.cohort), enabled: o.enabled === true } : null,
   };
 }
@@ -264,7 +273,8 @@ async function saveRecord(rpc: ScaleRpc, userId: string, expected: number, kind:
 export type CommandOutcome =
   | { ok: true; record: ScaleRecord; revision: number; analysisId?: string }
   | { ok: false; error: "recusado"; message: string }
-  | { ok: false; error: "sem_plano"; message: string }
+  | { ok: false; error: "sem_plano"; message: string; state?: ScaleServerState }
+  | { ok: false; error: "conflito"; message: string; state: ScaleServerState }
   | Fail;
 
 /**
@@ -272,12 +282,24 @@ export type CommandOutcome =
  * (outro aparelho salvou antes), recarrega e reaplica a mesma intenção — o resultado combina as
  * duas ações (ou recusa a segunda, se o motor não permitir mais). Nunca grava estado velho.
  */
+/**
+ * O aparelho conhece o plano atual? `knownRevision` = última revisão do plano que ele leu (ausente em
+ * aparelhos com código anterior). Depois de um reinício (base > 0), só vale quem já viu o plano novo.
+ */
+export function isStaleDevice(state: Pick<ScaleServerState, "recordBase">, knownRevision: number | undefined): boolean {
+  if (state.recordBase === 0) return false;
+  return knownRevision === undefined || knownRevision <= state.recordBase;
+}
+
+export const STALE_DEVICE_NOTICE = "Sua jornada foi reiniciada em outro lugar. Mostramos a versão mais recente.";
+
 export async function runScaleCommand(
   rpc: ScaleRpc,
   userId: string,
   cmd: ScaleCommand,
   now: string,
   knownProductIds: ReadonlySet<string>,
+  knownRevision?: number,
 ): Promise<CommandOutcome> {
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     let state: ScaleServerState;
@@ -286,7 +308,8 @@ export async function runScaleCommand(
     } catch (e) {
       return failOf(e);
     }
-    if (!state.record) return { ok: false, error: "sem_plano", message: "Seu plano ainda não foi montado." };
+    if (!state.record) return { ok: false, error: "sem_plano", message: "Seu plano ainda não foi montado.", state };
+    if (isStaleDevice(state, knownRevision)) return { ok: false, error: "conflito", message: STALE_DEVICE_NOTICE, state };
     const r = applyCommand(state.record, cmd, now, knownProductIds);
     if (!r.ok) return { ok: false, error: "recusado", message: r.reason };
     if (!r.changed) return { ok: true, record: state.record, revision: state.recordRevision, analysisId: r.analysisId };
