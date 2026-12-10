@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readConfig } from "../config/env.ts";
 import { denyAdminDemoRequest, denyAnonymousGestao, gestaoRealAllowed } from "./access.ts";
-import { parseListParams, toStaffMessages, toStudentDetail, toStudentRows } from "./gestao-real.ts";
+import { accessOrigins, parseListParams, toStaffMessages, toStudentDetail, toStudentRows } from "./gestao-real.ts";
 import { SCENARIOS } from "../triagem/scenarios.ts";
 import { buildSubmission } from "../triagem/contract.ts";
 import { EMPTY_ACCOUNT_SETUP } from "../triagem/account-setup.ts";
@@ -35,15 +35,31 @@ test("Proxy: no modo real só existem a visão geral e as telas reais; ferrament
 });
 
 test("parâmetros: busca limpa e limitada; página válida", () => {
-  assert.deepEqual(parseListParams({ q: "  maria\u0000 ", pagina: "2" }), { search: "maria", page: 2, offset: 20 });
+  assert.deepEqual(parseListParams({ q: "  maria\u0000 ", pagina: "2" }), { search: "maria", filter: "todas", page: 2, offset: 20 });
+  assert.equal(parseListParams({ filtro: "teste" }).filter, "teste");
+  for (const filtro of ["", "todo-mundo", "compradoras'--"]) assert.equal(parseListParams({ filtro }).filter, "todas", filtro);
   assert.equal(parseListParams({ q: "x".repeat(500) }).search.length, 80);
   for (const pagina of ["0", "-1", "abc", "99999"]) assert.equal(parseListParams({ pagina }).page, 1, pagina);
 });
 
 test("lista: só campos de resumo", () => {
   const rows = toStudentRows([{ user_id: "u1", display_name: "Aluna Fictícia", email: "a@example.com", has_access: true, triage_status: "completed", record_revision: 3, rollout: true, answers: { segredo: 1 } }]);
-  assert.deepEqual(Object.keys(rows[0]).sort(), ["cohort", "email", "hasAccess", "hasPlan", "methodologyVersion", "name", "triage", "updatedAt", "userId"]);
+  assert.deepEqual(Object.keys(rows[0]).sort(), ["access", "cohort", "email", "hasAccess", "hasPlan", "methodologyVersion", "name", "triage", "updatedAt", "userId"]);
   assert.equal(rows[0].triage, "entregue");
+  // Sem o resumo (banco antigo): situação vem de has_access; nada inventado.
+  assert.deepEqual(rows[0].access, { kiwify: false, manual: false, state: "ativo", roles: [], testLabel: null, rollout: true });
+});
+
+test("contas autorizadas (D182): origem, papéis e situação; manual não é compra", () => {
+  const [r] = toStudentRows([{ user_id: "u2", email: "b@example.com", has_access: false, access: { kiwify: false, manual: true, state: "revogado", roles: ["support", "admin", "hacker", "student"], test_label: "expert", rollout: false } }]);
+  assert.deepEqual(r.access, { kiwify: false, manual: true, state: "revogado", roles: ["support", "admin"], testLabel: "expert", rollout: false });
+  assert.deepEqual(accessOrigins(r.access), ["Acesso manual"]);
+  assert.equal(r.triage, "sem triagem");
+  assert.deepEqual(accessOrigins({ kiwify: true, manual: true, state: "ativo", roles: [], testLabel: null, rollout: false }), ["Compra Kiwify", "Acesso manual"]);
+  assert.deepEqual(accessOrigins({ kiwify: false, manual: false, state: "ativo", roles: ["expert"], testLabel: null, rollout: false }), ["Equipe"]);
+  const d = toStudentDetail({ profile: { email: "c@example.com", has_access: true }, access: { roles: ["expert"], state: "ativo" }, triage: null, record: null, history: [] }, "2026-12-11T12:00:00.000Z", METHODOLOGY_VERSION);
+  assert.ok(d);
+  assert.deepEqual([d.triage, d.plan, d.access.roles], [null, null, ["expert"]]);
 });
 
 test("detalhe: plano recalculado pelo motor; versão antiga sinalizada; dados da equipe só se vierem", () => {

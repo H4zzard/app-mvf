@@ -13,12 +13,25 @@ export const SEARCH_MAX = 80;
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
-/** `?q=&pagina=` → busca limpa (sem controle, até 80) e página ≥ 1 (até 500). */
-export function parseListParams(sp: Record<string, string | string[] | undefined>): { search: string; page: number; offset: number } {
+/** Filtros da lista (D182). “Compradoras” = direito vindo da Kiwify; acesso manual nunca conta como venda. */
+export const ACCOUNT_FILTERS = [
+  { id: "todas", label: "Todas" },
+  { id: "compradoras", label: "Compradoras" },
+  { id: "manual", label: "Acesso manual" },
+  { id: "equipe", label: "Equipe" },
+  { id: "teste", label: "Contas de teste" },
+  { id: "inativas", label: "Inativas" },
+] as const;
+export type AccountFilter = (typeof ACCOUNT_FILTERS)[number]["id"];
+const FILTER_IDS = new Set<string>(ACCOUNT_FILTERS.map((f) => f.id));
+
+/** `?q=&filtro=&pagina=` → busca limpa (sem controle, até 80), filtro conhecido e página ≥ 1 (até 500). */
+export function parseListParams(sp: Record<string, string | string[] | undefined>): { search: string; filter: AccountFilter; page: number; offset: number } {
   const q = (first(sp.q) ?? "").replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, SEARCH_MAX);
+  const f = first(sp.filtro) ?? "todas";
   const n = Number.parseInt(first(sp.pagina) ?? "1", 10);
   const page = Number.isFinite(n) && n >= 1 && n <= 500 ? n : 1;
-  return { search: q, page, offset: (page - 1) * STUDENTS_PAGE_SIZE };
+  return { search: q, filter: FILTER_IDS.has(f) ? (f as AccountFilter) : "todas", page, offset: (page - 1) * STUDENTS_PAGE_SIZE };
 }
 
 export const isUuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
@@ -33,10 +46,49 @@ export interface StudentRow {
   methodologyVersion: string | null;
   updatedAt: string | null;
   cohort: boolean;
+  access: AccountAccess;
+}
+
+export type StaffRole = "admin" | "expert" | "support" | "moderator" | "partner";
+export const ROLE_LABELS: Record<StaffRole, string> = { admin: "Admin", expert: "Expert", support: "Suporte", moderator: "Moderação", partner: "Parceria" };
+
+/** Como a conta chegou e em que situação está (lido do banco; o banco é a fonte da regra). */
+export interface AccountAccess {
+  kiwify: boolean;
+  manual: boolean;
+  state: "ativo" | "revogado" | "sem_acesso";
+  roles: StaffRole[];
+  testLabel: string | null;
+  rollout: boolean;
 }
 
 const obj = (v: unknown): Record<string, unknown> => (typeof v === "object" && v !== null && !Array.isArray(v) ? (v as Record<string, unknown>) : {});
 const str = (v: unknown) => (typeof v === "string" ? v : null);
+
+export function toAccess(raw: unknown, fallback: { hasAccess: boolean; rollout: boolean } = { hasAccess: false, rollout: false }): AccountAccess {
+  const a = obj(raw);
+  const roles = (Array.isArray(a.roles) ? a.roles : []).filter((r): r is StaffRole => typeof r === "string" && r in ROLE_LABELS);
+  const state = a.state === "ativo" || a.state === "revogado" || a.state === "sem_acesso" ? a.state : fallback.hasAccess ? "ativo" : "sem_acesso";
+  return {
+    kiwify: a.kiwify === true,
+    manual: a.manual === true,
+    state,
+    roles: [...new Set(roles)],
+    testLabel: str(a.test_label),
+    rollout: typeof a.rollout === "boolean" ? a.rollout : fallback.rollout,
+  };
+}
+
+/** Rótulo curto da origem do acesso (a conta pode ter mais de uma). */
+export function accessOrigins(a: AccountAccess): string[] {
+  const out: string[] = [];
+  if (a.kiwify) out.push("Compra Kiwify");
+  if (a.manual) out.push("Acesso manual");
+  if (!a.kiwify && !a.manual && a.roles.length) out.push("Equipe");
+  return out;
+}
+
+export const ACCESS_STATE_LABEL: Record<AccountAccess["state"], string> = { ativo: "Acesso ativo", revogado: "Acesso revogado", sem_acesso: "Sem acesso ativo" };
 
 export function toStudentRows(raw: unknown): StudentRow[] {
   return (Array.isArray(raw) ? raw : []).map((r) => {
@@ -51,6 +103,7 @@ export function toStudentRows(raw: unknown): StudentRow[] {
       methodologyVersion: str(o.methodology_version),
       updatedAt: str(o.updated_at),
       cohort: o.rollout === true,
+      access: toAccess(o.access, { hasAccess: o.has_access === true, rollout: o.rollout === true }),
     };
   });
 }
@@ -59,6 +112,7 @@ export interface StudentDetail {
   name: string;
   email: string;
   hasAccess: boolean;
+  access: AccountAccess;
   triage: { status: "rascunho" | "entregue"; answers: Record<string, unknown>; privacyVersion: string | null; privacyAckAt: string | null; updatedAt: string | null } | null;
   /** Só com `students:sensitive` (e o banco confere de novo). */
   team: Record<string, unknown> | null;
@@ -111,6 +165,7 @@ export function toStudentDetail(raw: unknown, now: string, currentMethodology: s
     name: str(p.display_name) ?? "(sem nome)",
     email: str(p.email) ?? "",
     hasAccess: p.has_access === true,
+    access: toAccess(d.access, { hasAccess: p.has_access === true, rollout: false }),
     triage: t
       ? {
           status: t.status === "completed" ? "entregue" : "rascunho",

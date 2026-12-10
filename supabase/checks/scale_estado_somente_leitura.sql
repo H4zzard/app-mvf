@@ -75,5 +75,8 @@ checks(ord, item, valor) as (
   select 17, 'colunas de proteção do reinício (record_revision_floor, base_revision)',
     (select count(*)::text from information_schema.columns where table_schema = 'public'
        and ((table_name = 'scale_triage' and column_name = 'record_revision_floor') or (table_name = 'scale_records' and column_name = 'base_revision'))) || ' de 2'
+  union all
+  select 18, 'gestão de contas autorizadas, D182 (função scale_admin_accounts)',
+    case when to_regprocedure('public.scale_admin_accounts(text, text, integer, integer)') is null then 'ausente (migration 20261211120000 não aplicada)' else 'presente' end
 )
 select item, valor from checks order by ord;

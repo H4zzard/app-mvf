@@ -881,6 +881,17 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     diferente aborta o build. A versão do app segue esse id.
   - Login por link no iPhone instalado: validar no aparelho. Um login por código é uma decisão separada, não tomada.
 
+- **D182 · Gestão → Alunas lista todas as contas autorizadas.**
+  - Causa: `scale_admin_list` só trazia contas com `scale_triage` ou `scale_records`; acesso manual, equipe e contas de
+    teste sem triagem não apareciam, e o detalhe/“Reiniciar triagem” ficava inalcançável.
+  - Base autorizada (`private.gestao_account_ids`): direito em `purchase_entitlements` (qualquer origem e situação),
+    papel de equipe (admin, expert, support, moderator, partner), conta de teste, grupo controlado ou jornada SCALE.
+    Nunca todo o Auth; uma linha por conta. Papel `student` sozinho não entra.
+  - `scale_admin_accounts(busca, filtro, limite, deslocamento)`: filtros todas/compradoras/manual/equipe/teste/inativas;
+    “compradoras” só origem Kiwify (manual nunca conta como venda). Busca antes da paginação. `scale_admin_list` mantém
+    a assinatura e delega. Mesmos papéis e auditoria; detalhe ganha o resumo de acesso. Reinício inalterado.
+  - Migration `20261211120000_gestao_contas_autorizadas.sql` (proposta local). Sem ela a tela avisa, nunca mostra lista parcial.
+
 ## Em aberto (não decidir sem o operador/expert)
 
 - MVF SCALE: decisões A1–A11 de `docs/MVF_SCALE_IMPLEMENTACAO.md` ainda abertas e a aprovação do aviso de dados

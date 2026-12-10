@@ -10,6 +10,7 @@ import { getResetPreview, getScaleStudent } from "@/lib/admin/gestao-server";
 import { ResetTriageCard } from "@/components/gestao/reset-triage";
 import { ALL_FIELDS, QUESTIONS, type FieldId, type TriagemAnswers } from "@/lib/triagem/questions";
 import { answerLabel } from "@/lib/triagem/rules";
+import { ACCESS_STATE_LABEL, ROLE_LABELS, accessOrigins } from "@/lib/admin/gestao-real";
 
 export const metadata: Metadata = { title: "Aluna" };
 
@@ -49,6 +50,32 @@ export default async function Page({ params, searchParams }: PageProps<"/gestao/
       <PageHeader title={d.name} description={`${d.email}${d.hasAccess ? "" : " · sem acesso ativo"}`} />
 
       <Card className="space-y-3 p-5">
+        <CardHeader title="Acesso" />
+        <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+          <div>
+            <dt className="text-muted">Origem</dt>
+            <dd className="text-fg">{accessOrigins(d.access).join(" · ") || "Sem direito registrado"}</dd>
+          </div>
+          <div>
+            <dt className="text-muted">Situação</dt>
+            <dd className="text-fg">{ACCESS_STATE_LABEL[d.access.state]}</dd>
+          </div>
+          <div>
+            <dt className="text-muted">Papel</dt>
+            <dd className="text-fg">{d.access.roles.map((r) => ROLE_LABELS[r]).join(" · ") || "Aluna"}</dd>
+          </div>
+          <div>
+            <dt className="text-muted">Conta de teste</dt>
+            <dd className="text-fg">{d.access.testLabel ? `Sim (${d.access.testLabel})` : "Não"}</dd>
+          </div>
+          <div>
+            <dt className="text-muted">Grupo controlado</dt>
+            <dd className="text-fg">{d.access.rollout ? "Sim" : "Não"}</dd>
+          </div>
+        </dl>
+      </Card>
+
+      <Card className="space-y-3 p-5">
         <CardHeader title="Plano" />
         {d.plan ? (
           <>
@@ -72,14 +99,14 @@ export default async function Page({ params, searchParams }: PageProps<"/gestao/
             </dl>
           </>
         ) : (
-          <p className="text-sm text-muted">Plano ainda não montado.</p>
+          <p className="text-sm text-muted">Plano ainda não gerado.</p>
         )}
       </Card>
 
       <Card className="space-y-3 p-5">
         <CardHeader
           title="Respostas da triagem"
-          description={d.triage ? `${d.triage.status === "entregue" ? "Entregue" : "Em andamento"} · aviso de dados: ${d.triage.privacyVersion ? `versão ${d.triage.privacyVersion}, ${fmtDateTime(d.triage.privacyAckAt)}` : "não aceito"}` : "Sem triagem."}
+          description={d.triage ? `${d.triage.status === "entregue" ? "Entregue" : "Em andamento"} · aviso de dados: ${d.triage.privacyVersion ? `versão ${d.triage.privacyVersion}, ${fmtDateTime(d.triage.privacyAckAt)}` : "não aceito"}` : "Triagem ainda não iniciada."}
         />
         {answered.length ? (
           <dl className="divide-y divide-line text-sm">

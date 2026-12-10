@@ -4,7 +4,7 @@ import { can, type Permission } from "@/lib/auth/permissions";
 import { readConfig } from "@/lib/config/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { gestaoRealAllowed } from "./access.ts";
-import { RESET_REASON_MAX, RESET_REASON_MIN, STUDENTS_PAGE_SIZE, isUuid, toConversationRows, toResetPreview, toStaffMessages, toStudentDetail, toStudentRows, type ResetPreview, type StudentDetail, type StudentRow } from "./gestao-real.ts";
+import { RESET_REASON_MAX, RESET_REASON_MIN, STUDENTS_PAGE_SIZE, type AccountFilter, isUuid, toConversationRows, toResetPreview, toStaffMessages, toStudentDetail, toStudentRows, type ResetPreview, type StudentDetail, type StudentRow } from "./gestao-real.ts";
 import { METHODOLOGY_VERSION } from "@/lib/plano-scale/catalog";
 
 /**
@@ -12,7 +12,7 @@ import { METHODOLOGY_VERSION } from "@/lib/plano-scale/catalog";
  * papel lido do banco, (3) a função SQL confere o papel de novo com a SESSÃO da equipe e registra
  * em admin_audit_log. Nunca usa service role aqui (o banco precisa saber QUEM leu).
  */
-export type GestaoError = "indisponivel" | "sem_permissao" | "nao_encontrado" | "falha";
+export type GestaoError = "indisponivel" | "sem_permissao" | "nao_encontrado" | "falha" | "banco_desatualizado";
 
 export async function gestaoViewer(permission: Permission): Promise<{ ok: true; roles: string[] } | { ok: false; error: GestaoError }> {
   if (!gestaoRealAllowed(readConfig())) return { ok: false, error: "indisponivel" };
@@ -22,16 +22,24 @@ export async function gestaoViewer(permission: Permission): Promise<{ ok: true; 
   return { ok: true, roles: viewer.roles };
 }
 
-export async function listScaleStudents(search: string, offset: number): Promise<{ ok: true; rows: StudentRow[]; hasMore: boolean } | { ok: false; error: GestaoError }> {
+/**
+ * Contas autorizadas (D182): compradoras, acesso manual, equipe, contas de teste, grupo e quem já tem
+ * jornada SCALE. Busca em toda a base autorizada (no banco, antes da paginação). Sem a migration
+ * 20261211120000 a tela avisa (nunca mostra uma lista parcial como se fosse completa).
+ */
+export async function listScaleStudents(search: string, filter: AccountFilter, offset: number): Promise<{ ok: true; rows: StudentRow[]; hasMore: boolean } | { ok: false; error: GestaoError }> {
   const auth = await gestaoViewer("students:read");
   if (!auth.ok) return auth;
   const supabase = await createSupabaseServerClient();
   // Um a mais para saber se há próxima página.
-  const { data, error } = await supabase.rpc("scale_admin_list", { p_search: search, p_limit: STUDENTS_PAGE_SIZE + 1, p_offset: offset });
-  if (error) return { ok: false, error: error.code === "42501" ? "sem_permissao" : "falha" };
+  const { data, error } = await supabase.rpc("scale_admin_accounts", { p_search: search, p_filter: filter, p_limit: STUDENTS_PAGE_SIZE + 1, p_offset: offset });
+  if (error) return { ok: false, error: error.code === "42501" ? "sem_permissao" : isMissingFunction(error) ? "banco_desatualizado" : "falha" };
   const rows = toStudentRows(data);
   return { ok: true, rows: rows.slice(0, STUDENTS_PAGE_SIZE), hasMore: rows.length > STUDENTS_PAGE_SIZE };
 }
+
+const isMissingFunction = (e: { code?: string; message?: string }) =>
+  e.code === "PGRST202" || e.code === "42883" || /Could not find the function/i.test(e.message ?? "");
 
 export async function getScaleStudent(id: string, includeTeam: boolean): Promise<{ ok: true; detail: StudentDetail; canSensitive: boolean } | { ok: false; error: GestaoError }> {
   const auth = await gestaoViewer("students:read");

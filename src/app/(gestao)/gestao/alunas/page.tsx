@@ -6,41 +6,56 @@ import { Badge } from "@/components/ui/badge";
 import { GestaoErrorNote } from "@/components/gestao/gestao-error";
 import { fmtDateTime } from "@/components/gestao/fmt";
 import { listScaleStudents } from "@/lib/admin/gestao-server";
-import { parseListParams } from "@/lib/admin/gestao-real";
+import { ACCESS_STATE_LABEL, ACCOUNT_FILTERS, ROLE_LABELS, accessOrigins, parseListParams } from "@/lib/admin/gestao-real";
 
 export const metadata: Metadata = { title: "Alunas" };
 
 /**
- * Alunas com jornada MVF SCALE (operação real, `students:read`). Busca por e-mail ou nome, 20 por página.
- * Sem respostas nem dados pessoais da equipe na lista; cada consulta fica registrada no banco.
+ * Contas autorizadas (operação real, `students:read`; D182): compradoras, acesso manual, equipe, contas
+ * de teste e quem já tem jornada SCALE, mesmo sem triagem. Busca por nome ou e-mail (completo ou parte)
+ * em toda a base, com filtro; 20 por página. Sem respostas nem dados da equipe na lista; consulta auditada.
  */
 export default async function Page({ searchParams }: PageProps<"/gestao/alunas">) {
-  const { search, page, offset } = parseListParams(await searchParams);
-  const r = await listScaleStudents(search, offset);
-  const qs = (p: number) => `/gestao/alunas?${new URLSearchParams({ ...(search ? { q: search } : {}), pagina: String(p) })}`;
+  const { search, filter, page, offset } = parseListParams(await searchParams);
+  const r = await listScaleStudents(search, filter, offset);
+  const qs = (p: number, f: string = filter) =>
+    `/gestao/alunas?${new URLSearchParams({ ...(search ? { q: search } : {}), ...(f !== "todas" ? { filtro: f } : {}), pagina: String(p) })}`;
   return (
     <div className="space-y-6">
-      <PageHeader title="Alunas (MVF SCALE)" description="Jornada de quem já começou o plano novo. Abrir uma aluna registra a consulta." />
+      <PageHeader title="Alunas (MVF SCALE)" description="Contas autorizadas: compradoras, acesso manual, equipe e contas de teste, com ou sem triagem. Abrir uma conta registra a consulta." />
       <form role="search" className="flex max-w-xl gap-2" action="/gestao/alunas">
         <label htmlFor="busca" className="sr-only">
-          Buscar por e-mail ou nome
+          Buscar por nome ou e-mail
         </label>
+        {filter !== "todas" ? <input type="hidden" name="filtro" value={filter} /> : null}
         <input
           id="busca"
           name="q"
           defaultValue={search}
           maxLength={80}
-          placeholder="E-mail ou nome"
+          placeholder="Nome, e-mail ou parte do e-mail"
           className="min-h-11 min-w-0 flex-1 rounded-xl border border-line-strong bg-card px-3 text-sm text-fg"
         />
         <button type="submit" className="min-h-11 rounded-full bg-brand px-5 text-sm font-semibold text-paper hover:bg-brand-hover">
           Buscar
         </button>
       </form>
+      <nav aria-label="Filtrar contas" className="flex flex-wrap gap-2">
+        {ACCOUNT_FILTERS.map((f) => (
+          <Link
+            key={f.id}
+            href={qs(1, f.id)}
+            aria-current={f.id === filter ? "page" : undefined}
+            className={`inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-semibold ${f.id === filter ? "border-brand bg-brand text-paper" : "border-line-strong text-brand hover:bg-surface"}`}
+          >
+            {f.label}
+          </Link>
+        ))}
+      </nav>
       {!r.ok ? (
         <GestaoErrorNote error={r.error} />
       ) : r.rows.length === 0 ? (
-        <p className="text-sm text-muted">{search ? "Nenhuma aluna encontrada para esta busca." : "Nenhuma aluna começou a jornada ainda."}</p>
+        <p className="text-sm text-muted">{search ? "Nenhuma conta autorizada encontrada para esta busca." : filter !== "todas" ? "Nenhuma conta neste filtro." : "Nenhuma conta autorizada ainda."}</p>
       ) : (
         <Card className="overflow-hidden">
           <ul className="divide-y divide-line">
@@ -53,12 +68,19 @@ export default async function Page({ searchParams }: PageProps<"/gestao/alunas">
                   <p className="truncate text-sm text-muted">{row.email}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                  <Badge>{row.triage === "entregue" ? "Triagem entregue" : row.triage === "rascunho" ? "Triagem em andamento" : "Sem triagem"}</Badge>
+                  {accessOrigins(row.access).map((o) => (
+                    <Badge key={o}>{o}</Badge>
+                  ))}
+                  {row.access.roles.map((role) => (
+                    <Badge key={role}>{ROLE_LABELS[role]}</Badge>
+                  ))}
+                  {row.access.state !== "ativo" ? <Badge>{ACCESS_STATE_LABEL[row.access.state]}</Badge> : null}
+                  {row.access.testLabel ? <Badge>Conta de teste</Badge> : null}
+                  <Badge>{row.triage === "entregue" ? "Triagem entregue" : row.triage === "rascunho" ? "Triagem em andamento" : "Triagem não iniciada"}</Badge>
                   {row.hasPlan ? <Badge>Com plano</Badge> : null}
-                  {!row.hasAccess ? <Badge>Sem acesso ativo</Badge> : null}
                   {row.cohort ? <Badge>Grupo controlado</Badge> : null}
                 </div>
-                <p className="w-full text-xs text-muted sm:w-auto">Atualizado {fmtDateTime(row.updatedAt)}</p>
+                <p className="w-full text-xs text-muted sm:w-auto">{row.updatedAt ? `Atualizado ${fmtDateTime(row.updatedAt)}` : "Sem jornada SCALE"}</p>
               </li>
             ))}
           </ul>
