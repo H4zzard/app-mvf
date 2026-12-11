@@ -36,6 +36,12 @@ const AUTHENTICATED_DEFINERS = new Set([
   // D178: reinício de CONTA DE TESTE (só admin, conferido no banco; auditado).
   "public.scale_admin_reset_preview",
   "public.scale_admin_reset_triage",
+  // D183: progresso das aulas oficiais (identidade da sessão + acesso ativo, conferidos no banco).
+  "private.lesson_actor",
+  "public.my_lesson_state",
+  "public.lesson_progress_save",
+  "public.lesson_set_completed",
+  "public.lesson_favorite_set",
 ]);
 
 interface Fn {

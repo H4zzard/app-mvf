@@ -4,27 +4,29 @@ import Image from "next/image";
 import Link from "next/link";
 import { HelpFooter } from "@/components/layout/help-footer";
 import { useLayoutEffect, useMemo, useState } from "react";
-import { ArrowDown, CircleCheck, CirclePlay, Clock, Play, Search, SearchX, Sparkles, X } from "lucide-react";
-import { useDemo } from "@/components/demo/demo-provider";
+import { ArrowDown, BookmarkCheck, CircleCheck, CirclePlay, Clock, History, Play, Search, SearchX, Sparkles, X } from "lucide-react";
 import { usePlan } from "@/components/plan/plan-provider";
-import { LEVEL_LABEL, ModuleCard, ModuleSheet, Rail, formatDuration } from "@/components/aulas/catalog-parts";
+import { ModuleCard, ModuleSheet, Rail, formatDuration, levelText } from "@/components/aulas/catalog-parts";
+import { useAulas } from "@/components/aulas/aulas-context";
 import { ChipGroup, SearchField } from "@/components/ui/chips";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { MEMBER_ASSETS, MEMBER_RAILS, getModule, moduleOfLesson, modulesOfRail, recommendModules } from "@/demo/member-area";
+import { MEMBER_ASSETS, type MemberModule } from "@/demo/member-area";
 import { normalizeSearch, type LessonStatusFilter } from "@/lib/demo/filters";
-import { catalog } from "@/lib/catalog";
 import type { CatalogLesson } from "@/types/catalog";
 import { getStatus, orderedTasks } from "@/lib/plan";
 
 /**
- * Área de membros (DEMONSTRAÇÃO) em formato de catálogo de streaming:
- * hero com o banner oficial, “Continue assistindo”, seleção personalizada e
- * trilhos horizontais com as capas oficiais dos módulos. A busca fica recolhida.
+ * Área de membros em formato de catálogo de streaming: hero com o banner oficial, “Continue
+ * assistindo”, seleção personalizada e trilhos horizontais com as capas oficiais dos módulos.
+ * Demo: aulas de exemplo rotuladas. Real: só aulas oficiais; seções só aparecem com dado real.
  */
 export function CatalogView() {
-  const { isLessonDone } = useDemo();
+  const { mode, api: catalog, area, state } = useAulas();
+  const { isLessonDone } = state;
+  const { getModule, moduleOfLesson, modulesOfRail, recommendModules, rails: MEMBER_RAILS } = area;
+  const real = mode === "real";
   const { plan, statusMap } = usePlan();
   const [openModuleId, setOpenModuleId] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -36,17 +38,22 @@ export function CatalogView() {
 
   const allLessons = catalog.lessons();
   const doneCount = allLessons.filter((l) => isLessonDone(l.id)).length;
-  const started = doneCount > 0;
+  const started = doneCount > 0 || state.recentIds.length > 0;
 
-  // Próxima aula: a do próximo passo do plano (ordem do plano); senão, a primeira pendente do catálogo.
+  // Próxima aula: a última que a aluna começou e não terminou; senão, a do próximo passo do plano
+  // (ordem do plano); senão, a primeira pendente do catálogo.
+  const resumeId = state.recentIds.find((id) => !isLessonDone(id) && (state.progressOf(id)?.watchedPct ?? 0) < 97 && catalog.getLesson(id));
   const nextLesson = useMemo(() => {
     const preferred = plan
       ? orderedTasks(plan)
           .filter((t) => t.lessonId && getStatus(statusMap, t.id) !== "completed")
           .map((t) => t.lessonId as string)
       : [];
-    return catalog.nextLesson({ preferred, isDone: isLessonDone });
-  }, [plan, statusMap, isLessonDone]);
+    return catalog.nextLesson({ preferred: resumeId ? [resumeId, ...preferred] : preferred, isDone: isLessonDone });
+  }, [catalog, plan, statusMap, isLessonDone, resumeId]);
+  const resuming = !!resumeId && nextLesson?.id === resumeId;
+  const recentLessons = state.recentIds.map((id) => catalog.getLesson(id)).filter((l): l is CatalogLesson => !!l && l.id !== nextLesson?.id).slice(0, 6);
+  const savedLessons = state.favoriteIds.map((id) => catalog.getLesson(id)).filter((l): l is CatalogLesson => !!l);
   const nextModule = nextLesson ? moduleOfLesson(nextLesson.id) : undefined;
 
   const recommendation = recommendModules(plan?.profile ?? null);
@@ -143,12 +150,14 @@ export function CatalogView() {
           cover={nextModule.cover}
           progress={progressOf(nextModule.id)}
           started={started}
+          resuming={resuming}
+          watchedPct={state.progressOf(nextLesson.id)?.watchedPct ?? 0}
           inPlan={!!plan?.tasks.some((t) => t.lessonId && catalog.resolveLessonId(t.lessonId) === nextLesson.id)}
           overall={{ done: doneCount, total: allLessons.length }}
         />
       ) : (
         <p className="flex items-center gap-2 rounded-2xl bg-success-soft p-4 text-sm font-medium text-success">
-          <CircleCheck aria-hidden className="size-4" /> Você concluiu todas as aulas de exemplo disponíveis.
+          <CircleCheck aria-hidden className="size-4" /> {real ? "Você concluiu todas as aulas disponíveis." : "Você concluiu todas as aulas de exemplo disponíveis."}
         </p>
       )}
 
@@ -171,9 +180,21 @@ export function CatalogView() {
         ) : null}
 
       {searching ? (
-        <SearchResults results={results} isLessonDone={isLessonDone} onClear={() => { setQuery(""); setStatus("todas"); }} />
+        <SearchResults results={results} isLessonDone={isLessonDone} moduleOfLesson={moduleOfLesson} onClear={() => { setQuery(""); setStatus("todas"); }} />
       ) : (
         <div id="modulos" className="scroll-mt-20 space-y-6 sm:space-y-10">
+          {state.notice ? (
+            <p role="status" className="rounded-xl bg-surface px-3 py-2 text-xs text-muted ring-1 ring-line">
+              {state.notice}
+            </p>
+          ) : null}
+          {recentLessons.length > 0 ? (
+            <LessonShelf id="recentes" icon={History} title="Assistidas recentemente" lessons={recentLessons} isLessonDone={isLessonDone} moduleOfLesson={moduleOfLesson} />
+          ) : null}
+          {savedLessons.length > 0 ? (
+            <LessonShelf id="salvas" icon={BookmarkCheck} title="Aulas salvas" lessons={savedLessons} isLessonDone={isLessonDone} moduleOfLesson={moduleOfLesson} />
+          ) : null}
+          {recommendation.modules.length > 0 ? (
           <Rail
             id="recomendado"
             title="Recomendado para você"
@@ -184,6 +205,7 @@ export function CatalogView() {
               <ModuleCard key={m.id} module={m} {...progressOf(m.id)} recommended onOpen={setOpenModuleId} />
             ))}
           </Rail>
+          ) : null}
           {MEMBER_RAILS.map((rail) => (
             <Rail key={rail.id} id={rail.id} title={rail.title} subtitle={rail.subtitle}>
               {modulesOfRail(rail.id).map((m) => (
@@ -192,7 +214,9 @@ export function CatalogView() {
             </Rail>
           ))}
           <p className="text-center text-xs text-muted">
-            Capas e nomes dos módulos são oficiais. As aulas dentro de cada módulo são exemplos desta demonstração.
+            {real
+              ? "Capas, nomes e aulas oficiais da Formação MVF."
+              : "Capas e nomes dos módulos são oficiais. As aulas dentro de cada módulo são exemplos desta demonstração."}
           </p>
         </div>
       )}
@@ -221,9 +245,13 @@ function ContinueCard({
   cover,
   progress,
   started,
+  resuming,
+  watchedPct,
   inPlan,
   overall,
 }: {
+  resuming: boolean;
+  watchedPct: number;
   lessonId: string;
   title: string;
   minutes: number | null;
@@ -234,7 +262,8 @@ function ContinueCard({
   inPlan: boolean;
   overall: { done: number; total: number };
 }) {
-  const pct = progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
+  // Retomando uma aula: a barra mostra quanto DELA foi assistido; senão, o avanço no módulo.
+  const pct = resuming ? watchedPct : progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
   return (
     <section aria-labelledby="continue-heading" className="space-y-2.5 sm:space-y-3 lg:max-w-3xl">
       <h2 id="continue-heading" className="font-serif text-xl font-semibold leading-tight text-fg sm:text-2xl">
@@ -258,7 +287,7 @@ function ContinueCard({
           </span>
           <span className="flex items-center gap-1.5 text-xs text-on-wine-muted">
             <Clock aria-hidden className="size-3.5" />
-            {formatDuration(minutes)} · módulo {progress.done}/{progress.total}
+            {formatDuration(minutes)} · {resuming ? `${watchedPct}% assistido` : `módulo ${progress.done}/${progress.total}`}
           </span>
           <span aria-hidden className="h-1 w-full overflow-hidden rounded-full bg-paper/20">
             <span className="block h-full rounded-full bg-paper" style={{ width: `${pct}%` }} />
@@ -285,10 +314,12 @@ function ContinueCard({
 function SearchResults({
   results,
   isLessonDone,
+  moduleOfLesson,
   onClear,
 }: {
   results: CatalogLesson[];
   isLessonDone: (id: string) => boolean;
+  moduleOfLesson: (id: string) => MemberModule | undefined;
   onClear: () => void;
 }) {
   return (
@@ -299,31 +330,73 @@ function SearchResults({
       {results.length === 0 ? (
         <EmptyState icon={SearchX} title="Nenhuma aula encontrada" description="Tente outra palavra ou limpe os filtros." action={<Button variant="secondary" onClick={onClear}>Limpar busca</Button>} />
       ) : (
-        <ul className="grid gap-2.5 md:grid-cols-2">
-          {results.map((l) => {
-            const m = moduleOfLesson(l.id);
-            const done = isLessonDone(l.id);
-            return (
-              <li key={l.id}>
-                <Link href={`/aulas/${l.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-card p-2.5 pr-3 shadow-card transition-colors hover:border-brand/30">
-                  <span className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-lg bg-ink">
-                    {m ? <Image src={m.cover} alt="" fill sizes="56px" className="object-cover" /> : null}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="line-clamp-2 text-[0.95rem] font-medium leading-snug text-fg">{l.title}</span>
-                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-                      <span>{m?.title ?? ""}</span>
-                      <span>· {formatDuration(l.durationMinutes)}</span>
-                      <span>· {LEVEL_LABEL[l.level]}</span>
-                      {done ? <Badge tone="success"><CircleCheck aria-hidden className="size-3" />Concluída</Badge> : null}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <LessonRows lessons={results} isLessonDone={isLessonDone} moduleOfLesson={moduleOfLesson} />
       )}
+    </section>
+  );
+}
+
+/** Linhas de aula (capa do módulo + título + duração), usadas na busca, recentes e salvas. */
+function LessonRows({
+  lessons,
+  isLessonDone,
+  moduleOfLesson,
+}: {
+  lessons: CatalogLesson[];
+  isLessonDone: (id: string) => boolean;
+  moduleOfLesson: (id: string) => MemberModule | undefined;
+}) {
+  return (
+    <ul className="grid gap-2.5 md:grid-cols-2">
+      {lessons.map((l) => {
+        const m = moduleOfLesson(l.id);
+        const done = isLessonDone(l.id);
+        const level = levelText(l.level);
+        return (
+          <li key={l.id}>
+            <Link href={`/aulas/${l.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-card p-2.5 pr-3 shadow-card transition-colors hover:border-brand/30">
+              <span className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-lg bg-ink">
+                {m ? <Image src={m.cover} alt="" fill sizes="56px" className="object-cover" /> : null}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="line-clamp-2 text-[0.95rem] font-medium leading-snug text-fg">{l.title}</span>
+                <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+                  <span>{m?.title ?? ""}</span>
+                  <span>· {formatDuration(l.durationMinutes)}</span>
+                  {level ? <span>· {level}</span> : null}
+                  {done ? <Badge tone="success"><CircleCheck aria-hidden className="size-3" />Concluída</Badge> : null}
+                </span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function LessonShelf({
+  id,
+  icon: Icon,
+  title,
+  lessons,
+  isLessonDone,
+  moduleOfLesson,
+}: {
+  id: string;
+  icon: typeof History;
+  title: string;
+  lessons: CatalogLesson[];
+  isLessonDone: (id: string) => boolean;
+  moduleOfLesson: (id: string) => MemberModule | undefined;
+}) {
+  return (
+    <section aria-labelledby={`shelf-${id}`} className="space-y-3">
+      <h2 id={`shelf-${id}`} className="flex items-center gap-2 font-serif text-[1.35rem] font-semibold leading-tight text-fg sm:text-2xl">
+        <Icon aria-hidden className="size-5 text-brand" />
+        {title}
+      </h2>
+      <LessonRows lessons={lessons} isLessonDone={isLessonDone} moduleOfLesson={moduleOfLesson} />
     </section>
   );
 }

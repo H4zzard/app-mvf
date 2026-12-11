@@ -13,12 +13,13 @@ const official = JSON.parse(readFileSync(new URL("../../content/catalogo-oficial
   lessons: { id: string; moduleId: string }[];
 };
 
-test("aulas do plano: só ligam a aula OFICIAL existente; hoje nenhuma está ligada (catálogo sem aulas)", () => {
+test("aulas do plano: só ligam a aula OFICIAL existente, e só as de título idêntico (D183)", () => {
   const ids = new Set(official.lessons.map((l) => l.id));
   for (const ref of Object.values(LESSON_REFS)) {
     assert.ok(ref.catalogLessonId === null || ids.has(ref.catalogLessonId), `${ref.id} → ${ref.catalogLessonId} não existe no catálogo oficial`);
   }
-  assert.equal(official.lessons.length, 0, "se o catálogo ganhou aulas, revise as ligações de LESSON_REFS (docs/SCALE_INTEGRACOES.md)");
+  const linked = Object.fromEntries(Object.values(LESSON_REFS).filter((r) => r.catalogLessonId).map((r) => [r.id, r.catalogLessonId]));
+  assert.deepEqual(linked, { "aula-cadastro-tiktok-shop": "l-como-se-cadastrar-no-tiktok-shop", "aula-vitrine": "l-como-criar-sua-vitrine-no-perfil-e-adicionar-produtos", "aula-link-produto": "l-como-colocar-o-link-do-produto-no-seu-video", "aula-sacar-dinheiro": "l-como-sacar-dinheiro-prazos", "aula-metricas-na-pratica": "l-como-ver-suas-metricas-na-pratica" }, "mudou a ligação? registre a decisão (docs/CATALOGO_AULAS_R2.md)");
 });
 
 test("“Módulo 4 (NUMI)” do PDF não é presumido igual a m-numi-produto (ordem do catálogo é outra)", () => {

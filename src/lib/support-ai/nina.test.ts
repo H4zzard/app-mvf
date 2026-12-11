@@ -1,7 +1,7 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { APP_GUIDES, coverageReport, guideToDocument, MEMBER_LESSONS_LIVE, officialModuleDocs, repoGuides, resolveLessonForSession, allRepoKnowledge, lessonHref } from "./base.ts";
 import { buildLessonActions, decideAutoClose, dropButtonClaims, extractLessonMarkers, lessonWasOffered, wantsLesson } from "./decisions.ts";
 import { generateReply, type EngineDeps } from "./engine.ts";
@@ -173,7 +173,9 @@ describe("guias do aplicativo (documentação para a Nina)", () => {
     for (const g of APP_GUIDES) {
       for (const r of g.routes) assert.ok(pageFor(r), `${g.id}: rota inexistente ${r}`);
       const page = pageFor(g.routes[0])!;
-      const demoPage = readFileSync(page, "utf8").includes("DemoModule");
+      // O portão pode estar na página (DemoModule) ou no layout da rota (área de aulas, D183: “Em breve” por padrão).
+      const layout = [join(dirname(page), "layout.tsx"), join(dirname(dirname(page)), "layout.tsx")].find((f) => existsSync(f) && /\/\(app\)\/[^/]+\/layout\.tsx$/.test(f));
+      const demoPage = readFileSync(page, "utf8").includes("DemoModule") || (!!layout && /DemoModule|getAulasView/.test(readFileSync(layout, "utf8")));
       assert.equal(g.availability === "demonstracao", demoPage, `${g.id}: disponibilidade desatualizada (${page})`);
     }
   });

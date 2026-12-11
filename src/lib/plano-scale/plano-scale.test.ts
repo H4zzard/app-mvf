@@ -81,10 +81,14 @@ test("catálogo: IDs de tarefa únicos e no formato do progresso", () => {
   assert.ok(seen.size > 60);
 });
 
-test("catálogo: sem links fictícios; aulas pendentes enquanto não estão no catálogo do app", () => {
+test("catálogo: sem links fictícios; sem correspondência confirmada a aula fica pendente", () => {
   const raw = readFileSync(new URL("./catalog.ts", import.meta.url), "utf8");
   assert.ok(!/https?:\/\//.test(raw), "nenhuma URL no catálogo");
-  for (const l of Object.values(LESSON_REFS)) assert.equal(l.catalogLessonId, null, l.id);
+  // Propostas por nome PARECIDO aguardam a equipe (D183): nunca ligadas automaticamente.
+  for (const id of ["aula-comentarios-que-vendem", "aula-metricas-importam", "aula-violacao", "modulo-4-numi", "aula-multiplicacao", "tutorial-postiq"] as const) {
+    assert.equal(LESSON_REFS[id].catalogLessonId, null, id);
+  }
+  for (const l of Object.values(LESSON_REFS)) if (l.catalogLessonId) assert.match(l.catalogLessonId, /^l-[a-z0-9-]+$/, l.id);
 });
 
 test("catálogo: recomendações (recommendedAfter) sem ciclo", () => {

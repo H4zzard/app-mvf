@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, CirclePlay, Clock, Sparkles } from "lucide-react";
 import type { CatalogLesson, LessonLevel } from "@/types/catalog";
 import type { MemberModule } from "@/demo/member-area";
-import { catalog } from "@/lib/catalog";
+import { useAulas } from "@/components/aulas/aulas-context";
 import { Sheet } from "@/components/ui/sheet";
 import { DemoBadge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -15,14 +15,18 @@ import { cn } from "@/lib/cn";
 
 export const LEVEL_LABEL: Record<LessonLevel, string> = { fundamento: "Fundamento", intermediario: "Intermediário", avancado: "Avançado" };
 
+/** Nível só quando a equipe informou (aulas oficiais podem vir sem). */
+export const levelText = (level: LessonLevel | null) => (level ? LEVEL_LABEL[level] : null);
+
 /** Duração conhecida ou “a definir” (o catálogo aceita `null`). */
 export function formatDuration(minutes: number | null): string {
   return minutes === null ? "Duração a definir" : formatMinutes(minutes);
 }
 
-/** Aulas visíveis do módulo, na ordem do catálogo (oficiais ou de exemplo). */
-export function lessonsOfModule(m: Pick<MemberModule, "id">): CatalogLesson[] {
-  return catalog.lessonsOfModule(m.id);
+/** Aulas visíveis do módulo, na ordem do catálogo da área atual (real: só oficiais). */
+export function useLessonsOfModule(m: Pick<MemberModule, "id"> | undefined): CatalogLesson[] {
+  const { api } = useAulas();
+  return m ? api.lessonsOfModule(m.id) : [];
 }
 
 /* --------------------------------- Trilho --------------------------------- */
@@ -157,7 +161,7 @@ export function ModuleSheet({
   isLessonDone: (id: string) => boolean;
   onClose: () => void;
 }) {
-  const lessons = lessonsOfModule(module);
+  const lessons = useLessonsOfModule(module);
   const playable = lessons.filter((l) => l.availability === "disponivel");
   const next = playable.find((l) => !isLessonDone(l.id)) ?? playable[0];
   const doneCount = lessons.filter((l) => isLessonDone(l.id)).length;
@@ -226,7 +230,8 @@ export function ModuleSheet({
                     <span className="line-clamp-2 text-sm font-medium text-fg">{l.title}</span>
                     <span className="mt-0.5 flex items-center gap-1 text-xs text-muted">
                       <Clock aria-hidden className="size-3" />
-                      {formatDuration(l.durationMinutes)} · {LEVEL_LABEL[l.level]}
+                      {formatDuration(l.durationMinutes)}
+                      {levelText(l.level) ? ` · ${levelText(l.level)}` : ""}
                       {done ? <span className="sr-only"> · concluída</span> : null}
                     </span>
                   </span>

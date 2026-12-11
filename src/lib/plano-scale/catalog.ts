@@ -19,14 +19,20 @@ export const SHOP_FOLLOWER_THRESHOLD = 1000;
 /** Meta de crescimento (p. 9): 7 dias. Não é garantia; usada só para destacar o B08. */
 export const GROWTH_HIGHLIGHT_DAYS = 7;
 
+/**
+ * Ligação ao catálogo OFICIAL (D183): só quando o título da aula é IDÊNTICO ao citado no PDF
+ * (ignorando maiúsculas, acentos e pontuação). Parecido não liga: as propostas (comentários que vendem,
+ * métricas que importam, violação × punição, Módulo 4 = NUMI) aguardam a equipe em docs/CATALOGO_AULAS_R2.md.
+ * Abrir a aula nunca conclui tarefa.
+ */
 export const LESSON_REFS: Readonly<Record<LessonRefId, LessonRef>> = {
-  "aula-cadastro-tiktok-shop": { id: "aula-cadastro-tiktok-shop", title: "Como se cadastrar no TikTok Shop", pdfModule: "Módulo 9", pdfPage: 10, catalogLessonId: null },
-  "aula-vitrine": { id: "aula-vitrine", title: "Como criar sua vitrine no perfil e adicionar produtos", pdfModule: "Módulo 9", pdfPage: 10, catalogLessonId: null },
-  "aula-link-produto": { id: "aula-link-produto", title: "Como colocar o link do produto no seu vídeo", pdfModule: "Módulo 9", pdfPage: 11, catalogLessonId: null },
-  "aula-sacar-dinheiro": { id: "aula-sacar-dinheiro", title: "Como sacar dinheiro + prazos", pdfModule: "Módulo 9", pdfPage: 11, catalogLessonId: null },
+  "aula-cadastro-tiktok-shop": { id: "aula-cadastro-tiktok-shop", title: "Como se cadastrar no TikTok Shop", pdfModule: "Módulo 9", pdfPage: 10, catalogLessonId: "l-como-se-cadastrar-no-tiktok-shop" },
+  "aula-vitrine": { id: "aula-vitrine", title: "Como criar sua vitrine no perfil e adicionar produtos", pdfModule: "Módulo 9", pdfPage: 10, catalogLessonId: "l-como-criar-sua-vitrine-no-perfil-e-adicionar-produtos" },
+  "aula-link-produto": { id: "aula-link-produto", title: "Como colocar o link do produto no seu vídeo", pdfModule: "Módulo 9", pdfPage: 11, catalogLessonId: "l-como-colocar-o-link-do-produto-no-seu-video" },
+  "aula-sacar-dinheiro": { id: "aula-sacar-dinheiro", title: "Como sacar dinheiro + prazos", pdfModule: "Módulo 9", pdfPage: 11, catalogLessonId: "l-como-sacar-dinheiro-prazos" },
   "aula-comentarios-que-vendem": { id: "aula-comentarios-que-vendem", title: "Respondendo comentários que vendem", pdfModule: "Módulo 8", pdfPage: 15, catalogLessonId: null },
   "aula-metricas-importam": { id: "aula-metricas-importam", title: "Quais métricas importam", pdfModule: "Módulo 9", pdfPage: 18, catalogLessonId: null },
-  "aula-metricas-na-pratica": { id: "aula-metricas-na-pratica", title: "Como ver suas métricas na prática", pdfModule: "Módulo 9", pdfPage: 18, catalogLessonId: null },
+  "aula-metricas-na-pratica": { id: "aula-metricas-na-pratica", title: "Como ver suas métricas na prática", pdfModule: "Módulo 9", pdfPage: 18, catalogLessonId: "l-como-ver-suas-metricas-na-pratica" },
   "aula-multiplicacao": { id: "aula-multiplicacao", title: "Aula de multiplicação de vídeos", pdfModule: null, pdfPage: 14, catalogLessonId: null },
   "aula-violacao": { id: "aula-violacao", title: "O que fazer se tomar violação", pdfModule: null, pdfPage: 17, catalogLessonId: null },
   "modulo-4-numi": { id: "modulo-4-numi", title: "Módulo 4 (NUMI)", pdfModule: "Módulo 4", pdfPage: 12, catalogLessonId: null },

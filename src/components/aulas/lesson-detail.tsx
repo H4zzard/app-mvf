@@ -7,6 +7,8 @@ import { useLayoutEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  Bookmark,
+  BookmarkCheck,
   Check,
   CircleCheck,
   ClipboardList,
@@ -17,15 +19,16 @@ import {
   Route,
   Signal,
 } from "lucide-react";
-import { useDemo } from "@/components/demo/demo-provider";
 import { usePlan } from "@/components/plan/plan-provider";
-import { LEVEL_LABEL, ModuleCard, ModuleSheet, Rail, formatDuration, lessonsOfModule } from "@/components/aulas/catalog-parts";
+import { ModuleCard, ModuleSheet, Rail, formatDuration, levelText, useLessonsOfModule } from "@/components/aulas/catalog-parts";
 import { LessonPlayer } from "@/components/aulas/lesson-player";
+import { LessonVideo } from "@/components/aulas/lesson-video";
+import { useAulas } from "@/components/aulas/aulas-context";
 import { DemoBadge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MEMBER_ASSETS, getModule, moduleOfLesson, modulesOfRail } from "@/demo/member-area";
-import { catalog } from "@/lib/catalog";
+import { MEMBER_ASSETS } from "@/demo/member-area";
+import { safeReturnHref } from "@/lib/aulas-r2/media";
 import type { MaterialKind } from "@/types/catalog";
 import { getStatus } from "@/lib/plan";
 import { JOURNEY_STEPS } from "@/demo/journey-catalog";
@@ -45,26 +48,37 @@ const MATERIAL_ICON: Record<MaterialKind, typeof FileText> = {
  * (comparando IDs já resolvidos pelos aliases de compatibilidade).
  */
 export function LessonDetail({ lessonId }: { lessonId: string }) {
-  const { isLessonDone, setLessonDone } = useDemo();
+  const { mode, api: catalog, area, state } = useAulas();
+  const { isLessonDone, setLessonDone } = state;
+  const { getModule, moduleOfLesson, modulesOfRail } = area;
   const { plan, statusMap } = usePlan();
   const [openModuleId, setOpenModuleId] = useState<string | null>(null);
   useLayoutEffect(() => () => setOpenModuleId(null), []);
   // Veio de uma etapa do Meu Plano (aula de apoio)? Oferece voltar exatamente a ela.
-  const fromStepId = useSearchParams().get("etapa");
+  const search = useSearchParams();
+  const fromStepId = search.get("etapa");
   const fromStep = fromStepId ? JOURNEY_STEPS.find((s) => s.id === fromStepId) : undefined;
+  // Veio de uma tarefa do plano SCALE (“Aula de apoio”): volta para o mesmo bloco.
+  const backToPlan = safeReturnHref(search.get("voltar"));
 
   const lesson = catalog.getLesson(lessonId);
+  const mod = lesson ? moduleOfLesson(lesson.id) : undefined;
+  const trailLessons = useLessonsOfModule(mod);
   if (!lesson) return null;
 
   const done = isLessonDone(lesson.id);
   const planTask = plan?.tasks.find((t) => t.lessonId && catalog.resolveLessonId(t.lessonId) === lesson.id);
-  const mod = moduleOfLesson(lesson.id);
   const cover = mod?.cover ?? MEMBER_ASSETS.banner;
-  const trail = mod ? lessonsOfModule(mod) : [lesson];
+  const trail = mod ? trailLessons : [lesson];
+  const real = mode === "real";
+  const saved = state.progressOf(lesson.id);
+  const canSave = state.persistence !== "indisponivel";
+  const favorite = state.isFavorite(lesson.id);
+  const level = levelText(lesson.level);
   const index = trail.findIndex((l) => l.id === lesson.id);
   const materials = catalog.materials().filter((m) => lesson.materialIds.includes(m.id));
   const isDemo = lesson.origin === "demonstrativo";
-  const canComplete = lesson.availability === "disponivel";
+  const canComplete = lesson.availability === "disponivel" && canSave;
 
   // Próxima aula: a seguinte na ordem do catálogo (no módulo, depois no próximo módulo com aulas).
   const next = catalog.nextInTrail(lesson.id);
@@ -83,7 +97,12 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
         <Image src={cover} alt="" fill priority sizes="100vw" className="scale-125 object-cover opacity-45 blur-2xl" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(128_0_32/0.35),rgb(128_0_32/0.92))]" />
         <div className="relative px-4 pb-6 pt-3 sm:px-8 sm:pb-8 sm:pt-6">
-          {fromStep ? (
+          {backToPlan ? (
+            <Link href={backToPlan} className="-ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-paper hover:text-on-wine-muted">
+              <ArrowLeft aria-hidden className="size-4" />
+              Voltar à tarefa do plano
+            </Link>
+          ) : fromStep ? (
             <Link href={`/meu-plano/etapa/${fromStep.id}`} className="-ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-paper hover:text-on-wine-muted">
               <ArrowLeft aria-hidden className="size-4" />
               Voltar à etapa: {fromStep.title}
@@ -106,10 +125,12 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
                   <Clock aria-hidden className="size-3.5" />
                   {formatDuration(lesson.durationMinutes)}
                 </span>
-                <span className="inline-flex items-center gap-1">
-                  <Signal aria-hidden className="size-3.5" />
-                  {LEVEL_LABEL[lesson.level]}
-                </span>
+                {level ? (
+                  <span className="inline-flex items-center gap-1">
+                    <Signal aria-hidden className="size-3.5" />
+                    {level}
+                  </span>
+                ) : null}
                 {mod ? <span>Aula {index + 1} de {trail.length}</span> : null}
               </p>
             </div>
@@ -119,8 +140,19 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
 
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
         <div className="space-y-6">
-          {/* Vídeo: estado decidido pela referência de mídia do catálogo */}
-          <LessonPlayer media={lesson.media} availability={lesson.availability} cover={cover} title={lesson.title} />
+          {/* Vídeo: aula oficial do R2 (URL assinada pelo servidor) ou estado decidido pela referência de mídia */}
+          {real && lesson.media.kind === "proprio" && lesson.availability === "disponivel" ? (
+            <LessonVideo
+              key={lesson.id}
+              lessonId={lesson.id}
+              title={lesson.title}
+              poster={cover}
+              startAt={saved && saved.watchedPct < 97 ? saved.positionSec : 0}
+              onPosition={(pos, dur, persist) => state.reportPosition(lesson.id, pos, dur, persist)}
+            />
+          ) : (
+            <LessonPlayer media={lesson.media} availability={lesson.availability} cover={cover} title={lesson.title} />
+          )}
 
           <div className="flex flex-wrap items-center gap-2">
             {isDemo ? <DemoBadge label="Aula de exemplo" /> : null}
@@ -129,7 +161,24 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
                 <CircleCheck aria-hidden className="size-3" /> Concluída
               </span>
             ) : null}
+            {saved && saved.watchedPct > 0 && !done ? <span className="text-xs text-muted">{saved.watchedPct}% assistido</span> : null}
+            {canSave && lesson.availability === "disponivel" ? (
+              <button
+                type="button"
+                onClick={() => state.toggleFavorite(lesson.id)}
+                aria-pressed={favorite}
+                className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-brand hover:bg-blush"
+              >
+                {favorite ? <BookmarkCheck aria-hidden className="size-4" /> : <Bookmark aria-hidden className="size-4" />}
+                {favorite ? "Aula salva" : "Salvar aula"}
+              </button>
+            ) : null}
           </div>
+          {state.notice ? (
+            <p role="status" className="rounded-xl bg-surface px-3 py-2 text-xs text-muted ring-1 ring-line">
+              {state.notice}
+            </p>
+          ) : null}
 
           {lesson.summary ? <p className="text-[0.95rem] leading-relaxed text-fg sm:text-base">{lesson.summary}</p> : null}
 
@@ -160,7 +209,9 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
               <p className="mt-0.5 text-xs text-muted">
                 {getStatus(statusMap, planTask.id) === "completed"
                   ? "Concluída no plano."
-                  : "Esta aula é uma etapa de aprendizado do seu plano: concluir a aula conclui essa etapa (ações práticas são marcadas só por você)."}
+                  : real
+                    ? "Esta aula apoia uma etapa do seu plano. Assistir não conclui a etapa: marque-a no Meu Plano quando terminar."
+                    : "Esta aula é uma etapa de aprendizado do seu plano: concluir a aula conclui essa etapa (ações práticas são marcadas só por você)."}
               </p>
               <ButtonLink href={`/meu-plano/etapa/${planTask.id}`} variant="ghost" size="sm" className="-ml-3 mt-1">
                 Ver no Meu Plano
@@ -169,7 +220,10 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
             </section>
           ) : null}
 
+          {/* Aula oficial sem atividade cadastrada: o bloco não aparece (nada de texto genérico inventado). */}
+          {!real || lesson.practice || materials.length > 0 ? (
           <Card className="space-y-5 p-5 sm:p-6">
+            {!real || lesson.practice ? (
             <section className="rounded-xl bg-canvas p-4">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
                 <NotebookPen aria-hidden className="size-4 text-brand" />
@@ -177,6 +231,7 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
               </h2>
               <p className="mt-1 text-sm text-muted">{lesson.practice || "Atividade prática em preparação."}</p>
             </section>
+            ) : null}
             {materials.length > 0 ? (
               <section>
                 <h2 className="text-sm font-semibold text-fg">Materiais</h2>
@@ -195,6 +250,7 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
               </section>
             ) : null}
           </Card>
+          ) : null}
         </div>
 
         {/* Nesta trilha */}

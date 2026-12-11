@@ -34,7 +34,7 @@ type Editing = null | { mode: "new" } | { mode: "edit"; id: string } | { mode: "
 type OriginFilter = "todas" | "oficiais" | "rascunhos" | "exemplo";
 
 const AVAIL_OPTS = (Object.keys(AVAILABILITY_LABEL) as ContentAvailability[]).map((v) => ({ value: v, label: AVAILABILITY_LABEL[v] }));
-const LEVEL_OPTS = (Object.keys(LEVEL_LABEL) as LessonLevel[]).map((v) => ({ value: v, label: LEVEL_LABEL[v] }));
+const LEVEL_OPTS = [{ value: "", label: "Não informado" }, ...(Object.keys(LEVEL_LABEL) as LessonLevel[]).map((v) => ({ value: v, label: LEVEL_LABEL[v] }))];
 
 export function CoursesAdminView() {
   const { state, ctx } = useAdmin();
@@ -475,7 +475,7 @@ function LessonEditor({ editing, onClose }: { editing: Exclude<Editing, null>; o
           <TextInput label="Título da aula" required value={form.title} onChange={(t) => set("title", t)} max={160} className="sm:col-span-2" />
           <SelectInput label="Módulo" value={form.moduleId} onChange={(m) => set("moduleId", m)} options={modules.map((m) => ({ value: m.id, label: m.title }))} />
           <TextInput label="Ordem no módulo" type="number" value={String(form.order)} onChange={(o) => set("order", Number(o) || 0)} hint="1 = primeira aula do módulo." />
-          <SelectInput label="Nível" value={form.level} onChange={(l) => set("level", l)} options={LEVEL_OPTS} />
+          <SelectInput label="Nível" value={form.level ?? ""} onChange={(l) => set("level", (l || null) as LessonLevel | null)} options={LEVEL_OPTS} />
           <SelectInput label="Disponibilidade" value={form.availability} onChange={(a) => set("availability", a)} options={AVAIL_OPTS} />
         </FormSection>
 
@@ -557,7 +557,8 @@ function LessonEditor({ editing, onClose }: { editing: Exclude<Editing, null>; o
                 <p className="text-xs text-muted">{mod?.title}</p>
                 <p className="font-serif text-lg font-semibold leading-tight text-fg">{lesson.title || "Título da aula"}</p>
                 <p className="text-xs text-muted">
-                  {lesson.durationMinutes ? `${lesson.durationMinutes} min` : "Duração a definir"} · {LEVEL_LABEL[lesson.level]}
+                  {lesson.durationMinutes ? `${lesson.durationMinutes} min` : "Duração a definir"}
+                  {lesson.level ? ` · ${LEVEL_LABEL[lesson.level]}` : ""}
                 </p>
               </div>
             </div>

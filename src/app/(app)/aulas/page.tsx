@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { DemoModule } from "@/components/demo/demo-module";
 import { CatalogView } from "@/components/aulas/catalog-view";
 
-// Demo local: área de membros em trilhos (capas oficiais, aulas de exemplo). Alunas reais: “Em breve”.
+// Área de membros em trilhos (capas oficiais). O portão (demo, aulas reais ou “Em breve”) fica no layout.
 export const metadata: Metadata = { title: "Aulas" };
 
 export default function Page() {
-  return (
-    <DemoModule featureId="aulas">
-      <CatalogView />
-    </DemoModule>
-  );
+  return <CatalogView />;
 }

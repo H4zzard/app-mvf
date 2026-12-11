@@ -286,6 +286,21 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Reprodução só pelo ID (`requestViralPlayback`), reautorizada no servidor; bucket `videos-virais` PRIVADO e sem policy;
   nunca proxy de vídeo na Vercel. Upload ao Storage só com autorização (`--execute --confirm-project`).
 
+## Aulas oficiais no Cloudflare R2 (D183)
+
+- Inventário, mapa pasta→módulo, pendências e publicação: `docs/CATALOGO_AULAS_R2.md`. Os vídeos estão SÓ no bucket
+  privado `mvf-aulas`: nunca procurar local, enviar, baixar inteiro, recomprimir, renomear, mover ou apagar objetos.
+- Puro: `src/lib/aulas-r2/` (imports `.ts`); servidor: `server.ts` (server-only, único que importa
+  `src/content/aulas-midia.json` = ID → chave no bucket; há teste). Actions em `src/app/(app)/aulas/actions.ts`.
+- Navegador manda só o ID da aula; servidor reconfere sessão, `my_access`, `MVF_AULAS_MODE` e o catálogo OFICIAL e
+  assina GET temporário com a credencial de LEITURA. Escrita (`R2_UPLOAD_*`) nunca no app nem na Vercel (há teste).
+- Área real usa `officialCatalog` (sem aulas de exemplo); a demo continua com `catalog` (exemplos). Contexto único:
+  `useAulas()` (`src/components/aulas/aulas-context.tsx`). Nível/resumo/prática ausentes são omitidos, nunca inventados.
+- Progresso das aulas só pelas funções `lesson_*` (migration `20261212120000_aulas_progresso.sql` é PROPOSTA local);
+  verificação: `supabase/checks/aulas_estado_somente_leitura.sql`. Assistir nunca conclui tarefa do plano.
+- SCALE: `LESSON_REFS` liga só título idêntico; mudar ligação = decisão + teste `integracoes.test.ts`.
+- CLI: `npm run aulas-r2 -- check|inventario [--sondar]|piloto [l-id]` (somente leitura; nunca imprime chave ou URL).
+
 ## Páginas legais (lançamento)
 
 - `/privacidade`, `/termos`, `/reembolso`, `/cookies`: fonte única `src/config/legal.ts` (D154). Nunca inventar empresa,

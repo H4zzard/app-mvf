@@ -147,3 +147,16 @@ test("preflight com a configuração final de produção (A7 = manter, D175)", (
   // Convite seria aceito só com uma decisão futura registrada.
   assert.deepEqual(scaleKeys(checkEnv({ ...FINAL, MVF_SCALE_LEGACY: "convite" }, "producao", ALL_OK, "convite")).map((c) => c.level), ["ok"]);
 });
+
+test("aulas no R2 (D183): modo, credencial de leitura e escrita fora da hospedagem — sem exibir valores", () => {
+  const base = { NEXT_PUBLIC_SUPABASE_URL: "https://exemplo.supabase.co", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_x" };
+  const r2 = { R2_ACCOUNT_ID: "0123456789abcdef0123456789abcdef", R2_BUCKET_NAME: "mvf-aulas", R2_READ_ACCESS_KEY_ID: "id-leitura", R2_READ_SECRET_ACCESS_KEY: "segredo-leitura" };
+  const on = checkEnv({ ...base, MVF_AULAS_MODE: "liberado" }, "producao");
+  assert.ok(on.some((f) => f.level === "error" && f.key === "R2_READ_ACCESS_KEY_ID"));
+  const ok = checkEnv({ ...base, ...r2, MVF_AULAS_MODE: "equipe" }, "producao");
+  assert.ok(ok.some((f) => f.level === "ok" && f.key === "R2_READ_ACCESS_KEY_ID"));
+  assert.ok(!JSON.stringify(ok).includes("segredo-leitura") && !JSON.stringify(ok).includes("id-leitura"));
+  const write = checkEnv({ ...base, ...r2, R2_UPLOAD_SECRET_ACCESS_KEY: "escrita" }, "producao");
+  assert.ok(write.some((f) => f.level === "error" && f.key === "R2_UPLOAD_SECRET_ACCESS_KEY"));
+  assert.ok(checkEnv({ ...base, MVF_AULAS_MODE: "todas" }, "producao").some((f) => f.level === "error" && f.key === "MVF_AULAS_MODE"));
+});

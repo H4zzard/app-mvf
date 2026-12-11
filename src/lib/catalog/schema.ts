@@ -166,7 +166,7 @@ export function parseCatalogFile(raw: unknown, opts: { requireOfficial?: boolean
       if (l.durationMinutes !== null && !(Number.isInteger(l.durationMinutes) && (l.durationMinutes as number) >= 1 && (l.durationMinutes as number) <= 600)) {
         errors.push(`${p}.durationMinutes: minutos (1–600) ou null se ainda não souber.`);
       }
-      if (!oneOf(l.level, LEVELS)) errors.push(`${p}.level: ${LEVELS.join(", ")}.`);
+      if (l.level !== null && !oneOf(l.level, LEVELS)) errors.push(`${p}.level: ${LEVELS.join(", ")} ou null (não informado).`);
       if (!Array.isArray(l.tags) || !l.tags.every((t) => text(t, 40))) errors.push(`${p}.tags: lista de textos.`);
       if (!Array.isArray(l.prerequisites) || !l.prerequisites.every((t) => typeof t === "string")) errors.push(`${p}.prerequisites: lista de IDs de aula.`);
       if (!Array.isArray(l.materialIds) || !l.materialIds.every((t) => materialIds.has(String(t)))) errors.push(`${p}.materialIds: só IDs de materiais deste arquivo.`);
@@ -176,7 +176,7 @@ export function parseCatalogFile(raw: unknown, opts: { requireOfficial?: boolean
       if (!media || !originOk(l.origin, `${p}.origin`)) return;
       lessons.push({
         id, moduleId: String(l.moduleId), title: String(l.title), order: Number(l.order),
-        durationMinutes: (l.durationMinutes as number | null) ?? null, level: l.level as LessonLevel,
+        durationMinutes: (l.durationMinutes as number | null) ?? null, level: (l.level as LessonLevel | null) ?? null,
         tags: (l.tags as string[]) ?? [], prerequisites: (l.prerequisites as string[]) ?? [],
         summary: String(l.summary ?? ""), practice: String(l.practice ?? ""), media,
         materialIds: (l.materialIds as string[]) ?? [], origin: l.origin as ContentOrigin, availability: l.availability as ContentAvailability,

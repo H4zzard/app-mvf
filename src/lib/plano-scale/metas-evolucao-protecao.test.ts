@@ -407,7 +407,11 @@ test("B29: atalhos validados (só blocos do plano) e aulas/prints sem nada inven
   assert.ok(refs.every((r) => r.kind === "bloco" && placed(ia, r.blockId).length > 0));
   assert.ok(!refs.some((r) => r.kind === "bloco" && r.blockId === "B21"), "IA não tem B21");
   assert.ok(refs.some((r) => r.kind === "bloco" && r.blockId === "B22"));
-  for (const it of block(plan(D), "B29").items.filter((i) => i.kind === "aula")) assert.equal(it.lesson!.catalogLessonId, null, "aula oficial ainda não cadastrada");
+  // “Na prática” tem aula oficial de título idêntico; “quais métricas importam” é só parecida (pendente, D183).
+  for (const it of block(plan(D), "B29").items.filter((i) => i.kind === "aula")) {
+    const expected = it.lesson!.id === "aula-metricas-na-pratica" ? "l-como-ver-suas-metricas-na-pratica" : null;
+    assert.equal(it.lesson!.catalogLessonId, expected, it.lesson!.id);
+  }
   const need = printInventory().filter((n) => n.blockId === "B29");
   assert.deepEqual(
     need.map((n) => n.itemId),

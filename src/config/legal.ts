@@ -96,6 +96,11 @@ export const DATA_INVENTORY: readonly DataItem[] = [
   { data: "Situação dos vídeos de boas-vindas (pendente ou assistido)", purpose: "Mostrar o que falta no primeiro acesso", source: "Você (uso do app)" },
   { data: "Progresso nas etapas do plano", purpose: "Mostrar o próximo passo e o que você já concluiu", source: "Você (uso do app)" },
   {
+    data: "Progresso nas aulas: ponto do vídeo em que você parou, quanto já assistiu, aulas concluídas, aulas salvas e quando assistiu por último",
+    purpose: "Continuar a aula de onde parou em qualquer aparelho e mostrar o que você já assistiu. Não conclui tarefas do plano",
+    source: "Você (uso do app) e o servidor (data e hora)",
+  },
+  {
     data:
       "Plano de ação gerado e o seu progresso nele: tarefas concluídas, “fazer depois” e “não se aplica”, data do marco de 1.000 seguidores, confirmação dos cuidados antes da primeira venda e registro de cada ação com data e hora",
     purpose: "Mostrar o próximo passo, o que você já fez e manter o plano igual em qualquer aparelho",
@@ -142,6 +147,11 @@ export const VENDORS: readonly Vendor[] = [
     role: "Inteligência artificial que gera as respostas da Nina",
     receives:
       "O texto da conversa, um identificador anônimo (sem seu e-mail ou nome de conta) e, se você usa o plano de ação, só em que fase dele você está (nunca as respostas da triagem, renda, comissão, WhatsApp ou anotações)",
+  },
+  {
+    name: "Cloudflare (R2)",
+    role: "Armazenamento e entrega dos vídeos das aulas",
+    receives: "Dados técnicos do navegador ao reproduzir (por exemplo, endereço IP). O link do vídeo é temporário e não leva seu e-mail ou nome",
   },
   { name: "YouTube e Vimeo", role: "Player das aulas, quando houver vídeo publicado", receives: "Dados técnicos do navegador ao reproduzir, em modo de privacidade reforçada" },
   { name: "Provedor de e-mail do link de acesso", role: "Envio do link para entrar", receives: "Seu e-mail" },

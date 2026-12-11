@@ -12,6 +12,8 @@ import { greetingName } from "@/lib/greeting";
 import { canPreviewModules, readConfig } from "@/lib/config/env";
 import { scaleShellState } from "@/lib/plano-scale/server";
 import { ScaleBootOffer } from "@/components/plano-scale/scale-boot-offer";
+import { aulasViewFor, readAulasMode } from "@/lib/aulas-r2/media";
+import { toAulasViewer } from "@/lib/aulas-r2/server";
 
 /**
  * Área privada. A sessão e o direito de acesso são verificados NO SERVIDOR
@@ -38,7 +40,7 @@ async function PrivateApp({ children }: { children: React.ReactNode }) {
 
   if (viewer.kind === "demo") {
     return (
-      <SessionProvider viewer={{ mode: "demo" }}>
+      <SessionProvider viewer={{ mode: "demo", aulas: aulasViewFor(toAulasViewer(viewer), readAulasMode(process.env)) === "real" }}>
         <PlanProvider persistence={{ kind: "memory" }}>
           <DemoProvider>
             <AppShell demo scalePlan={scalePlan}>
@@ -60,6 +62,7 @@ async function PrivateApp({ children }: { children: React.ReactNode }) {
     role: primaryRole(viewer.roles),
     roles: viewer.roles,
     modulesPreview: canPreviewModules(readConfig(), viewer.email),
+    aulas: aulasViewFor(toAulasViewer(viewer), readAulasMode(process.env)) === "real",
   };
 
   return (

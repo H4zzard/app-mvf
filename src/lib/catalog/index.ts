@@ -19,4 +19,16 @@ if (!parsed.ok) {
 export const INCLUDE_DEMO_LESSONS = true;
 
 export const officialCatalogFile = parsed.file;
-export const catalog = createCatalogApi(buildCatalog(parsed.file, INCLUDE_DEMO_LESSONS ? DEMO_OVERLAY : null));
+/**
+ * Catálogo da DEMONSTRAÇÃO (e das telas de exemplo que citam aulas): módulos e capas oficiais + aulas
+ * de EXEMPLO, como sempre foi. As aulas oficiais do R2 NÃO entram aqui: elas só tocam com conta real
+ * (ver `officialCatalog`), e misturá-las quebraria os vínculos de exemplo da demo.
+ */
+export const catalog = createCatalogApi(
+  buildCatalog({ ...parsed.file, lessons: [], lessonAliases: {} }, INCLUDE_DEMO_LESSONS ? DEMO_OVERLAY : null),
+);
+/**
+ * Só o conteúdo OFICIAL (sem aulas de exemplo): é o que alunas reais veem na área de aulas e o
+ * único catálogo aceito pelo servidor para reproduzir vídeo e salvar progresso.
+ */
+export const officialCatalog = createCatalogApi(buildCatalog(parsed.file, null));

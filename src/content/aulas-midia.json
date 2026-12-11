@@ -1,0 +1,574 @@
+{
+  "version": 1,
+  "bucket": "mvf-aulas",
+  "assets": {
+    "r2-a-estrutura-de-todo-video-que-vende": {
+      "key": "Protocolo Pré Postagem/A estrutura de todo video que vende - Formação MVF.mp4",
+      "bytes": 178533693,
+      "contentType": "video/mp4",
+      "durationSec": 492.17,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-a-regra-do-repost": {
+      "key": "Estratégias Secretas de Escala/A regra do repost - Formação MVF.mp4",
+      "bytes": 38058904,
+      "contentType": "video/mp4",
+      "durationSec": 104.1,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-a-tecnica-do-aquecimento-o-plano-de-48h": {
+      "key": "Sua Vitrine Viral do Zero/A Técnica do Aquecimento O Plano de 48h - Formação MVF.mp4",
+      "bytes": 118834811,
+      "contentType": "video/mp4",
+      "durationSec": 329.3,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-acesso-a-comunidade-de-avisos-mvf": {
+      "key": "Suporte Individual/Acesso a comunidade de avisos MVF.mp4",
+      "bytes": 17115110,
+      "contentType": "video/mp4",
+      "durationSec": 47.47,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-amostras-reembolsaveis-e-gratuita": {
+      "key": "Virando Creator do Tiktok Shop/Amostras reembolsáveis e gratuita - Formação MVF.mp4",
+      "bytes": 55623175,
+      "contentType": "video/mp4",
+      "durationSec": 153.17,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-as-3-formas-de-vender-sem-aparecer": {
+      "key": "Venda no Tiktok Sem Aparecer/AS 3 FORMAS DE VENDER SEM APARECER - Formação MVF.mp4",
+      "bytes": 106447802,
+      "contentType": "video/mp4",
+      "durationSec": 292.73,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-auto-diagnostico-em-qual-ponto-voce-esta": {
+      "key": "Primeiros Passos/Auto Diagnóstico - em qual ponto voce está?.mp4",
+      "bytes": 25269701,
+      "contentType": "video/mp4",
+      "durationSec": 69.2,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-b-roll-e-pov-na-pratica": {
+      "key": "Venda no Tiktok Usando a sua Imagem/B-roll e POV na prática. - Formação MVF.mp4",
+      "bytes": 93850477,
+      "contentType": "video/mp4",
+      "durationSec": 256.4,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-bio-magnetica": {
+      "key": "Sua Vitrine Viral do Zero/Bio Magnetica.mp4",
+      "bytes": 107785281,
+      "contentType": "video/mp4",
+      "durationSec": 296.77,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-comentarios-estrategicos": {
+      "key": "Estratégias Secretas de Escala/Comentários estratégicos - Formação MVF.mp4",
+      "bytes": 65955871,
+      "contentType": "video/mp4",
+      "durationSec": 181.57,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-buscar-produtos-campeoes": {
+      "key": "Virando Creator do Tiktok Shop/COMO BUSCAR PRODUTOS CAMPEÕES - Formação MVF.mp4",
+      "bytes": 129206799,
+      "contentType": "video/mp4",
+      "durationSec": 355.53,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-colocar-o-link-do-produto-no-seu-video": {
+      "key": "Virando Creator do Tiktok Shop/Como colocar o link do produto no seu vídeo - Formação MVF.mp4",
+      "bytes": 47529138,
+      "contentType": "video/mp4",
+      "durationSec": 129.37,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-comecar-estando-fora-do-brasil": {
+      "key": "Sua Vitrine Viral do Zero/Como começar estando fora do Brasil.mp4",
+      "bytes": 84348184,
+      "contentType": "video/mp4",
+      "durationSec": 232.37,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-conseguir-seus-2-mil-seguidores": {
+      "key": "Virando Creator do Tiktok Shop/COMO CONSEGUIR SEUS 2 MIL SEGUIDORES - Formação MVF.mp4",
+      "bytes": 74600183,
+      "contentType": "video/mp4",
+      "durationSec": 207.67,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-criar-conteudo-com-ou-sem-o-produto-em-maos": {
+      "key": "Protocolo Pré Postagem/Como criar conteúdo com ou sem o produto em mãos - Formação MVF.mp4",
+      "bytes": 75907499,
+      "contentType": "video/mp4",
+      "durationSec": 209.1,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-criar-seu-biosite": {
+      "key": "Sua Vitrine Viral do Zero/Como criar seu Biosite - Formação MVF.mp4",
+      "bytes": 169795540,
+      "contentType": "video/mp4",
+      "durationSec": 549.5,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-criar-sua-vitrine-no-perfil-e-adicionar-produtos": {
+      "key": "Virando Creator do Tiktok Shop/Como criar sua vitrine no perfil e adicionar produtos - Formação MVF.mp4",
+      "bytes": 64019564,
+      "contentType": "video/mp4",
+      "durationSec": 176,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-criar-takes-sem-mostrar-o-rosto": {
+      "key": "Venda no Tiktok Sem Aparecer/Como criar takes sem mostrar o rosto - Formação MVF.mp4",
+      "bytes": 165477812,
+      "contentType": "video/mp4",
+      "durationSec": 456.23,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-criar-videos-com-os-materiais-da-marca": {
+      "key": "Venda no Tiktok Sem Aparecer/Como criar vídeos com os materiais da marca. - Formação MVF.mp4",
+      "bytes": 178299140,
+      "contentType": "video/mp4",
+      "durationSec": 490.77,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-criar-videos-usando-ia": {
+      "key": "Venda no Tiktok Sem Aparecer/Como criar videos usando IA - Formação MVF.mp4",
+      "bytes": 142914099,
+      "contentType": "video/mp4",
+      "durationSec": 391.77,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-e-quando-sacar-seu-dinheiro": {
+      "key": "Suporte Individual/Como e quando sacar seu dinheiro.mp4",
+      "bytes": 76924001,
+      "contentType": "video/mp4",
+      "durationSec": 210.67,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-editar-no-capcut": {
+      "key": "Protocolo Pré Postagem/Como editar no CapCut - Formação MVF.mp4",
+      "bytes": 95785747,
+      "contentType": "video/mp4",
+      "durationSec": 263.93,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-editar-video-direto-no-tiktok": {
+      "key": "Protocolo Pré Postagem/Como editar vídeo direto no TikTok - Formação MVF.mp4",
+      "bytes": 99598348,
+      "contentType": "video/mp4",
+      "durationSec": 274.43,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-esse-modulo-funciona": {
+      "key": "Virando Creator do Tiktok Shop/Como esse módulo funciona - Formação MVF.mp4",
+      "bytes": 42060420,
+      "contentType": "video/mp4",
+      "durationSec": 115.83,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-nao-tomar-punicao-no-tiktok-shop": {
+      "key": "Virando Creator do Tiktok Shop/COMO NÃO TOMAR PUNIÇÃO NO TIKTOK SHOP - Formação MVF.mp4",
+      "bytes": 73529931,
+      "contentType": "video/mp4",
+      "durationSec": 202.83,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-pedir-suas-amostras-na-pratica": {
+      "key": "Virando Creator do Tiktok Shop/Como pedir suas amostras na prática - Formação MVF.mp4",
+      "bytes": 110218804,
+      "contentType": "video/mp4",
+      "durationSec": 302.7,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-pegar-seu-link-de-parceira-numi": {
+      "key": "NUMI: O produto exclusivo/Como Pegar Seu Link de Parceira NUMI.mp4",
+      "bytes": 60013607,
+      "contentType": "video/mp4",
+      "durationSec": 198.13,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-planejar-uma-semana-de-conteudo-em-um-dia-na-pratica": {
+      "key": "Protocolo Pré Postagem/Como Planejar Uma Semana de Conteúdo em Um Dia na prática - Formação MVF.mp4",
+      "bytes": 241698193,
+      "contentType": "video/mp4",
+      "durationSec": 663.83,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-sacar-dinheiro-prazos": {
+      "key": "Virando Creator do Tiktok Shop/Como sacar dinheiro prazos - Formação MVF.mp4",
+      "bytes": 76882736,
+      "contentType": "video/mp4",
+      "durationSec": 210.83,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-se-cadastrar-na-plataforma": {
+      "key": "Suporte Individual/Como se cadastrar na plataforma.mp4",
+      "bytes": 73758828,
+      "contentType": "video/mp4",
+      "durationSec": 260,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-se-cadastrar-no-tiktok-shop": {
+      "key": "Virando Creator do Tiktok Shop/Como se cadastrar no TikTok Shop - Formação MVF.mp4",
+      "bytes": 43809510,
+      "contentType": "video/mp4",
+      "durationSec": 119.97,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-ver-suas-metricas-na-pratica": {
+      "key": "Virando Creator do Tiktok Shop/Como ver suas métricas na prática - Formação MVF.mp4",
+      "bytes": 88237296,
+      "contentType": "video/mp4",
+      "durationSec": 242.1,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-voce-vai-vender-antes-e-depois-dos-2-mil-seguidores": {
+      "key": "Suporte Individual/Como você vai vender- antes e depois dos 2 mil seguidores.mp4",
+      "bytes": 41345939,
+      "contentType": "video/mp4",
+      "durationSec": 113.33,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-conheca-a-numi": {
+      "key": "NUMI: O produto exclusivo/Conheça a NUMI.mp4",
+      "bytes": 148826345,
+      "contentType": "video/mp4",
+      "durationSec": 409.5,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-criando-sua-conta-do-jeito-certo": {
+      "key": "Sua Vitrine Viral do Zero/Criando sua conta do jeito certo.mp4",
+      "bytes": 97348884,
+      "contentType": "video/mp4",
+      "durationSec": 270.17,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-criando-uma-imagem-e-video-pov": {
+      "key": "Laboratório de Avatares/Criando uma imagem e vídeo POV - Formação MVF.mp4",
+      "bytes": 145230698,
+      "contentType": "video/mp4",
+      "durationSec": 673.43,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-criando-video-pov": {
+      "key": "Laboratório de Avatares/Criando vídeo POV - Formação MVF.mp4",
+      "bytes": 87237196,
+      "contentType": "video/mp4",
+      "durationSec": 490.97,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-criterios-para-escolher-um-produto": {
+      "key": "Suporte Individual/Critérios para escolher um produto.mp4",
+      "bytes": 202046470,
+      "contentType": "video/mp4",
+      "durationSec": 600.03,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-decisao-para-se-tornar-uma-senhora": {
+      "key": "Primeiros Passos/Decisão para se tornar uma senhora.mp4",
+      "bytes": 267677674,
+      "contentType": "video/mp4",
+      "durationSec": 740.3,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-do-zero-ao-video-postado-sem-aparecer": {
+      "key": "Venda no Tiktok Sem Aparecer/DO ZERO AO VÍDEO POSTADO SEM APARECER - Formação MVF.mp4",
+      "bytes": 30828220,
+      "contentType": "video/mp4",
+      "durationSec": 83.43,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-do-zero-ao-video-postado-usando-sua-imagem": {
+      "key": "Venda no Tiktok Usando a sua Imagem/DO ZERO AO VÍDEO POSTADO USANDO SUA IMAGEM - Formação MVF.mp4",
+      "bytes": 14188122,
+      "contentType": "video/mp4",
+      "durationSec": 38.77,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-e-melhor-comecar-com-cpf-ou-cnpj": {
+      "key": "Suporte Individual/É melhor começar com CPF ou CNPJ?.mp4",
+      "bytes": 40199770,
+      "contentType": "video/mp4",
+      "durationSec": 110.67,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-escolha-sua-forma-de-vender": {
+      "key": "Protocolo Pré Postagem/Escolha sua forma de vender - Formação MVF.mp4",
+      "bytes": 79785830,
+      "contentType": "video/mp4",
+      "durationSec": 219.7,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-falado-sem-mostrar-o-rosto-na-pratica": {
+      "key": "Venda no Tiktok Usando a sua Imagem/Falado sem mostrar o rosto na prática. - Formação MVF.mp4",
+      "bytes": 67885069,
+      "contentType": "video/mp4",
+      "durationSec": 184.3,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-informacoes-importantes-pro-seu-conteudo": {
+      "key": "Protocolo Pré Postagem/Informacões importantes pro seu conteúdo - Formação MVF.mp4",
+      "bytes": 79242960,
+      "contentType": "video/mp4",
+      "durationSec": 217.77,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-meu-produto-recomendado": {
+      "key": "Suporte Individual/Meu produto recomendado.mp4",
+      "bytes": 122994384,
+      "contentType": "video/mp4",
+      "durationSec": 339.03,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-o-mapa-do-tiktok": {
+      "key": "Sua Vitrine Viral do Zero/O Mapa do TikTok.mp4",
+      "bytes": 58355231,
+      "contentType": "video/mp4",
+      "durationSec": 159.7,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-o-poder-de-aparecer": {
+      "key": "Venda no Tiktok Usando a sua Imagem/O Poder de Aparecer - Formação MVF.mp4",
+      "bytes": 42076820,
+      "contentType": "video/mp4",
+      "durationSec": 115.17,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-o-protocolo-da-venda": {
+      "key": "Ajuste de Rota e Escala/O Protocolo da venda - Formação MVF.mp4",
+      "bytes": 43611804,
+      "contentType": "video/mp4",
+      "durationSec": 118.9,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-o-que-fazer-se-eu-tomar-uma-punicao": {
+      "key": "Virando Creator do Tiktok Shop/O QUE FAZER SE EU TOMAR UMA PUNICAO_ - Formação MVF.mp4",
+      "bytes": 73712163,
+      "contentType": "video/mp4",
+      "durationSec": 203.1,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-o-que-nao-falar-nos-videos": {
+      "key": "Virando Creator do Tiktok Shop/O que nao falar nos videos - Formação MVF.mp4",
+      "bytes": 65324987,
+      "contentType": "video/mp4",
+      "durationSec": 180.37,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-o-que-voce-vai-aprender-nesse-modulo": {
+      "key": "Protocolo Pré Postagem/O que você vai aprender nesse módulo - Formação MVF.mp4",
+      "bytes": 26056205,
+      "contentType": "video/mp4",
+      "durationSec": 70.23,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-o-que-voce-vai-construir-nesse-modulo": {
+      "key": "Suporte Individual/O que você vai construir nesse módulo.mp4",
+      "bytes": 24306252,
+      "contentType": "video/mp4",
+      "durationSec": 66.6,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-onde-esta-o-erro": {
+      "key": "Ajuste de Rota e Escala/Onde está o erro_ - Formação MVF.mp4",
+      "bytes": 56314229,
+      "contentType": "video/mp4",
+      "durationSec": 155.17,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-os-motivos-urgentes-para-comecar-hoje": {
+      "key": "Primeiros Passos/Os motivos urgentes para começar hoje.mp4",
+      "bytes": 108865303,
+      "contentType": "video/mp4",
+      "durationSec": 300.7,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-painel-do-creator-como-navegar": {
+      "key": "Virando Creator do Tiktok Shop/Painel do creator — como navegar - Formação MVF.mp4",
+      "bytes": 148690190,
+      "contentType": "video/mp4",
+      "durationSec": 411.27,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-plano-de-execucao-metodo-30-30-30": {
+      "key": "Protocolo Pré Postagem/Plano de Execução_ Método 30-30-30 - Formação MVF.mp4",
+      "bytes": 79395926,
+      "contentType": "video/mp4",
+      "durationSec": 218.5,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-por-que-ainda-nao-vendi": {
+      "key": "Ajuste de Rota e Escala/Por que ainda não vendi_ - Formação MVF.mp4",
+      "bytes": 18595531,
+      "contentType": "video/mp4",
+      "durationSec": 50.43,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-por-que-produtos-femininos-vendem-mais": {
+      "key": "Suporte Individual/Por que produtos femininos vendem mais.mp4",
+      "bytes": 102234138,
+      "contentType": "video/mp4",
+      "durationSec": 282.2,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-primeiro-acesso-kiwify": {
+      "key": "Primeiro Acesso/01. Primeiro acesso Kiwify.mp4",
+      "bytes": 252969505,
+      "contentType": "video/mp4",
+      "durationSec": 299.98,
+      "width": 1920,
+      "height": 1080
+    },
+    "r2-quais-metricas-importar-e-por-que": {
+      "key": "Virando Creator do Tiktok Shop/Quais métricas importar e por que_ - Formação MVF.mp4",
+      "bytes": 74520748,
+      "contentType": "video/mp4",
+      "durationSec": 206.03,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-quantos-videos-postar-por-dia": {
+      "key": "Protocolo Pré Postagem/Quantos videos postar por dia_ - Formação MVF.mp4",
+      "bytes": 77911091,
+      "contentType": "video/mp4",
+      "durationSec": 213.93,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-regras-para-ser-parceira-numi": {
+      "key": "NUMI: O produto exclusivo/Regras Para Ser Parceira NUMI.mp4",
+      "bytes": 13240223,
+      "contentType": "video/mp4",
+      "durationSec": 36.27,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-remarketing-organico-no-tiktok": {
+      "key": "Estratégias Secretas de Escala/Remarketing orgânico no TikTok - Formação MVF.mp4",
+      "bytes": 50753200,
+      "contentType": "video/mp4",
+      "durationSec": 139.3,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-respondendo-comentarios-que-vende": {
+      "key": "Venda no Tiktok Usando a sua Imagem/RESPONDENDO COMENTÁRIOS QUE VENDE - Formação MVF.mp4",
+      "bytes": 90437742,
+      "contentType": "video/mp4",
+      "durationSec": 254.77,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-sac-da-numi": {
+      "key": "NUMI: O produto exclusivo/SAC da NUMI.mp4",
+      "bytes": 16549245,
+      "contentType": "video/mp4",
+      "durationSec": 45.47,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-suporte-individual-como-acessar": {
+      "key": "Suporte Individual/Suporte individual : como acessar.mp4",
+      "bytes": 48668023,
+      "contentType": "video/mp4",
+      "durationSec": 133.5,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-tipos-de-conteudo-usando-sua-imagem": {
+      "key": "Venda no Tiktok Usando a sua Imagem/Tipos de conteúdo usando sua imagem - Formação MVF.mp4",
+      "bytes": 44924384,
+      "contentType": "video/mp4",
+      "durationSec": 122.83,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-tribo-das-senhoras": {
+      "key": "Primeiros Passos/Tribo das Senhoras.mp4",
+      "bytes": 195107473,
+      "contentType": "video/mp4",
+      "durationSec": 537.6,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-video-falado-na-pratica": {
+      "key": "Venda no Tiktok Usando a sua Imagem/VÍDEO FALADO NA PRÁTICA - Formação MVF.mp4",
+      "bytes": 137484832,
+      "contentType": "video/mp4",
+      "durationSec": 375.9,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-voce-concluiu-a-fase-1-checklist-de-verificacao": {
+      "key": "Sua Vitrine Viral do Zero/Você concluiu a Fase 1 Checklist de Verificação - Formação MVF.mp4",
+      "bytes": 38109839,
+      "contentType": "video/mp4",
+      "durationSec": 103.93,
+      "width": 1280,
+      "height": 720
+    }
+  }
+}

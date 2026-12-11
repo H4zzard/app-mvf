@@ -190,3 +190,8 @@ test("canal oficial (D175): WhatsApp confirmado, o mesmo para atendimento e priv
   assert.equal(PRIVACY_NOTICE.version, "proposta-2026-12-10-v5");
   assert.equal(PRIVACY_NOTICE.status, "aguardando_aprovacao", "privacidade continua pendente (não aprovar sem o operador)");
 });
+
+test("aulas no R2 (D183): fornecedor e progresso das aulas declarados", () => {
+  assert.ok(VENDORS.some((v) => /Cloudflare/.test(v.name) && /vídeos das aulas/.test(v.role)));
+  assert.ok(DATA_INVENTORY.some((d) => /Progresso nas aulas/.test(d.data) && /Não conclui tarefas/.test(d.purpose)));
+});

@@ -20,6 +20,7 @@ export interface Finding {
 import { SCALE_APPROVALS, SCALE_LEGACY_DECISION, type LegacyDecision, type ScaleApprovals } from "../../config/scale-lancamento.ts";
 import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
 import { COMPANY } from "../../config/legal.ts";
+import { readR2Config } from "../aulas-r2/config.ts";
 
 /** As MESMAS aprovações que o portão (`decideScaleGate`) exige, incluindo o aviso de dados (A6). */
 export type LaunchApprovals = ScaleApprovals & { privacyNotice: ScaleApprovals["methodology"] };
@@ -63,6 +64,7 @@ export const SECRET_ENV_NAMES = [
   "KIWIFY_WEBHOOK_TOKEN",
   "KIWIFY_WEBHOOK_TOKEN_PREVIOUS",
   "DEEPSEEK_API_KEY",
+  "R2_READ_SECRET_ACCESS_KEY",
 ] as const;
 
 export function checkEnv(env: Env, target: PreflightTarget, approvals: LaunchApprovals = CURRENT_APPROVALS, legacyDecision: LegacyDecision = SCALE_LEGACY_DECISION): Finding[] {
@@ -238,6 +240,25 @@ export function checkEnv(env: Env, target: PreflightTarget, approvals: LaunchApp
   const rollout = val(env, "MVF_SCALE_ROLLOUT");
   if (rollout && rollout !== "todas") add("error", "MVF_SCALE_ROLLOUT", "Valor desconhecido (só “todas” ou vazio). Vazio = só o grupo controlado.");
   else if (rollout === "todas") add(scaleMode === "lancamento" ? "warn" : "ok", "MVF_SCALE_ROLLOUT", scaleMode === "lancamento" ? "Abre o MVF SCALE para TODAS as alunas com acesso: confirme a autorização." : "Sem efeito fora do modo lancamento.");
+
+  // --- Aulas oficiais no Cloudflare R2 (D183) ---
+  const aulasRaw = val(env, "MVF_AULAS_MODE");
+  const aulasMode = aulasRaw === "equipe" || aulasRaw === "liberado" ? aulasRaw : aulasRaw ? null : "desligado";
+  if (aulasMode === null) add("error", "MVF_AULAS_MODE", "Valor desconhecido (use desligado, equipe ou liberado). O app trata como desligado.");
+  const r2 = readR2Config(env);
+  if (r2.ok) add("ok", "R2_READ_ACCESS_KEY_ID", "Credencial de LEITURA do R2 presente, endpoint privado (valores não exibidos).");
+  else if (aulasMode === "equipe" || aulasMode === "liberado") {
+    add("error", "R2_READ_ACCESS_KEY_ID", `Aulas ligadas sem o R2 configurado: os vídeos ficam indisponíveis. Faltando: ${[...r2.missing, ...r2.invalid].join(", ")} (só nomes).`);
+  } else if (r2.missing.length < 4 || r2.invalid.length) {
+    add("warn", "R2_READ_ACCESS_KEY_ID", `R2 incompleto: ${[...r2.missing, ...r2.invalid].join(", ")} (só nomes).`);
+  }
+  for (const k of ["R2_UPLOAD_ACCESS_KEY_ID", "R2_UPLOAD_SECRET_ACCESS_KEY"]) {
+    if (val(env, k)) add(remote ? "error" : "warn", k, remote ? "Credencial de ESCRITA do R2 não deve ir para a hospedagem: remova." : "Credencial de escrita só nesta máquina (o app não lê).");
+  }
+  if (aulasMode === "liberado") add("ok", "MVF_AULAS_MODE", "Liberado: toda conta com acesso ativo vê as aulas oficiais (confirme a autorização).");
+  else if (aulasMode === "equipe") add("ok", "MVF_AULAS_MODE", "Equipe: só admin, expert, suporte e moderação veem as aulas oficiais.");
+  else if (aulasMode === "desligado") add("ok", "MVF_AULAS_MODE", "Desligado: alunas veem “Em breve” na área de aulas (como antes).");
+  if (val(env, "MVF_AULAS_DEMO_REAIS") === "true" && remote) add("warn", "MVF_AULAS_DEMO_REAIS", "Só tem efeito no modo demo local; remova da hospedagem.");
 
   // --- Gestão real (/gestao com dados reais) ---
   const gestao = val(env, "MVF_GESTAO_MODE");

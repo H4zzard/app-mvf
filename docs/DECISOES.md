@@ -892,6 +892,24 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     a assinatura e delega. Mesmos papéis e auditoria; detalhe ganha o resumo de acesso. Reinício inalterado.
   - Migration `20261211120000_gestao_contas_autorizadas.sql` (proposta local). Sem ela a tela avisa, nunca mostra lista parcial.
 
+- **D183 · Aulas oficiais hospedadas no Cloudflare R2 (bucket privado `mvf-aulas`).**
+  - Fonte dos vídeos: o bucket (inventário somente leitura em `docs/CATALOGO_AULAS_R2.md`). Nada local, sem upload, sem
+    recompressão, sem renomear objetos. Pasta = módulo (nome idêntico); título = nome do arquivo (sem “ - Formação MVF”);
+    ordem pela numeração das transcrições do curso (arquivos não têm número) — A CONFIRMAR pela equipe.
+  - 71 aulas no catálogo oficial (`l-…`, IDs estáveis). Fora até decisão: pasta “Sistema MVF” (7) e 1 arquivo sem nome.
+  - Chave do objeto só no manifesto `src/content/aulas-midia.json`, importado só por `src/lib/aulas-r2/server.ts`
+    (server-only). O navegador manda o ID da aula; o servidor reconfere sessão, acesso ativo (`my_access`: compra,
+    liberação manual ou equipe), o portão e o catálogo oficial, e assina um GET temporário (15 min–2 h) com a
+    credencial de LEITURA. O vídeo vai do R2 direto ao aparelho (HTTP Range); nada passa pela Vercel nem pelo SW.
+  - Portão `MVF_AULAS_MODE` desligado (padrão) | equipe | liberado; a prévia `MVF_PREVIEW_MODULES` também vê. Demo local
+    só toca vídeo real com `MVF_AULAS_DEMO_REAIS=true` (development). Demo continua com as aulas de exemplo.
+  - Área real: só módulos com aula oficial; nível/resumo/prática não informados são omitidos (nada inventado).
+  - Progresso (posição, % assistido, concluídas, favoritas, recentes) no Supabase por funções `lesson_*` (RLS sem
+    política; identidade da sessão). Gravado a cada ~30 s tocando, ao pausar, terminar e sair. Não conclui tarefa do plano.
+    Migration `20261212120000_aulas_progresso.sql` é PROPOSTA local; sem ela a tela avisa que não está salvando.
+  - SCALE: só 5 referências com título idêntico ligadas (`LESSON_REFS`); 4 propostas aguardam a equipe; 2 sem aula.
+  - Fornecedor novo (Cloudflare) e dado novo (progresso das aulas) declarados em `legal.ts`; aviso de dados segue pendente.
+
 ## Em aberto (não decidir sem o operador/expert)
 
 - MVF SCALE: decisões A1–A11 de `docs/MVF_SCALE_IMPLEMENTACAO.md` ainda abertas e a aprovação do aviso de dados

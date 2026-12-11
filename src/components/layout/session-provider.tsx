@@ -13,8 +13,8 @@ import type { User, UserRole } from "@/types";
 import { DEMO_USER } from "@/demo/session";
 
 export type ClientViewer =
-  | { mode: "demo" }
-  | { mode: "member"; displayName: string; initials: string; role: UserRole; roles: UserRole[]; modulesPreview?: boolean };
+  | { mode: "demo"; aulas?: boolean }
+  | { mode: "member"; displayName: string; initials: string; role: UserRole; roles: UserRole[]; modulesPreview?: boolean; aulas?: boolean };
 
 interface SessionContextValue {
   user: User;
@@ -22,6 +22,8 @@ interface SessionContextValue {
   mode: ClientViewer["mode"];
   /** Módulos com tela de demonstração liberados (modo demo ou prévia autorizada no servidor). */
   modulesPreview: boolean;
+  /** Área de aulas aberta para esta conta (decidido no servidor; o servidor reconfere em cada ação). */
+  aulas: boolean;
   /** Somente modo demo; no modo real é um no-op. */
   setDemoRole: (role: UserRole) => void;
 }
@@ -41,6 +43,7 @@ export function SessionProvider({
       return {
         mode: "member",
         modulesPreview: viewer.modulesPreview === true,
+        aulas: viewer.aulas === true,
         roles: viewer.roles,
         user: { id: "me", displayName: viewer.displayName, initials: viewer.initials, role: viewer.role, isDemo: false },
         setDemoRole: () => {},
@@ -49,6 +52,7 @@ export function SessionProvider({
     return {
       mode: "demo",
       modulesPreview: true,
+      aulas: viewer.aulas === true,
       roles: [demoRole],
       user: { ...DEMO_USER, role: demoRole },
       setDemoRole: setDemoRoleState,

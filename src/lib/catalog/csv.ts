@@ -96,7 +96,7 @@ export function lessonsFromCsv(text: string): CsvLessonsResult {
       title: col(r, "titulo"),
       order: Number(col(r, "ordem")),
       durationMinutes: duration === "" ? null : Number(duration),
-      level: col(r, "nivel") || "fundamento",
+      level: col(r, "nivel") || null, // vazio = não informado (nada inventado)
       tags: list(col(r, "tags")),
       prerequisites: list(col(r, "prerequisitos")),
       summary: col(r, "resumo"),

@@ -186,7 +186,7 @@ export function lessonsToCsv(lessons: CatalogLesson[]): string {
       ordem: String(l.order),
       titulo: l.title,
       duracao_min: l.durationMinutes === null ? "" : String(l.durationMinutes),
-      nivel: l.level,
+      nivel: l.level ?? "",
       tags: l.tags.join(";"),
       prerequisitos: l.prerequisites.join(";"),
       resumo: l.summary,

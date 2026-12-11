@@ -85,7 +85,8 @@ export interface CatalogLesson {
   order: number;
   /** `null` quando a duração ainda não é conhecida. */
   durationMinutes: number | null;
-  level: LessonLevel;
+  /** `null` = nível não informado pela equipe (nada inventado; a interface omite). */
+  level: LessonLevel | null;
   tags: string[];
   /** IDs de aulas que idealmente vêm antes (só recomendação, não bloqueia). */
   prerequisites: string[];

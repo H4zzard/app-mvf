@@ -7,7 +7,7 @@
  * As rotas válidas não mudam: IDs existentes (e aliases de aulas, que redirecionam)
  * seguem para a página normalmente. A página mantém o `notFound()` como segunda defesa.
  */
-import { catalog } from "../catalog/index.ts";
+import { catalog, officialCatalog } from "../catalog/index.ts";
 import { productCatalog } from "../products/index.ts";
 import { JOURNEY_STEPS } from "../../demo/journey-catalog.ts";
 
@@ -22,7 +22,8 @@ export function isUnknownDetailPath(pathname: string): boolean {
   } catch {
     return true; // codificação inválida nunca é um ID válido
   }
-  if (m[1] === "aulas") return !catalog.getLesson(id);
+  // Aula de exemplo (demo) ou oficial (área real): a página decide qual catálogo vale para a conta.
+  if (m[1] === "aulas") return !catalog.getLesson(id) && !officialCatalog.getLesson(id);
   if (m[1] === "meu-plano/etapa") return !JOURNEY_STEPS.some((s) => s.id === id);
   return !productCatalog.get(id);
 }

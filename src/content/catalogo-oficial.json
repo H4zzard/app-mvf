@@ -3,7 +3,10 @@
   "review": [
     "Títulos e capas dos módulos: oficiais (texto impresso nos pôsteres de imagens-area-membros/).",
     "A CONFIRMAR pela equipe: nome do curso, trilhos (agrupamento), ordem dos módulos e perfis recomendados.",
-    "Aulas e materiais oficiais: ainda não fornecidos (listas vazias). O app usa aulas de exemplo enquanto isso."
+    "Aulas oficiais (D183): 71 vídeos do bucket R2 mvf-aulas, um por aula. Módulo = pasta do bucket; título = nome do arquivo sem o sufixo “ - Formação MVF” e a extensão (“_” no fim vira “?” e “_ ” vira “: ”). Detalhes e pendências em docs/CATALOGO_AULAS_R2.md.",
+    "A CONFIRMAR: ordem das aulas dentro de cada módulo. Os arquivos não têm numeração; a ordem segue a numeração das transcrições do curso (base da Nina) quando a aula tem transcrição, e as demais vêm depois em ordem alfabética.",
+    "Fora do catálogo até decisão da equipe: pasta “Sistema MVF” (7 vídeos, sem módulo/capa correspondente) e 1 arquivo sem nome em “Primeiros Passos” (nome = código).",
+    "Nível, resumo e atividade prática das aulas oficiais: não informados (a interface omite; nada inventado)."
   ],
   "course": {
     "id": "mvf",
@@ -366,7 +369,1357 @@
       ]
     }
   ],
-  "lessons": [],
+  "lessons": [
+    {
+      "id": "l-primeiro-acesso-kiwify",
+      "moduleId": "m-primeiro-acesso",
+      "title": "Primeiro acesso Kiwify",
+      "order": 1,
+      "durationMinutes": 5,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-primeiro-acesso-kiwify"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-tribo-das-senhoras",
+      "moduleId": "m-primeiros-passos",
+      "title": "Tribo das Senhoras",
+      "order": 1,
+      "durationMinutes": 9,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-tribo-das-senhoras"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-decisao-para-se-tornar-uma-senhora",
+      "moduleId": "m-primeiros-passos",
+      "title": "Decisão para se tornar uma senhora",
+      "order": 2,
+      "durationMinutes": 12,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-decisao-para-se-tornar-uma-senhora"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-os-motivos-urgentes-para-comecar-hoje",
+      "moduleId": "m-primeiros-passos",
+      "title": "Os motivos urgentes para começar hoje",
+      "order": 3,
+      "durationMinutes": 5,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-os-motivos-urgentes-para-comecar-hoje"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-auto-diagnostico-em-qual-ponto-voce-esta",
+      "moduleId": "m-primeiros-passos",
+      "title": "Auto Diagnóstico - em qual ponto voce está?",
+      "order": 4,
+      "durationMinutes": 1,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-auto-diagnostico-em-qual-ponto-voce-esta"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-o-que-voce-vai-aprender-nesse-modulo",
+      "moduleId": "m-protocolo",
+      "title": "O que você vai aprender nesse módulo",
+      "order": 1,
+      "durationMinutes": 1,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-o-que-voce-vai-aprender-nesse-modulo"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-escolha-sua-forma-de-vender",
+      "moduleId": "m-protocolo",
+      "title": "Escolha sua forma de vender",
+      "order": 2,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-escolha-sua-forma-de-vender"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-quantos-videos-postar-por-dia",
+      "moduleId": "m-protocolo",
+      "title": "Quantos videos postar por dia?",
+      "order": 3,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-quantos-videos-postar-por-dia"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-editar-video-direto-no-tiktok",
+      "moduleId": "m-protocolo",
+      "title": "Como editar vídeo direto no TikTok",
+      "order": 4,
+      "durationMinutes": 5,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-editar-video-direto-no-tiktok"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-editar-no-capcut",
+      "moduleId": "m-protocolo",
+      "title": "Como editar no CapCut",
+      "order": 5,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-editar-no-capcut"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-informacoes-importantes-pro-seu-conteudo",
+      "moduleId": "m-protocolo",
+      "title": "Informacões importantes pro seu conteúdo",
+      "order": 6,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-informacoes-importantes-pro-seu-conteudo"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-plano-de-execucao-metodo-30-30-30",
+      "moduleId": "m-protocolo",
+      "title": "Plano de Execução: Método 30-30-30",
+      "order": 7,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-plano-de-execucao-metodo-30-30-30"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-planejar-uma-semana-de-conteudo-em-um-dia-na-pratica",
+      "moduleId": "m-protocolo",
+      "title": "Como Planejar Uma Semana de Conteúdo em Um Dia na prática",
+      "order": 8,
+      "durationMinutes": 11,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-planejar-uma-semana-de-conteudo-em-um-dia-na-pratica"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-criar-conteudo-com-ou-sem-o-produto-em-maos",
+      "moduleId": "m-protocolo",
+      "title": "Como criar conteúdo com ou sem o produto em mãos",
+      "order": 9,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-criar-conteudo-com-ou-sem-o-produto-em-maos"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-a-estrutura-de-todo-video-que-vende",
+      "moduleId": "m-protocolo",
+      "title": "A estrutura de todo video que vende",
+      "order": 10,
+      "durationMinutes": 8,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-a-estrutura-de-todo-video-que-vende"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-esse-modulo-funciona",
+      "moduleId": "m-virando-creator",
+      "title": "Como esse módulo funciona",
+      "order": 1,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-esse-modulo-funciona"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-conseguir-seus-2-mil-seguidores",
+      "moduleId": "m-virando-creator",
+      "title": "COMO CONSEGUIR SEUS 2 MIL SEGUIDORES",
+      "order": 2,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-conseguir-seus-2-mil-seguidores"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-se-cadastrar-no-tiktok-shop",
+      "moduleId": "m-virando-creator",
+      "title": "Como se cadastrar no TikTok Shop",
+      "order": 3,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-se-cadastrar-no-tiktok-shop"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-painel-do-creator-como-navegar",
+      "moduleId": "m-virando-creator",
+      "title": "Painel do creator — como navegar",
+      "order": 4,
+      "durationMinutes": 7,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-painel-do-creator-como-navegar"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-criar-sua-vitrine-no-perfil-e-adicionar-produtos",
+      "moduleId": "m-virando-creator",
+      "title": "Como criar sua vitrine no perfil e adicionar produtos",
+      "order": 5,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-criar-sua-vitrine-no-perfil-e-adicionar-produtos"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-colocar-o-link-do-produto-no-seu-video",
+      "moduleId": "m-virando-creator",
+      "title": "Como colocar o link do produto no seu vídeo",
+      "order": 6,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-colocar-o-link-do-produto-no-seu-video"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-amostras-reembolsaveis-e-gratuita",
+      "moduleId": "m-virando-creator",
+      "title": "Amostras reembolsáveis e gratuita",
+      "order": 7,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-amostras-reembolsaveis-e-gratuita"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-pedir-suas-amostras-na-pratica",
+      "moduleId": "m-virando-creator",
+      "title": "Como pedir suas amostras na prática",
+      "order": 8,
+      "durationMinutes": 5,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-pedir-suas-amostras-na-pratica"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-buscar-produtos-campeoes",
+      "moduleId": "m-virando-creator",
+      "title": "COMO BUSCAR PRODUTOS CAMPEÕES",
+      "order": 9,
+      "durationMinutes": 6,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-buscar-produtos-campeoes"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-nao-tomar-punicao-no-tiktok-shop",
+      "moduleId": "m-virando-creator",
+      "title": "COMO NÃO TOMAR PUNIÇÃO NO TIKTOK SHOP",
+      "order": 10,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-nao-tomar-punicao-no-tiktok-shop"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-o-que-fazer-se-eu-tomar-uma-punicao",
+      "moduleId": "m-virando-creator",
+      "title": "O QUE FAZER SE EU TOMAR UMA PUNICAO?",
+      "order": 11,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-o-que-fazer-se-eu-tomar-uma-punicao"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-o-que-nao-falar-nos-videos",
+      "moduleId": "m-virando-creator",
+      "title": "O que nao falar nos videos",
+      "order": 12,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-o-que-nao-falar-nos-videos"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-quais-metricas-importar-e-por-que",
+      "moduleId": "m-virando-creator",
+      "title": "Quais métricas importar e por que?",
+      "order": 13,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-quais-metricas-importar-e-por-que"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-ver-suas-metricas-na-pratica",
+      "moduleId": "m-virando-creator",
+      "title": "Como ver suas métricas na prática",
+      "order": 14,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-ver-suas-metricas-na-pratica"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-sacar-dinheiro-prazos",
+      "moduleId": "m-virando-creator",
+      "title": "Como sacar dinheiro prazos",
+      "order": 15,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-sacar-dinheiro-prazos"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-o-poder-de-aparecer",
+      "moduleId": "m-venda-sua-imagem",
+      "title": "O Poder de Aparecer",
+      "order": 1,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-o-poder-de-aparecer"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-tipos-de-conteudo-usando-sua-imagem",
+      "moduleId": "m-venda-sua-imagem",
+      "title": "Tipos de conteúdo usando sua imagem",
+      "order": 2,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-tipos-de-conteudo-usando-sua-imagem"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-video-falado-na-pratica",
+      "moduleId": "m-venda-sua-imagem",
+      "title": "VÍDEO FALADO NA PRÁTICA",
+      "order": 3,
+      "durationMinutes": 6,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-video-falado-na-pratica"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-b-roll-e-pov-na-pratica",
+      "moduleId": "m-venda-sua-imagem",
+      "title": "B-roll e POV na prática.",
+      "order": 4,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-b-roll-e-pov-na-pratica"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-falado-sem-mostrar-o-rosto-na-pratica",
+      "moduleId": "m-venda-sua-imagem",
+      "title": "Falado sem mostrar o rosto na prática.",
+      "order": 5,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-falado-sem-mostrar-o-rosto-na-pratica"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-respondendo-comentarios-que-vende",
+      "moduleId": "m-venda-sua-imagem",
+      "title": "RESPONDENDO COMENTÁRIOS QUE VENDE",
+      "order": 6,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-respondendo-comentarios-que-vende"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-do-zero-ao-video-postado-usando-sua-imagem",
+      "moduleId": "m-venda-sua-imagem",
+      "title": "DO ZERO AO VÍDEO POSTADO USANDO SUA IMAGEM",
+      "order": 7,
+      "durationMinutes": 1,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-do-zero-ao-video-postado-usando-sua-imagem"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-as-3-formas-de-vender-sem-aparecer",
+      "moduleId": "m-venda-sem-aparecer",
+      "title": "AS 3 FORMAS DE VENDER SEM APARECER",
+      "order": 1,
+      "durationMinutes": 5,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-as-3-formas-de-vender-sem-aparecer"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-criar-videos-usando-ia",
+      "moduleId": "m-venda-sem-aparecer",
+      "title": "Como criar videos usando IA",
+      "order": 2,
+      "durationMinutes": 7,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-criar-videos-usando-ia"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-criar-takes-sem-mostrar-o-rosto",
+      "moduleId": "m-venda-sem-aparecer",
+      "title": "Como criar takes sem mostrar o rosto",
+      "order": 3,
+      "durationMinutes": 8,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-criar-takes-sem-mostrar-o-rosto"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-criar-videos-com-os-materiais-da-marca",
+      "moduleId": "m-venda-sem-aparecer",
+      "title": "Como criar vídeos com os materiais da marca.",
+      "order": 4,
+      "durationMinutes": 8,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-criar-videos-com-os-materiais-da-marca"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-do-zero-ao-video-postado-sem-aparecer",
+      "moduleId": "m-venda-sem-aparecer",
+      "title": "DO ZERO AO VÍDEO POSTADO SEM APARECER",
+      "order": 5,
+      "durationMinutes": 1,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-do-zero-ao-video-postado-sem-aparecer"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-o-mapa-do-tiktok",
+      "moduleId": "m-vitrine-viral",
+      "title": "O Mapa do TikTok",
+      "order": 1,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-o-mapa-do-tiktok"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-comecar-estando-fora-do-brasil",
+      "moduleId": "m-vitrine-viral",
+      "title": "Como começar estando fora do Brasil",
+      "order": 2,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-comecar-estando-fora-do-brasil"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-criando-sua-conta-do-jeito-certo",
+      "moduleId": "m-vitrine-viral",
+      "title": "Criando sua conta do jeito certo",
+      "order": 3,
+      "durationMinutes": 5,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-criando-sua-conta-do-jeito-certo"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-bio-magnetica",
+      "moduleId": "m-vitrine-viral",
+      "title": "Bio Magnetica",
+      "order": 4,
+      "durationMinutes": 5,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-bio-magnetica"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-a-tecnica-do-aquecimento-o-plano-de-48h",
+      "moduleId": "m-vitrine-viral",
+      "title": "A Técnica do Aquecimento O Plano de 48h",
+      "order": 5,
+      "durationMinutes": 5,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-a-tecnica-do-aquecimento-o-plano-de-48h"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-voce-concluiu-a-fase-1-checklist-de-verificacao",
+      "moduleId": "m-vitrine-viral",
+      "title": "Você concluiu a Fase 1 Checklist de Verificação",
+      "order": 6,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-voce-concluiu-a-fase-1-checklist-de-verificacao"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-criar-seu-biosite",
+      "moduleId": "m-vitrine-viral",
+      "title": "Como criar seu Biosite",
+      "order": 7,
+      "durationMinutes": 9,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-criar-seu-biosite"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-conheca-a-numi",
+      "moduleId": "m-numi-produto",
+      "title": "Conheça a NUMI",
+      "order": 1,
+      "durationMinutes": 7,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-conheca-a-numi"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-regras-para-ser-parceira-numi",
+      "moduleId": "m-numi-produto",
+      "title": "Regras Para Ser Parceira NUMI",
+      "order": 2,
+      "durationMinutes": 1,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-regras-para-ser-parceira-numi"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-sac-da-numi",
+      "moduleId": "m-numi-produto",
+      "title": "SAC da NUMI",
+      "order": 3,
+      "durationMinutes": 1,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-sac-da-numi"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-pegar-seu-link-de-parceira-numi",
+      "moduleId": "m-numi-produto",
+      "title": "Como Pegar Seu Link de Parceira NUMI",
+      "order": 4,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-pegar-seu-link-de-parceira-numi"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-criando-uma-imagem-e-video-pov",
+      "moduleId": "m-laboratorio-avatares",
+      "title": "Criando uma imagem e vídeo POV",
+      "order": 1,
+      "durationMinutes": 11,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-criando-uma-imagem-e-video-pov"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-criando-video-pov",
+      "moduleId": "m-laboratorio-avatares",
+      "title": "Criando vídeo POV",
+      "order": 2,
+      "durationMinutes": 8,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-criando-video-pov"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-por-que-ainda-nao-vendi",
+      "moduleId": "m-ajuste-de-rota",
+      "title": "Por que ainda não vendi?",
+      "order": 1,
+      "durationMinutes": 1,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-por-que-ainda-nao-vendi"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-onde-esta-o-erro",
+      "moduleId": "m-ajuste-de-rota",
+      "title": "Onde está o erro?",
+      "order": 2,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-onde-esta-o-erro"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-o-protocolo-da-venda",
+      "moduleId": "m-ajuste-de-rota",
+      "title": "O Protocolo da venda",
+      "order": 3,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-o-protocolo-da-venda"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-comentarios-estrategicos",
+      "moduleId": "m-estrategias-secretas",
+      "title": "Comentários estratégicos",
+      "order": 1,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-comentarios-estrategicos"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-remarketing-organico-no-tiktok",
+      "moduleId": "m-estrategias-secretas",
+      "title": "Remarketing orgânico no TikTok",
+      "order": 2,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-remarketing-organico-no-tiktok"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-a-regra-do-repost",
+      "moduleId": "m-estrategias-secretas",
+      "title": "A regra do repost",
+      "order": 3,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-a-regra-do-repost"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-acesso-a-comunidade-de-avisos-mvf",
+      "moduleId": "m-suporte-individual",
+      "title": "Acesso a comunidade de avisos MVF",
+      "order": 1,
+      "durationMinutes": 1,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-acesso-a-comunidade-de-avisos-mvf"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-o-que-voce-vai-construir-nesse-modulo",
+      "moduleId": "m-suporte-individual",
+      "title": "O que você vai construir nesse módulo",
+      "order": 2,
+      "durationMinutes": 1,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-o-que-voce-vai-construir-nesse-modulo"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-por-que-produtos-femininos-vendem-mais",
+      "moduleId": "m-suporte-individual",
+      "title": "Por que produtos femininos vendem mais",
+      "order": 3,
+      "durationMinutes": 5,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-por-que-produtos-femininos-vendem-mais"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-e-melhor-comecar-com-cpf-ou-cnpj",
+      "moduleId": "m-suporte-individual",
+      "title": "É melhor começar com CPF ou CNPJ?",
+      "order": 4,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-e-melhor-comecar-com-cpf-ou-cnpj"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-voce-vai-vender-antes-e-depois-dos-2-mil-seguidores",
+      "moduleId": "m-suporte-individual",
+      "title": "Como você vai vender- antes e depois dos 2 mil seguidores",
+      "order": 5,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-voce-vai-vender-antes-e-depois-dos-2-mil-seguidores"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-se-cadastrar-na-plataforma",
+      "moduleId": "m-suporte-individual",
+      "title": "Como se cadastrar na plataforma",
+      "order": 6,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-se-cadastrar-na-plataforma"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-como-e-quando-sacar-seu-dinheiro",
+      "moduleId": "m-suporte-individual",
+      "title": "Como e quando sacar seu dinheiro",
+      "order": 7,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-e-quando-sacar-seu-dinheiro"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-criterios-para-escolher-um-produto",
+      "moduleId": "m-suporte-individual",
+      "title": "Critérios para escolher um produto",
+      "order": 8,
+      "durationMinutes": 10,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-criterios-para-escolher-um-produto"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-meu-produto-recomendado",
+      "moduleId": "m-suporte-individual",
+      "title": "Meu produto recomendado",
+      "order": 9,
+      "durationMinutes": 6,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-meu-produto-recomendado"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-suporte-individual-como-acessar",
+      "moduleId": "m-suporte-individual",
+      "title": "Suporte individual : como acessar",
+      "order": 10,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-suporte-individual-como-acessar"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    }
+  ],
   "materials": [],
   "lessonAliases": {}
 }

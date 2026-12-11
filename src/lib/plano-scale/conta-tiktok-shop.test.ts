@@ -321,7 +321,8 @@ test("B09: nove passos; análise é uma espera real; 8 e 9 só depois da aprova�
   assert.equal(after.tasks[taskIdOf("B09", "8")].state, "disponivel");
   // A resposta da pergunta 7 não muda por concluir passos.
   assert.equal(after.shop.affiliateDeclared, "nao_criei");
-  assert.ok(block(p, "B09").items.some((i) => i.kind === "aula" && i.lesson?.catalogLessonId === null));
+  // Aula do cadastro no Shop: ligada à aula oficial de título idêntico (D183).
+  assert.ok(block(p, "B09").items.some((i) => i.kind === "aula" && i.lesson?.catalogLessonId === "l-como-se-cadastrar-no-tiktok-shop"));
 });
 
 test("B10: três passos e acesso ao suporte no terceiro", () => {
@@ -390,11 +391,11 @@ test("Prints: manifesto recusa nome por posição, URL externa e item inexistent
   assert.ok(parseScalePrints({ version: 1, prints: [{ ...base, itemId: "t-s-b09-2", src: "/jornada/scale/B09/t-s-b09-2.webp" }] }).ok);
 });
 
-test("Aulas do Módulo 9 citadas e todas pendentes (sem link inventado)", () => {
+test("Aulas do Módulo 9 citadas e ligadas só às aulas oficiais de título idêntico (sem link inventado)", () => {
   const lessons = ["B09", "B11", "B12"].flatMap((id) => getBlock(id as "B09").items.filter((i) => i.kind === "aula"));
   assert.equal(lessons.length, 4);
   const p = plan(C);
-  for (const b of ["B12"]) for (const it of block(p, b).items.filter((i) => i.kind === "aula")) assert.equal(it.lesson?.catalogLessonId, null);
+  for (const b of ["B12"]) for (const it of block(p, b).items.filter((i) => i.kind === "aula")) assert.match(it.lesson?.catalogLessonId ?? "", /^l-como-/);
 });
 
 /* --------------------------------- Replanejar --------------------------------- */
