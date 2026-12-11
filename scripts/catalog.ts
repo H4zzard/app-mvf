@@ -44,8 +44,11 @@ function report(raw: unknown, label: string): boolean {
 
   const api = createCatalogApi(buildCatalog(r.file, DEMO_OVERLAY));
   const g = api.gaps();
-  const tasksOnDemo = TASK_CATALOG.filter((t) => t.lessonId && api.getLesson(t.lessonId)?.origin === "demonstrativo");
-  const tasksBroken = TASK_CATALOG.filter((t) => t.lessonId && !api.getLesson(t.lessonId));
+  // As tarefas do checklist antigo usam o catálogo da DEMO, que (D183) não mistura as aulas oficiais:
+  // confere contra o mesmo catálogo que o app monta em src/lib/catalog/index.ts.
+  const demoApi = createCatalogApi(buildCatalog({ ...r.file, lessons: [], lessonAliases: {} }, DEMO_OVERLAY));
+  const tasksOnDemo = TASK_CATALOG.filter((t) => t.lessonId && demoApi.getLesson(t.lessonId)?.origin === "demonstrativo");
+  const tasksBroken = TASK_CATALOG.filter((t) => t.lessonId && !demoApi.getLesson(t.lessonId));
 
   console.log(`\n✔ Arquivo válido · ${r.file.modules.length} módulos · ${g.officialLessons} aulas oficiais · ${r.file.materials.length} materiais oficiais`);
   console.log(`\nPendências (o que falta para o catálogo ser 100% oficial):`);

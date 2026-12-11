@@ -52,8 +52,10 @@ da prosperidade, Áudios de autoafirmação, Planilha da organização financeir
 
 Regras aplicadas (nada inventado):
 - **Título** = nome do arquivo sem a extensão e sem o sufixo técnico “ - Formação MVF”. O `_` que substitui `?`/`:` em
-  nomes de arquivo virou `?` (no fim) ou `: ` (no meio) — confirmado pelos títulos do roteiro do curso. Maiúsculas e
-  grafia mantidas (ex.: “Bio Magnetica”, “Informacões”) — **revisar** se quiser outro texto (o ID não muda).
+  nomes de arquivo virou `?` (no fim) ou `: ` (no meio) — confirmado pelos títulos do roteiro do curso.
+  Publicação (D183): 34 títulos tiveram só grafia e padronização corrigidas (acentos, caixa alta → frase, ponto final,
+  separadores; ex.: “Informacões” → “Informações”, “COMO BUSCAR PRODUTOS CAMPEÕES” → “Como buscar produtos campeões”).
+  IDs, ordem e chaves no bucket NÃO mudaram; a coluna “Bucket” abaixo continua sendo o nome real do arquivo.
 - **Ordem** = os arquivos não têm numeração (só “01.” no Primeiro Acesso). A ordem segue a numeração das transcrições
   do curso (`modulos/base-nina/curso/NNN-…`); aulas sem transcrição vêm depois, em ordem alfabética. **A CONFIRMAR.**
 - **Duração** = medida no índice do arquivo. Nível, resumo e atividade prática: não informados (a tela omite).
@@ -72,7 +74,7 @@ Regras aplicadas (nada inventado):
 | 1 | Tribo das Senhoras | `l-tribo-das-senhoras` | 8:58 | 1280×720 | 195.1 MB | ✔ `005-tribo-das-senhoras` | `Primeiros Passos/Tribo das Senhoras.mp4` |
 | 2 | Decisão para se tornar uma senhora | `l-decisao-para-se-tornar-uma-senhora` | 12:20 | 1280×720 | 267.7 MB | ✔ `006-decisao-para-se-tornar-uma-senhora` | `Primeiros Passos/Decisão para se tornar uma senhora.mp4` |
 | 3 | Os motivos urgentes para começar hoje | `l-os-motivos-urgentes-para-comecar-hoje` | 5:01 | 1280×720 | 108.9 MB | ✔ `007-os-motivos-urgentes-para-comecar-hoje` | `Primeiros Passos/Os motivos urgentes para começar hoje.mp4` |
-| 4 | Auto Diagnóstico - em qual ponto voce está? | `l-auto-diagnostico-em-qual-ponto-voce-esta` | 1:09 | 1280×720 | 25.3 MB | ✔ `008-auto-diagnostico-em-qual-ponto-voce-esta` | `Primeiros Passos/Auto Diagnóstico - em qual ponto voce está?.mp4` |
+| 4 | Autodiagnóstico: em qual ponto você está? | `l-auto-diagnostico-em-qual-ponto-voce-esta` | 1:09 | 1280×720 | 25.3 MB | ✔ `008-auto-diagnostico-em-qual-ponto-voce-esta` | `Primeiros Passos/Auto Diagnóstico - em qual ponto voce está?.mp4` |
 
 ### Protocolo pré-postagem (`m-protocolo`) ← pasta “Protocolo Pré Postagem”
 
@@ -80,67 +82,67 @@ Regras aplicadas (nada inventado):
 |---|---|---|---|---|---|---|---|
 | 1 | O que você vai aprender nesse módulo | `l-o-que-voce-vai-aprender-nesse-modulo` | 1:10 | 1280×720 | 26.1 MB | ✔ `035-o-que-voce-vai-aprender-nesse-modulo` | `Protocolo Pré Postagem/O que você vai aprender nesse módulo - Formação MVF.mp4` |
 | 2 | Escolha sua forma de vender | `l-escolha-sua-forma-de-vender` | 3:40 | 1280×720 | 79.8 MB | ✔ `036-escolha-sua-forma-de-vender` | `Protocolo Pré Postagem/Escolha sua forma de vender - Formação MVF.mp4` |
-| 3 | Quantos videos postar por dia? | `l-quantos-videos-postar-por-dia` | 3:34 | 1280×720 | 77.9 MB | ✔ `037-quantos-videos-postar-por-dia` | `Protocolo Pré Postagem/Quantos videos postar por dia_ - Formação MVF.mp4` |
+| 3 | Quantos vídeos postar por dia? | `l-quantos-videos-postar-por-dia` | 3:34 | 1280×720 | 77.9 MB | ✔ `037-quantos-videos-postar-por-dia` | `Protocolo Pré Postagem/Quantos videos postar por dia_ - Formação MVF.mp4` |
 | 4 | Como editar vídeo direto no TikTok | `l-como-editar-video-direto-no-tiktok` | 4:34 | 1280×720 | 99.6 MB | ✔ `038-como-editar-video-direto-no-tiktok` | `Protocolo Pré Postagem/Como editar vídeo direto no TikTok - Formação MVF.mp4` |
 | 5 | Como editar no CapCut | `l-como-editar-no-capcut` | 4:24 | 1280×720 | 95.8 MB | ✔ `039-como-editar-no-capcut` | `Protocolo Pré Postagem/Como editar no CapCut - Formação MVF.mp4` |
-| 6 | Informacões importantes pro seu conteúdo | `l-informacoes-importantes-pro-seu-conteudo` | 3:38 | 1280×720 | 79.2 MB | ✔ `040-informacoes-importantes-pro-seu-conteudo` | `Protocolo Pré Postagem/Informacões importantes pro seu conteúdo - Formação MVF.mp4` |
-| 7 | Plano de Execução: Método 30-30-30 | `l-plano-de-execucao-metodo-30-30-30` | 3:38 | 1280×720 | 79.4 MB | ✔ `041-plano-de-execucao-metodo-30-30-30` | `Protocolo Pré Postagem/Plano de Execução_ Método 30-30-30 - Formação MVF.mp4` |
-| 8 | Como Planejar Uma Semana de Conteúdo em Um Dia na prática | `l-como-planejar-uma-semana-de-conteudo-em-um-dia-na-pratica` | 11:04 | 1280×720 | 241.7 MB | ✔ `043-como-planejar-uma-semana-de-conteudo-em-um-dia-na-pratica` | `Protocolo Pré Postagem/Como Planejar Uma Semana de Conteúdo em Um Dia na prática - Formação MVF.mp4` |
+| 6 | Informações importantes pro seu conteúdo | `l-informacoes-importantes-pro-seu-conteudo` | 3:38 | 1280×720 | 79.2 MB | ✔ `040-informacoes-importantes-pro-seu-conteudo` | `Protocolo Pré Postagem/Informacões importantes pro seu conteúdo - Formação MVF.mp4` |
+| 7 | Plano de execução: método 30-30-30 | `l-plano-de-execucao-metodo-30-30-30` | 3:38 | 1280×720 | 79.4 MB | ✔ `041-plano-de-execucao-metodo-30-30-30` | `Protocolo Pré Postagem/Plano de Execução_ Método 30-30-30 - Formação MVF.mp4` |
+| 8 | Como planejar uma semana de conteúdo em um dia na prática | `l-como-planejar-uma-semana-de-conteudo-em-um-dia-na-pratica` | 11:04 | 1280×720 | 241.7 MB | ✔ `043-como-planejar-uma-semana-de-conteudo-em-um-dia-na-pratica` | `Protocolo Pré Postagem/Como Planejar Uma Semana de Conteúdo em Um Dia na prática - Formação MVF.mp4` |
 | 9 | Como criar conteúdo com ou sem o produto em mãos | `l-como-criar-conteudo-com-ou-sem-o-produto-em-maos` | 3:29 | 1280×720 | 75.9 MB | ✔ `044-como-criar-conteudo-com-ou-sem-o-produto-em-maos` | `Protocolo Pré Postagem/Como criar conteúdo com ou sem o produto em mãos - Formação MVF.mp4` |
-| 10 | A estrutura de todo video que vende | `l-a-estrutura-de-todo-video-que-vende` | 8:12 | 1280×720 | 178.5 MB | ✔ `045-a-estrutura-de-todo-video-que-vende` | `Protocolo Pré Postagem/A estrutura de todo video que vende - Formação MVF.mp4` |
+| 10 | A estrutura de todo vídeo que vende | `l-a-estrutura-de-todo-video-que-vende` | 8:12 | 1280×720 | 178.5 MB | ✔ `045-a-estrutura-de-todo-video-que-vende` | `Protocolo Pré Postagem/A estrutura de todo video que vende - Formação MVF.mp4` |
 
 ### Virando creator do TikTok Shop (`m-virando-creator`) ← pasta “Virando Creator do Tiktok Shop”
 
 | # | Aula (título no app) | ID estável | Duração | Resolução | Tamanho | Transcrição (Nina) | Arquivo no bucket |
 |---|---|---|---|---|---|---|---|
 | 1 | Como esse módulo funciona | `l-como-esse-modulo-funciona` | 1:56 | 1280×720 | 42.1 MB | ✔ `058-como-esse-modulo-funciona` | `Virando Creator do Tiktok Shop/Como esse módulo funciona - Formação MVF.mp4` |
-| 2 | COMO CONSEGUIR SEUS 2 MIL SEGUIDORES | `l-como-conseguir-seus-2-mil-seguidores` | 3:28 | 1280×720 | 74.6 MB | ✔ `059-como-conseguir-seus-2-mil-seguidores` | `Virando Creator do Tiktok Shop/COMO CONSEGUIR SEUS 2 MIL SEGUIDORES - Formação MVF.mp4` |
+| 2 | Como conseguir seus 2 mil seguidores | `l-como-conseguir-seus-2-mil-seguidores` | 3:28 | 1280×720 | 74.6 MB | ✔ `059-como-conseguir-seus-2-mil-seguidores` | `Virando Creator do Tiktok Shop/COMO CONSEGUIR SEUS 2 MIL SEGUIDORES - Formação MVF.mp4` |
 | 3 | Como se cadastrar no TikTok Shop | `l-como-se-cadastrar-no-tiktok-shop` | 2:00 | 1280×720 | 43.8 MB | ✔ `060-como-se-cadastrar-no-tiktok-shop` | `Virando Creator do Tiktok Shop/Como se cadastrar no TikTok Shop - Formação MVF.mp4` |
 | 4 | Painel do creator — como navegar | `l-painel-do-creator-como-navegar` | 6:51 | 1280×720 | 148.7 MB | ✔ `061-painel-do-creator-como-navegar` | `Virando Creator do Tiktok Shop/Painel do creator — como navegar - Formação MVF.mp4` |
 | 5 | Como criar sua vitrine no perfil e adicionar produtos | `l-como-criar-sua-vitrine-no-perfil-e-adicionar-produtos` | 2:56 | 1280×720 | 64.0 MB | ✔ `062-como-criar-sua-vitrine-no-perfil-e-adicionar-produtos` | `Virando Creator do Tiktok Shop/Como criar sua vitrine no perfil e adicionar produtos - Formação MVF.mp4` |
 | 6 | Como colocar o link do produto no seu vídeo | `l-como-colocar-o-link-do-produto-no-seu-video` | 2:09 | 1280×720 | 47.5 MB | ✔ `063-como-colocar-o-link-do-produto-no-seu-video` | `Virando Creator do Tiktok Shop/Como colocar o link do produto no seu vídeo - Formação MVF.mp4` |
-| 7 | Amostras reembolsáveis e gratuita | `l-amostras-reembolsaveis-e-gratuita` | 2:33 | 1280×720 | 55.6 MB | ✔ `064-amostras-reembolsaveis-e-gratuita` | `Virando Creator do Tiktok Shop/Amostras reembolsáveis e gratuita - Formação MVF.mp4` |
+| 7 | Amostras reembolsáveis e gratuitas | `l-amostras-reembolsaveis-e-gratuita` | 2:33 | 1280×720 | 55.6 MB | ✔ `064-amostras-reembolsaveis-e-gratuita` | `Virando Creator do Tiktok Shop/Amostras reembolsáveis e gratuita - Formação MVF.mp4` |
 | 8 | Como pedir suas amostras na prática | `l-como-pedir-suas-amostras-na-pratica` | 5:03 | 1280×720 | 110.2 MB | ✔ `065-como-pedir-suas-amostras-na-pratica` | `Virando Creator do Tiktok Shop/Como pedir suas amostras na prática - Formação MVF.mp4` |
-| 9 | COMO BUSCAR PRODUTOS CAMPEÕES | `l-como-buscar-produtos-campeoes` | 5:56 | 1280×720 | 129.2 MB | ✔ `066-como-buscar-produtos-campeoes` | `Virando Creator do Tiktok Shop/COMO BUSCAR PRODUTOS CAMPEÕES - Formação MVF.mp4` |
-| 10 | COMO NÃO TOMAR PUNIÇÃO NO TIKTOK SHOP | `l-como-nao-tomar-punicao-no-tiktok-shop` | 3:23 | 1280×720 | 73.5 MB | ✔ `067-como-nao-tomar-punicao-no-tiktok-shop` | `Virando Creator do Tiktok Shop/COMO NÃO TOMAR PUNIÇÃO NO TIKTOK SHOP - Formação MVF.mp4` |
-| 11 | O QUE FAZER SE EU TOMAR UMA PUNICAO? | `l-o-que-fazer-se-eu-tomar-uma-punicao` | 3:23 | 1280×720 | 73.7 MB | ✔ `068-o-que-fazer-se-eu-tomar-uma-punicao` | `Virando Creator do Tiktok Shop/O QUE FAZER SE EU TOMAR UMA PUNICAO_ - Formação MVF.mp4` |
-| 12 | O que nao falar nos videos | `l-o-que-nao-falar-nos-videos` | 3:00 | 1280×720 | 65.3 MB | ✔ `069-o-que-nao-falar-nos-videos` | `Virando Creator do Tiktok Shop/O que nao falar nos videos - Formação MVF.mp4` |
-| 13 | Quais métricas importar e por que? | `l-quais-metricas-importar-e-por-que` | 3:26 | 1280×720 | 74.5 MB | ✔ `070-quais-metricas-importar-e-por-que` | `Virando Creator do Tiktok Shop/Quais métricas importar e por que_ - Formação MVF.mp4` |
+| 9 | Como buscar produtos campeões | `l-como-buscar-produtos-campeoes` | 5:56 | 1280×720 | 129.2 MB | ✔ `066-como-buscar-produtos-campeoes` | `Virando Creator do Tiktok Shop/COMO BUSCAR PRODUTOS CAMPEÕES - Formação MVF.mp4` |
+| 10 | Como não tomar punição no TikTok Shop | `l-como-nao-tomar-punicao-no-tiktok-shop` | 3:23 | 1280×720 | 73.5 MB | ✔ `067-como-nao-tomar-punicao-no-tiktok-shop` | `Virando Creator do Tiktok Shop/COMO NÃO TOMAR PUNIÇÃO NO TIKTOK SHOP - Formação MVF.mp4` |
+| 11 | O que fazer se eu tomar uma punição? | `l-o-que-fazer-se-eu-tomar-uma-punicao` | 3:23 | 1280×720 | 73.7 MB | ✔ `068-o-que-fazer-se-eu-tomar-uma-punicao` | `Virando Creator do Tiktok Shop/O QUE FAZER SE EU TOMAR UMA PUNICAO_ - Formação MVF.mp4` |
+| 12 | O que não falar nos vídeos | `l-o-que-nao-falar-nos-videos` | 3:00 | 1280×720 | 65.3 MB | ✔ `069-o-que-nao-falar-nos-videos` | `Virando Creator do Tiktok Shop/O que nao falar nos videos - Formação MVF.mp4` |
+| 13 | Quais métricas importam e por quê? | `l-quais-metricas-importar-e-por-que` | 3:26 | 1280×720 | 74.5 MB | ✔ `070-quais-metricas-importar-e-por-que` | `Virando Creator do Tiktok Shop/Quais métricas importar e por que_ - Formação MVF.mp4` |
 | 14 | Como ver suas métricas na prática | `l-como-ver-suas-metricas-na-pratica` | 4:02 | 1280×720 | 88.2 MB | ✔ `071-como-ver-suas-metricas-na-pratica` | `Virando Creator do Tiktok Shop/Como ver suas métricas na prática - Formação MVF.mp4` |
-| 15 | Como sacar dinheiro prazos | `l-como-sacar-dinheiro-prazos` | 3:31 | 1280×720 | 76.9 MB | ✔ `072-como-sacar-dinheiro-prazos` | `Virando Creator do Tiktok Shop/Como sacar dinheiro prazos - Formação MVF.mp4` |
+| 15 | Como sacar dinheiro: prazos | `l-como-sacar-dinheiro-prazos` | 3:31 | 1280×720 | 76.9 MB | ✔ `072-como-sacar-dinheiro-prazos` | `Virando Creator do Tiktok Shop/Como sacar dinheiro prazos - Formação MVF.mp4` |
 
 ### Venda no TikTok usando sua imagem (`m-venda-sua-imagem`) ← pasta “Venda no Tiktok Usando a sua Imagem”
 
 | # | Aula (título no app) | ID estável | Duração | Resolução | Tamanho | Transcrição (Nina) | Arquivo no bucket |
 |---|---|---|---|---|---|---|---|
-| 1 | O Poder de Aparecer | `l-o-poder-de-aparecer` | 1:55 | 1280×720 | 42.1 MB | ✔ `051-o-poder-de-aparecer` | `Venda no Tiktok Usando a sua Imagem/O Poder de Aparecer - Formação MVF.mp4` |
+| 1 | O poder de aparecer | `l-o-poder-de-aparecer` | 1:55 | 1280×720 | 42.1 MB | ✔ `051-o-poder-de-aparecer` | `Venda no Tiktok Usando a sua Imagem/O Poder de Aparecer - Formação MVF.mp4` |
 | 2 | Tipos de conteúdo usando sua imagem | `l-tipos-de-conteudo-usando-sua-imagem` | 2:03 | 1280×720 | 44.9 MB | ≈ `052-os-tipos-de-conteudo-usando-sua-imagem` (a confirmar) | `Venda no Tiktok Usando a sua Imagem/Tipos de conteúdo usando sua imagem - Formação MVF.mp4` |
-| 3 | VÍDEO FALADO NA PRÁTICA | `l-video-falado-na-pratica` | 6:16 | 1280×720 | 137.5 MB | ✔ `053-video-falado-na-pratica` | `Venda no Tiktok Usando a sua Imagem/VÍDEO FALADO NA PRÁTICA - Formação MVF.mp4` |
-| 4 | B-roll e POV na prática. | `l-b-roll-e-pov-na-pratica` | 4:16 | 1280×720 | 93.9 MB | ✔ `054-b-roll-e-pov-na-pratica` | `Venda no Tiktok Usando a sua Imagem/B-roll e POV na prática. - Formação MVF.mp4` |
-| 5 | Falado sem mostrar o rosto na prática. | `l-falado-sem-mostrar-o-rosto-na-pratica` | 3:04 | 1280×720 | 67.9 MB | ✔ `055-falado-sem-mostrar-o-rosto-na-pratica` | `Venda no Tiktok Usando a sua Imagem/Falado sem mostrar o rosto na prática. - Formação MVF.mp4` |
-| 6 | RESPONDENDO COMENTÁRIOS QUE VENDE | `l-respondendo-comentarios-que-vende` | 4:15 | 1280×720 | 90.4 MB | ✔ `056-respondendo-comentarios-que-vende` | `Venda no Tiktok Usando a sua Imagem/RESPONDENDO COMENTÁRIOS QUE VENDE - Formação MVF.mp4` |
-| 7 | DO ZERO AO VÍDEO POSTADO USANDO SUA IMAGEM | `l-do-zero-ao-video-postado-usando-sua-imagem` | 0:39 | 1280×720 | 14.2 MB | ✔ `057-do-zero-ao-video-postado-usando-sua-imagem` | `Venda no Tiktok Usando a sua Imagem/DO ZERO AO VÍDEO POSTADO USANDO SUA IMAGEM - Formação MVF.mp4` |
+| 3 | Vídeo falado na prática | `l-video-falado-na-pratica` | 6:16 | 1280×720 | 137.5 MB | ✔ `053-video-falado-na-pratica` | `Venda no Tiktok Usando a sua Imagem/VÍDEO FALADO NA PRÁTICA - Formação MVF.mp4` |
+| 4 | B-roll e POV na prática | `l-b-roll-e-pov-na-pratica` | 4:16 | 1280×720 | 93.9 MB | ✔ `054-b-roll-e-pov-na-pratica` | `Venda no Tiktok Usando a sua Imagem/B-roll e POV na prática. - Formação MVF.mp4` |
+| 5 | Falado sem mostrar o rosto na prática | `l-falado-sem-mostrar-o-rosto-na-pratica` | 3:04 | 1280×720 | 67.9 MB | ✔ `055-falado-sem-mostrar-o-rosto-na-pratica` | `Venda no Tiktok Usando a sua Imagem/Falado sem mostrar o rosto na prática. - Formação MVF.mp4` |
+| 6 | Respondendo comentários que vendem | `l-respondendo-comentarios-que-vende` | 4:15 | 1280×720 | 90.4 MB | ✔ `056-respondendo-comentarios-que-vende` | `Venda no Tiktok Usando a sua Imagem/RESPONDENDO COMENTÁRIOS QUE VENDE - Formação MVF.mp4` |
+| 7 | Do zero ao vídeo postado usando sua imagem | `l-do-zero-ao-video-postado-usando-sua-imagem` | 0:39 | 1280×720 | 14.2 MB | ✔ `057-do-zero-ao-video-postado-usando-sua-imagem` | `Venda no Tiktok Usando a sua Imagem/DO ZERO AO VÍDEO POSTADO USANDO SUA IMAGEM - Formação MVF.mp4` |
 
 ### Venda no TikTok sem aparecer (`m-venda-sem-aparecer`) ← pasta “Venda no Tiktok Sem Aparecer”
 
 | # | Aula (título no app) | ID estável | Duração | Resolução | Tamanho | Transcrição (Nina) | Arquivo no bucket |
 |---|---|---|---|---|---|---|---|
-| 1 | AS 3 FORMAS DE VENDER SEM APARECER | `l-as-3-formas-de-vender-sem-aparecer` | 4:53 | 1280×720 | 106.4 MB | ✔ `046-as-3-formas-de-vender-sem-aparecer` | `Venda no Tiktok Sem Aparecer/AS 3 FORMAS DE VENDER SEM APARECER - Formação MVF.mp4` |
-| 2 | Como criar videos usando IA | `l-como-criar-videos-usando-ia` | 6:32 | 1280×720 | 142.9 MB | ✔ `047-como-criar-videos-usando-ia` | `Venda no Tiktok Sem Aparecer/Como criar videos usando IA - Formação MVF.mp4` |
+| 1 | As 3 formas de vender sem aparecer | `l-as-3-formas-de-vender-sem-aparecer` | 4:53 | 1280×720 | 106.4 MB | ✔ `046-as-3-formas-de-vender-sem-aparecer` | `Venda no Tiktok Sem Aparecer/AS 3 FORMAS DE VENDER SEM APARECER - Formação MVF.mp4` |
+| 2 | Como criar vídeos usando IA | `l-como-criar-videos-usando-ia` | 6:32 | 1280×720 | 142.9 MB | ✔ `047-como-criar-videos-usando-ia` | `Venda no Tiktok Sem Aparecer/Como criar videos usando IA - Formação MVF.mp4` |
 | 3 | Como criar takes sem mostrar o rosto | `l-como-criar-takes-sem-mostrar-o-rosto` | 7:36 | 1280×720 | 165.5 MB | ✔ `048-como-criar-takes-sem-mostrar-o-rosto` | `Venda no Tiktok Sem Aparecer/Como criar takes sem mostrar o rosto - Formação MVF.mp4` |
-| 4 | Como criar vídeos com os materiais da marca. | `l-como-criar-videos-com-os-materiais-da-marca` | 8:11 | 1280×720 | 178.3 MB | ✔ `049-como-criar-videos-com-os-materiais-da-marca` | `Venda no Tiktok Sem Aparecer/Como criar vídeos com os materiais da marca. - Formação MVF.mp4` |
-| 5 | DO ZERO AO VÍDEO POSTADO SEM APARECER | `l-do-zero-ao-video-postado-sem-aparecer` | 1:23 | 1280×720 | 30.8 MB | ✔ `050-do-zero-ao-video-postado-sem-aparecer` | `Venda no Tiktok Sem Aparecer/DO ZERO AO VÍDEO POSTADO SEM APARECER - Formação MVF.mp4` |
+| 4 | Como criar vídeos com os materiais da marca | `l-como-criar-videos-com-os-materiais-da-marca` | 8:11 | 1280×720 | 178.3 MB | ✔ `049-como-criar-videos-com-os-materiais-da-marca` | `Venda no Tiktok Sem Aparecer/Como criar vídeos com os materiais da marca. - Formação MVF.mp4` |
+| 5 | Do zero ao vídeo postado sem aparecer | `l-do-zero-ao-video-postado-sem-aparecer` | 1:23 | 1280×720 | 30.8 MB | ✔ `050-do-zero-ao-video-postado-sem-aparecer` | `Venda no Tiktok Sem Aparecer/DO ZERO AO VÍDEO POSTADO SEM APARECER - Formação MVF.mp4` |
 
 ### Sua vitrine viral do zero (`m-vitrine-viral`) ← pasta “Sua Vitrine Viral do Zero”
 
 | # | Aula (título no app) | ID estável | Duração | Resolução | Tamanho | Transcrição (Nina) | Arquivo no bucket |
 |---|---|---|---|---|---|---|---|
-| 1 | O Mapa do TikTok | `l-o-mapa-do-tiktok` | 2:40 | 1280×720 | 58.4 MB | ✔ `028-o-mapa-do-tiktok` | `Sua Vitrine Viral do Zero/O Mapa do TikTok.mp4` |
+| 1 | O mapa do TikTok | `l-o-mapa-do-tiktok` | 2:40 | 1280×720 | 58.4 MB | ✔ `028-o-mapa-do-tiktok` | `Sua Vitrine Viral do Zero/O Mapa do TikTok.mp4` |
 | 2 | Como começar estando fora do Brasil | `l-como-comecar-estando-fora-do-brasil` | 3:52 | 1280×720 | 84.3 MB | ✔ `029-como-comecar-estando-fora-do-brasil` | `Sua Vitrine Viral do Zero/Como começar estando fora do Brasil.mp4` |
 | 3 | Criando sua conta do jeito certo | `l-criando-sua-conta-do-jeito-certo` | 4:30 | 1280×720 | 97.3 MB | ✔ `030-criando-sua-conta-do-jeito-certo` | `Sua Vitrine Viral do Zero/Criando sua conta do jeito certo.mp4` |
-| 4 | Bio Magnetica | `l-bio-magnetica` | 4:57 | 1280×720 | 107.8 MB | ✔ `031-bio-magnetica` | `Sua Vitrine Viral do Zero/Bio Magnetica.mp4` |
-| 5 | A Técnica do Aquecimento O Plano de 48h | `l-a-tecnica-do-aquecimento-o-plano-de-48h` | 5:29 | 1280×720 | 118.8 MB | ✔ `033-a-tecnica-do-aquecimento-o-plano-de-48h` | `Sua Vitrine Viral do Zero/A Técnica do Aquecimento O Plano de 48h - Formação MVF.mp4` |
-| 6 | Você concluiu a Fase 1 Checklist de Verificação | `l-voce-concluiu-a-fase-1-checklist-de-verificacao` | 1:44 | 1280×720 | 38.1 MB | ✔ `034-voce-concluiu-a-fase-1-checklist-de-verificacao` | `Sua Vitrine Viral do Zero/Você concluiu a Fase 1 Checklist de Verificação - Formação MVF.mp4` |
+| 4 | Bio magnética | `l-bio-magnetica` | 4:57 | 1280×720 | 107.8 MB | ✔ `031-bio-magnetica` | `Sua Vitrine Viral do Zero/Bio Magnetica.mp4` |
+| 5 | A técnica do aquecimento: o plano de 48h | `l-a-tecnica-do-aquecimento-o-plano-de-48h` | 5:29 | 1280×720 | 118.8 MB | ✔ `033-a-tecnica-do-aquecimento-o-plano-de-48h` | `Sua Vitrine Viral do Zero/A Técnica do Aquecimento O Plano de 48h - Formação MVF.mp4` |
+| 6 | Você concluiu a Fase 1: checklist de verificação | `l-voce-concluiu-a-fase-1-checklist-de-verificacao` | 1:44 | 1280×720 | 38.1 MB | ✔ `034-voce-concluiu-a-fase-1-checklist-de-verificacao` | `Sua Vitrine Viral do Zero/Você concluiu a Fase 1 Checklist de Verificação - Formação MVF.mp4` |
 | 7 | Como criar seu Biosite | `l-como-criar-seu-biosite` | 9:10 | 1280×720 | 169.8 MB | — | `Sua Vitrine Viral do Zero/Como criar seu Biosite - Formação MVF.mp4` |
 
 ### NUMI: o produto exclusivo (`m-numi-produto`) ← pasta “NUMI: O produto exclusivo”
@@ -148,9 +150,9 @@ Regras aplicadas (nada inventado):
 | # | Aula (título no app) | ID estável | Duração | Resolução | Tamanho | Transcrição (Nina) | Arquivo no bucket |
 |---|---|---|---|---|---|---|---|
 | 1 | Conheça a NUMI | `l-conheca-a-numi` | 6:50 | 1280×720 | 148.8 MB | ✔ `022-conheca-a-numi` | `NUMI: O produto exclusivo/Conheça a NUMI.mp4` |
-| 2 | Regras Para Ser Parceira NUMI | `l-regras-para-ser-parceira-numi` | 0:36 | 1280×720 | 13.2 MB | ≈ `023-regras-pra-ser-parceira-numi` (a confirmar) | `NUMI: O produto exclusivo/Regras Para Ser Parceira NUMI.mp4` |
+| 2 | Regras para ser parceira NUMI | `l-regras-para-ser-parceira-numi` | 0:36 | 1280×720 | 13.2 MB | ≈ `023-regras-pra-ser-parceira-numi` (a confirmar) | `NUMI: O produto exclusivo/Regras Para Ser Parceira NUMI.mp4` |
 | 3 | SAC da NUMI | `l-sac-da-numi` | 0:45 | 1280×720 | 16.5 MB | ✔ `026-sac-da-numi` | `NUMI: O produto exclusivo/SAC da NUMI.mp4` |
-| 4 | Como Pegar Seu Link de Parceira NUMI | `l-como-pegar-seu-link-de-parceira-numi` | 3:18 | 1280×720 | 60.0 MB | ✔ `027-como-pegar-seu-link-de-parceira-numi` | `NUMI: O produto exclusivo/Como Pegar Seu Link de Parceira NUMI.mp4` |
+| 4 | Como pegar seu link de parceira NUMI | `l-como-pegar-seu-link-de-parceira-numi` | 3:18 | 1280×720 | 60.0 MB | ✔ `027-como-pegar-seu-link-de-parceira-numi` | `NUMI: O produto exclusivo/Como Pegar Seu Link de Parceira NUMI.mp4` |
 
 ### Laboratório de avatares (`m-laboratorio-avatares`) ← pasta “Laboratório de Avatares”
 
@@ -165,7 +167,7 @@ Regras aplicadas (nada inventado):
 |---|---|---|---|---|---|---|---|
 | 1 | Por que ainda não vendi? | `l-por-que-ainda-nao-vendi` | 0:50 | 1280×720 | 18.6 MB | ✔ `076-por-que-ainda-nao-vendi` | `Ajuste de Rota e Escala/Por que ainda não vendi_ - Formação MVF.mp4` |
 | 2 | Onde está o erro? | `l-onde-esta-o-erro` | 2:35 | 1280×720 | 56.3 MB | ✔ `077-onde-esta-o-erro` | `Ajuste de Rota e Escala/Onde está o erro_ - Formação MVF.mp4` |
-| 3 | O Protocolo da venda | `l-o-protocolo-da-venda` | 1:59 | 1280×720 | 43.6 MB | ✔ `078-o-protocolo-da-venda` | `Ajuste de Rota e Escala/O Protocolo da venda - Formação MVF.mp4` |
+| 3 | O protocolo da venda | `l-o-protocolo-da-venda` | 1:59 | 1280×720 | 43.6 MB | ✔ `078-o-protocolo-da-venda` | `Ajuste de Rota e Escala/O Protocolo da venda - Formação MVF.mp4` |
 
 ### Estratégias secretas de escala (`m-estrategias-secretas`) ← pasta “Estratégias Secretas de Escala”
 
@@ -179,16 +181,16 @@ Regras aplicadas (nada inventado):
 
 | # | Aula (título no app) | ID estável | Duração | Resolução | Tamanho | Transcrição (Nina) | Arquivo no bucket |
 |---|---|---|---|---|---|---|---|
-| 1 | Acesso a comunidade de avisos MVF | `l-acesso-a-comunidade-de-avisos-mvf` | 0:47 | 1280×720 | 17.1 MB | ≈ `011-como-acessar-a-comunidade-de-avisos-mvf` (a confirmar) | `Suporte Individual/Acesso a comunidade de avisos MVF.mp4` |
+| 1 | Acesso à comunidade de avisos MVF | `l-acesso-a-comunidade-de-avisos-mvf` | 0:47 | 1280×720 | 17.1 MB | ≈ `011-como-acessar-a-comunidade-de-avisos-mvf` (a confirmar) | `Suporte Individual/Acesso a comunidade de avisos MVF.mp4` |
 | 2 | O que você vai construir nesse módulo | `l-o-que-voce-vai-construir-nesse-modulo` | 1:07 | 1280×720 | 24.3 MB | ✔ `012-o-que-voce-vai-construir-nesse-modulo` | `Suporte Individual/O que você vai construir nesse módulo.mp4` |
 | 3 | Por que produtos femininos vendem mais | `l-por-que-produtos-femininos-vendem-mais` | 4:42 | 1280×720 | 102.2 MB | ✔ `013-por-que-produtos-femininos-vendem-mais` | `Suporte Individual/Por que produtos femininos vendem mais.mp4` |
 | 4 | É melhor começar com CPF ou CNPJ? | `l-e-melhor-comecar-com-cpf-ou-cnpj` | 1:51 | 1280×720 | 40.2 MB | ✔ `014-e-melhor-comecar-com-cpf-ou-cnpj` | `Suporte Individual/É melhor começar com CPF ou CNPJ?.mp4` |
-| 5 | Como você vai vender- antes e depois dos 2 mil seguidores | `l-como-voce-vai-vender-antes-e-depois-dos-2-mil-seguidores` | 1:53 | 1280×720 | 41.3 MB | ✔ `016-como-voce-vai-vender-antes-e-depois-dos-2-mil-seguidores` | `Suporte Individual/Como você vai vender- antes e depois dos 2 mil seguidores.mp4` |
+| 5 | Como você vai vender: antes e depois dos 2 mil seguidores | `l-como-voce-vai-vender-antes-e-depois-dos-2-mil-seguidores` | 1:53 | 1280×720 | 41.3 MB | ✔ `016-como-voce-vai-vender-antes-e-depois-dos-2-mil-seguidores` | `Suporte Individual/Como você vai vender- antes e depois dos 2 mil seguidores.mp4` |
 | 6 | Como se cadastrar na plataforma | `l-como-se-cadastrar-na-plataforma` | 4:20 | 1280×720 | 73.8 MB | ✔ `017-como-se-cadastrar-na-plataforma` | `Suporte Individual/Como se cadastrar na plataforma.mp4` |
 | 7 | Como e quando sacar seu dinheiro | `l-como-e-quando-sacar-seu-dinheiro` | 3:31 | 1280×720 | 76.9 MB | ✔ `018-como-e-quando-sacar-seu-dinheiro` | `Suporte Individual/Como e quando sacar seu dinheiro.mp4` |
 | 8 | Critérios para escolher um produto | `l-criterios-para-escolher-um-produto` | 10:00 | 1280×720 | 202.0 MB | ≈ `019-criterios-para-escolher-seu-produto` (a confirmar) | `Suporte Individual/Critérios para escolher um produto.mp4` |
 | 9 | Meu produto recomendado | `l-meu-produto-recomendado` | 5:39 | 1280×720 | 123.0 MB | ✔ `020-meu-produto-recomendado` | `Suporte Individual/Meu produto recomendado.mp4` |
-| 10 | Suporte individual : como acessar | `l-suporte-individual-como-acessar` | 2:14 | 1280×720 | 48.7 MB | — | `Suporte Individual/Suporte individual : como acessar.mp4` |
+| 10 | Suporte individual: como acessar | `l-suporte-individual-como-acessar` | 2:14 | 1280×720 | 48.7 MB | — | `Suporte Individual/Suporte individual : como acessar.mp4` |
 
 ### Transcrições prováveis (≈) e sem vídeo
 
