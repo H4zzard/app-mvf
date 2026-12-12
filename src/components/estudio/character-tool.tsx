@@ -298,7 +298,7 @@ export function CharacterTool() {
           ) : (
             <Card className="grid min-h-48 place-items-center border-dashed p-6 text-center">
               <div>
-                <span className="mx-auto grid size-12 place-items-center rounded-full bg-blush text-brand">
+                <span className="mx-auto grid size-12 place-items-center rounded-full bg-blush text-accent">
                   <Wand2 aria-hidden className="size-5" />
                 </span>
                 <p className="mt-3 font-serif text-lg font-semibold text-fg">Seu prompt aparece aqui</p>

@@ -69,7 +69,7 @@ async function AdminContent() {
           <CardHeader
             title="Saúde da integração Kiwify"
             description="Últimos 7 dias. Sem dados pessoais."
-            action={<Activity aria-hidden className="size-5 text-brand" />}
+            action={<Activity aria-hidden className="size-5 text-accent" />}
           />
           <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Stat label="Acessos ativos" value={health.activeEntitlements} />

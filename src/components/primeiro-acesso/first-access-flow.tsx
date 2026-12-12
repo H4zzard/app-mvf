@@ -117,7 +117,7 @@ function Flow({
 
         <div className="sticky bottom-0 -mx-4 border-t border-line bg-canvas px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 sm:-mx-6 sm:px-6">
           {(showErrors || videoIdOf(state.cursor) !== null) && reason ? (
-            <p role="alert" className="mb-2 text-sm font-medium text-brand">
+            <p role="alert" className="mb-2 text-sm font-medium text-accent">
               {reason}
             </p>
           ) : null}
@@ -152,7 +152,7 @@ function Header({ state, canGoBack, onBack }: { state: FirstAccessState; canGoBa
     <div className="mb-5 space-y-2.5 pt-1">
       <div className="flex min-h-11 items-center gap-2">
         {canGoBack ? (
-          <button type="button" onClick={onBack} className="-ml-2 grid size-11 place-items-center rounded-full text-brand hover:bg-blush" aria-label="Voltar">
+          <button type="button" onClick={onBack} className="-ml-2 grid size-11 place-items-center rounded-full text-accent hover:bg-blush" aria-label="Voltar">
             <ArrowLeft aria-hidden className="size-5" />
           </button>
         ) : null}
@@ -222,10 +222,10 @@ function Screen({
             </div>
           ))}
           <p className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">
-            <Link href={PRIVACY_NOTICE.policyHref} className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-2">
+            <Link href={PRIVACY_NOTICE.policyHref} className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-2">
               Política de privacidade
             </Link>
-            <a href={PRIVACY_CONTACT.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-2">
+            <a href={PRIVACY_CONTACT.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-2">
               Falar sobre os meus dados ({PRIVACY_CONTACT.label})
             </a>
           </p>

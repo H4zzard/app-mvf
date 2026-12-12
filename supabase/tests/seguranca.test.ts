@@ -42,6 +42,11 @@ const AUTHENTICATED_DEFINERS = new Set([
   "public.lesson_progress_save",
   "public.lesson_set_completed",
   "public.lesson_favorite_set",
+  // D189: Gestão lê a jornada da Dani (mesmos papéis, identidade e auditoria de scale_admin_detail; só leitura).
+  "public.dani_admin_detail",
+  // D190: reinício da jornada da Dani pela Gestão (papel admin conferido via auth.uid(), uma conta, arquivo e auditoria).
+  "public.dani_admin_reset_preview",
+  "public.dani_admin_reset",
 ]);
 
 interface Fn {

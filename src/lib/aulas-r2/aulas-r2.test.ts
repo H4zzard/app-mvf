@@ -233,6 +233,10 @@ describe("R2: decisão de reprodução (só pelo ID da aula)", () => {
   test("volta ao plano só para caminho interno do Meu Plano", () => {
     assert.equal(safeReturnHref("/meu-plano/scale#bloco-B09"), "/meu-plano/scale#bloco-B09");
     for (const bad of ["https://evil.example", "//evil.example", "/meu-plano/../gestao", "/gestao", "javascript:alert(1)", "/meu-plano/scale?x=1"]) assert.equal(safeReturnHref(bad), null, bad);
+    // Plano da Dani (etapa 04): só o card, sem parâmetros.
+    assert.equal(safeReturnHref("/jornada/plano#B13"), "/jornada/plano#B13");
+    assert.equal(safeReturnHref("/jornada/plano"), "/jornada/plano");
+    for (const bad of ["/jornada/plano?perfil=1", "/jornada/plano#<x>", "/jornada/plano/../gestao", "/jornada"]) assert.equal(safeReturnHref(bad), null, bad);
   });
 });
 

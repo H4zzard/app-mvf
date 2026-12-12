@@ -62,7 +62,7 @@ export function ChallengesView() {
         return (
           <section key={cadence} aria-labelledby={`cad-${cadence}`} className="space-y-3">
             <h2 id={`cad-${cadence}`} className="flex items-center gap-2 font-serif text-[1.35rem] font-semibold text-fg">
-              <Icon aria-hidden className="size-5 text-brand" />
+              <Icon aria-hidden className="size-5 text-accent" />
               {CADENCE_LABEL[cadence]}
             </h2>
             <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -82,7 +82,7 @@ export function ChallengesView() {
 
       <section aria-labelledby="marcos-title" className="space-y-3">
         <h2 id="marcos-title" className="flex items-center gap-2 font-serif text-[1.35rem] font-semibold text-fg">
-          <Flag aria-hidden className="size-5 text-brand" />
+          <Flag aria-hidden className="size-5 text-accent" />
           Marcos da jornada
         </h2>
         <p className="-mt-1 text-sm text-muted">Contam tudo o que você já fez. Os mesmos marcos aparecem em Conquistas.</p>
@@ -97,7 +97,7 @@ export function ChallengesView() {
                       <p className="font-semibold text-fg">{c.title}</p>
                       <p className="text-sm text-muted">{c.description}</p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-blush px-2 py-0.5 text-xs font-semibold text-brand">+{c.xp} XP</span>
+                    <span className="shrink-0 rounded-full bg-blush px-2 py-0.5 text-xs font-semibold text-accent">+{c.xp} XP</span>
                   </div>
                   <div className="mt-3 flex items-center gap-3">
                     <ProgressBar value={(p.value / c.target) * 100} label={`Progresso de ${c.title}`} size="sm" className="flex-1" />
@@ -123,7 +123,7 @@ export function ChallengesView() {
 
       <section aria-labelledby="hist-title" className="space-y-3">
         <h2 id="hist-title" className="flex items-center gap-2 font-serif text-[1.35rem] font-semibold text-fg">
-          <History aria-hidden className="size-5 text-brand" />
+          <History aria-hidden className="size-5 text-accent" />
           Histórico
         </h2>
         {history.length === 0 ? (
@@ -136,7 +136,7 @@ export function ChallengesView() {
                   <Check aria-hidden className="size-4" />
                 </span>
                 <span className="min-w-0 flex-1 text-sm font-medium text-fg">{h.label}</span>
-                <span className="text-sm font-semibold text-brand">+{h.points} XP</span>
+                <span className="text-sm font-semibold text-accent">+{h.points} XP</span>
               </li>
             ))}
           </ul>
@@ -166,7 +166,7 @@ function MissionCard({
             <p className="font-semibold text-fg">{mission.title}</p>
             <p className="text-sm text-muted">{mission.description}</p>
           </div>
-          <span className="shrink-0 rounded-full bg-blush px-2 py-0.5 text-xs font-semibold text-brand">+{mission.xp} XP</span>
+          <span className="shrink-0 rounded-full bg-blush px-2 py-0.5 text-xs font-semibold text-accent">+{mission.xp} XP</span>
         </div>
         {state === "em_andamento" || state === "pronta" ? (
           <div className="mt-3 flex items-center gap-3">
@@ -183,7 +183,7 @@ function MissionCard({
               Participar
             </Button>
           ) : state === "em_andamento" ? (
-            <Link href={mission.href} className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-brand hover:underline">
+            <Link href={mission.href} className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-accent hover:underline">
               Fazer agora
               <ArrowRight aria-hidden className="size-4" />
             </Link>

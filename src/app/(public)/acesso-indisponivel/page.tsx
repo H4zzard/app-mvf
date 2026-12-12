@@ -17,7 +17,7 @@ export const metadata: Metadata = { title: "Acesso indisponível" };
 export default function AccessUnavailablePage() {
   return (
     <PublicShell>
-      <span className="grid size-12 place-items-center rounded-full bg-blush text-brand">
+      <span className="grid size-12 place-items-center rounded-full bg-blush text-accent">
         <CircleAlert aria-hidden className="size-5" />
       </span>
       <h1 className="mt-4 font-serif text-2xl font-semibold text-fg">Não encontramos um acesso ativo</h1>
@@ -43,7 +43,7 @@ async function Actions() {
   return (
     <div className="mt-6 flex flex-wrap gap-3">
       {viewer.kind === "member" || viewer.kind === "demo" ? (
-        <Link href="/inicio" className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">
+        <Link href="/inicio" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">
           Ir para o Início
         </Link>
       ) : null}
@@ -64,7 +64,7 @@ async function Actions() {
           </Button>
         </form>
       ) : (
-        <Link href="/login" className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">
+        <Link href="/login" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">
           Voltar ao login
         </Link>
       )}

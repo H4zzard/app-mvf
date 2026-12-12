@@ -24,8 +24,8 @@ test("manifesto: nome e id estáveis, standalone, borgonha e off-white", () => {
   assert.equal(m.name, BRAND.appName);
   assert.equal(m.short_name, BRAND.shortName);
   assert.equal(m.display, "standalone");
-  assert.equal(m.theme_color, "#800020");
-  assert.equal(m.background_color, "#FAF9F6");
+  assert.equal(m.theme_color, "#150a0e");
+  assert.equal(m.background_color, "#150a0e");
   assert.equal(m.lang, "pt-BR");
 });
 
@@ -40,7 +40,7 @@ test("ícones 192, 512 e Apple Touch existem, têm o tamanho declarado e vêm da
 
 test("iPhone: tela cheia, ícone Apple e barra de status sem cobrir o conteúdo; layout preservado", () => {
   const layout = read("src/app/layout.tsx");
-  assert.match(layout, /appleWebApp: \{ capable: true, title: BRAND\.shortName, statusBarStyle: "default" \}/);
+  assert.match(layout, /appleWebApp: \{ capable: true, title: BRAND\.shortName, statusBarStyle: "black" \}/);
   assert.match(layout, /icons: \{ apple: \[\{ url: PWA_ICONS\.apple, sizes: "180x180"/);
   assert.match(layout, /viewportFit: "cover"/, "área segura continua disponível");
   assert.match(read("src/app/manifest.ts"), /pwaManifest\(\)/);

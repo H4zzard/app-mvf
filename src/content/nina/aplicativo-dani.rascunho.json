@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "note": "RASCUNHO — AGUARDANDO REVISÃO DA EQUIPE (etapa 06, D189). Guias da Nina para a NOVA jornada da Dani (/jornada). NÃO são carregados pelo app nem pela Nina (nenhum código importa este arquivo; há teste) e NÃO devem ser importados na base remota. Todo texto vem de MVF_REDESIGN_DANI/PROMPT-PARA-O-CLAUDE-DO-DEV.md (seção indicada em 'fonte'), sem redação nova. Para usar: (1) a equipe revisa e aprova cada guia; (2) decisão registrada para a Nina reconhecer a fase 'jornada da Dani' (hoje src/lib/support-ai/journey.ts só conhece 'plano_antigo' e 'scale'; mudar isso é decisão de arquitetura, não feita aqui); (3) mover para aplicativo.json com 'para' próprio e rodar docs-stamp. Os guias atuais (aplicativo.json) continuam valendo para quem usa a jornada anterior.",
+  "guides": [
+    {
+      "id": "app-dani-fluxo",
+      "title": "Como funciona o começo do plano personalizado",
+      "fonte": "§2 Fluxo geral; §3 notas “Perguntas”",
+      "navigation": "Primeiro acesso: Perguntas (quiz) → Montando o plano → Boas-vindas → Apresentação na tribo → Mapa do plano",
+      "routes": ["/jornada"],
+      "steps": [
+        "Perguntas (quiz) → Montando o plano (6 s) → Boas-vindas: 3 vídeos obrigatórios → Apresentação na tribo → Mapa do plano (home) → Card da etapa (e volta ao mapa).",
+        "Uma pergunta por tela: Escolha única avança sozinha. Dá para voltar.",
+        "Cada pergunta do momento só aparece se fizer sentido. Ex.: sem conta, não pergunta seguidores nem vitrine.",
+        "Várias respostas: Como aparecer, categorias (até 3) e maior trava.",
+        "WhatsApp e renda ficam para a equipe e não mudam o plano."
+      ],
+      "status": "rascunho",
+      "para": "jornada_dani (proposta; não suportado pela Nina hoje)"
+    },
+    {
+      "id": "app-dani-montando",
+      "title": "O que acontece em “Montando seu plano personalizado…”",
+      "fonte": "§3 notas “Gerando seu plano”; §4",
+      "navigation": "Depois da última pergunta",
+      "routes": ["/jornada"],
+      "steps": [
+        "6 segundos: Um check a cada 1,5 segundo. Sem menu e sem voltar.",
+        "Falhas: Se demorar, a barra para em 95%. Se der erro, “Tentar de novo” sem perder as respostas.",
+        "Depois: “Ver meu plano” abre as boas-vindas."
+      ],
+      "status": "rascunho",
+      "para": "jornada_dani (proposta; não suportado pela Nina hoje)"
+    },
+    {
+      "id": "app-dani-boas-vindas",
+      "title": "Boas-vindas: os três vídeos e a apresentação na tribo",
+      "fonte": "§3 notas “Boas-vindas”; §5",
+      "navigation": "Abre direto depois de “Ver meu plano”",
+      "routes": ["/jornada"],
+      "steps": [
+        "Obrigatório: Três vídeos. Não tem “Pular”.",
+        "O botão de baixo fica “Assista para continuar” (desabilitado) até o vídeo terminar; depois vira “Próximo vídeo”.",
+        "Apresentação: Exemplo pronto e texto para completar. Publica no canal da comunidade.",
+        "O botão “Publicar no canal da comunidade” só habilita sem nenhum [colchete] e com mais de 20 caracteres."
+      ],
+      "limitations": [
+        "PENDÊNCIA (§5 “Para o dev”, §13): o canal de apresentações ainda não foi definido; no app nada é publicado até lá. O vídeo 1 ainda não está disponível."
+      ],
+      "status": "rascunho",
+      "para": "jornada_dani (proposta; não suportado pela Nina hoje)"
+    },
+    {
+      "id": "app-dani-mapa",
+      "title": "Como usar o mapa do plano",
+      "fonte": "§3 notas “Mapa do plano”; §6",
+      "navigation": "Aba Plano",
+      "routes": ["/jornada/plano"],
+      "steps": [
+        "Só o que ela precisa: Os blocos entram pelas condições do documento.",
+        "Sua próxima etapa (cartão de destaque): título do próximo card pendente, “{etapa} · {tempo} min” e botão “Começar agora”. Cards marcados “Fazer depois” e as metas longas (B07, B37) não contam como próxima etapa. Quando acaba: “Você concluiu o plano 🎉”.",
+        "Fases em sanfona (accordion), na ordem: 0 Antes de tudo · 1 Conta e perfil · 2 Crescimento · 3 TikTok Shop · 4 Produto · 5 Conteúdo · 6 Métricas · 7 Rotina · 8 Meta · 9 Informações e ferramentas úteis.",
+        "Já fiz e Fazer depois: Quando ela edita respostas, o que já fez continua marcado."
+      ],
+      "status": "rascunho",
+      "para": "jornada_dani (proposta; não suportado pela Nina hoje)"
+    },
+    {
+      "id": "app-dani-card",
+      "title": "Como concluir um card do plano",
+      "fonte": "§7 Card da etapa",
+      "navigation": "Mapa do plano → toque no card",
+      "routes": ["/jornada/plano"],
+      "steps": [
+        "Cada passo é um cartão numerado com título, descrição e botões: “Já fiz” (vira “Feito ✓”) ou “Entendi” (vira “Entendi ✓”) e, quando o passo tem print, “Quero o passo a passo” (abre os prints com círculo vermelho e legenda; vira “Fechar”).",
+        "Aula sobre este assunto (cartões de aula: título e “Módulo N · assista se quiser”).",
+        "Precisa de ajuda? → “Falar com o suporte / Tire sua dúvida no chat do app” (abre o chat do app).",
+        "Rodapé fixo com dois botões: “Fazer depois” (guarda e vai para o próximo) e “Marque o checklist acima” → “Já fiz ✓” (só habilita com todo o checklist marcado; depois do concluído vira “Feito ✓ Ir para a próxima”).",
+        "Nada fica bloqueado: não há cadeado (o antigo bloqueio por 1.000 seguidores não existe mais; só aparece o aviso do B12)."
+      ],
+      "status": "rascunho",
+      "para": "jornada_dani (proposta; não suportado pela Nina hoje)"
+    },
+    {
+      "id": "app-dani-mudei-de-fase",
+      "title": "Como funciona o “Mudei de fase”",
+      "fonte": "§6 item 4; §8",
+      "navigation": "Mapa do plano → “Mudei de fase”",
+      "routes": ["/jornada/plano"],
+      "steps": [
+        "O seu plano foi feito com as suas respostas. Quando a sua situação muda, responda de novo só estas perguntas. O app recalcula o plano, acrescenta os cards do seu novo momento e mantém tudo o que você já marcou como feito.",
+        "Botões “Recalcular meu plano” e “Cancelar”.",
+        "Ao recalcular: o plano é refeito com as novas respostas, e a tela de resultado mostra duas listas: “Entraram no seu plano” (✅ + nome do card) e “Saíram do seu plano”, mais o texto “Tudo o que você já marcou como feito continua marcado.” (ou “Nenhum card mudou…” se nada mudou) e o botão “Ver meu plano”.",
+        "Além disso, a pergunta de meta (Q21) também pode ser trocada pelo botão Mudar minha meta dentro do card “Seu roteiro de 30 dias” (zera só o progresso das 4 semanas)."
+      ],
+      "limitations": [
+        "§13: Atualização automática de fase (ler seguidores e vendas do TikTok) é uma fase futura; hoje é manual pelo botão Mudei de fase."
+      ],
+      "status": "rascunho",
+      "para": "jornada_dani (proposta; não suportado pela Nina hoje)"
+    },
+    {
+      "id": "app-dani-1000-seguidores",
+      "title": "Meta da semana e “Cheguei a 1.000 seguidores”",
+      "fonte": "§6 item 5 e parágrafo do botão; §3 notas “Mapa do plano”",
+      "navigation": "Mapa do plano → Meta da semana",
+      "routes": ["/jornada/plano"],
+      "steps": [
+        "Meta da semana (só enquanto o Shop não está liberado, isto é, menos de 1.000 seguidores): “Aquecimento, live de crescimento e b-roll todos os dias até chegar a 1.000 seguidores.” + botões “Marcar o que fiz hoje” (abre B37) e “🎉 Cheguei a 1.000 seguidores”.",
+        "No “crescer”, ela segue o plano normalmente e nada fica bloqueado. A vitrine entra no plano quando ela chega a 1.000 seguidores.",
+        "Toast “🎉 Vitrine liberada no seu plano”."
+      ],
+      "status": "rascunho",
+      "para": "jornada_dani (proposta; não suportado pela Nina hoje)"
+    }
+  ]
+}

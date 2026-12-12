@@ -48,7 +48,7 @@ export function OverviewView() {
       <div className="mt-6 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <Card className="p-5" aria-labelledby="ov-pend">
           <h2 id="ov-pend" className="flex items-center gap-2 font-semibold text-fg">
-            <ListTodo aria-hidden className="size-5 text-brand" /> Pendências de conteúdo
+            <ListTodo aria-hidden className="size-5 text-accent" /> Pendências de conteúdo
           </h2>
           <p className="mt-1 text-xs text-muted">Calculadas pelos mesmos validadores do catálogo, dos produtos e da agenda.</p>
           <ul className="mt-3 divide-y divide-line">
@@ -57,7 +57,7 @@ export function OverviewView() {
                 <Badge tone="neutral">{p.area}</Badge>
                 <span className="min-w-0 flex-1 text-sm text-fg">{p.text}</span>
                 {p.href ? (
-                  <Link href={p.href} className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-brand hover:underline">
+                  <Link href={p.href} className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-accent hover:underline">
                     Abrir <ArrowRight aria-hidden className="size-4" />
                   </Link>
                 ) : null}
@@ -75,7 +75,7 @@ export function OverviewView() {
               {pending ? `${pending} alteração(ões) pendente(s) em memória.` : "Nenhuma alteração ainda."} Recarregar a página descarta tudo.
             </p>
             {pending ? (
-              <Link href="/gestao/alteracoes" className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-brand hover:underline">
+              <Link href="/gestao/alteracoes" className="mt-2 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-accent hover:underline">
                 Revisar e exportar <ArrowRight aria-hidden className="size-4" />
               </Link>
             ) : null}
@@ -107,7 +107,7 @@ export function OverviewView() {
 
           <Card className="p-5" aria-labelledby="ov-banco">
             <h2 id="ov-banco" className="flex items-center gap-2 font-semibold text-fg">
-              <Database aria-hidden className="size-5 text-brand" /> Dependem do banco
+              <Database aria-hidden className="size-5 text-accent" /> Dependem do banco
             </h2>
             <ul className="mt-2 space-y-1.5">
               {PENDING_INTEGRATION.map((l) => (

@@ -47,7 +47,7 @@ export function GameTabs() {
 export function PointsStrip({ className }: { className?: string }) {
   const { xp, balance } = useDemo();
   return (
-    <section aria-label="Seu progresso de pontos" className={cn("relative overflow-hidden rounded-3xl bg-ink p-5 text-paper shadow-raised sm:p-6", className)}>
+    <section aria-label="Seu progresso de pontos" className={cn("relative overflow-hidden rounded-3xl bg-player p-5 text-paper shadow-raised sm:p-6", className)}>
       <div className="relative grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
         <div className="min-w-0">
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-on-wine-muted">Nível {xp.level.number}</p>

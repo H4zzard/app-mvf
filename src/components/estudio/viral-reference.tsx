@@ -15,13 +15,13 @@ export function ViralReference({ viral }: { viral: ViralStudioContext }) {
       ) : null}
       {viral.caption ? (
         <details>
-          <summary className="cursor-pointer font-semibold text-brand">Legenda original (referência)</summary>
+          <summary className="cursor-pointer font-semibold text-accent">Legenda original (referência)</summary>
           <p className="mt-1 whitespace-pre-line">{viral.caption}</p>
         </details>
       ) : null}
       {viral.script ? (
         <details>
-          <summary className="cursor-pointer font-semibold text-brand">
+          <summary className="cursor-pointer font-semibold text-accent">
             {viral.script.kind === "transcricao" ? "Transcrição autorizada (referência)" : "Roteiro validado (referência)"}
           </summary>
           <p className="mt-1 whitespace-pre-line">{viral.script.text}</p>

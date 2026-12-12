@@ -71,8 +71,8 @@ export default function TermsPage() {
         </dl>
         <p>
           Se estes termos mudarem, a data de atualização no topo da página muda junto. Veja também a{" "}
-          <Link className="font-semibold text-brand underline-offset-4 hover:underline" href="/privacidade">política de privacidade</Link> e a{" "}
-          <Link className="font-semibold text-brand underline-offset-4 hover:underline" href="/reembolso">política de reembolso</Link>.
+          <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/privacidade">política de privacidade</Link> e a{" "}
+          <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/reembolso">política de reembolso</Link>.
         </p>
       </LegalSection>
     </LegalPage>

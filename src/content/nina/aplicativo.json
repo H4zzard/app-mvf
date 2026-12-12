@@ -145,33 +145,39 @@
     {
       "id": "app-navegacao",
       "title": "Como navegar pelo app",
-      "description": "A barra de baixo tem sete destinos. No computador, os mesmos sete ficam na lateral.",
-      "navigation": "Barra de baixo: Início, Plano, Aulas, Estúdio, Produtos, Tribo e Perfil",
+      "description": "O menu de baixo tem sete abas. No computador, as mesmas sete ficam na lateral.",
+      "navigation": "Menu de baixo: Início, Plano, Aulas, Estúdio IA, Produtos, Vídeos Virais e Perfil",
       "routes": [
         "/inicio",
         "/meu-plano",
         "/aulas",
         "/estudio-ia",
         "/marketplace",
-        "/comunidade",
+        "/videos-virais",
         "/perfil"
       ],
       "availability": "todas",
       "access": "Estar logada.",
       "steps": [
-        "Toque no destino na barra de baixo.",
-        "Desafios, Ranking, Conquistas, Recompensas, Central de ajuda, Perguntas frequentes e Regras ficam no Perfil.",
-        "Lives fica na Tribo. Materiais fica no fim da página de Aulas. Minhas vendas fica em Produtos. Vídeos Virais fica no Início e no Estúdio."
+        "Toque na aba no menu de baixo. No celular, a aba Vídeos Virais aparece como Virais.",
+        "Tribo fica no Perfil. Desafios, Ranking, Conquistas, Recompensas, Central de ajuda, Perguntas frequentes e Regras também ficam no Perfil.",
+        "Lives fica na Tribo. Materiais fica no fim da página de Aulas. Minhas vendas fica em Produtos."
       ],
       "faq": [
         {
           "q": "Sumiu o menu Mais",
           "a": "Ele não existe mais. Tudo o que estava nele foi para o destino certo, principalmente o Perfil."
+        },
+        {
+          "q": "Onde ficam Produtos e Vídeos Virais?",
+          "a": "No menu de baixo, cada um na sua aba. No computador, na lateral."
+        },
+        {
+          "q": "Onde fica a Tribo?",
+          "a": "No Perfil. Abra a aba Perfil e toque em Tribo."
         }
       ],
-      "limitations": [
-        "Em telas bem pequenas, Estúdio aparece como IA e Produtos como Loja."
-      ],
+      "limitations": [],
       "watch": [
         "src/lib/navigation/destinations.ts",
         "src/components/layout/bottom-nav.tsx"
@@ -357,7 +363,7 @@
       "id": "app-estudio",
       "title": "Como funciona o Estúdio IA",
       "description": "O Estúdio tem três ferramentas que escrevem texto para você. Imagens e vídeos são feitos fora do app, no Google Flow.",
-      "navigation": "Barra de baixo > Estúdio",
+      "navigation": "Barra de baixo > Estúdio IA",
       "routes": [
         "/estudio-ia"
       ],
@@ -476,7 +482,7 @@
       "id": "app-videos-virais",
       "title": "Como encontrar vídeos virais",
       "description": "Uma biblioteca de vídeos de referência, com GMV, legenda e o produto de cada vídeo, para se inspirar.",
-      "navigation": "Barra de baixo > Estúdio > Vídeos Virais",
+      "navigation": "Barra de baixo > Vídeos Virais (no celular, Virais)",
       "routes": [
         "/videos-virais"
       ],
@@ -604,7 +610,7 @@
       "id": "app-tribo",
       "title": "Como usar a Tribo",
       "description": "A Tribo é a comunidade das alunas, com espaços como Boas-vindas, Avisos NUMI, Mural de conquistas, Dúvidas e dicas e Bastidores.",
-      "navigation": "Barra de baixo > Tribo",
+      "navigation": "Perfil > Tribo",
       "routes": [
         "/comunidade"
       ],

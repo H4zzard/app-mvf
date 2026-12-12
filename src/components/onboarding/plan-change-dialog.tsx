@@ -142,7 +142,7 @@ function ChangeList({
   return (
     <section>
       <h3 className="flex items-center gap-2 text-sm font-semibold text-fg">
-        <Icon aria-hidden className="size-4 text-brand" />
+        <Icon aria-hidden className="size-4 text-accent" />
         {title}
       </h3>
       <ul className="mt-2 space-y-1 text-sm text-muted">

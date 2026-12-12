@@ -16,7 +16,7 @@ export function LegacyPlanLink() {
   return (
     <Link
       href="/meu-plano"
-      className="inline-flex min-h-11 items-center gap-2 rounded-full px-1 text-sm font-semibold text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="inline-flex min-h-11 items-center gap-2 rounded-full px-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       <History aria-hidden className="size-4" />
       Ver o meu plano anterior

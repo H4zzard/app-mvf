@@ -29,14 +29,14 @@ export function RoutineBlock({ block }: { block: PlacedBlock }) {
   const lesson = itemOf(block, "aula")?.lesson;
   return (
     <div className="space-y-4">
-      <Panel title="De manhã · 30 minutos de aquecimento" icon={<Sun aria-hidden className="size-4 text-brand" />}>
+      <Panel title="De manhã · 30 minutos de aquecimento" icon={<Sun aria-hidden className="size-4 text-accent" />}>
         {morning.map((t, k) => (
           <TaskCard key={t.taskId} item={t} label={`${k + 1} de ${morning.length}`} returnTo={block.blockId} />
         ))}
         <p className="text-xs text-muted">Você faz isso no TikTok. O app não curte, não comenta e não assiste por você.</p>
       </Panel>
 
-      <Panel title={`Uma vez por semana · toda ${DAY_TEXT[input.diaProducao]}`} icon={<CalendarDays aria-hidden className="size-4 text-brand" />}>
+      <Panel title={`Uma vez por semana · toda ${DAY_TEXT[input.diaProducao]}`} icon={<CalendarDays aria-hidden className="size-4 text-accent" />}>
         <dl className="grid gap-2 rounded-xl bg-surface px-3 py-2.5 text-sm min-[400px]:grid-cols-2">
           <div>
             <dt className="text-xs text-muted">Dia de produção (pergunta 19)</dt>
@@ -58,7 +58,7 @@ export function RoutineBlock({ block }: { block: PlacedBlock }) {
       </Panel>
 
       {night ? (
-        <Panel title="À noite · 30 minutos" icon={<Moon aria-hidden className="size-4 text-brand" />}>
+        <Panel title="À noite · 30 minutos" icon={<Moon aria-hidden className="size-4 text-accent" />}>
           <p className="text-[0.95rem] text-fg">{night.text}</p>
           <RelatedLinks related={night.related} returnTo={block.blockId} />
         </Panel>
@@ -86,7 +86,7 @@ export function MultiplicationTool({ block, aiProfile }: { block: PlacedBlock; a
     <section aria-labelledby="multiplicacao-titulo" id="multiplicacao" className="scroll-mt-4 space-y-4 rounded-2xl border border-brand/40 bg-card p-3.5 sm:p-5">
       <div className="space-y-1">
         <h3 id="multiplicacao-titulo" className="flex items-center gap-2 font-semibold text-fg">
-          <Layers aria-hidden className="size-5 text-brand" />
+          <Layers aria-hidden className="size-5 text-accent" />
           Multiplicação de vídeos
         </h3>
         {method ? <p className="text-sm text-muted">{method.text}</p> : null}
@@ -104,7 +104,7 @@ export function MultiplicationTool({ block, aiProfile }: { block: PlacedBlock; a
               onClick={() => void updateWorkspace({ type: "set-per-day", perDay: n, at: nowIso() })}
               className={cn(
                 "flex min-h-12 flex-col items-center justify-center rounded-xl border text-base font-semibold transition-colors",
-                perDay === n ? "border-brand bg-brand text-paper" : "border-line-strong bg-paper text-fg hover:bg-blush",
+                perDay === n ? "border-brand bg-brand text-paper" : "border-line-strong bg-card text-fg hover:bg-blush",
               )}
             >
               {n}
@@ -164,7 +164,7 @@ export function MultiplicationTool({ block, aiProfile }: { block: PlacedBlock; a
 
       {table?.table ? (
         <details className="group rounded-xl border border-line">
-          <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-3 text-sm font-semibold text-brand">
+          <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-3 text-sm font-semibold text-accent">
             <Table2 aria-hidden className="size-4" />
             Ver a tabela completa do método
           </summary>
@@ -201,7 +201,7 @@ export function MultiplicationTool({ block, aiProfile }: { block: PlacedBlock; a
 
 function Stat({ label, value, strong }: { label: string; value: number; strong?: boolean }) {
   return (
-    <div className={cn("rounded-xl border px-3 py-2", strong ? "border-brand bg-blush" : "border-line bg-paper")}>
+    <div className={cn("rounded-xl border px-3 py-2", strong ? "border-brand bg-blush" : "border-line bg-card")}>
       <dt className="text-xs text-muted">{label}</dt>
       <dd className="text-xl font-semibold text-fg tabular-nums">{value}</dd>
     </div>
@@ -216,7 +216,7 @@ function ProductionBar({ result }: { result: MultiplicationResult }) {
   const goalPct = (result.weeklyGoal / result.totalProduced) * 100;
   return (
     <figure className="space-y-1.5">
-      <div aria-hidden className="flex h-5 w-full overflow-hidden rounded-full border border-line-strong bg-paper">
+      <div aria-hidden className="flex h-5 w-full overflow-hidden rounded-full border border-line-strong bg-canvas">
         <div className="h-full bg-brand" style={{ width: `${goalPct}%` }} />
         {result.reserve > 0 ? <div className="h-full flex-1" style={STRIPES} /> : null}
       </div>
@@ -261,7 +261,7 @@ function CombinationDiagram({ unit, verb }: { unit: Combination; verb: "gravando
   const R = 254;
   return (
     <figure className="space-y-2">
-      <div className="rounded-xl border border-line bg-paper p-2">
+      <div className="rounded-xl border border-line bg-card p-2">
         <svg viewBox={`0 0 300 ${h}`} className="mx-auto block h-auto w-full max-w-sm" aria-hidden focusable="false">
           {Array.from({ length: unit.hooks }, (_, i) =>
             Array.from({ length: unit.developments }, (_, j) => (
@@ -302,12 +302,12 @@ export function CommentsBlock({ block, focusTaskId }: { block: PlacedBlock; focu
       focusTaskId={focusTaskId}
       extra={
         hooks?.options ? (
-          <Panel title={hooks.text} icon={<MessageCircle aria-hidden className="size-4 text-brand" />}>
+          <Panel title={hooks.text} icon={<MessageCircle aria-hidden className="size-4 text-accent" />}>
             <ul className="space-y-2">
               {hooks.options.map((h) => {
                 const clean = h.replace(/^"|"$/g, "");
                 return (
-                  <li key={h} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2">
+                  <li key={h} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-card px-3 py-2">
                     <span className="min-w-0 flex-1 text-sm break-words text-fg">{`“${clean}”`}</span>
                     <CopyButton text={clean} label="Copiar" variant="secondary" className="min-h-10" />
                   </li>

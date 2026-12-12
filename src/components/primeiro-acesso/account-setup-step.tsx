@@ -192,7 +192,7 @@ function DeclButton({
       onClick={onClick}
       className={cn(
         "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55",
-        active ? "border-brand bg-brand text-paper" : "border-line-strong bg-paper text-brand hover:bg-blush",
+        active ? "border-brand bg-brand text-paper" : "border-line-strong bg-card text-accent hover:bg-blush",
       )}
     >
       {icon}

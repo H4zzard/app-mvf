@@ -97,13 +97,13 @@ function FieldShell({ id, label, hint, error, required, className, children, cou
       <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between gap-2 text-sm font-semibold text-fg">
         <span>
           {label}
-          {required ? <span className="text-brand"> *</span> : null}
+          {required ? <span className="text-accent"> *</span> : null}
         </span>
         {counter ? <span className="text-xs font-normal text-muted">{counter}</span> : null}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-err`} role="alert" className="mt-1 text-sm text-brand">
+        <p id={`${id}-err`} role="alert" className="mt-1 text-sm text-accent">
           {error}
         </p>
       ) : hint ? (
@@ -241,7 +241,7 @@ export function Issues({ errors, missing, warnings = [] }: { errors: string[]; m
     <div className="space-y-2 text-sm" aria-live="polite">
       {errors.length ? (
         <div className="rounded-xl border border-brand/30 bg-blush/50 p-3">
-          <p className="flex items-center gap-2 font-semibold text-brand">
+          <p className="flex items-center gap-2 font-semibold text-accent">
             <CircleAlert aria-hidden className="size-4" /> Corrija para salvar
           </p>
           <ul className="mt-1 list-disc space-y-0.5 pl-5 text-fg">
@@ -254,7 +254,7 @@ export function Issues({ errors, missing, warnings = [] }: { errors: string[]; m
       {missing.length ? (
         <div className="rounded-xl bg-canvas p-3">
           <p className="flex items-center gap-2 font-semibold text-fg">
-            <Info aria-hidden className="size-4 text-brand" /> Falta para aprovar
+            <Info aria-hidden className="size-4 text-accent" /> Falta para aprovar
           </p>
           <p className="mt-1 text-muted">{missing.join(" · ")}</p>
         </div>

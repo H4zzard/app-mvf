@@ -36,9 +36,30 @@ export function parseListParams(sp: Record<string, string | string[] | undefined
 
 export const isUuid = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 
+/** De onde veio o nome mostrado na Gestão (D190). Nunca do e-mail; a compra não guarda nome. */
+export type NameSource = "jornada" | "triagem" | "perfil" | "questionario" | "conta";
+export const NAME_SOURCE_LABEL: Record<NameSource, string> = {
+  jornada: "informado no quiz da jornada",
+  triagem: "informado na triagem SCALE",
+  perfil: "do perfil",
+  questionario: "informado no questionário anterior",
+  conta: "do cadastro da conta",
+};
+/** Conta sem nome informado em nenhuma fonte: a tela mostra o e-mail + este aviso (nunca inventa a partir do e-mail). */
+export const NAME_PENDING = "nome ainda não informado";
+const nameSourceOf = (v: unknown): NameSource | null => (typeof v === "string" && v in NAME_SOURCE_LABEL ? (v as NameSource) : null);
+/** Nome vindo do banco: texto aparado, sem vazio. */
+export const cleanName = (v: unknown): string | null => {
+  if (typeof v !== "string") return null;
+  const t = v.replace(/\s+/g, " ").trim().slice(0, 80);
+  return t ? t : null;
+};
+
 export interface StudentRow {
   userId: string;
-  name: string;
+  /** `null` = nenhum nome informado (mostrar e-mail + `NAME_PENDING`). */
+  name: string | null;
+  nameSource: NameSource | null;
   email: string;
   hasAccess: boolean;
   triage: "rascunho" | "entregue" | "sem triagem";
@@ -95,7 +116,8 @@ export function toStudentRows(raw: unknown): StudentRow[] {
     const o = obj(r);
     return {
       userId: String(o.user_id ?? ""),
-      name: str(o.display_name) ?? "(sem nome)",
+      name: cleanName(o.display_name),
+      nameSource: cleanName(o.display_name) ? nameSourceOf(o.name_source) : null,
       email: str(o.email) ?? "",
       hasAccess: o.has_access === true,
       triage: o.triage_status === "completed" ? "entregue" : o.triage_status === "draft" ? "rascunho" : "sem triagem",
@@ -109,7 +131,8 @@ export function toStudentRows(raw: unknown): StudentRow[] {
 }
 
 export interface StudentDetail {
-  name: string;
+  name: string | null;
+  nameSource: NameSource | null;
   email: string;
   hasAccess: boolean;
   access: AccountAccess;
@@ -162,7 +185,8 @@ export function toStudentDetail(raw: unknown, now: string, currentMethodology: s
     }
   }
   return {
-    name: str(p.display_name) ?? "(sem nome)",
+    name: cleanName(p.display_name),
+    nameSource: cleanName(p.display_name) ? nameSourceOf(p.name_source) : null,
     email: str(p.email) ?? "",
     hasAccess: p.has_access === true,
     access: toAccess(d.access, { hasAccess: p.has_access === true, rollout: false }),
@@ -288,3 +312,52 @@ export const RESET_PRESERVES = [
 
 export const RESET_REASON_MIN = 3;
 export const RESET_REASON_MAX = 200;
+
+/* ---------------- Reinício da jornada da Dani (D190) ---------------- */
+
+export interface DaniResetPreview {
+  exists: boolean;
+  revision: number;
+  resets: number;
+  answers: number;
+  plan: boolean;
+  videos: number;
+  presentation: boolean;
+  done: number;
+  team: boolean;
+  archives: number;
+  updatedAt: string | null;
+}
+
+export function toDaniResetPreview(raw: unknown): DaniResetPreview | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const r = raw as Record<string, unknown>;
+  if (r.exists !== true) return { exists: false, revision: 0, resets: 0, answers: 0, plan: false, videos: 0, presentation: false, done: 0, team: false, archives: 0, updatedAt: null };
+  return {
+    exists: true,
+    revision: num(r.revision),
+    resets: num(r.resets),
+    answers: num(r.answers),
+    plan: r.plan === true,
+    videos: num(r.videos),
+    presentation: r.presentation === true,
+    done: num(r.done),
+    team: r.team === true,
+    archives: num(r.archives),
+    updatedAt: typeof r.updated_at === "string" ? r.updated_at : null,
+  };
+}
+
+export const DANI_RESET_RESTARTS = [
+  "Respostas do quiz da jornada (inclusive as respostas para a equipe)",
+  "Plano montado, “Mudei de fase” e próximo passo",
+  "Vídeos de boas-vindas e apresentação",
+  "Progresso do mapa (“Já fiz”, “Fazer depois”, “Cheguei a 1.000”) e ferramentas dos cards",
+] as const;
+
+export const DANI_RESET_PRESERVES = [
+  "Tudo o que foi reiniciado fica arquivado (com data, responsável e motivo)",
+  "Acesso, compra e papéis da conta",
+  "Triagem e plano MVF SCALE, plano anterior e progresso das aulas",
+  "Conversas com a Nina e histórico de auditoria",
+] as const;

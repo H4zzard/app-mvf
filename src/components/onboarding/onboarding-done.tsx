@@ -45,7 +45,7 @@ export function OnboardingDone({
 
         {next && stage ? (
           <div className="px-6 py-6 sm:px-10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand">Seu próximo passo</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent">Seu próximo passo</p>
             <p className="mt-1 font-serif text-xl font-semibold text-fg">{next.title}</p>
             <p className="mt-1 text-sm text-muted">
               Etapa {stage.order} · {stage.title} · {formatMinutes(next.durationMinutes)}

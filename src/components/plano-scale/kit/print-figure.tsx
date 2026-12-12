@@ -32,7 +32,7 @@ export function PrintFigure({ itemId, compact }: { itemId: string; compact?: boo
             <figure>
               <button type="button" onClick={() => setZoom(p)} aria-label={`Ampliar print ${i + 1}: ${p.alt}`} className="relative block w-full overflow-hidden rounded-xl border border-line bg-card">
                 <PrintImage print={p} />
-                <ZoomIn aria-hidden className="absolute right-1.5 bottom-1.5 size-5 rounded-full bg-paper/90 p-0.5 text-brand" />
+                <ZoomIn aria-hidden className="absolute right-1.5 bottom-1.5 size-5 rounded-full bg-paper/90 p-0.5 text-accent" />
               </button>
               {p.caption ? <figcaption className="mt-1 text-xs text-muted">{p.caption}</figcaption> : null}
             </figure>

@@ -163,10 +163,12 @@ export const LESSON_PLAYBACK_MESSAGE: Record<LessonPlaybackDeny | "rate_limited"
 };
 
 /**
- * Volta da aula para o plano (`?voltar=`): só caminho INTERNO do Meu Plano com âncora simples.
- * Qualquer outra coisa (URL externa, //, protocolo) é ignorada.
+ * Volta da aula para o plano (`?voltar=`): só caminho INTERNO do Meu Plano com âncora simples, ou o
+ * plano da Dani com o ID do card (`/jornada/plano#<card>`, etapa 04). Qualquer outra coisa (URL externa,
+ * //, protocolo, parâmetros) é ignorada.
  */
 export function safeReturnHref(v: string | null | undefined): string | null {
   if (!v) return null;
+  if (/^\/jornada\/plano(?:#(?:B\d{2}|V[1-3]|PRES))?$/.test(v)) return v;
   return /^\/meu-plano(?:\/[a-z0-9-]{1,40}){0,3}(?:#[A-Za-z0-9-]{1,60})?$/.test(v) ? v : null;
 }

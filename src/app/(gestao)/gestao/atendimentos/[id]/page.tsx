@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft, Download } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
@@ -10,11 +11,20 @@ import { getNinaConversation } from "@/lib/admin/gestao-server";
 export const metadata: Metadata = { title: "Atendimento" };
 
 /** Mensagens de um atendimento (autor, texto, hora). TXT só de atendimento encerrado, pela rota auditada. */
-export default async function Page({ params }: PageProps<"/gestao/atendimentos/[id]">) {
+export default function Page(props: PageProps<"/gestao/atendimentos/[id]">) {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Carregando…</p>}>
+      <Content {...props} />
+    </Suspense>
+  );
+}
+
+/** Conteúdo: lê sessão/URL atrás de <Suspense> (Cache Components). */
+async function Content({ params }: PageProps<"/gestao/atendimentos/[id]">) {
   const { id } = await params;
   const r = await getNinaConversation(id);
   const back = (
-    <Link href="/gestao/atendimentos" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-brand hover:underline">
+    <Link href="/gestao/atendimentos" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent hover:underline">
       <ArrowLeft aria-hidden className="size-4" />
       Atendimentos
     </Link>
@@ -36,7 +46,7 @@ export default async function Page({ params }: PageProps<"/gestao/atendimentos/[
         description={`Início ${fmtDateTime(r.conversation.startedAt)}${r.conversation.closedAt ? ` · encerrado ${fmtDateTime(r.conversation.closedAt)}` : ""}`}
         actions={
           closed ? (
-            <a href={`/api/admin/suporte/${id}/transcricao`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong px-4 text-sm font-semibold text-brand hover:bg-blush">
+            <a href={`/api/admin/suporte/${id}/transcricao`} className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong px-4 text-sm font-semibold text-accent hover:bg-blush">
               <Download aria-hidden className="size-4" />
               Baixar TXT
             </a>

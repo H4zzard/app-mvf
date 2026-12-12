@@ -39,7 +39,7 @@ export function PointsCard() {
   return (
     <section
       aria-labelledby="points-title"
-      className="relative flex flex-col overflow-hidden rounded-2xl bg-ink p-5 text-paper shadow-raised sm:p-6"
+      className="relative flex flex-col overflow-hidden rounded-2xl bg-player p-5 text-paper shadow-raised sm:p-6"
     >
       <div className="relative flex items-start justify-between gap-3">
         <div>

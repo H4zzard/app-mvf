@@ -44,7 +44,7 @@ function Detail({ product: p }: { product: Product }) {
 
   return (
     <div className="min-w-0 max-w-full space-y-5">
-      <Link href="/marketplace" className="-ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-muted hover:text-brand">
+      <Link href="/marketplace" className="-ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-muted hover:text-accent">
         <ArrowLeft aria-hidden className="size-4" />
         Produtos
       </Link>
@@ -152,7 +152,7 @@ function Detail({ product: p }: { product: Product }) {
             <ul className="space-y-2">
               {mats.map((m) => (
                 <li key={m.id} className="flex items-start gap-2.5 text-sm">
-                  <FileText aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+                  <FileText aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
                   <span className="min-w-0">
                     <span className="font-medium text-fg">{m.title}</span>
                     <span className="block text-xs text-muted">{m.file ? "Disponível na Central de Materiais" : "Arquivo ainda não disponível"}</span>
@@ -160,7 +160,7 @@ function Detail({ product: p }: { product: Product }) {
                 </li>
               ))}
             </ul>
-            <Link href="/materiais" className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-brand hover:underline">
+            <Link href="/materiais" className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-accent hover:underline">
               Abrir a Central de Materiais
             </Link>
           </Block>
@@ -169,8 +169,8 @@ function Detail({ product: p }: { product: Product }) {
             <ul className="space-y-1">
               {lessons.map((l) => (
                 <li key={l.id}>
-                  <Link href={`/aulas/${l.id}`} className="flex min-h-10 items-center gap-2 text-sm font-medium text-fg hover:text-brand">
-                    <BookOpen aria-hidden className="size-4 shrink-0 text-brand" />
+                  <Link href={`/aulas/${l.id}`} className="flex min-h-10 items-center gap-2 text-sm font-medium text-fg hover:text-accent">
+                    <BookOpen aria-hidden className="size-4 shrink-0 text-accent" />
                     {l.title}
                   </Link>
                 </li>
@@ -206,7 +206,7 @@ function Gallery({ product: p }: { product: Product }) {
         {img ? (
           <Image src={img.src} alt={img.alt} fill preload sizes="(max-width: 1024px) 100vw, 40vw" className="object-contain" />
         ) : (
-          <div className="grid h-full place-items-center text-brand">
+          <div className="grid h-full place-items-center text-accent">
             <div className="text-center">
               <ImageOff aria-hidden className="mx-auto size-8" strokeWidth={1.4} />
               <p className="mt-1.5 text-sm font-medium text-muted">Sem foto cadastrada</p>

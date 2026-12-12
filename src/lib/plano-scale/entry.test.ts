@@ -5,6 +5,8 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { daniEntryBlockers } from "../jornada-dani/liberacao.ts";
+import { PRESENTATION_CHANNEL, WELCOME_VIDEO_LESSONS } from "../../config/jornada-dani.ts";
 import { decideEntry, ROUTE_OF_HREF, TERMINAL_HREFS, type EntryFacts, type EntryRoute } from "./entry.ts";
 import { entryFactsOf, type ScaleContext } from "./context.ts";
 
@@ -93,13 +95,14 @@ describe("porta de entrada sem SCALE (comportamento anterior intacto)", () => {
 describe("sem laços de redirecionamento", () => {
   test("todo estado chega a uma tela que abre em no máximo 2 saltos", () => {
     const bools = [false, true];
+    for (const dani of [undefined, "fora", "pendente", "pronta"] as const)
     for (const scale of ["persistido", "memoria", "desligado"] as const)
       for (const hasOldProfile of bools)
         for (const hasOldPlan of bools)
           for (const scaleTriage of ["nenhuma", "rascunho", "entregue"] as const)
             for (const scaleRecord of bools)
               for (const start of ROUTES) {
-                const f: EntryFacts = { viewer: "member", scale, hasOldProfile, hasOldPlan, scaleTriage, scaleRecord };
+                const f: EntryFacts = { viewer: "member", scale, hasOldProfile, hasOldPlan, scaleTriage, scaleRecord, dani };
                 let route: EntryRoute | null = start;
                 let hops = 0;
                 const seen = new Set<string>();
@@ -118,7 +121,7 @@ describe("sem laços de redirecionamento", () => {
   });
 
   test("os destinos terminais não passam pela porta (senão haveria laço)", () => {
-    for (const file of ["src/app/(app)/primeiro-acesso/page.tsx", "src/app/(app)/meu-plano/scale/page.tsx"]) {
+    for (const file of ["src/app/(app)/primeiro-acesso/page.tsx", "src/app/(app)/meu-plano/scale/page.tsx", "src/app/(app)/jornada/page.tsx", "src/app/(app)/jornada/plano/page.tsx"]) {
       assert.doesNotMatch(readFileSync(file, "utf8"), /OnboardingGate|guardPlanEntry/, file);
     }
   });
@@ -136,7 +139,42 @@ describe("sem laços de redirecionamento", () => {
 
 describe("fatos da porta a partir do contexto", () => {
   test("persistido sem estado lido é erro, nunca “sem plano”", () => {
-    const ctx: ScaleContext = { gate: { mode: "persistido", envMode: "lancamento", allowVideoSimulation: false, invite: false, pending: [] }, member: null };
+    const gate: ScaleContext["gate"] = { mode: "persistido", envMode: "lancamento", allowVideoSimulation: false, invite: false, pending: [] };
+    const ctx: ScaleContext = { gate, member: null, dani: { gate, member: null } };
     assert.throws(() => entryFactsOf(ctx, { hasOldProfile: false, hasOldPlan: false }));
+  });
+});
+
+describe("jornada da Dani como porta de entrada (D190)", () => {
+  const base: EntryFacts = { viewer: "member", scale: "desligado", hasOldProfile: true, hasOldPlan: true, scaleTriage: "nenhuma", scaleRecord: false };
+  test("liberada e concluível: TODAS as alunas (novas e antigas) vão para a jornada até concluí-la", () => {
+    for (const old of [true, false])
+      for (const scale of ["persistido", "desligado"] as const)
+        for (const route of ROUTES) {
+          const f = { ...base, scale, hasOldProfile: old, hasOldPlan: old, dani: "pendente" as const };
+          assert.deepEqual(decideEntry(route, f), { kind: "ir", to: "/jornada" }, `${route} old=${old} scale=${scale}`);
+        }
+  });
+  test("concluída: Início abre; Meu Plano/etapa → mapa; questionário antigo → Início", () => {
+    const f = { ...base, dani: "pronta" as const };
+    assert.deepEqual(decideEntry("inicio", f), { kind: "abrir" });
+    assert.deepEqual(decideEntry("meu-plano", f), { kind: "ir", to: "/jornada/plano" });
+    assert.deepEqual(decideEntry("meu-plano-etapa", f), { kind: "ir", to: "/jornada/plano" });
+    assert.deepEqual(decideEntry("onboarding", f), { kind: "ir", to: "/inicio" });
+  });
+  test("“fora” (bloqueada ou não concluível) = regra anterior intacta", () => {
+    for (const route of ROUTES) assert.deepEqual(decideEntry(route, { ...base, dani: "fora" }), decideEntry(route, base));
+  });
+  test("bloqueios da porta: sem V1 ou sem canal da apresentação a jornada não vira entrada", () => {
+    assert.deepEqual(daniEntryBlockers({ v1Lesson: null, presentationChannel: null }).length, 2);
+    assert.deepEqual(daniEntryBlockers({ v1Lesson: "l-x", presentationChannel: null }).length, 1);
+    assert.deepEqual(daniEntryBlockers({ v1Lesson: "l-x", presentationChannel: { id: "c", label: "Canal" } }), []);
+    // Estado atual do repositório: V1 e canal ausentes → entrada atual mantida (documentado em D190).
+    assert.ok(daniEntryBlockers({ v1Lesson: WELCOME_VIDEO_LESSONS.V1, presentationChannel: PRESENTATION_CHANNEL }).length > 0);
+  });
+  test("o servidor só manda para a jornada com o portão da Dani persistido e sem bloqueios", () => {
+    const guard = readFileSync("src/lib/data/onboarding-guard.ts", "utf8");
+    assert.match(guard, /daniEntryBlockers\(\{ v1Lesson: WELCOME_VIDEO_LESSONS\.V1, presentationChannel: PRESENTATION_CHANNEL \}\)\.length > 0\) return "fora"/);
+    assert.match(guard, /if \(!ctx \|\| ctx\.mode !== "persistido"\) return "fora"/);
   });
 });

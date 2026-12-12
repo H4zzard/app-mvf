@@ -114,7 +114,7 @@ function ModulesPanel({ modules, canEdit, onOpen }: { modules: CatalogModule[]; 
                           </p>
                           <p className="mt-0.5 flex flex-wrap gap-1.5 text-xs text-muted">
                             <span>{c.official} oficiais</span>·<span>{c.demo} de exemplo</span>
-                            {c.drafts ? <span className="text-brand">· {c.drafts} em rascunho</span> : null}
+                            {c.drafts ? <span className="text-accent">· {c.drafts} em rascunho</span> : null}
                           </p>
                           <div className="mt-1 flex flex-wrap gap-1">
                             {m.availability !== "disponivel" ? <Badge tone="neutral">{AVAILABILITY_LABEL[m.availability]}</Badge> : null}
@@ -247,7 +247,7 @@ function ModuleEditor({ id, onClose }: { id: string; onClose: () => void }) {
             <ul className="space-y-1.5">
               {visible.map((l) => (
                 <li key={l.id} className="flex items-center gap-2 rounded-xl bg-card p-2.5 text-sm">
-                  <BookOpen aria-hidden className="size-4 shrink-0 text-brand" />
+                  <BookOpen aria-hidden className="size-4 shrink-0 text-accent" />
                   <span className="min-w-0 flex-1 truncate">{l.title}</span>
                   {l.origin === "demonstrativo" ? <DemoBadge label="Exemplo" /> : <Badge tone="brand">Oficial</Badge>}
                 </li>

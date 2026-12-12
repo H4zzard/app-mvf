@@ -6,3 +6,6 @@
 /public/media-local/
 .env*
 !.env.example
+
+# Referência do redesign da Dani (D184): fica no repositório, nunca no deploy.
+/MVF_REDESIGN_DANI/

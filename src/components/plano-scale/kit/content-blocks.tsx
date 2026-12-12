@@ -18,7 +18,7 @@ function Chips({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-1.5">
       {items.map((c) => (
-        <li key={c} className="rounded-full border border-line bg-paper px-2.5 py-1 text-xs font-medium text-fg">
+        <li key={c} className="rounded-full border border-line bg-card px-2.5 py-1 text-xs font-medium text-fg">
           {c}
         </li>
       ))}
@@ -49,7 +49,7 @@ export function CategoriesBlock({ block }: { block: PlacedBlock }) {
       <p className="text-sm text-muted">{itemOf(block, "intro")?.text}: o que funciona em vídeo nas categorias que você escolheu.</p>
       <div className="grid gap-2.5 sm:grid-cols-2">
         {groups.map((g) => (
-          <Panel key={g.key} title={g.group!} icon={<Tags aria-hidden className="size-4 text-brand" />}>
+          <Panel key={g.key} title={g.group!} icon={<Tags aria-hidden className="size-4 text-accent" />}>
             <Chips items={formatChips(g.text)} />
           </Panel>
         ))}
@@ -120,7 +120,7 @@ const STRUCTURES: { id: VideoStructure; title: string; icon: React.ReactNode; ta
   {
     id: "falado",
     title: "Vídeo falado",
-    icon: <Mic aria-hidden className="size-4 text-brand" />,
+    icon: <Mic aria-hidden className="size-4 text-accent" />,
     taskKey: "1",
     parts: [
       { label: "Gancho", detail: "Ação + frase nos primeiros 3 segundos" },
@@ -131,7 +131,7 @@ const STRUCTURES: { id: VideoStructure; title: string; icon: React.ReactNode; ta
   {
     id: "broll_pov",
     title: "B-roll ou POV",
-    icon: <Clapperboard aria-hidden className="size-4 text-brand" />,
+    icon: <Clapperboard aria-hidden className="size-4 text-accent" />,
     taskKey: "2",
     parts: [
       { label: "Gancho", detail: "Na tela ou visual" },
@@ -179,8 +179,8 @@ export function VideoStructureBlock({ block }: { block: PlacedBlock }) {
               </h3>
               <ol className="grid gap-1.5" aria-label={`Partes do ${s.title}`}>
                 {s.parts.map((p, k) => (
-                  <li key={p.label} className="flex items-start gap-2.5 rounded-xl bg-paper px-2.5 py-2">
-                    <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full border border-brand text-xs font-semibold text-brand">
+                  <li key={p.label} className="flex items-start gap-2.5 rounded-xl bg-card px-2.5 py-2">
+                    <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full border border-brand text-xs font-semibold text-accent">
                       {k + 1}
                     </span>
                     <span className="min-w-0 text-sm">
@@ -197,7 +197,7 @@ export function VideoStructureBlock({ block }: { block: PlacedBlock }) {
       </div>
 
       {caption ? (
-        <Panel title="Legenda" icon={<MessageCircleHeart aria-hidden className="size-4 text-brand" />}>
+        <Panel title="Legenda" icon={<MessageCircleHeart aria-hidden className="size-4 text-accent" />}>
           <TaskCard item={caption} returnTo={block.blockId} />
         </Panel>
       ) : null}
@@ -214,7 +214,7 @@ export function ContentShortcuts({ block, studio }: { block: PlacedBlock; studio
   if (!canGo("/videos-virais") && !canGo(studioHref)) return null;
   const chosen = activeProduct(workspace, aiProfile);
   return (
-    <Panel title="Ferramentas do app" icon={<Sparkles aria-hidden className="size-4 text-brand" />}>
+    <Panel title="Ferramentas do app" icon={<Sparkles aria-hidden className="size-4 text-accent" />}>
       <div className="flex flex-wrap gap-2">
         <ToolLink href="/videos-virais" fromBlock={block.blockId}>
           Ver vídeos que já venderam
@@ -234,9 +234,9 @@ export function ContentShortcuts({ block, studio }: { block: PlacedBlock; studio
 /* --------------------------------- B21 Jeito de aparecer --------------------------------- */
 
 const FORMAT_META: Record<string, { icon: React.ReactNode; chips: string[] }> = {
-  rosto: { icon: <Camera aria-hidden className="size-4 text-brand" />, chips: ["Olhe para a câmera", "Perto de uma janela", "Produto visível"] },
-  "terceira-pessoa": { icon: <Hand aria-hidden className="size-4 text-brand" />, chips: ["Estrutura do vídeo falado", "Mãos, textura e produto", "Sua voz conduz"] },
-  "broll-pov": { icon: <Video aria-hidden className="size-4 text-brand" />, chips: ["Takes de 5 a 7 segundos", "Você com o produto", "Dor ou desejo", "Uso", "Texto na tela", "Música"] },
+  rosto: { icon: <Camera aria-hidden className="size-4 text-accent" />, chips: ["Olhe para a câmera", "Perto de uma janela", "Produto visível"] },
+  "terceira-pessoa": { icon: <Hand aria-hidden className="size-4 text-accent" />, chips: ["Estrutura do vídeo falado", "Mãos, textura e produto", "Sua voz conduz"] },
+  "broll-pov": { icon: <Video aria-hidden className="size-4 text-accent" />, chips: ["Takes de 5 a 7 segundos", "Você com o produto", "Dor ou desejo", "Uso", "Texto na tela", "Música"] },
 };
 
 export function AppearBlock({ block }: { block: PlacedBlock }) {
@@ -264,7 +264,7 @@ export function AiProfileBlock({ block }: { block: PlacedBlock }) {
   const link = postIqLink(POSTIQ);
   return (
     <div className="space-y-4">
-      <Panel title="PostIQ" icon={<Sparkles aria-hidden className="size-4 text-brand" />}>
+      <Panel title="PostIQ" icon={<Sparkles aria-hidden className="size-4 text-accent" />}>
         {link ? (
           <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-paper hover:bg-brand-hover">
             Abrir a PostIQ

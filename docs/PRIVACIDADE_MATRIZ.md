@@ -53,6 +53,12 @@ Legenda da base legal proposta (art. 7º da LGPD): **V** = execução de contrat
 - Validação jurídica da obrigatoriedade das perguntas 3–6 e da base legal (linha 4 e §2).
 - Confirmação de que o aceite como **ciência** (e não consentimento) é adequado para as linhas 3 a 8.
 
+**Jornada da Dani (D189) — aviso próprio, separado do v5:**
+- Inventário técnico, acessos da equipe e proposta de texto em `docs/PRIVACIDADE_JORNADA_DANI.md`.
+- `DANI_PRIVACY_NOTICE` (`src/config/jornada-dani.ts`) pendente: sem ele a jornada não grava no modo `lancamento`.
+- A tela do aceite (“antes de entrar”, §2 da especificação) não foi desenhada pela Dani.
+- Q22 (comissão mensal) e o texto livre da Q6 são dados comerciais novos (tabela `dani_team_answers`).
+
 **Jurídicas ou comerciais de outras funcionalidades:**
 - Retenção das conversas da Nina e transferência internacional para a DeepSeek (linha 10).
 - Regulamento de prêmios/desafios, uso do conteúdo das aulas, foro.

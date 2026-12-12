@@ -41,7 +41,7 @@ export function PostSheet({ post, reports, onClose, onReport }: { post: Communit
       footer={
         <div className="w-full">
           {error ? (
-            <p role="alert" id={`${inputId}-err`} className="mb-2 text-sm text-brand">
+            <p role="alert" id={`${inputId}-err`} className="mb-2 text-sm text-accent">
               {error}
             </p>
           ) : null}
@@ -93,7 +93,7 @@ export function PostSheet({ post, reports, onClose, onReport }: { post: Communit
                   type="button"
                   onClick={() => dispatch({ type: "comment/delete", postId: post.id, commentId: c.id })}
                   aria-label="Excluir meu comentário"
-                  className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-blush hover:text-brand"
+                  className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-blush hover:text-accent"
                 >
                   <Trash2 aria-hidden className="size-4" />
                 </button>
@@ -208,7 +208,7 @@ export function ReportSheet({ target, onClose }: { target: ReportTarget; onClose
             />
           </div>
           {error ? (
-            <p role="alert" className="text-sm text-brand">
+            <p role="alert" className="text-sm text-accent">
               {error}
             </p>
           ) : null}
@@ -234,9 +234,9 @@ export function ModerationPanel({ posts, reports }: { posts: CommunityPost[]; re
     return text ? (text.length > 120 ? `${text.slice(0, 117)}…` : text) : "Conteúdo removido";
   };
   return (
-    <Card className="border-ink/15 p-4 sm:p-5" aria-labelledby="mod-title">
+    <Card className="border-line p-4 sm:p-5" aria-labelledby="mod-title">
       <h2 id="mod-title" className="flex items-center gap-2 font-semibold text-fg">
-        <ShieldCheck aria-hidden className="size-5 text-brand" />
+        <ShieldCheck aria-hidden className="size-5 text-accent" />
         Fila de moderação <Badge tone="warning">Simulação</Badge>
       </h2>
       <p className="mt-1 text-xs text-muted">

@@ -16,8 +16,12 @@
  *   ela já tiver dados SCALE (preservados: continua no plano novo ou retoma a triagem pelo Início).
  * - Questionário antigo respondido SEM plano anterior não é aluna antiga: segue a regra da aluna nova (D176).
  *   O questionário fica guardado (nada é apagado).
- * Sem laços: os destinos `/primeiro-acesso` e `/meu-plano/scale` não passam por esta regra, e
- * `/inicio` só é destino quando a própria regra o libera.
+ * - JORNADA DA DANI como porta de entrada (D190, transição autorizada pelo operador): quando o servidor diz
+ *   que ela está liberada E pode ser concluída (`dani` ≠ "fora"), vale para TODAS as alunas (novas e antigas;
+ *   nada antigo é convertido nem apagado): jornada não concluída → `/jornada`; concluída → Início abre, Meu
+ *   Plano/etapa → `/jornada/plano`, questionário antigo → Início.
+ * Sem laços: os destinos `/primeiro-acesso`, `/meu-plano/scale`, `/jornada` e `/jornada/plano` não passam
+ * por esta regra, e `/inicio` só é destino quando a própria regra o libera.
  */
 
 export type EntryRoute = "inicio" | "meu-plano" | "meu-plano-etapa" | "onboarding";
@@ -35,6 +39,11 @@ export interface EntryFacts {
   scaleTriage: "nenhuma" | "rascunho" | "entregue";
   /** Plano SCALE gravado. */
   scaleRecord: boolean;
+  /**
+   * Jornada da Dani como porta de entrada (D190): "fora" = não liberada ou ainda não pode ser concluída
+   * (regra antiga vale); "pendente" = falta ciência/quiz/boas-vindas; "pronta" = plano e boas-vindas concluídos.
+   */
+  dani?: "fora" | "pendente" | "pronta";
 }
 
 export type EntryDecision = { kind: "abrir" } | { kind: "ir"; to: string };
@@ -43,6 +52,8 @@ export const FIRST_ACCESS_HREF = "/primeiro-acesso";
 export const SCALE_PLAN_HREF = "/meu-plano/scale";
 export const OLD_ONBOARDING_HREF = "/onboarding";
 export const HOME_HREF = "/inicio";
+export const DANI_JOURNEY_HREF = "/jornada";
+export const DANI_PLAN_HREF = "/jornada/plano";
 
 const OPEN: EntryDecision = { kind: "abrir" };
 const go = (to: string): EntryDecision => ({ kind: "ir", to });
@@ -55,6 +66,14 @@ export const isLegacyStudent = (f: Pick<EntryFacts, "hasOldPlan">) => f.hasOldPl
 
 export function decideEntry(route: EntryRoute, f: EntryFacts): EntryDecision {
   if (f.viewer !== "member") return OPEN;
+
+  // Jornada da Dani (D190): porta única quando liberada e concluível.
+  if (f.dani === "pendente") return go(DANI_JOURNEY_HREF);
+  if (f.dani === "pronta") {
+    if (route === "inicio") return OPEN;
+    if (route === "onboarding") return go(HOME_HREF);
+    return go(DANI_PLAN_HREF);
+  }
 
   if (f.scale !== "persistido") {
     // Comportamento anterior, intacto.
@@ -76,7 +95,7 @@ export function decideEntry(route: EntryRoute, f: EntryFacts): EntryDecision {
 }
 
 /** Destinos que não passam por `decideEntry` (terminais). */
-export const TERMINAL_HREFS: readonly string[] = [FIRST_ACCESS_HREF, SCALE_PLAN_HREF];
+export const TERMINAL_HREFS: readonly string[] = [FIRST_ACCESS_HREF, SCALE_PLAN_HREF, DANI_JOURNEY_HREF, DANI_PLAN_HREF];
 
 export const ROUTE_OF_HREF: Readonly<Record<string, EntryRoute>> = {
   [HOME_HREF]: "inicio",

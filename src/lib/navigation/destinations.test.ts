@@ -8,8 +8,8 @@ import {
   EVOLUTION_LINKS,
   FOCUS_ROUTE_PREFIXES,
   HELP_LINKS,
+  PROFILE_AREA_LINKS,
   destinationForPath,
-  getDestination,
   isAppNavHidden,
 } from "./destinations.ts";
 
@@ -29,15 +29,26 @@ function pageFileFor(href: string): string {
   return join(APP, path, "page.tsx");
 }
 
-test("barra com exatamente sete destinos, na ordem pedida", () => {
-  assert.deepEqual(DESTINATION_IDS, ["inicio", "plano", "aulas", "estudio", "produtos", "tribo", "perfil"]);
+test("menu com exatamente as sete abas, na ordem autorizada (D190)", () => {
+  assert.deepEqual(DESTINATION_IDS, ["inicio", "plano", "aulas", "estudio", "produtos", "virais", "perfil"]);
   assert.deepEqual(
-    DESTINATIONS.map((d) => d.label),
-    ["Início", "Plano", "Aulas", "Estúdio", "Produtos", "Tribo", "Perfil"],
+    DESTINATIONS.map((d) => d.fullLabel),
+    ["Início", "Meu Plano", "Aulas", "Estúdio IA", "Produtos", "Vídeos Virais", "Perfil"],
   );
-  assert.equal(getDestination("tribo").href, "/comunidade");
-  assert.equal(getDestination("produtos").href, "/marketplace");
-  assert.match(getDestination("tribo").a11yLabel, /Comunidade MVF/);
+  assert.deepEqual(DESTINATIONS.map((d) => d.href), ["/inicio", "/meu-plano", "/aulas", "/estudio-ia", "/marketplace", "/videos-virais", "/perfil"]);
+  // As cinco abas do protótipo da Dani continuam com os mesmos nomes e na mesma ordem relativa.
+  const proto = readFileSync("MVF_REDESIGN_DANI/prototipo-plano-mvf.html", "utf8");
+  const nav = proto.slice(proto.indexOf('<nav class="tabs"'), proto.indexOf("</nav>", proto.indexOf('<nav class="tabs"')));
+  const protoLabels = [...nav.matchAll(/<\/span>([^<]+)<\/button>/g)].map((m) => m[1].trim());
+  assert.deepEqual(protoLabels, DESTINATIONS.filter((d) => d.id !== "produtos" && d.id !== "virais").map((d) => d.label));
+});
+
+test("sete abas cabem sem rolagem: grade de 7 colunas iguais e rótulo compacto abaixo de 400 px", () => {
+  const css = read("src/app/globals.css");
+  assert.match(css, /\.dani \.tabs\.tabs-7 \{[^}]*grid-template-columns: repeat\(7, minmax\(0, 1fr\)\);/);
+  assert.match(read("src/components/layout/bottom-nav.tsx"), /className="tabs tabs-7 /);
+  assert.equal(DESTINATIONS.find((d) => d.id === "estudio")?.compactLabel, "Estúdio");
+  assert.equal(DESTINATIONS.find((d) => d.id === "virais")?.label, "Virais");
 });
 
 test("não existe menu Mais (nem destino, nem folha, nem botão)", () => {
@@ -47,7 +58,7 @@ test("não existe menu Mais (nem destino, nem folha, nem botão)", () => {
   assert.doesNotMatch(nav, /MoreSheet|onOpenMore|>\s*Mais\s*</);
   assert.doesNotMatch(shell, /MoreSheet|moreOpen/);
   assert.doesNotMatch(read("src/config/navigation.ts"), /MOBILE_PRIMARY_IDS/);
-  assert.match(nav, /grid-cols-7/);
+  assert.match(nav, /className="tabs/);
 });
 
 test("cada destino abre uma página real e fica ativo na própria página", () => {
@@ -65,11 +76,12 @@ test("estado ativo nas subrotas", () => {
     "/estudio-ia/personagem": "estudio",
     "/estudio-ia/animar": "estudio",
     "/estudio-ia/roteiros": "estudio",
-    "/videos-virais": "estudio",
+    "/videos-virais": "virais",
+    "/marketplace": "produtos",
     "/marketplace/p-serum": "produtos",
     "/minhas-vendas": "produtos",
-    "/comunidade": "tribo",
-    "/lives": "tribo",
+    "/comunidade": "perfil",
+    "/lives": "perfil",
     "/ranking": "perfil",
     "/recompensas": "perfil",
     "/desafios": "perfil",
@@ -100,6 +112,25 @@ test("Perfil leva a Desafios, Ranking, Conquistas e Recompensas", () => {
   const profile = read("src/components/extras/profile-view.tsx");
   assert.match(profile, /EVOLUTION_LINKS/);
   assert.match(profile, /HELP_LINKS/);
+});
+
+test("Produtos virou aba (D190); a Tribo continua no Perfil, com as mesmas rotas", () => {
+  assert.deepEqual(PROFILE_AREA_LINKS.map((l) => [l.label, l.href]), [["Tribo", "/comunidade"]]);
+  for (const l of PROFILE_AREA_LINKS) {
+    assert.ok(existsSync(pageFileFor(l.href)), l.href);
+    assert.equal(destinationForPath(l.href)?.id, "perfil");
+  }
+  for (const r of ["/minhas-vendas", "/lives", "/marketplace", "/videos-virais"]) assert.ok(existsSync(pageFileFor(r)), r);
+  assert.match(read("src/components/extras/profile-view.tsx"), /PROFILE_AREA_LINKS\.map/);
+});
+
+test("Produtos e Vídeos Virais abrem sem modo demo: telas reais com portão no servidor (catálogo oficial)", () => {
+  const nav = read("src/config/navigation.ts");
+  assert.match(nav, /id: "marketplace",[\s\S]*?status: "available"/);
+  assert.match(nav, /id: "videos-virais",[\s\S]*?status: "available"/);
+  assert.match(read("src/app/(app)/marketplace/layout.tsx"), /marketplaceAccess\(\)/);
+  assert.match(read("src/app/(app)/videos-virais/page.tsx"), /viralCardsFor\(viewer\.kind\)/);
+  assert.doesNotMatch(read("src/app/(app)/videos-virais/page.tsx"), /DemoModule/);
 });
 
 test("Suporte, FAQ e Regras: links para páginas existentes e seções válidas", () => {
@@ -152,27 +183,32 @@ test("login, confirmação e /gestao ficam fora do App Shell (sem barra da aluna
   for (const f of files) assert.doesNotMatch(read(f), /AppShell|BottomNav|SidebarNav/, f);
 });
 
-test("acessibilidade da barra: nome contém o rótulo visível, alvo ≥ 44 px, foco e safe area", () => {
+test("acessibilidade do menu: rótulo visível = nome, aba atual marcada, alvo ≥ 44 px, safe area", () => {
   const norm = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-  for (const d of DESTINATIONS) {
-    assert.ok(norm(d.a11yLabel).includes(norm(d.label)), `${d.id}: “${d.a11yLabel}” não contém “${d.label}”`);
-    if (d.compactLabel) assert.ok(norm(d.a11yLabel).includes(norm(d.compactLabel)), `${d.id}: falta “${d.compactLabel}”`);
-    assert.ok(d.label.length <= 8, `${d.id}: rótulo longo demais para a barra`);
-  }
+  for (const d of DESTINATIONS) assert.ok(norm(d.a11yLabel).includes(norm(d.label)), `${d.id}: “${d.a11yLabel}” não contém “${d.label}”`);
   const nav = read("src/components/layout/bottom-nav.tsx");
-  assert.match(nav, /aria-current=\{active \? "page" : undefined\}/);
-  assert.match(nav, /aria-label=\{item\.a11yLabel\}/);
-  assert.match(nav, /min-w-11/);
-  assert.match(nav, /h-16/);
-  assert.match(nav, /focus-visible:outline/);
+  assert.match(nav, /aria-current=\{item\.id === activeId \? "page" : undefined\}/);
+  assert.match(nav, /\{item\.label\}/, "o texto visível é o nome da aba");
+  assert.match(nav, /aria-label=\{item\.a11yLabel === item\.label \? undefined : item\.a11yLabel\}/);
   assert.match(nav, /env\(safe-area-inset-bottom\)/);
-  const sizes = [...nav.matchAll(/text-\[([\d.]+)rem\]/g)].map((m) => Number(m[1]));
-  assert.ok(sizes.length > 0 && sizes.every((rem) => rem * 16 >= 11), `fonte da barra < 11 px: ${sizes}`);
+  // .tab da Dani: padding 6px + pílula 28px + gap 3px + rótulo 11px + 6px ≈ 57 px de altura (alvo ≥ 44 px);
+  // em 320 px cada uma das 7 colunas tem ≈ 45 px de largura. Ícone 22 px; foco global 3 px em --accent-text.
+  const css = read("src/app/dani.css");
+  assert.match(css, /:where\(\.dani\) \.tab \{[^}]*padding:6px 2px;[^}]*font-size:11px;/);
+  assert.match(css, /:where\(\.dani\) \.tab \.ico \{[^}]*width:44px;[^}]*height:28px;/);
 });
 
-test("botões fixos do Plano e do Estúdio ficam acima da barra flutuante (72 px + safe area)", () => {
-  // A barra flutua 0,5rem acima da área segura e tem h-16 (4rem): topo a 4,5rem; as barras fixas ficam a 5.25rem + safe area.
+test("botões fixos do Plano e do Estúdio ficam acima do menu inferior (≈ 75 px + safe area)", () => {
+  // Menu da Dani: padding 6px + aba ≈ 59px + padding 10px ≈ 75 px acima da área segura; as barras fixas ficam a 5.25rem (84 px) + safe area.
   for (const f of ["src/components/plan/journey-step.tsx", "src/components/estudio/studio-ui.tsx", "src/components/comunidade/community-view.tsx"]) {
     assert.match(read(f), /bottom-\[calc\(5\.25rem\+env\(safe-area-inset-bottom\)\)\]/, f);
   }
+});
+
+test("jornada da Dani: quiz/vídeos em tela cheia; o mapa (/jornada/plano) mostra as abas e é do destino Plano", () => {
+  assert.equal(isAppNavHidden("/jornada", { hasProfile: false }), true);
+  assert.equal(isAppNavHidden("/jornada?passo=video-2", { hasProfile: true }), true);
+  assert.equal(isAppNavHidden("/jornada/plano", { hasProfile: false }), false);
+  assert.equal(isAppNavHidden("/jornada/plano?perfil=3&q11=nao", { hasProfile: false }), false);
+  assert.equal(destinationForPath("/jornada/plano")?.id, "plano");
 });

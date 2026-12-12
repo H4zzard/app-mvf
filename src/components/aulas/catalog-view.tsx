@@ -96,7 +96,7 @@ export function CatalogView() {
             sizes="(max-width: 1024px) 100vw, 1200px"
             className="object-cover object-[70%_20%] lg:object-center"
           />
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(128_0_32/0.96)_8%,rgb(128_0_32/0.62)_48%,rgb(128_0_32/0.05)_80%)] lg:bg-[linear-gradient(to_right,rgb(128_0_32/0.92)_10%,rgb(128_0_32/0.55)_45%,transparent_72%)]" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(29_4_9/0.96)_8%,rgb(29_4_9/0.62)_48%,rgb(29_4_9/0.05)_80%)] lg:bg-[linear-gradient(to_right,rgb(29_4_9/0.92)_10%,rgb(29_4_9/0.55)_45%,transparent_72%)]" />
           <button
             type="button"
             onClick={toggleSearch}
@@ -122,7 +122,7 @@ export function CatalogView() {
               {nextLesson ? (
                 <Link
                   href={`/aulas/${nextLesson.id}`}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-paper px-5 text-sm font-semibold text-wine-deep shadow-lg transition-colors hover:bg-blush min-[360px]:px-6"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-paper px-5 text-sm font-semibold text-on-paper shadow-lg transition-colors hover:opacity-90 min-[360px]:px-6"
                 >
                   <Play aria-hidden className="size-4 fill-ink" />
                   {started ? "Continuar" : "Começar agora"}
@@ -130,7 +130,7 @@ export function CatalogView() {
               ) : null}
               <a
                 href="#modulos"
-                className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-paper/12 px-4 text-sm font-semibold text-paper ring-1 ring-paper/25 backdrop-blur transition-colors hover:bg-paper/20 min-[360px]:px-5"
+                className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-paper/12 px-4 text-sm font-semibold text-paper ring-1 ring-paper/25 backdrop-blur transition-colors hover:bg-blush/20 min-[360px]:px-5"
               >
                 Ver módulos
                 <ArrowDown aria-hidden className="size-4" />
@@ -226,7 +226,7 @@ export function CatalogView() {
         <HelpFooter title="Dúvidas para começar?" />
         <p className="text-sm text-muted">
           Procurando arquivos de apoio?{" "}
-          <Link href="/materiais" className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">
+          <Link href="/materiais" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">
             Ver materiais
           </Link>
         </p>
@@ -275,12 +275,12 @@ function ContinueCard({
       >
         <span className="relative min-h-[132px] w-[25%] max-w-[180px] shrink-0 self-stretch sm:min-h-0 sm:w-[34%]">
           <Image src={cover} alt="" fill sizes="180px" className="object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-          <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_right,transparent_55%,rgb(128_0_32))]" />
+          <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_right,transparent_55%,rgb(179_23_59))]" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 p-3.5 sm:gap-2 sm:p-6">
           <span className="flex flex-wrap items-center gap-1.5">
             <span className="rounded-md bg-paper/12 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider text-paper/90">{moduleTitle}</span>
-            {inPlan ? <span className="rounded-md bg-paper px-2 py-0.5 text-[0.65rem] font-semibold text-brand">No seu plano</span> : null}
+            {inPlan ? <span className="rounded-md bg-paper px-2 py-0.5 text-[0.65rem] font-semibold text-on-paper">No seu plano</span> : null}
           </span>
           <span id="continue-title" className="line-clamp-2 font-serif text-[1.05rem] font-semibold leading-snug sm:line-clamp-none sm:text-2xl">
             {title}
@@ -292,13 +292,13 @@ function ContinueCard({
           <span aria-hidden className="h-1 w-full overflow-hidden rounded-full bg-paper/20">
             <span className="block h-full rounded-full bg-paper" style={{ width: `${pct}%` }} />
           </span>
-          <span className="mt-1 hidden min-h-10 w-fit items-center gap-2 rounded-lg bg-paper px-4 text-sm font-semibold text-wine-deep transition-colors group-hover:bg-blush sm:inline-flex">
+          <span className="mt-1 hidden min-h-10 w-fit items-center gap-2 rounded-lg bg-paper px-4 text-sm font-semibold text-on-paper transition-colors group-hover:opacity-90 sm:inline-flex">
             <CirclePlay aria-hidden className="size-4" />
             {started ? "Continuar aula" : "Assistir agora"}
           </span>
         </span>
         <span aria-hidden className="grid w-10 shrink-0 place-items-center sm:hidden">
-          <span className="grid size-8 place-items-center rounded-full bg-paper text-wine-deep">
+          <span className="grid size-8 place-items-center rounded-full bg-paper text-on-paper">
             <Play className="size-3.5 fill-ink" />
           </span>
         </span>
@@ -355,7 +355,7 @@ function LessonRows({
         return (
           <li key={l.id}>
             <Link href={`/aulas/${l.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-card p-2.5 pr-3 shadow-card transition-colors hover:border-brand/30">
-              <span className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-lg bg-ink">
+              <span className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-lg bg-player">
                 {m ? <Image src={m.cover} alt="" fill sizes="56px" className="object-cover" /> : null}
               </span>
               <span className="min-w-0 flex-1">
@@ -393,7 +393,7 @@ function LessonShelf({
   return (
     <section aria-labelledby={`shelf-${id}`} className="space-y-3">
       <h2 id={`shelf-${id}`} className="flex items-center gap-2 font-serif text-[1.35rem] font-semibold leading-tight text-fg sm:text-2xl">
-        <Icon aria-hidden className="size-5 text-brand" />
+        <Icon aria-hidden className="size-5 text-accent" />
         {title}
       </h2>
       <LessonRows lessons={lessons} isLessonDone={isLessonDone} moduleOfLesson={moduleOfLesson} />

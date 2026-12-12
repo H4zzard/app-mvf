@@ -110,9 +110,9 @@ export default function PrivacyPage() {
 
       <LegalSection id="mais" title="Mais informações">
         <p>
-          Veja também os <Link className="font-semibold text-brand underline-offset-4 hover:underline" href="/termos">termos de uso</Link>, a{" "}
-          <Link className="font-semibold text-brand underline-offset-4 hover:underline" href="/cookies">política de cookies</Link> e a{" "}
-          <Link className="font-semibold text-brand underline-offset-4 hover:underline" href="/reembolso">política de reembolso</Link>.
+          Veja também os <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/termos">termos de uso</Link>, a{" "}
+          <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/cookies">política de cookies</Link> e a{" "}
+          <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/reembolso">política de reembolso</Link>.
         </p>
       </LegalSection>
     </LegalPage>

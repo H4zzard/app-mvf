@@ -108,7 +108,7 @@ function PodiumSpot({ row, place }: { row: RankingRow; place: 1 | 2 | 3 }) {
         className={cn(
           "grid place-items-center rounded-full font-semibold ring-4",
           place === 1 ? "size-16 text-lg sm:size-20" : "size-12 sm:size-14",
-          row.isMe ? "bg-paper text-brand" : "bg-paper/15 text-paper",
+          row.isMe ? "bg-paper text-on-paper" : "bg-paper/15 text-paper",
           st.ring,
         )}
       >
@@ -129,7 +129,7 @@ function MyPosition({ row, total }: { row: RankingRow; total: number }) {
     <Card className="flex items-center gap-4 border-brand/30 bg-blush/60 p-4">
       <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand font-serif text-lg font-semibold text-paper">{row.position}º</span>
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold uppercase tracking-wider text-brand">Sua posição</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-accent">Sua posição</p>
         <p className="truncate font-semibold text-fg">{row.name}</p>
         <p className="text-xs text-muted">
           Nível {row.level.number} · {row.level.name} · {total} {total === 1 ? "participante" : "participantes"}
@@ -152,7 +152,7 @@ function RankRow({ row }: { row: RankingRow }) {
       )}
     >
       <span className="w-7 shrink-0 text-center font-serif text-lg font-semibold text-muted">{row.position}</span>
-      <span className={cn("grid size-10 shrink-0 place-items-center rounded-full text-sm font-semibold", row.isMe ? "bg-brand text-paper" : "bg-blush text-brand")}>
+      <span className={cn("grid size-10 shrink-0 place-items-center rounded-full text-sm font-semibold", row.isMe ? "bg-brand text-paper" : "bg-blush text-accent")}>
         {row.initials}
       </span>
       <span className="min-w-0 flex-1">

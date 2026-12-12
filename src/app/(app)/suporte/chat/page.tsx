@@ -30,7 +30,7 @@ async function Gate() {
   const missingKey = status.demo && status.reason === "missing_key";
   return (
     <div className="mx-auto max-w-lg space-y-4 py-8">
-      <Link href="/suporte" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-brand hover:bg-blush">
+      <Link href="/suporte" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-accent hover:bg-blush">
         <ArrowLeft aria-hidden className="size-4" /> Voltar para a Central de ajuda
       </Link>
       <h1 className="font-serif text-2xl font-semibold text-fg">Assistente MVF</h1>

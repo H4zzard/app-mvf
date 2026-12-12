@@ -150,7 +150,7 @@ export function AnimationTool() {
 
       {inspiration ? (
         <div className="flex items-start gap-2 rounded-xl border border-brand/25 bg-blush/60 p-3 text-sm text-fg">
-          <Sparkles aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+          <Sparkles aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
           <div className="min-w-0 flex-1">
             <p>
               {inspiration.product ? "Produto do Marketplace:" : "Inspirado em:"} <strong className="font-semibold">{inspiration.from}</strong>
@@ -164,7 +164,7 @@ export function AnimationTool() {
             {inspiration.hook ? <p className="mt-1 text-xs text-muted">Referência de gancho (não copie literalmente; escreva a sua fala): “{inspiration.hook}”</p> : null}
             {inspiration.viral ? <ViralReference viral={inspiration.viral} /> : null}
           </div>
-          <button type="button" onClick={() => setInspiration(null)} aria-label="Dispensar aviso" className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-paper">
+          <button type="button" onClick={() => setInspiration(null)} aria-label="Dispensar aviso" className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-blush">
             <X aria-hidden className="size-4" />
           </button>
         </div>
@@ -186,7 +186,7 @@ export function AnimationTool() {
                           onClick={() => chooseSheet(s)}
                           className={cn("flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors", active ? "border-brand bg-blush/70" : "border-line bg-card hover:border-brand/30")}
                         >
-                          <UserRound aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+                          <UserRound aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
                           <span className="min-w-0">
                             <span className="block text-sm font-semibold text-fg">{s.name}</span>
                             <span className="block text-xs text-muted">{s.summaryPt}</span>
@@ -199,7 +199,7 @@ export function AnimationTool() {
               ) : (
                 <Note>
                   Nenhuma ficha salva ainda.{" "}
-                  <Link href="/estudio-ia/personagem" className="font-semibold text-brand underline underline-offset-2">
+                  <Link href="/estudio-ia/personagem" className="font-semibold text-accent underline underline-offset-2">
                     Criar Personagem
                   </Link>{" "}
                   primeiro, ou marque abaixo que já tem a personagem pronta.
@@ -215,7 +215,7 @@ export function AnimationTool() {
                 }}
               />
               {errors.character ? (
-                <p role="alert" className="text-sm text-brand">
+                <p role="alert" className="text-sm text-accent">
                   {errors.character}
                 </p>
               ) : null}
@@ -304,9 +304,9 @@ export function AnimationTool() {
                             onClick={() => dispatch({ type: "favorite/toggle", kind: "templates", id: s.id })}
                             aria-pressed={fav}
                             aria-label={fav ? `Remover “${s.title}” dos favoritos` : `Favoritar “${s.title}”`}
-                            className="absolute right-1 top-1 grid size-11 place-items-center rounded-full text-muted hover:text-brand"
+                            className="absolute right-1 top-1 grid size-11 place-items-center rounded-full text-muted hover:text-accent"
                           >
-                            <Star aria-hidden className={cn("size-4", fav && "fill-brand text-brand")} />
+                            <Star aria-hidden className={cn("size-4", fav && "fill-brand text-accent")} />
                           </button>
                         </li>
                       );
@@ -369,7 +369,7 @@ export function AnimationTool() {
                 </p>
               ) : null}
               {errors.dialogue ? (
-                <p role="alert" className="text-sm text-brand">
+                <p role="alert" className="text-sm text-accent">
                   {errors.dialogue}
                 </p>
               ) : null}
@@ -516,7 +516,7 @@ export function AnimationTool() {
           ) : (
             <Card className="grid min-h-48 place-items-center border-dashed p-6 text-center">
               <div>
-                <span className="mx-auto grid size-12 place-items-center rounded-full bg-blush text-brand">
+                <span className="mx-auto grid size-12 place-items-center rounded-full bg-blush text-accent">
                   <Clapperboard aria-hidden className="size-5" />
                 </span>
                 <p className="mt-3 font-serif text-lg font-semibold text-fg">Seus prompts por take aparecem aqui</p>

@@ -65,7 +65,7 @@ export function MaterialsView() {
       />
 
       <p className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-3 text-xs text-muted">
-        <FileClock aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+        <FileClock aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
         <span>
           <strong className="font-semibold text-fg">Os arquivos ainda não foram adicionados.</strong> A central já está organizada; os
           downloads aparecem aqui quando a equipe enviar os materiais oficiais.
@@ -136,7 +136,7 @@ function MaterialTile({ material, fav, onOpen, onFav }: { material: Material; fa
       >
         <span className="relative aspect-[2/3] w-14 shrink-0 overflow-hidden rounded-xl bg-blush">
           {material.cover ? <Image src={material.cover} alt="" fill sizes="56px" className="object-cover" /> : null}
-          <span className="absolute bottom-1 left-1 grid size-6 place-items-center rounded-md bg-paper/95 text-brand">
+          <span className="absolute bottom-1 left-1 grid size-6 place-items-center rounded-md bg-paper/95 text-on-paper">
             <K.icon aria-hidden className="size-3.5" />
           </span>
         </span>
@@ -154,9 +154,9 @@ function MaterialTile({ material, fav, onOpen, onFav }: { material: Material; fa
         onClick={onFav}
         aria-pressed={fav}
         aria-label={fav ? `Remover ${material.title} dos favoritos` : `Favoritar ${material.title}`}
-        className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-brand"
+        className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-accent"
       >
-        <Star aria-hidden className={cn("size-[18px]", fav && "fill-brand text-brand")} />
+        <Star aria-hidden className={cn("size-[18px]", fav && "fill-brand text-accent")} />
       </button>
     </div>
   );
@@ -172,7 +172,7 @@ function MaterialSheet({ material, fav, onFav, onClose }: { material: Material; 
       onClose={onClose}
       footer={
         <Button variant="secondary" className="flex-1" onClick={onFav} aria-pressed={fav}>
-          <Star aria-hidden className={cn("size-4", fav && "fill-brand text-brand")} />
+          <Star aria-hidden className={cn("size-4", fav && "fill-brand text-accent")} />
           {fav ? "Nos favoritos" : "Favoritar"}
         </Button>
       }
@@ -188,7 +188,7 @@ function MaterialSheet({ material, fav, onFav, onClose }: { material: Material; 
           </div>
         </div>
         <div role="note" className="flex items-start gap-3 rounded-2xl border border-dashed border-line-strong bg-canvas p-4">
-          <FileClock aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+          <FileClock aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
           <div>
             <p className="text-sm font-semibold text-fg">Arquivo ainda não disponível</p>
             <p className="mt-0.5 text-xs text-muted">O download aparece aqui quando a equipe enviar o material oficial. Nenhum arquivo é baixado nesta demonstração.</p>
@@ -200,7 +200,7 @@ function MaterialSheet({ material, fav, onFav, onClose }: { material: Material; 
               <span className="block text-xs font-semibold uppercase tracking-wider text-subtle">Aula relacionada</span>
               <span className="line-clamp-2 text-sm font-medium text-fg">{lesson.title}</span>
             </span>
-            <ArrowRight aria-hidden className="size-4 shrink-0 text-brand" />
+            <ArrowRight aria-hidden className="size-4 shrink-0 text-accent" />
           </Link>
         ) : (
           <Badge tone="neutral">Material NUMI</Badge>

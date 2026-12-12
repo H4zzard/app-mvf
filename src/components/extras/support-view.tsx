@@ -99,7 +99,7 @@ export function SupportView() {
                     on ? "border-brand bg-blush/60" : "border-line bg-card shadow-card hover:border-brand/30",
                   )}
                 >
-                  <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", on ? "bg-brand text-paper" : "bg-blush text-brand")}>
+                  <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", on ? "bg-brand text-paper" : "bg-blush text-accent")}>
                     <Icon aria-hidden className="size-4" />
                   </span>
                   <span className="min-w-0">
@@ -112,7 +112,7 @@ export function SupportView() {
           })}
         </ul>
         {topic ? (
-          <button type="button" onClick={() => setTopic(null)} className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-muted hover:text-brand">
+          <button type="button" onClick={() => setTopic(null)} className="mt-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-muted hover:text-accent">
             <X aria-hidden className="size-4" />
             Ver todos os temas
           </button>
@@ -137,7 +137,7 @@ export function SupportView() {
                       onClick={() => setOpenProblem(open ? null : p.id)}
                       className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left text-[0.95rem] font-semibold text-fg hover:bg-blush/40"
                     >
-                      <LifeBuoy aria-hidden className="size-4 shrink-0 text-brand" />
+                      <LifeBuoy aria-hidden className="size-4 shrink-0 text-accent" />
                       <span className="flex-1">{p.title}</span>
                       <ChevronDown aria-hidden className={cn("size-4 shrink-0 text-muted transition-transform", open && "rotate-180")} />
                     </button>
@@ -146,7 +146,7 @@ export function SupportView() {
                     <ol className="space-y-1.5 text-sm text-fg">
                       {p.steps.map((st, i) => (
                         <li key={st} className="flex gap-2">
-                          <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-blush text-[0.7rem] font-semibold text-brand">
+                          <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-blush text-[0.7rem] font-semibold text-accent">
                             {i + 1}
                           </span>
                           {st}
@@ -204,11 +204,11 @@ export function SupportView() {
         )}
         <div className="flex flex-wrap items-center gap-x-4">
           {!searching && !topic && !allFaq && faq.length > FAQ_PREVIEW ? (
-            <button type="button" onClick={() => setAllFaq(true)} className="inline-flex min-h-10 items-center text-sm font-semibold text-brand hover:underline">
+            <button type="button" onClick={() => setAllFaq(true)} className="inline-flex min-h-10 items-center text-sm font-semibold text-accent hover:underline">
               Ver todas as perguntas ({faq.length})
             </button>
           ) : null}
-          <Link href="/regras-faq" className="inline-flex min-h-10 items-center text-sm font-semibold text-brand hover:underline">
+          <Link href="/regras-faq" className="inline-flex min-h-10 items-center text-sm font-semibold text-accent hover:underline">
             Regras & FAQ completas
           </Link>
         </div>
@@ -230,14 +230,14 @@ export function SupportView() {
 
       <Card className="p-5" aria-labelledby="sup-canais">
         <h2 id="sup-canais" className="flex items-center gap-2 font-semibold text-fg">
-          <MessageSquareText aria-hidden className="size-5 text-brand" />
+          <MessageSquareText aria-hidden className="size-5 text-accent" />
           Canais oficiais de atendimento
         </h2>
         {SUPPORT_CHANNELS.length ? (
           <ul className="mt-3 space-y-2 text-sm">
             {SUPPORT_CHANNELS.map((c) => (
               <li key={c.href}>
-                <a href={c.href} className="font-semibold text-brand hover:underline">
+                <a href={c.href} className="font-semibold text-accent hover:underline">
                   {c.label}: {c.value}
                 </a>
                 {c.hours ? <span className="block text-xs text-muted">{c.hours}</span> : null}
@@ -260,8 +260,8 @@ function RelatedBlock({ related, title }: { related: ReturnType<typeof relatedLe
       <ul className="mt-2 space-y-1">
         {related.lessons.map((l) => (
           <li key={l.id}>
-            <Link href={`/aulas/${l.id}`} className="flex min-h-10 items-center gap-2 text-sm font-medium text-fg hover:text-brand">
-              <BookOpen aria-hidden className="size-4 shrink-0 text-brand" />
+            <Link href={`/aulas/${l.id}`} className="flex min-h-10 items-center gap-2 text-sm font-medium text-fg hover:text-accent">
+              <BookOpen aria-hidden className="size-4 shrink-0 text-accent" />
               {l.title}
               {l.origin === "demonstrativo" ? <span className="text-xs font-normal text-muted">(exemplo)</span> : null}
             </Link>
@@ -269,8 +269,8 @@ function RelatedBlock({ related, title }: { related: ReturnType<typeof relatedLe
         ))}
         {related.materials.map((m) => (
           <li key={m.id}>
-            <Link href="/materiais" className="flex min-h-10 items-center gap-2 text-sm font-medium text-fg hover:text-brand">
-              <FileText aria-hidden className="size-4 shrink-0 text-brand" />
+            <Link href="/materiais" className="flex min-h-10 items-center gap-2 text-sm font-medium text-fg hover:text-accent">
+              <FileText aria-hidden className="size-4 shrink-0 text-accent" />
               {m.title}
             </Link>
           </li>
@@ -348,7 +348,7 @@ function TicketForm({ initial, topic, onDone }: { initial: SupportTicket | null;
         titleId="support-form-title"
         title={initial ? "Editar rascunho" : "Fale com a equipe"}
         description="Demonstração: você pode salvar um rascunho ou simular o envio. Nada é enviado."
-        action={<LifeBuoy aria-hidden className="size-5 text-brand" />}
+        action={<LifeBuoy aria-hidden className="size-5 text-accent" />}
       />
       <div className="mt-4 space-y-4">
         <p className="flex items-start gap-2 rounded-xl bg-warning-soft p-3 text-xs text-warning">
@@ -372,7 +372,7 @@ function TicketForm({ initial, topic, onDone }: { initial: SupportTicket | null;
             />
           </div>
           {errors.category ? (
-            <p role="alert" className="mt-1.5 text-sm text-brand">
+            <p role="alert" className="mt-1.5 text-sm text-accent">
               {errors.category}
             </p>
           ) : null}
@@ -395,7 +395,7 @@ function TicketForm({ initial, topic, onDone }: { initial: SupportTicket | null;
             className="min-h-11 w-full rounded-xl border border-line bg-card px-4 text-base text-fg placeholder:text-subtle focus:outline-none focus-visible:outline-2 focus-visible:outline-brand"
           />
           {errors.subject ? (
-            <p id={`${ids.subject}-err`} role="alert" className="mt-1.5 text-sm text-brand">
+            <p id={`${ids.subject}-err`} role="alert" className="mt-1.5 text-sm text-accent">
               {errors.subject}
             </p>
           ) : null}
@@ -403,7 +403,7 @@ function TicketForm({ initial, topic, onDone }: { initial: SupportTicket | null;
         <div>
           <label htmlFor={ids.description} className="mb-2 flex items-baseline justify-between text-sm font-semibold text-fg">
             O que aconteceu?
-            <span className={cn("text-xs font-normal", description.length > TICKET_LIMITS.descriptionMax ? "text-brand" : "text-muted")}>
+            <span className={cn("text-xs font-normal", description.length > TICKET_LIMITS.descriptionMax ? "text-accent" : "text-muted")}>
               {description.length}/{TICKET_LIMITS.descriptionMax}
             </span>
           </label>
@@ -421,11 +421,11 @@ function TicketForm({ initial, topic, onDone }: { initial: SupportTicket | null;
             className="w-full resize-none rounded-xl border border-line bg-card px-4 py-3 text-base text-fg placeholder:text-subtle focus:outline-none focus-visible:outline-2 focus-visible:outline-brand"
           />
           {errors.description ? (
-            <p id={`${ids.description}-err`} role="alert" className="mt-1.5 text-sm text-brand">
+            <p id={`${ids.description}-err`} role="alert" className="mt-1.5 text-sm text-accent">
               {errors.description}
             </p>
           ) : sensitive.length ? (
-            <p className="mt-1.5 text-sm text-brand">Parece haver dado sensível ({sensitive.join(", ")}). Remova antes de continuar.</p>
+            <p className="mt-1.5 text-sm text-accent">Parece haver dado sensível ({sensitive.join(", ")}). Remova antes de continuar.</p>
           ) : null}
         </div>
         {suggestions && (suggestions.lessons.length || suggestions.materials.length) ? <RelatedBlock related={suggestions} title="Antes de enviar, isto pode ajudar" /> : null}

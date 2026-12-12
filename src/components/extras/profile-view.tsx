@@ -15,7 +15,7 @@ import { Badge, SoonBadge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { getNavItem, isItemSoon, isNavItemVisible } from "@/config/navigation";
-import { EVOLUTION_LINKS, HELP_LINKS, type SecondaryLink } from "@/lib/navigation/destinations";
+import { EVOLUTION_LINKS, HELP_LINKS, PROFILE_AREA_LINKS, type SecondaryLink } from "@/lib/navigation/destinations";
 import { signOutAction } from "@/app/auth-actions";
 import { greetingName } from "@/lib/greeting";
 import { cn } from "@/lib/cn";
@@ -61,8 +61,8 @@ export function ProfileView() {
       <PageHeader title="Perfil" />
 
       {/* Identificação */}
-      <section aria-label="Sua conta" className="mvf-on-wine flex items-center gap-4 rounded-2xl bg-wine-deep p-4 text-on-wine shadow-raised sm:p-5">
-        <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-paper text-lg font-semibold text-wine-deep">
+      <section aria-label="Sua conta" className="flex items-center gap-4 rounded-2xl bg-wine-deep p-4 text-on-wine shadow-raised sm:p-5">
+        <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-paper text-lg font-semibold text-on-paper">
           {initials(display)}
         </span>
         <div className="min-w-0 flex-1">
@@ -82,6 +82,14 @@ export function ProfileView() {
       </section>
 
       <AccessCard demo={demo} />
+
+      {/* Produtos e Tribo (D184): saíram das abas e continuam aqui, com as mesmas rotas. */}
+      <ul aria-label="Produtos e Tribo" className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card shadow-card">
+        {PROFILE_AREA_LINKS.map((l) => {
+          const item = getNavItem(l.navId);
+          return <LinkRow key={l.href} link={l} icon={item.icon} soon={isItemSoon(item, modulesPreview)} />;
+        })}
+      </ul>
 
       {/* Minha evolução */}
       <Section id="perfil-evolucao" title="Minha evolução">
@@ -135,7 +143,7 @@ export function ProfileView() {
         {!demo ? (
           <li>
             <form action={signOutAction}>
-              <button type="submit" className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left text-sm font-medium text-fg hover:bg-canvas/60 hover:text-brand">
+              <button type="submit" className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left text-sm font-medium text-fg hover:bg-canvas/60 hover:text-accent">
                 <LogOut aria-hidden className="size-[18px] shrink-0 text-muted" />
                 Sair da conta
               </button>

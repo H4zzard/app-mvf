@@ -18,14 +18,11 @@ import {
   Trophy,
   UserRound,
   Wallet,
-  GraduationCap,
-  WandSparkles,
-  ShoppingBag,
-  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import type { NavigationGroup, NavigationItem, UserRole } from "@/types";
 import { DESTINATIONS, type Destination, type DestinationId } from "../lib/navigation/destinations.ts";
+import type { DaniIconName } from "../lib/design/dani-icons.ts";
 
 export const NAV_GROUPS: NavigationGroup[] = [
   { id: "aprender", label: "Aprender" },
@@ -262,21 +259,25 @@ export function isNavItemVisible(item: NavigationItem, role: UserRole): boolean 
 }
 
 /**
- * Navegação 2.0: os sete destinos (barra inferior no celular, lateral no desktop).
- * Ordem, rótulos e rotas vêm de `src/lib/navigation/destinations.ts` (puro, testado);
- * aqui só se acrescentam os ícones. Não existe menu “Mais”.
+ * As sete abas (D190): barra inferior no celular, lateral no desktop. Ordem, rótulos e rotas vêm de
+ * `src/lib/navigation/destinations.ts` (puro, testado); aqui só os ícones. Os cinco da Dani são os do
+ * protótipo (`data-i` de cada aba: home, route, book, spark, user). Produtos e Vídeos Virais não têm
+ * ícone no protótipo: usam os MESMOS ícones que já tinham no app (`Store`, `Flame` dos NAV_ITEMS),
+ * desenhados em 22 px com traço 2, como os da Dani.
  */
-const DESTINATION_ICONS: Record<DestinationId, LucideIcon> = {
-  inicio: House,
-  plano: Route,
-  aulas: GraduationCap,
-  estudio: WandSparkles,
-  produtos: ShoppingBag,
-  tribo: UsersRound,
-  perfil: UserRound,
+export type PrimaryNavIcon = { kind: "dani"; name: DaniIconName } | { kind: "lucide"; icon: LucideIcon };
+
+const DESTINATION_ICONS: Record<DestinationId, PrimaryNavIcon> = {
+  inicio: { kind: "dani", name: "home" },
+  plano: { kind: "dani", name: "route" },
+  aulas: { kind: "dani", name: "book" },
+  estudio: { kind: "dani", name: "spark" },
+  produtos: { kind: "lucide", icon: Store },
+  virais: { kind: "lucide", icon: Flame },
+  perfil: { kind: "dani", name: "user" },
 };
 
-export type PrimaryNavItem = Destination & { icon: LucideIcon };
+export type PrimaryNavItem = Destination & { icon: PrimaryNavIcon };
 
 export const PRIMARY_NAV: readonly PrimaryNavItem[] = DESTINATIONS.map((d) => ({ ...d, icon: DESTINATION_ICONS[d.id] }));
 

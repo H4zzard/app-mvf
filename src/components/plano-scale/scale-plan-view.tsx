@@ -197,7 +197,7 @@ export function ScalePlanView({
 
         {showOpening ? <OpeningHero plan={plan} onStart={() => markOpeningSeen(plan.journeyId)} /> : <NextActionCard plan={plan} />}
         {error ? (
-          <p role="alert" className="text-sm font-medium text-brand">
+          <p role="alert" className="text-sm font-medium text-accent">
             {error}
           </p>
         ) : null}
@@ -291,7 +291,7 @@ function NextActionCard({ plan }: { plan: ScalePlan }) {
   const { act, openBlock } = usePlanUi();
   const n = plan.nextAction;
   return (
-    <section aria-labelledby="proxima-acao" className="mvf-on-wine space-y-3 rounded-2xl bg-wine-deep p-5 text-on-wine">
+    <section aria-labelledby="proxima-acao" className="space-y-3 rounded-2xl bg-wine-deep p-5 text-on-wine">
       <h2 id="proxima-acao" className="text-xs font-semibold tracking-wide text-on-wine-muted uppercase">
         Próxima ação
       </h2>

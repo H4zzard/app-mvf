@@ -154,7 +154,7 @@ export function LessonVideo({
 
   return (
     <div className="space-y-2">
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-ink shadow-raised">
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-player shadow-raised">
         <video
           ref={videoRef}
           src={src ?? undefined}
@@ -185,7 +185,7 @@ export function LessonVideo({
             if (r && r !== speed) setSpeed(r);
           }}
           onError={src ? onError : undefined}
-          className="size-full bg-ink object-contain"
+          className="size-full bg-player object-contain"
         />
         {phase.kind === "requesting" || phase.kind === "loading" ? (
           <div role="status" className="pointer-events-none absolute inset-0 grid place-items-center">
@@ -206,7 +206,7 @@ export function LessonVideo({
                   retried.current = false;
                   void load(true);
                 }}
-                className="min-h-11 rounded-lg bg-canvas px-4 text-sm font-semibold text-brand"
+                className="min-h-11 rounded-lg bg-canvas px-4 text-sm font-semibold text-accent"
               >
                 Tentar de novo
               </button>

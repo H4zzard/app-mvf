@@ -245,7 +245,7 @@ function Recommendations({ recs, hasProfile }: { recs: ReturnType<typeof recomme
   if (!hasProfile) {
     return (
       <Link href="/onboarding" className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4 shadow-card transition-colors hover:border-brand/30">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blush text-brand">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blush text-accent">
           <Lightbulb aria-hidden className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
@@ -284,7 +284,7 @@ function Rail({ items }: { items: { product: Product; note?: string; idea?: stri
                 {p.origin === "demonstrativo" ? <DemoBadge label="Demonstrativo" /> : <Badge tone="brand">{originLabel(p).label}</Badge>}
               </span>
               {note ? <span className="mt-1 line-clamp-2 block text-xs text-muted">{note}</span> : null}
-              {idea ? <span className={cn("mt-1 block text-xs font-medium text-brand")}>{idea}</span> : null}
+              {idea ? <span className={cn("mt-1 block text-xs font-medium text-accent")}>{idea}</span> : null}
             </span>
           </Link>
         </li>

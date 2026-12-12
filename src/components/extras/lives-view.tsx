@@ -55,7 +55,7 @@ export function LivesView() {
       />
 
       <p className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-3 text-xs text-muted">
-        <CalendarClock aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+        <CalendarClock aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
         <span>
           <strong className="font-semibold text-fg">Nenhuma data oficial foi divulgada ainda.</strong> Os encontros abaixo são exemplos e aparecem como “Data a
           confirmar”. O lembrete é só uma simulação: nada é agendado ou enviado.
@@ -122,7 +122,7 @@ function DateBlock({ ev, now, large }: { ev: CommunityEvent; now: number; large?
       className={cn(
         "grid shrink-0 place-items-center rounded-2xl text-center",
         large ? "size-20" : "size-16",
-        phase === "ao_vivo" ? "bg-brand text-paper" : phase === "encerrado" ? "bg-canvas text-muted" : "bg-blush text-brand",
+        phase === "ao_vivo" ? "bg-brand text-paper" : phase === "encerrado" ? "bg-canvas text-muted" : "bg-blush text-accent",
       )}
       aria-hidden
     >
@@ -171,7 +171,7 @@ function AudienceBadge({ ev }: { ev: CommunityEvent }) {
 function FeaturedEvent({ ev, now, going, onToggle, onOpen }: { ev: CommunityEvent; now: number; going: boolean; onToggle: () => void; onOpen: () => void }) {
   return (
     <Card className="overflow-hidden">
-      <div className="bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-wide text-on-wine-muted">Próximo encontro</div>
+      <div className="bg-player px-4 py-2 text-xs font-semibold uppercase tracking-wide text-on-wine-muted">Próximo encontro</div>
       <div className="flex gap-4 p-4 sm:p-5">
         <DateBlock ev={ev} now={now} large />
         <div className="min-w-0 flex-1">
@@ -304,7 +304,7 @@ function EventSheet({ ev, now, going, onToggle, onClose }: { ev: CommunityEvent;
               </div>
             ) : (
               <div className="mt-2 flex items-start gap-3 rounded-xl bg-canvas p-3 text-sm text-muted">
-                <Video aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+                <Video aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
                 A gravação deste encontro ainda não foi cadastrada. Ela aparece aqui quando a equipe publicar e autorizar.
               </div>
             )}
@@ -317,8 +317,8 @@ function EventSheet({ ev, now, going, onToggle, onClose }: { ev: CommunityEvent;
             <ul className="mt-1">
               {lessons.map((l) => (
                 <li key={l.id}>
-                  <Link href={`/aulas/${l.id}`} className="flex min-h-10 items-center gap-2 text-sm font-medium text-fg hover:text-brand">
-                    <BookOpen aria-hidden className="size-4 shrink-0 text-brand" />
+                  <Link href={`/aulas/${l.id}`} className="flex min-h-10 items-center gap-2 text-sm font-medium text-fg hover:text-accent">
+                    <BookOpen aria-hidden className="size-4 shrink-0 text-accent" />
                     {l.title}
                   </Link>
                 </li>
@@ -333,7 +333,7 @@ function EventSheet({ ev, now, going, onToggle, onClose }: { ev: CommunityEvent;
             <ul className="mt-2 space-y-1.5">
               {materials.map((m) => (
                 <li key={m.id} className="flex items-start gap-2 text-sm">
-                  <FileText aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+                  <FileText aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
                   <span>
                     <span className="font-medium text-fg">{m.title}</span>
                     <span className="block text-xs text-muted">{m.file ? "Disponível na Central de Materiais" : "Arquivo ainda não disponível"}</span>
@@ -341,7 +341,7 @@ function EventSheet({ ev, now, going, onToggle, onClose }: { ev: CommunityEvent;
                 </li>
               ))}
             </ul>
-            <Link href="/materiais" className="mt-1 inline-flex min-h-10 items-center text-sm font-semibold text-brand hover:underline">
+            <Link href="/materiais" className="mt-1 inline-flex min-h-10 items-center text-sm font-semibold text-accent hover:underline">
               Abrir a Central de Materiais
             </Link>
           </section>

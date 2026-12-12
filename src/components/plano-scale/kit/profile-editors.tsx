@@ -37,8 +37,8 @@ export function CompareRow({ part }: { part: keyof typeof REVIEW_EXAMPLES }) {
   const ex = REVIEW_EXAMPLES[part];
   return (
     <div className="grid gap-2 sm:grid-cols-2">
-      <p className="rounded-xl border border-brand/40 bg-paper px-3 py-2 text-sm text-fg">
-        <span className="block text-xs font-semibold text-brand">Certo</span>
+      <p className="rounded-xl border border-brand/40 bg-card px-3 py-2 text-sm text-fg">
+        <span className="block text-xs font-semibold text-accent">Certo</span>
         {ex.certo}
       </p>
       <p className="rounded-xl border border-dashed border-line-strong bg-surface px-3 py-2 text-sm text-fg">
@@ -160,7 +160,7 @@ export function NameHandleEditor({
           className={inputCls}
         />
         {nameError ? (
-          <p id={`${ids}-nome-erro`} className="text-xs font-medium text-brand">
+          <p id={`${ids}-nome-erro`} className="text-xs font-medium text-accent">
             {nameError}
           </p>
         ) : null}
@@ -235,7 +235,7 @@ export function NameHandleEditor({
           />
         </div>
         {handleError ? (
-          <p id={`${ids}-arroba-erro`} className="text-xs font-medium text-brand">
+          <p id={`${ids}-arroba-erro`} className="text-xs font-medium text-accent">
             {handleError}
           </p>
         ) : null}
@@ -298,7 +298,7 @@ export function BioEditor({
       </fieldset>
 
       {pendingModel ? (
-        <div role="alertdialog" aria-labelledby={`${ids}-troca`} className="space-y-2 rounded-xl border border-brand/50 bg-paper p-3">
+        <div role="alertdialog" aria-labelledby={`${ids}-troca`} className="space-y-2 rounded-xl border border-brand/50 bg-card p-3">
           <p id={`${ids}-troca`} className="text-sm font-semibold text-fg">
             Trocar de modelo substitui o texto que você editou.
           </p>
@@ -371,4 +371,4 @@ export function Chip({ active, onClick, children }: { active: boolean; onClick: 
 }
 
 export const inputCls =
-  "min-h-11 w-full rounded-xl border border-line-strong bg-paper px-4 text-base text-fg focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40";
+  "min-h-11 w-full rounded-xl border border-line-strong bg-card px-4 text-base text-fg focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40";

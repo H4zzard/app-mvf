@@ -4,9 +4,9 @@
  */
 import { BRAND } from "./brand.ts";
 
-/** Paleta definitiva (D127): borgonha e off-white. */
-export const PWA_THEME_COLOR = "#800020";
-export const PWA_BACKGROUND_COLOR = "#FAF9F6";
+/** Tema escuro único (D184): barra do sistema e tela de abertura no fundo do app (--bg da Dani). */
+export const PWA_THEME_COLOR = "#150a0e";
+export const PWA_BACKGROUND_COLOR = "#150a0e";
 
 export const PWA_ICONS = {
   /** Gerados de `public/area-membros/logo-numi.jpg` (1080×1080) por redimensionamento simples. */

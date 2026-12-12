@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card } from "@/components/ui/card";
@@ -6,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { GestaoErrorNote } from "@/components/gestao/gestao-error";
 import { fmtDateTime } from "@/components/gestao/fmt";
 import { listScaleStudents } from "@/lib/admin/gestao-server";
-import { ACCESS_STATE_LABEL, ACCOUNT_FILTERS, ROLE_LABELS, accessOrigins, parseListParams } from "@/lib/admin/gestao-real";
+import { NAME_PENDING, ACCESS_STATE_LABEL, ACCOUNT_FILTERS, ROLE_LABELS, accessOrigins, parseListParams } from "@/lib/admin/gestao-real";
 
 export const metadata: Metadata = { title: "Alunas" };
 
@@ -15,7 +16,16 @@ export const metadata: Metadata = { title: "Alunas" };
  * de teste e quem já tem jornada SCALE, mesmo sem triagem. Busca por nome ou e-mail (completo ou parte)
  * em toda a base, com filtro; 20 por página. Sem respostas nem dados da equipe na lista; consulta auditada.
  */
-export default async function Page({ searchParams }: PageProps<"/gestao/alunas">) {
+export default function Page(props: PageProps<"/gestao/alunas">) {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Carregando…</p>}>
+      <Content {...props} />
+    </Suspense>
+  );
+}
+
+/** Conteúdo: lê sessão/URL atrás de <Suspense> (Cache Components). */
+async function Content({ searchParams }: PageProps<"/gestao/alunas">) {
   const { search, filter, page, offset } = parseListParams(await searchParams);
   const r = await listScaleStudents(search, filter, offset);
   const qs = (p: number, f: string = filter) =>
@@ -46,7 +56,7 @@ export default async function Page({ searchParams }: PageProps<"/gestao/alunas">
             key={f.id}
             href={qs(1, f.id)}
             aria-current={f.id === filter ? "page" : undefined}
-            className={`inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-semibold ${f.id === filter ? "border-brand bg-brand text-paper" : "border-line-strong text-brand hover:bg-surface"}`}
+            className={`inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-semibold ${f.id === filter ? "border-brand bg-brand text-paper" : "border-line-strong text-accent hover:bg-surface"}`}
           >
             {f.label}
           </Link>
@@ -62,10 +72,10 @@ export default async function Page({ searchParams }: PageProps<"/gestao/alunas">
             {r.rows.map((row) => (
               <li key={row.userId} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
                 <div className="min-w-0 flex-1">
-                  <Link href={`/gestao/alunas/${row.userId}`} className="font-semibold text-fg hover:underline">
-                    {row.name}
+                  <Link href={`/gestao/alunas/${row.userId}`} className="break-words font-semibold text-fg hover:underline">
+                    {row.name ?? row.email}
                   </Link>
-                  <p className="truncate text-sm text-muted">{row.email}</p>
+                  <p className="truncate text-sm text-muted">{row.name ? row.email : NAME_PENDING}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   {accessOrigins(row.access).map((o) => (
@@ -89,13 +99,13 @@ export default async function Page({ searchParams }: PageProps<"/gestao/alunas">
       {r.ok && (page > 1 || r.hasMore) ? (
         <nav aria-label="Páginas" className="flex items-center gap-3 text-sm">
           {page > 1 ? (
-            <Link href={qs(page - 1)} className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">
+            <Link href={qs(page - 1)} className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">
               Anterior
             </Link>
           ) : null}
           <span className="text-muted">Página {page}</span>
           {r.hasMore ? (
-            <Link href={qs(page + 1)} className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline">
+            <Link href={qs(page + 1)} className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline">
               Próxima
             </Link>
           ) : null}

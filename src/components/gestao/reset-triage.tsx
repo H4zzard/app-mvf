@@ -19,7 +19,7 @@ export function ResetTriageCard({ id, account, preview }: { id: string; account:
 
   return (
     <Card className="space-y-4 p-5">
-      <CardHeader title="Reiniciar triagem" description="Só para contas de teste. A jornada atual é arquivada e a conta volta ao início do primeiro acesso." />
+      <CardHeader title="Reiniciar triagem SCALE" description="Só para contas de teste. A jornada SCALE atual é arquivada e a conta volta ao início do primeiro acesso SCALE. Não mexe na jornada da Dani." />
       <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         <div>
           <dt className="text-muted">Conta selecionada</dt>
@@ -87,12 +87,12 @@ export function ResetTriageCard({ id, account, preview }: { id: string; account:
             Confirmo que esta é uma conta de teste e quero reiniciar a triagem dela.
           </label>
           {state.status === "erro" ? (
-            <p role="alert" className="text-sm font-semibold text-brand">
+            <p role="alert" className="text-sm font-semibold text-accent">
               {state.message}
             </p>
           ) : null}
           <Button type="submit" variant="secondary" disabled={!confirmed || pending}>
-            {pending ? "Reiniciando…" : "Reiniciar triagem"}
+            {pending ? "Reiniciando…" : "Reiniciar triagem SCALE"}
           </Button>
         </form>
       )}

@@ -30,7 +30,7 @@ export function AchievementsView() {
       />
       <GameTabs />
 
-      <section aria-labelledby="level-title" className="relative overflow-hidden rounded-2xl bg-ink p-5 text-paper shadow-raised sm:p-6">
+      <section aria-labelledby="level-title" className="relative overflow-hidden rounded-2xl bg-player p-5 text-paper shadow-raised sm:p-6">
         <div className="relative flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-on-wine-muted">Nível {xp.level.number}</p>
@@ -67,7 +67,7 @@ export function AchievementsView() {
           title="Marcos"
           description="Conclua e resgate o bônus de XP."
           action={
-            <Link href="/desafios" className="inline-flex min-h-10 items-center text-sm font-semibold text-brand hover:underline">
+            <Link href="/desafios" className="inline-flex min-h-10 items-center text-sm font-semibold text-accent hover:underline">
               Missões
             </Link>
           }
@@ -82,7 +82,7 @@ export function AchievementsView() {
                     <p className="font-semibold text-fg">{c.title}</p>
                     <p className="text-sm text-muted">{c.description}</p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-blush px-2 py-0.5 text-xs font-semibold text-brand">+{c.xp} XP</span>
+                  <span className="shrink-0 rounded-full bg-blush px-2 py-0.5 text-xs font-semibold text-accent">+{c.xp} XP</span>
                 </div>
                 <div className="mt-3 flex items-center gap-3">
                   <ProgressBar value={(p.value / c.target) * 100} label={`Progresso do desafio ${c.title}`} size="sm" className="flex-1" />
@@ -124,7 +124,7 @@ export function AchievementsView() {
                 key={b.id}
                 className={cn("flex flex-col items-center rounded-2xl border p-3.5 text-center", on ? "border-brand/30 bg-blush/60" : "border-line bg-canvas/60")}
               >
-                <span className={cn("grid size-11 place-items-center rounded-full", on ? "bg-brand text-paper" : "bg-paper text-subtle ring-1 ring-line")}>
+                <span className={cn("grid size-11 place-items-center rounded-full", on ? "bg-brand text-paper" : "bg-card text-subtle ring-1 ring-line")}>
                   {on ? <Medal aria-hidden className="size-5" /> : <Lock aria-hidden className="size-4" />}
                 </span>
                 <span className={cn("mt-2 text-sm font-semibold", on ? "text-fg" : "text-muted")}>{b.title}</span>
@@ -151,14 +151,14 @@ export function AchievementsView() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         <Card className="flex items-start gap-3 p-4">
-          <CalendarCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+          <CalendarCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
           <div>
             <p className="text-sm font-semibold text-fg">Sequência de dias</p>
             <p className="text-xs text-muted">Aparece quando houver registro diário real das suas atividades.</p>
           </div>
         </Card>
         <Link href="/ranking" className="flex items-start gap-3 rounded-2xl border border-line bg-card p-4 shadow-card transition-colors hover:border-brand/30">
-          <Trophy aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+          <Trophy aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
           <div>
             <p className="text-sm font-semibold text-fg">Ranking</p>
             <p className="text-xs text-muted">Por XP de engajamento, com perfis de exemplo identificados. Nunca por vendas.</p>

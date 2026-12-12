@@ -15,6 +15,12 @@ export interface ScaleContext {
   gate: ScaleGate;
   /** Só no modo persistido: identidade verificada + rpc + estado lido do banco. */
   member: { userId: string; rpc: ScaleRpc; state: ScaleServerState } | null;
+  /**
+   * Portão da JORNADA DA DANI (D190): as MESMAS regras do SCALE (ambiente, grupo/rollout, aprovações,
+   * migration), exceto a A7 “manter” — a transição das alunas antigas para a jornada nova foi autorizada
+   * pelo operador. O SCALE continua com A7 = manter. Nada antigo é lido, convertido ou apagado.
+   */
+  dani: { gate: ScaleGate; member: { userId: string; rpc: ScaleRpc } | null };
 }
 
 export type ContextViewer = { kind: "demo" } | { kind: "member"; userId: string } | { kind: "outro" };
@@ -40,8 +46,9 @@ export async function resolveScaleContext(d: ScaleContextDeps): Promise<ScaleCon
     legacyDecision: d.legacyDecision,
   };
   const off = { serverStore: false, schemaVersion: null, cohort: null, hasLegacyPlan: false, hasScaleData: false };
-  if (scaleEnvMode(d.env) === "desligado" || d.viewer.kind !== "member") return { gate: decideScaleGate({ ...base, ...off }), member: null };
-  if (!d.rpc) return { gate: decideScaleGate({ ...base, ...off }), member: null };
+  const same = (gate: ScaleGate): ScaleContext => ({ gate, member: null, dani: { gate, member: null } });
+  if (scaleEnvMode(d.env) === "desligado" || d.viewer.kind !== "member") return same(decideScaleGate({ ...base, ...off }));
+  if (!d.rpc) return same(decideScaleGate({ ...base, ...off }));
   const userId = d.viewer.userId;
 
   let version: number | null = null;
@@ -52,18 +59,24 @@ export async function resolveScaleContext(d: ScaleContextDeps): Promise<ScaleCon
     version = null;
   }
   if (version !== SCALE_SCHEMA_VERSION) {
-    return { gate: decideScaleGate({ ...base, ...off, serverStore: true, schemaVersion: version }), member: null };
+    return same(decideScaleGate({ ...base, ...off, serverStore: true, schemaVersion: version }));
   }
   const [state, legacy] = await Promise.all([loadScaleState(d.rpc, userId), d.hasLegacyPlan(userId)]);
-  const gate = decideScaleGate({
+  const facts = {
     ...base,
     serverStore: true,
     schemaVersion: version,
     cohort: state.rollout,
     hasLegacyPlan: legacy,
     hasScaleData: Boolean(state.triage || state.record),
-  });
-  return { gate, member: gate.mode === "persistido" ? { userId, rpc: d.rpc, state } : null };
+  };
+  const gate = decideScaleGate(facts);
+  const daniGate = decideScaleGate({ ...facts, hasLegacyPlan: false });
+  return {
+    gate,
+    member: gate.mode === "persistido" ? { userId, rpc: d.rpc, state } : null,
+    dani: { gate: daniGate, member: daniGate.mode === "persistido" ? { userId, rpc: d.rpc } : null },
+  };
 }
 
 /** Fatos da porta de entrada a partir do contexto + estado do fluxo antigo (lido com a sessão da aluna). */

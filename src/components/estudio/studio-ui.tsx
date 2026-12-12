@@ -59,7 +59,7 @@ export function useStudioSeed(tool: StudioTool, apply: (seed: StudioSeed) => voi
 export function ToolHeader({ title, description, step }: { title: string; description: string; step?: string }) {
   return (
     <header className="space-y-3">
-      <Link href="/estudio-ia" className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-brand hover:bg-blush">
+      <Link href="/estudio-ia" className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-accent hover:bg-blush">
         <ArrowLeft aria-hidden className="size-4" />
         Voltar ao Estúdio
       </Link>
@@ -98,7 +98,7 @@ export function Note({ children, tone = "info" }: { children: React.ReactNode; t
 /* --------------------------------- Campos --------------------------------- */
 
 const inputBase =
-  "w-full rounded-lg border bg-paper px-4 text-base text-fg placeholder:text-subtle focus:border-brand/60 focus:outline-none focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-canvas disabled:text-subtle";
+  "w-full rounded-lg border bg-card px-4 text-base text-fg placeholder:text-subtle focus:border-brand/60 focus:outline-none focus-visible:outline-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-canvas disabled:text-subtle";
 
 function FieldShell({ id, label, hint, error, full, children }: { id: string; label: string; hint?: string; error?: string; full?: boolean; children: React.ReactNode }) {
   return (
@@ -108,7 +108,7 @@ function FieldShell({ id, label, hint, error, full, children }: { id: string; la
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-brand">
+        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-accent">
           {error}
         </p>
       ) : hint ? (
@@ -301,7 +301,7 @@ export function OutputBlock({ title, text, copyLabel = "Copiar", onCopied, mono 
         tabIndex={0}
         aria-label={title}
         className={cn(
-          "max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-paper/5 bg-ink p-3.5 text-[0.8rem] leading-relaxed text-on-wine focus-visible:outline-2 focus-visible:outline-accent [scrollbar-color:var(--mvf-wine-soft)_transparent]",
+          "max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-paper/5 bg-player p-3.5 text-[0.8rem] leading-relaxed text-on-wine focus-visible:outline-2 focus-visible:outline-accent [scrollbar-color:var(--mvf-wine-soft)_transparent]",
           mono ? "font-mono" : "font-sans",
         )}
       >

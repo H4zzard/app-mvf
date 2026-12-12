@@ -27,7 +27,7 @@ export function BrandMark({ compact = false, className }: { compact?: boolean; c
       ) : (
         <span
           aria-hidden
-          className="grid size-9 shrink-0 place-items-center rounded-lg bg-paper font-serif text-sm font-bold tracking-wide text-wine-deep"
+          className="grid size-9 shrink-0 place-items-center rounded-lg bg-paper font-serif text-sm font-bold tracking-wide text-on-paper"
         >
           {BRAND.shortName}
         </span>

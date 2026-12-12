@@ -15,7 +15,7 @@ import { TaskActions } from "./task-actions";
 /** Uma tarefa do motor em cartão compacto (texto oficial + ações canônicas). */
 export function TaskCard({ item, label, children, returnTo }: { item: ItemView; label?: string; children?: React.ReactNode; returnTo?: BlockId }) {
   return (
-    <div id={item.taskId ? `tarefa-${item.taskId}` : undefined} className="scroll-mt-4 space-y-2.5 rounded-xl border border-line bg-paper p-3">
+    <div id={item.taskId ? `tarefa-${item.taskId}` : undefined} className="scroll-mt-4 space-y-2.5 rounded-xl border border-line bg-card p-3">
       {label ? <p className="text-xs font-semibold text-subtle">{label}</p> : null}
       <p className={cn("text-[0.95rem] leading-relaxed", item.state === "concluida" ? "text-muted" : "text-fg")}>{item.text}</p>
       {children}
@@ -87,7 +87,7 @@ export function ProductChooser({ variant, fromBlock, title }: { variant: Profile
   }
 
   return (
-    <Panel title={title} icon={<Package aria-hidden className="size-4 text-brand" />}>
+    <Panel title={title} icon={<Package aria-hidden className="size-4 text-accent" />}>
       {chosen ? (
         <div className="space-y-2 rounded-xl bg-blush px-3 py-2.5">
           <p className="text-sm text-fg">
@@ -147,7 +147,7 @@ export function ProductChooser({ variant, fromBlock, title }: { variant: Profile
         </div>
       )}
       {error ? (
-        <p role="alert" className="text-xs font-medium text-brand">
+        <p role="alert" className="text-xs font-medium text-accent">
           {error}
         </p>
       ) : null}

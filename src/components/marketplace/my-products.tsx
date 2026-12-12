@@ -24,7 +24,7 @@ export function MyProducts({ onExplore }: { onExplore: () => void }) {
   return (
     <div className="space-y-4">
       <p className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-3 text-xs text-muted">
-        <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+        <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
         <span>
           Esta é a sua lista de trabalho no app. <strong className="font-semibold text-fg">Ela não faz a afiliação no TikTok Shop</strong>: isso acontece
           na plataforma, seguindo as aulas oficiais. {persistsNote}
@@ -64,7 +64,7 @@ export function MyProducts({ onExplore }: { onExplore: () => void }) {
 
                 <details className="group mt-3 rounded-xl bg-canvas px-3 py-2 text-sm">
                   <summary className="flex min-h-9 cursor-pointer list-none items-center gap-2 font-medium text-fg [&::-webkit-details-marker]:hidden">
-                    <FileText aria-hidden className="size-4 text-brand" />
+                    <FileText aria-hidden className="size-4 text-accent" />
                     Materiais ({mats.length})
                   </summary>
                   {mats.length ? (
@@ -75,7 +75,7 @@ export function MyProducts({ onExplore }: { onExplore: () => void }) {
                         </li>
                       ))}
                       <li>
-                        <Link href="/materiais" className="text-xs font-semibold text-brand hover:underline">
+                        <Link href="/materiais" className="text-xs font-semibold text-accent hover:underline">
                           Abrir a Central de Materiais
                         </Link>
                       </li>

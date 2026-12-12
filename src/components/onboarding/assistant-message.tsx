@@ -32,7 +32,7 @@ export function AssistantMessage({
         {BRAND.shortName}
       </span>
       <div className="min-w-0 max-w-xl rounded-2xl rounded-tl-md border border-line bg-card px-4 py-3 shadow-card sm:px-5 sm:py-4">
-        {lead ? <p className="mb-1 text-sm font-medium text-brand">{lead}</p> : null}
+        {lead ? <p className="mb-1 text-sm font-medium text-accent">{lead}</p> : null}
         <h1
           ref={ref}
           id={titleId}

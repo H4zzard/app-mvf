@@ -11,10 +11,10 @@ const base =
 const variants: Record<Variant, string> = {
   primary: "bg-brand text-paper shadow-sm hover:bg-brand-hover disabled:hover:bg-brand",
   secondary:
-    "border border-brand/70 bg-card text-brand hover:border-brand hover:bg-blush disabled:hover:bg-card",
-  ghost: "text-brand hover:bg-blush/70",
+    "border border-brand/70 bg-card text-accent hover:border-brand hover:bg-blush disabled:hover:bg-card",
+  ghost: "text-accent hover:bg-blush/70",
   /** Botão claro sobre fundo vinho/foto (CTA principal em blocos escuros). */
-  inverse: "bg-paper text-wine-deep shadow-sm hover:bg-blush",
+  inverse: "bg-paper text-on-paper shadow-sm hover:opacity-90",
   /** Secundário sobre fundo vinho. */
   onWine: "border border-on-wine/35 text-on-wine hover:border-on-wine/60 hover:bg-wine-soft",
 };

@@ -23,7 +23,9 @@
     "admin:role": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/admin-role.ts",
     "access": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/access.ts",
     "preflight": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/preflight.ts",
-    "aulas-r2": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.r2 scripts/aulas-r2.ts"
+    "aulas-r2": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.r2 scripts/aulas-r2.ts",
+    "dani-css": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/dani-css.ts",
+    "dani-cards": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/dani-cards.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1189.0",

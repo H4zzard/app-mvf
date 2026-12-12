@@ -46,7 +46,7 @@ export function RewardsView() {
       <PointsStrip />
 
       <p className="flex items-start gap-2.5 rounded-xl border border-line bg-surface p-3 text-xs text-muted">
-        <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+        <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
         <span>
           <strong className="font-semibold text-fg">Recompensas de exemplo.</strong> Não há estoque, envio, agenda nem disponibilidade
           reais. Ganhou {xp.xp} XP; saldo atual {balance} pontos.
@@ -83,7 +83,7 @@ export function RewardsView() {
 
       <section aria-labelledby="rw-hist" className="space-y-3">
         <h2 id="rw-hist" className="flex items-center gap-2 font-serif text-[1.35rem] font-semibold text-fg">
-          <History aria-hidden className="size-5 text-brand" />
+          <History aria-hidden className="size-5 text-accent" />
           Histórico de resgates
         </h2>
         {history.length === 0 ? (
@@ -92,7 +92,7 @@ export function RewardsView() {
           <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
             {history.map((h) => (
               <li key={h.id} className="flex items-center gap-3 px-4 py-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blush text-brand">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blush text-accent">
                   <Gift aria-hidden className="size-4" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -122,11 +122,11 @@ export function RewardsView() {
 function RewardVisual({ reward, className }: { reward: Reward; className?: string }) {
   const Icon = CATEGORY_ICON[reward.category];
   return (
-    <span className={cn("relative grid place-items-center overflow-hidden bg-blush text-brand", className)}>
+    <span className={cn("relative grid place-items-center overflow-hidden bg-blush text-accent", className)}>
       {reward.image ? (
         <Image src={reward.image} alt="" fill sizes="(max-width: 640px) 45vw, 240px" className="object-cover object-top" />
       ) : (
-        <span className="grid size-14 place-items-center rounded-2xl bg-paper shadow-card">
+        <span className="grid size-14 place-items-center rounded-2xl bg-card shadow-card">
           <Icon aria-hidden className="size-7" strokeWidth={1.6} />
         </span>
       )}
@@ -148,7 +148,7 @@ function RewardCard({ reward, info, onOpen }: { reward: Reward; info: ReturnType
           <span
             className={cn(
               "absolute left-2 top-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold shadow-sm",
-              info.state === "resgatada" ? "bg-success text-paper" : info.state === "disponivel" ? "bg-paper text-brand" : "bg-ink/80 text-paper",
+              info.state === "resgatada" ? "bg-success text-paper" : info.state === "disponivel" ? "bg-paper text-on-paper" : "bg-player/80 text-paper",
             )}
           >
             {info.state === "resgatada" ? <CircleCheck aria-hidden className="size-3" /> : info.state === "bloqueada" ? <Lock aria-hidden className="size-3" /> : <Sparkles aria-hidden className="size-3" />}

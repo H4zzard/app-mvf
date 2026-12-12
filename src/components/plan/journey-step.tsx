@@ -56,7 +56,7 @@ export function JourneyStepView({ stepId }: { stepId: string }) {
   return (
     <article className="mx-auto max-w-2xl" aria-labelledby="etapa-titulo">
       <div className="flex items-center justify-between gap-2">
-        <button type="button" onClick={goMap} className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-muted hover:text-brand">
+        <button type="button" onClick={goMap} className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-muted hover:text-accent">
           <ArrowLeft aria-hidden className="size-4" />
           Mapa
         </button>
@@ -70,7 +70,7 @@ export function JourneyStepView({ stepId }: { stepId: string }) {
         ) : null}
       </div>
 
-      <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+      <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
         {v.phase.title}
         {v.applicable ? ` · Etapa ${v.number}` : ""}
       </p>
@@ -89,7 +89,7 @@ export function JourneyStepView({ stepId }: { stepId: string }) {
           <ul className="mt-1 space-y-1">
             {v.missing.map((m) => (
               <li key={m.id}>
-                <Link href={`/meu-plano/etapa/${m.id}`} className="inline-flex min-h-10 items-center gap-1 font-semibold text-brand hover:underline">
+                <Link href={`/meu-plano/etapa/${m.id}`} className="inline-flex min-h-10 items-center gap-1 font-semibold text-accent hover:underline">
                   {m.title}
                   <ArrowRight aria-hidden className="size-4" />
                 </Link>

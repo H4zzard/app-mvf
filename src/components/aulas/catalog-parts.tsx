@@ -71,10 +71,10 @@ export function Rail({
           ) : null}
         </div>
         <div className="hidden shrink-0 gap-1.5 md:flex">
-          <button type="button" onClick={() => scroll(-1)} aria-label={`Voltar em ${title}`} className="grid size-10 place-items-center rounded-full border border-line bg-card text-fg transition-colors hover:border-brand/40 hover:text-brand">
+          <button type="button" onClick={() => scroll(-1)} aria-label={`Voltar em ${title}`} className="grid size-10 place-items-center rounded-full border border-line bg-card text-fg transition-colors hover:border-brand/40 hover:text-accent">
             <ChevronLeft aria-hidden className="size-5" />
           </button>
-          <button type="button" onClick={() => scroll(1)} aria-label={`Avançar em ${title}`} className="grid size-10 place-items-center rounded-full border border-line bg-card text-fg transition-colors hover:border-brand/40 hover:text-brand">
+          <button type="button" onClick={() => scroll(1)} aria-label={`Avançar em ${title}`} className="grid size-10 place-items-center rounded-full border border-line bg-card text-fg transition-colors hover:border-brand/40 hover:text-accent">
             <ChevronRight aria-hidden className="size-5" />
           </button>
         </div>
@@ -114,7 +114,7 @@ export function ModuleCard({
         aria-haspopup="dialog"
         className="group block w-full rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
-        <span className="relative block aspect-[2/3] overflow-hidden rounded-2xl bg-ink shadow-[0_10px_24px_-12px_rgb(128_0_32/0.55)] ring-1 ring-wine-deep/5 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_18px_32px_-14px_rgb(128_0_32/0.45)]">
+        <span className="relative block aspect-[2/3] overflow-hidden rounded-2xl bg-player shadow-[0_10px_24px_-12px_rgb(0_0_0/0.55)] ring-1 ring-wine-deep/5 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_18px_32px_-14px_rgb(0_0_0/0.45)]">
           <Image
             src={module.cover}
             alt=""
@@ -125,11 +125,11 @@ export function ModuleCard({
           {recommended || complete ? (
             <span className="absolute left-2 top-2 flex flex-wrap gap-1">
               {complete ? (
-                <span className="inline-flex items-center gap-1 rounded-md bg-paper/95 px-2 py-0.5 text-[0.65rem] font-semibold text-success shadow-sm">
+                <span className="inline-flex items-center gap-1 rounded-md bg-paper/95 px-2 py-0.5 text-[0.65rem] font-semibold text-on-paper shadow-sm">
                   <Check aria-hidden className="size-3" /> Concluído
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-md bg-paper/95 px-2 py-0.5 text-[0.65rem] font-semibold text-brand shadow-sm">
+                <span className="inline-flex items-center gap-1 rounded-md bg-paper/95 px-2 py-0.5 text-[0.65rem] font-semibold text-on-paper shadow-sm">
                   <Sparkles aria-hidden className="size-3" /> Para você
                 </span>
               )}
@@ -187,7 +187,7 @@ export function ModuleSheet({
       }
     >
       <div className="flex gap-4">
-        <span className="relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-xl bg-ink shadow-card">
+        <span className="relative aspect-[2/3] w-28 shrink-0 overflow-hidden rounded-xl bg-player shadow-card">
           <Image src={module.cover} alt={`Capa do módulo ${module.title}`} fill sizes="112px" className="object-cover" />
         </span>
         <div className="min-w-0 space-y-2">

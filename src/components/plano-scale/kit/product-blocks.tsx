@@ -54,7 +54,7 @@ export function ChampionBlock({ block }: { block: PlacedBlock }) {
       </ol>
       <p className="rounded-xl bg-blush px-3 py-2.5 text-sm font-semibold text-fg">{itemOf(block, "conjunto")?.text}</p>
 
-      <Panel title="Conferir um produto (opcional)" icon={<Calculator aria-hidden className="size-4 text-brand" />}>
+      <Panel title="Conferir um produto (opcional)" icon={<Calculator aria-hidden className="size-4 text-accent" />}>
         <p className="text-sm text-muted">Anote o que você viu no Kalodata e na loja. O app mostra cada critério separado. Ele não dá nota nem aprova produto: a decisão é sua.</p>
         {analyzing ? <ProductAnalyzer onClose={() => setAnalyzing(false)} /> : <Button size="sm" variant="secondary" onClick={() => setAnalyzing(true)}>Começar uma análise</Button>}
         <SavedAnalyses onEdit={() => setAnalyzing(true)} />
@@ -285,8 +285,8 @@ function SavedAnalyses({ onEdit }: { onEdit: () => void }) {
 }
 
 function StatusIcon({ status }: { status: CriterionStatus }) {
-  if (status === "atende") return <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />;
-  if (status === "nao_atende") return <CircleX aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />;
+  if (status === "atende") return <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />;
+  if (status === "nao_atende") return <CircleX aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />;
   return <CircleHelp aria-hidden className="mt-0.5 size-5 shrink-0 text-subtle" />;
 }
 
@@ -298,7 +298,7 @@ function Field({ id, label, hint, error, children }: { id: string; label: string
       </label>
       {hint ? <p className="text-xs text-muted">{hint}</p> : null}
       {children}
-      {error ? <p className="text-xs font-medium text-brand">{error}</p> : null}
+      {error ? <p className="text-xs font-medium text-accent">{error}</p> : null}
     </div>
   );
 }
@@ -330,7 +330,7 @@ export function HomeProductsBlock({ block }: { block: PlacedBlock }) {
   return (
     <div className="space-y-4">
       {own && quais ? (
-        <Panel title="Os produtos que você tem em casa" icon={<Home aria-hidden className="size-4 text-brand" />}>
+        <Panel title="Os produtos que você tem em casa" icon={<Home aria-hidden className="size-4 text-accent" />}>
           <p className="text-[0.95rem] break-words whitespace-pre-line text-fg">{quais}</p>
           <p className="text-xs text-muted">Do que você contou na triagem.</p>
         </Panel>
@@ -389,7 +389,7 @@ export function AiGarmentBlock({ block }: { block: PlacedBlock }) {
         ))}
       </ol>
       <ProductChooser variant="ia" fromBlock={block.blockId} title="Peça escolhida" />
-      <Panel title="Fotos do produto" icon={<Shirt aria-hidden className="size-4 text-brand" />}>
+      <Panel title="Fotos do produto" icon={<Shirt aria-hidden className="size-4 text-accent" />}>
         <label htmlFor={`${ids}-refs`} className="block text-sm text-fg">
           Onde estão as fotos que você vai usar
         </label>
@@ -451,7 +451,7 @@ export function SampleBlock({ block }: { block: PlacedBlock }) {
     <div className="space-y-4">
       {pref ? (
         <p className="flex items-center gap-2 text-sm text-fg">
-          <ShoppingBag aria-hidden className="size-4 shrink-0 text-brand" />
+          <ShoppingBag aria-hidden className="size-4 shrink-0 text-accent" />
           <span>
             Na triagem você respondeu: <span className="font-semibold">{PURCHASE_PREF_LABEL[pref]}</span>
           </span>

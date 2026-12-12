@@ -44,7 +44,7 @@ export function TriagemField({
         <TextInput field={field} value={typeof value === "string" ? value : ""} onChange={onChange} labelledBy={labelledBy} describedBy={describedBy} />
       )}
       {error ? (
-        <p id={errorId} role="alert" className="mt-2 text-sm font-medium text-brand">
+        <p id={errorId} role="alert" className="mt-2 text-sm font-medium text-accent">
           {error}
         </p>
       ) : null}
@@ -60,7 +60,7 @@ function Indicator({ shape }: { shape: "radio" | "checkbox" }) {
     <span
       aria-hidden
       className={cn(
-        "grid size-5 shrink-0 place-items-center border-2 border-line-strong bg-paper text-transparent transition-colors group-has-checked:border-brand group-has-checked:bg-brand group-has-checked:text-paper",
+        "grid size-5 shrink-0 place-items-center border-2 border-line-strong bg-canvas text-transparent transition-colors group-has-checked:border-brand group-has-checked:bg-brand group-has-checked:text-paper",
         shape === "radio" ? "rounded-full" : "rounded-md",
       )}
     >

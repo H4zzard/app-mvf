@@ -84,7 +84,7 @@ export function FeaturePlaceholder({ featureId }: { featureId: string }) {
     <div className="mx-auto max-w-3xl">
       <Card className="overflow-hidden">
         <div className="border-b border-line bg-blush/50 px-6 py-8 sm:px-10">
-          <span className="grid size-14 place-items-center rounded-2xl bg-card text-brand shadow-card">
+          <span className="grid size-14 place-items-center rounded-2xl bg-card text-accent shadow-card">
             <Icon aria-hidden className="size-6" />
           </span>
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -113,7 +113,7 @@ export function FeaturePlaceholder({ featureId }: { featureId: string }) {
 
           {scope?.note ? (
             <p className="flex gap-3 rounded-xl bg-canvas p-4 text-sm text-muted">
-              <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+              <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
               {scope.note}
             </p>
           ) : null}

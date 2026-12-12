@@ -45,7 +45,7 @@ function ScaleMissingNote({ memory, invite, started }: { memory: boolean; invite
     return (
       <p className="rounded-xl border border-dashed border-line-strong px-3 py-2.5 text-xs text-muted">
         Desenvolvimento: nenhum plano MVF SCALE nesta aba (ele fica só na memória e some ao recarregar).{" "}
-        <Link href="/primeiro-acesso" className="font-semibold text-brand hover:underline">
+        <Link href="/primeiro-acesso" className="font-semibold text-accent hover:underline">
           Responder a triagem
         </Link>
       </p>
@@ -122,9 +122,9 @@ function PlanDashboard({ name, isPersonalized, note }: { name: string; isPersona
 
       <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
         {/* 1. Próxima ação da Jornada — elemento dominante */}
-        <section className="mvf-on-wine rounded-2xl bg-wine-deep text-on-wine shadow-raised lg:col-span-2" aria-labelledby="next-step-title">
+        <section className="rounded-2xl bg-wine-deep text-on-wine shadow-raised lg:col-span-2" aria-labelledby="next-step-title">
           <div className="p-5 sm:p-8">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-paper/78">
               <Sparkles aria-hidden className="size-4" />
               Sua próxima ação
             </p>
@@ -141,7 +141,7 @@ function PlanDashboard({ name, isPersonalized, note }: { name: string; isPersona
                   {next.step.minutes ? ` · cerca de ${next.step.minutes} min` : ""}
                 </p>
                 <p className="mt-4 max-w-2xl rounded-lg bg-wine-soft/60 p-3 text-sm text-on-wine ring-1 ring-paper/8 sm:p-3.5">
-                  <span className="font-semibold text-accent">O que fazer: </span>
+                  <span className="font-semibold text-paper">O que fazer: </span>
                   <span className="line-clamp-2 sm:line-clamp-none">{next.instruction}</span>
                 </p>
                 {jp ? (
@@ -247,11 +247,11 @@ export function AnnouncementsCard() {
       </ul>
       {/* Acesso contextual: o feed fica na Tribo; a agenda, em Lives. */}
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-        <Link href="/lives" className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand hover:underline">
+        <Link href="/lives" className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent hover:underline">
           Agenda de lives
           <ArrowRight aria-hidden className="size-4" />
         </Link>
-        <Link href="/comunidade" className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand hover:underline">
+        <Link href="/comunidade" className="inline-flex min-h-11 items-center gap-1 font-semibold text-accent hover:underline">
           Conversas na Tribo
           <ArrowRight aria-hidden className="size-4" />
         </Link>

@@ -84,14 +84,14 @@ export function RulesFaqView() {
       {rules.length > 0 ? (
         <section aria-labelledby="rules-title" className="space-y-3">
           <h2 id="rules-title" className="flex items-center gap-2 font-serif text-[1.35rem] font-semibold text-fg">
-            <ShieldCheck aria-hidden className="size-5 text-brand" />
+            <ShieldCheck aria-hidden className="size-5 text-accent" />
             Regras da comunidade
           </h2>
           <ol className="grid gap-3 md:grid-cols-2">
             {rules.map((r, i) => (
               <li key={r.id}>
                 <Card className="flex h-full gap-3 p-4">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-blush font-serif text-sm font-semibold text-brand">{i + 1}</span>
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-blush font-serif text-sm font-semibold text-accent">{i + 1}</span>
                   <div className="min-w-0">
                     <p className="font-semibold text-fg">{r.title}</p>
                     <p className="mt-0.5 text-sm text-muted">{r.body}</p>
@@ -159,7 +159,7 @@ export function RulesFaqView() {
         </h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <Link href="/suporte" className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4 shadow-card transition-colors hover:border-brand/30">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-blush text-brand">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-blush text-accent">
               <LifeBuoy aria-hidden className="size-5" />
             </span>
             <span>
@@ -168,7 +168,7 @@ export function RulesFaqView() {
             </span>
           </Link>
           <Link href="/comunidade" className="flex items-center gap-3 rounded-2xl border border-line bg-card p-4 shadow-card transition-colors hover:border-brand/30">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-blush text-brand">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-blush text-accent">
               <MessagesSquare aria-hidden className="size-5" />
             </span>
             <span>

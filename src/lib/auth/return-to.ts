@@ -10,6 +10,7 @@ const ALLOWED_PREFIXES = [
   "/meu-plano",
   "/onboarding",
   "/primeiro-acesso",
+  "/jornada",
   "/aulas",
   "/videos-virais",
   "/estudio-ia",

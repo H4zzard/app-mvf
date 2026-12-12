@@ -5,10 +5,10 @@ type Tone = "neutral" | "brand" | "success" | "warning" | "demo" | "soon" | "inv
 
 const tones: Record<Tone, string> = {
   neutral: "bg-canvas text-muted ring-line",
-  brand: "bg-blush text-brand ring-brand/15",
+  brand: "bg-blush text-accent ring-brand/15",
   success: "bg-success-soft text-success ring-success/15",
   warning: "bg-warning-soft text-warning ring-warning/15",
-  demo: "bg-paper text-muted ring-line-strong",
+  demo: "bg-card text-muted ring-line-strong",
   soon: "bg-canvas text-muted ring-line",
   inverse: "bg-paper/10 text-on-wine ring-paper/20",
 };

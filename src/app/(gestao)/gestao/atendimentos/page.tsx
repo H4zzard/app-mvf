@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card } from "@/components/ui/card";
@@ -13,7 +14,16 @@ const STATUS = ["open", "closing", "closed"] as const;
 const STATUS_LABEL: Record<string, string> = { open: "Em andamento", closing: "Encerrando", closed: "Encerrado" };
 
 /** Histórico da Nina (operação real, `support:history`). Sem dados técnicos; leitura registrada no banco. */
-export default async function Page({ searchParams }: PageProps<"/gestao/atendimentos">) {
+export default function Page(props: PageProps<"/gestao/atendimentos">) {
+  return (
+    <Suspense fallback={<p className="text-sm text-muted">Carregando…</p>}>
+      <Content {...props} />
+    </Suspense>
+  );
+}
+
+/** Conteúdo: lê sessão/URL atrás de <Suspense> (Cache Components). */
+async function Content({ searchParams }: PageProps<"/gestao/atendimentos">) {
   const sp = await searchParams;
   const rawStatus = typeof sp.status === "string" ? sp.status : "";
   const status = (STATUS as readonly string[]).includes(rawStatus) ? rawStatus : null;

@@ -38,7 +38,7 @@ export function Avatar({ initials, me, team, small }: { initials: string; me?: b
       className={cn(
         "grid shrink-0 place-items-center rounded-full font-semibold",
         small ? "size-8 text-xs" : "size-10 text-sm",
-        me ? "bg-brand text-paper" : team ? "bg-ink text-paper" : "bg-blush text-brand",
+        me ? "bg-brand text-paper" : team ? "bg-player text-paper" : "bg-blush text-accent",
       )}
     >
       {initials}
@@ -105,9 +105,9 @@ export function PostCard({
         {link ? (
           <Link
             href={link.href}
-            className="mt-3 inline-flex min-h-10 max-w-full items-center gap-2 rounded-lg border border-line bg-canvas px-3 text-xs font-medium text-fg hover:border-brand/30 hover:text-brand"
+            className="mt-3 inline-flex min-h-10 max-w-full items-center gap-2 rounded-lg border border-line bg-canvas px-3 text-xs font-medium text-fg hover:border-brand/30 hover:text-accent"
           >
-            <link.icon aria-hidden className="size-3.5 shrink-0 text-brand" />
+            <link.icon aria-hidden className="size-3.5 shrink-0 text-accent" />
             <span className="truncate">{link.label}</span>
           </Link>
         ) : null}
@@ -117,7 +117,7 @@ export function PostCard({
             onClick={onLike}
             aria-pressed={liked}
             aria-label={`${liked ? "Descurtir" : "Curtir"} (${likes} curtidas)`}
-            className={cn("inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors", liked ? "text-brand" : "text-muted hover:bg-blush hover:text-fg")}
+            className={cn("inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors", liked ? "text-accent" : "text-muted hover:bg-blush hover:text-fg")}
           >
             <Heart aria-hidden className={cn("size-[18px]", liked && "fill-brand")} />
             {likes}
@@ -148,7 +148,7 @@ export function PostCard({
                   <button type="button" onClick={onEdit} aria-label="Editar publicação" className="grid size-10 place-items-center rounded-full text-muted hover:bg-blush hover:text-fg">
                     <Pencil aria-hidden className="size-4" />
                   </button>
-                  <button type="button" onClick={() => setConfirmDelete(true)} aria-label="Excluir publicação" className="grid size-10 place-items-center rounded-full text-muted hover:bg-blush hover:text-brand">
+                  <button type="button" onClick={() => setConfirmDelete(true)} aria-label="Excluir publicação" className="grid size-10 place-items-center rounded-full text-muted hover:bg-blush hover:text-accent">
                     <Trash2 aria-hidden className="size-4" />
                   </button>
                 </>

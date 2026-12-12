@@ -42,7 +42,7 @@ async function LoginBody({ searchParams }: { searchParams: PageProps<"/login">["
           <FlaskConical aria-hidden className="size-4" /> Modo demo local
         </p>
         <p className="mt-1">O login está desativado neste modo (somente desenvolvimento). Nada é gravado.</p>
-        <Link href="/inicio" className="mt-3 inline-flex min-h-10 items-center font-semibold text-brand hover:underline">
+        <Link href="/inicio" className="mt-3 inline-flex min-h-10 items-center font-semibold text-accent hover:underline">
           Abrir a demonstração
         </Link>
       </div>
@@ -63,7 +63,7 @@ async function LoginBody({ searchParams }: { searchParams: PageProps<"/login">["
         </p>
       ) : null}
       {errorKey && ERRORS[errorKey] ? (
-        <p role="alert" className="mb-4 rounded-xl bg-blush px-3 py-2 text-sm text-brand">
+        <p role="alert" className="mb-4 rounded-xl bg-blush px-3 py-2 text-sm text-accent">
           {ERRORS[errorKey]}
         </p>
       ) : null}

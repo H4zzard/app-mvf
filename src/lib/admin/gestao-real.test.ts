@@ -44,7 +44,7 @@ test("parâmetros: busca limpa e limitada; página válida", () => {
 
 test("lista: só campos de resumo", () => {
   const rows = toStudentRows([{ user_id: "u1", display_name: "Aluna Fictícia", email: "a@example.com", has_access: true, triage_status: "completed", record_revision: 3, rollout: true, answers: { segredo: 1 } }]);
-  assert.deepEqual(Object.keys(rows[0]).sort(), ["access", "cohort", "email", "hasAccess", "hasPlan", "methodologyVersion", "name", "triage", "updatedAt", "userId"]);
+  assert.deepEqual(Object.keys(rows[0]).sort(), ["access", "cohort", "email", "hasAccess", "hasPlan", "methodologyVersion", "name", "nameSource", "triage", "updatedAt", "userId"]);
   assert.equal(rows[0].triage, "entregue");
   // Sem o resumo (banco antigo): situação vem de has_access; nada inventado.
   assert.deepEqual(rows[0].access, { kiwify: false, manual: false, state: "ativo", roles: [], testLabel: null, rollout: true });

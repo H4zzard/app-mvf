@@ -93,9 +93,9 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
   return (
     <div className="space-y-7 sm:space-y-9">
       {/* Cabeçalho com a capa do módulo */}
-      <section className="relative -mx-4 -mt-2 overflow-hidden bg-ink text-paper sm:-mx-6 sm:-mt-3 lg:mx-0 lg:mt-0 lg:rounded-3xl">
+      <section className="relative -mx-4 -mt-2 overflow-hidden bg-player text-paper sm:-mx-6 sm:-mt-3 lg:mx-0 lg:mt-0 lg:rounded-3xl">
         <Image src={cover} alt="" fill priority sizes="100vw" className="scale-125 object-cover opacity-45 blur-2xl" />
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(128_0_32/0.35),rgb(128_0_32/0.92))]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(29_4_9/0.35),rgb(29_4_9/0.92))]" />
         <div className="relative px-4 pb-6 pt-3 sm:px-8 sm:pb-8 sm:pt-6">
           {backToPlan ? (
             <Link href={backToPlan} className="-ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-paper hover:text-on-wine-muted">
@@ -114,7 +114,7 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
             </Link>
           )}
           <div className="mt-3 flex items-end gap-4 sm:gap-6">
-            <span className="relative aspect-[2/3] w-[104px] shrink-0 overflow-hidden rounded-2xl shadow-[0_16px_32px_-12px_rgb(128_0_32/0.7)] ring-1 ring-paper/15 sm:w-36">
+            <span className="relative aspect-[2/3] w-[104px] shrink-0 overflow-hidden rounded-2xl shadow-[0_16px_32px_-12px_rgb(0_0_0/0.7)] ring-1 ring-paper/15 sm:w-36">
               <Image src={cover} alt={mod ? `Capa do módulo ${mod.title}` : ""} fill sizes="144px" className="object-cover" />
             </span>
             <div className="min-w-0 pb-1">
@@ -167,7 +167,7 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
                 type="button"
                 onClick={() => state.toggleFavorite(lesson.id)}
                 aria-pressed={favorite}
-                className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-brand hover:bg-blush"
+                className="ml-auto inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-accent hover:bg-blush"
               >
                 {favorite ? <BookmarkCheck aria-hidden className="size-4" /> : <Bookmark aria-hidden className="size-4" />}
                 {favorite ? "Aula salva" : "Salvar aula"}
@@ -201,7 +201,7 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
 
           {planTask ? (
             <section aria-labelledby="in-plan-title" className="rounded-2xl border border-brand/20 bg-blush/60 p-4 sm:p-5">
-              <h2 id="in-plan-title" className="flex items-center gap-2 text-sm font-semibold text-brand">
+              <h2 id="in-plan-title" className="flex items-center gap-2 text-sm font-semibold text-accent">
                 <Route aria-hidden className="size-4" />
                 Essa aula faz parte do seu plano
               </h2>
@@ -226,7 +226,7 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
             {!real || lesson.practice ? (
             <section className="rounded-xl bg-canvas p-4">
               <h2 className="flex items-center gap-2 text-sm font-semibold text-fg">
-                <NotebookPen aria-hidden className="size-4 text-brand" />
+                <NotebookPen aria-hidden className="size-4 text-accent" />
                 Pratique depois da aula
               </h2>
               <p className="mt-1 text-sm text-muted">{lesson.practice || "Atividade prática em preparação."}</p>
@@ -240,7 +240,7 @@ export function LessonDetail({ lessonId }: { lessonId: string }) {
                     const Icon = MATERIAL_ICON[m.kind];
                     return (
                       <li key={m.id} className="flex items-center gap-3 rounded-xl border border-line p-3">
-                        <Icon aria-hidden className="size-4 shrink-0 text-brand" />
+                        <Icon aria-hidden className="size-4 shrink-0 text-accent" />
                         <span className="min-w-0 flex-1 text-sm text-fg">{m.title}</span>
                         <span className="shrink-0 text-xs text-subtle">{m.file.kind === "none" ? "Arquivo em breve" : "Integração pendente"}</span>
                       </li>

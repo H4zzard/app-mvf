@@ -30,7 +30,7 @@ export function AppAbout() {
         <p className="text-sm text-fg">
           Versão <span className="font-semibold" data-mvf-version>{versionLabel(u.current)}</span>
         </p>
-        <p aria-live="polite" data-mvf-update-status={u.status} className={available ? "mt-1 text-sm font-semibold text-brand" : "mt-1 text-sm text-muted"}>
+        <p aria-live="polite" data-mvf-update-status={u.status} className={available ? "mt-1 text-sm font-semibold text-accent" : "mt-1 text-sm text-muted"}>
           {STATUS_TEXT[u.status]}
         </p>
         {available ? <p className="mt-1 text-xs text-muted">Seus dados e seu progresso continuam guardados.</p> : null}

@@ -25,7 +25,7 @@ export function ProductVisual({
 }) {
   const img = coverOf(product);
   return (
-    <span className={cn("relative grid place-items-center overflow-hidden text-brand", fit === "contain" ? "bg-paper" : "bg-blush", className)}>
+    <span className={cn("relative grid place-items-center overflow-hidden text-accent", fit === "contain" ? "bg-paper" : "bg-blush", className)}>
       {img ? (
         <Image
           src={img.src}
@@ -70,7 +70,7 @@ export function SaveButton({ product, saved, onToggle, className }: { product: P
       aria-label={saved ? `Remover ${product.name} dos salvos` : `Salvar ${product.name}`}
       className={cn("grid size-11 shrink-0 place-items-center rounded-full", className)}
     >
-      <span className={cn("grid size-8 place-items-center rounded-full bg-paper shadow-card ring-1 ring-line", saved ? "text-brand" : "text-muted")}>
+      <span className={cn("grid size-8 place-items-center rounded-full bg-card shadow-card ring-1 ring-line", saved ? "text-accent" : "text-muted")}>
         <Heart aria-hidden className={cn("size-4", saved && "fill-brand")} />
       </span>
     </button>
@@ -85,9 +85,9 @@ export function RatingStars({ value, className }: { value: number; className?: s
         const fill = Math.max(0, Math.min(1, value - i));
         return (
           <span key={i} className="relative inline-block size-[0.8rem]">
-            <Star className="absolute inset-0 size-full text-brand/30" strokeWidth={1.75} />
+            <Star className="absolute inset-0 size-full text-accent/30" strokeWidth={1.75} />
             <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-              <Star className="size-[0.8rem] max-w-none fill-brand text-brand" strokeWidth={1.75} />
+              <Star className="size-[0.8rem] max-w-none fill-brand text-accent" strokeWidth={1.75} />
             </span>
           </span>
         );
@@ -146,7 +146,7 @@ export function CommercialRow({ product, compact }: { product: Product; compact?
 export function PriceTag({ product, className }: { product: Product; className?: string }) {
   const price = commercialInfo(product).price;
   return price.confirmed ? (
-    <p className={cn("font-bold tabular-nums tracking-tight text-brand", className)}>{price.label}</p>
+    <p className={cn("font-bold tabular-nums tracking-tight text-accent", className)}>{price.label}</p>
   ) : (
     <p className="text-xs font-medium text-subtle">Preço a confirmar</p>
   );
@@ -176,7 +176,7 @@ export function ProductCard({ product, saved, onToggleSave, eager }: { product: 
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 border-t border-line p-2.5 sm:p-3">
         <h3 className="line-clamp-2 min-h-[2lh] text-sm font-semibold leading-snug text-fg" title={product.name}>
-          <Link href={href} className="hover:text-brand">
+          <Link href={href} className="hover:text-accent">
             {product.name}
           </Link>
         </h3>

@@ -53,7 +53,7 @@ export function ViralCard({
             className="absolute inset-0 size-full object-cover"
           />
         ) : (
-          <span aria-hidden className="absolute inset-0 grid place-items-center text-brand/50">
+          <span aria-hidden className="absolute inset-0 grid place-items-center text-accent/50">
             <Film className="size-8" />
           </span>
         )}
@@ -69,7 +69,7 @@ export function ViralCard({
           </span>
         </button>
         {showStatus && card.status !== "publicado" ? (
-          <span className="pointer-events-none absolute left-2 top-2 rounded-md bg-canvas/90 px-1.5 py-0.5 text-[0.7rem] font-semibold text-brand">
+          <span className="pointer-events-none absolute left-2 top-2 rounded-md bg-canvas/90 px-1.5 py-0.5 text-[0.7rem] font-semibold text-accent">
             {STATUS_LABEL[card.status]}
           </span>
         ) : null}
@@ -83,7 +83,7 @@ export function ViralCard({
           aria-label={saved ? `Remover ${card.title} dos salvos` : `Salvar ${card.title}`}
           className="absolute right-0.5 top-0.5 grid size-11 place-items-center rounded-full"
         >
-          <span className={cn("grid size-8 place-items-center rounded-full shadow-card", saved ? "bg-canvas text-brand" : "bg-wine/70 text-on-wine")}>
+          <span className={cn("grid size-8 place-items-center rounded-full shadow-card", saved ? "bg-canvas text-accent" : "bg-wine/70 text-on-wine")}>
             {saved ? <BookmarkCheck aria-hidden className="size-4" /> : <Bookmark aria-hidden className="size-4" />}
           </span>
         </button>
@@ -109,7 +109,7 @@ export function ViralCard({
               onClick={() => setExpanded((e) => !e)}
               aria-expanded={expanded}
               aria-controls={captionId}
-              className="-ml-1 inline-flex min-h-8 items-center rounded px-1 font-semibold text-brand"
+              className="-ml-1 inline-flex min-h-8 items-center rounded px-1 font-semibold text-accent"
             >
               {expanded ? "ver menos" : "ver mais"}
             </button>
@@ -118,7 +118,7 @@ export function ViralCard({
 
         {card.product ? (
           <div className="flex min-w-0 items-center gap-2 rounded-xl bg-surface p-1.5 ring-1 ring-line">
-            <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-blush text-brand">
+            <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-blush text-accent">
               {card.product.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element -- imagem pequena já otimizada
                 <img src={card.product.imageUrl} alt="" width={72} height={72} loading="lazy" decoding="async" className="size-full object-cover" />
@@ -130,7 +130,7 @@ export function ViralCard({
               <span className="line-clamp-2 break-words text-xs font-medium leading-snug text-fg" title={card.product.name}>
                 {card.product.name}
               </span>
-              {card.product.price ? <span className="block text-xs font-semibold tabular-nums text-brand">{card.product.price}</span> : null}
+              {card.product.price ? <span className="block text-xs font-semibold tabular-nums text-accent">{card.product.price}</span> : null}
             </span>
           </div>
         ) : null}

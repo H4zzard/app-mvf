@@ -16,7 +16,7 @@ export function LessonRefCard({ lesson, returnAnchor }: { lesson: LessonRef; ret
   if (lesson.catalogLessonId && aulas) {
     const back = returnAnchor ? `?voltar=${encodeURIComponent(`/meu-plano/scale#${returnAnchor}`)}` : "";
     return (
-      <Link href={`/aulas/${lesson.catalogLessonId}${back}`} className="flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm font-medium text-brand hover:bg-blush">
+      <Link href={`/aulas/${lesson.catalogLessonId}${back}`} className="flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm font-medium text-accent hover:bg-blush">
         <BookOpen aria-hidden className="size-4 shrink-0" />
         {`Aula de apoio: ${lesson.title}`}
       </Link>

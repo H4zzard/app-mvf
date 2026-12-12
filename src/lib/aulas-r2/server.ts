@@ -67,6 +67,13 @@ export async function resolveLessonPlayback(view: AulasView, viewer: Viewer, les
   }
 }
 
+/** Duração real (manifesto) do vídeo de uma aula OFICIAL; null sem arquivo. Usado na jornada da Dani (D185). */
+export function lessonDurationSec(lessonId: string): number | null {
+  const l = officialCatalog.getLesson(lessonId);
+  if (!l || l.id !== lessonId || l.origin !== "oficial" || l.media.kind !== "proprio") return null;
+  return manifest.assets[l.media.assetId]?.durationSec ?? null;
+}
+
 /** Para a página da aula: existe arquivo no manifesto para esta aula oficial? */
 export function hasLessonAsset(assetId: string | undefined): boolean {
   return !!assetId && !!manifest.assets[assetId];

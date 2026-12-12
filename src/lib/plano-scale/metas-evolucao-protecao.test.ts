@@ -213,6 +213,8 @@ test("B27: o nível não chega à Tribo, ao Ranking nem a áreas públicas (só 
     // D170: porta de entrada das telas do plano (só modo do portão e presença de triagem/plano; nada de nível ou comissão).
     /^lib\/data\/onboarding-guard\.ts$/,
     /^components\/auth\/onboarding-gate\.tsx$/,
+    // D185: jornada da Dani usa o MESMO portão (só o modo e o rpc da própria aluna; nada de nível ou comissão).
+    /^lib\/jornada-dani\/server\.ts$/,
     // D173: a Nina recebe só a FASE da jornada (nada de nível, comissão ou respostas).
     /^lib\/support-ai\/server\.ts$/,
     // Etapa 06: Gestão da EQUIPE (permissão + auditoria), nunca área pública da aluna.

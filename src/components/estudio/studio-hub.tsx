@@ -90,14 +90,14 @@ export function StudioHub() {
         data-tool="videos-virais"
         className="group flex min-h-16 items-center gap-3 rounded-xl border border-line bg-card p-4 shadow-card transition-colors hover:border-brand/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
-        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-blush text-brand">
+        <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-blush text-accent">
           <Flame className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold text-fg">Explorar vídeos virais</span>
           <span className="block text-sm text-muted">Encontre referências e adapte ideias para seus conteúdos.</span>
         </span>
-        <ChevronRight aria-hidden className="size-5 shrink-0 text-subtle group-hover:text-brand" />
+        <ChevronRight aria-hidden className="size-5 shrink-0 text-subtle group-hover:text-accent" />
       </Link>
 
       <Card className="space-y-3 p-4 sm:p-5">
@@ -119,7 +119,7 @@ export function StudioHub() {
       {sheets.length > 0 ? (
         <Card className="p-4 sm:p-5">
           <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-fg">
-            <UserRound aria-hidden className="size-5 text-brand" />
+            <UserRound aria-hidden className="size-5 text-accent" />
             Fichas de personagem
           </h2>
           <ul className="mt-3 space-y-2">
@@ -137,7 +137,7 @@ export function StudioHub() {
                   type="button"
                   onClick={() => dispatch({ type: "studio/character-remove", id: s.id })}
                   aria-label={`Remover a ficha “${s.name}”`}
-                  className="grid size-10 place-items-center rounded-full text-muted hover:bg-blush hover:text-brand"
+                  className="grid size-10 place-items-center rounded-full text-muted hover:bg-blush hover:text-accent"
                 >
                   <Trash2 aria-hidden className="size-4" />
                 </button>
@@ -151,7 +151,7 @@ export function StudioHub() {
       {saved.length > 0 ? (
         <Card className="p-4 sm:p-5">
           <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-fg">
-            <Library aria-hidden className="size-5 text-brand" />
+            <Library aria-hidden className="size-5 text-accent" />
             Roteiros salvos nesta sessão
           </h2>
           <ul className="mt-3 space-y-2">
@@ -163,7 +163,7 @@ export function StudioHub() {
                   type="button"
                   onClick={() => dispatch({ type: "prompt/remove", id: p.id })}
                   aria-label={`Remover “${p.title}”`}
-                  className="grid size-10 place-items-center rounded-full text-muted hover:bg-blush hover:text-brand"
+                  className="grid size-10 place-items-center rounded-full text-muted hover:bg-blush hover:text-accent"
                 >
                   <Trash2 aria-hidden className="size-4" />
                 </button>

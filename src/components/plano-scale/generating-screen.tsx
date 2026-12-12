@@ -72,7 +72,7 @@ export function GeneratingScreen({ submission, allowSimulation }: { submission: 
       <div className="w-full max-w-sm text-center">
         {view.phase === "erro" ? (
           <div className="space-y-5">
-            <AlertCircle aria-hidden className="mx-auto size-12 text-brand" strokeWidth={1.5} />
+            <AlertCircle aria-hidden className="mx-auto size-12 text-accent" strokeWidth={1.5} />
             <h1 ref={headingRef} tabIndex={-1} style={{ outline: "none" }} className="font-serif text-2xl font-semibold text-fg">
               {GENERATION_ERROR}
             </h1>

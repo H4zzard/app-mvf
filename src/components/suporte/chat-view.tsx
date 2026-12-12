@@ -244,7 +244,7 @@ export function ChatView() {
     >
       {/* Cabeçalho compacto */}
       <header className="flex shrink-0 items-center gap-2 border-b border-line bg-card px-2 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:px-4">
-        <Link href="/suporte" aria-label="Voltar para a Central de ajuda" className="grid size-11 shrink-0 place-items-center rounded-lg text-brand hover:bg-blush">
+        <Link href="/suporte" aria-label="Voltar para a Central de ajuda" className="grid size-11 shrink-0 place-items-center rounded-lg text-accent hover:bg-blush">
           <ArrowLeft aria-hidden className="size-5" />
         </Link>
         <div className="min-w-0 flex-1">
@@ -303,7 +303,7 @@ export function ChatView() {
               ) : handoff.contactUrl ? (
                 <p className="text-fg">
                   Pedido registrado neste atendimento. Para falar com a equipe, use o{" "}
-                  <a href={handoff.contactUrl} target="_blank" rel="noreferrer" className="font-semibold text-brand underline">
+                  <a href={handoff.contactUrl} target="_blank" rel="noreferrer" className="font-semibold text-accent underline">
                     canal oficial de atendimento
                   </a>
                   .
@@ -316,24 +316,24 @@ export function ChatView() {
 
           {error ? (
             <div role="alert" className="flex items-start gap-2 rounded-lg border border-brand/30 bg-blush px-3 py-2.5 text-sm text-fg">
-              <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+              <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
               <div className="min-w-0 flex-1">
                 <p>
                   {ERROR_TEXT[error.code]}
                   {error.code === "sensitive" && error.detail ? `: ${error.detail}. Apague esse dado e envie de novo.` : ""}
                 </p>
                 {error.retry ? (
-                  <button type="button" onClick={retry} className="mt-1.5 inline-flex min-h-10 items-center gap-1.5 font-semibold text-brand hover:underline">
+                  <button type="button" onClick={retry} className="mt-1.5 inline-flex min-h-10 items-center gap-1.5 font-semibold text-accent hover:underline">
                     <RotateCcw aria-hidden className="size-4" /> Tentar de novo
                   </button>
                 ) : null}
                 {pendingClose ? (
-                  <button type="button" onClick={close} className="mt-1.5 inline-flex min-h-10 items-center gap-1.5 font-semibold text-brand hover:underline">
+                  <button type="button" onClick={close} className="mt-1.5 inline-flex min-h-10 items-center gap-1.5 font-semibold text-accent hover:underline">
                     <RotateCcw aria-hidden className="size-4" /> Tentar encerrar de novo
                   </button>
                 ) : null}
                 {phase === "failed" ? (
-                  <button type="button" onClick={start} className="mt-1.5 inline-flex min-h-10 items-center gap-1.5 font-semibold text-brand hover:underline">
+                  <button type="button" onClick={start} className="mt-1.5 inline-flex min-h-10 items-center gap-1.5 font-semibold text-accent hover:underline">
                     <RotateCcw aria-hidden className="size-4" /> Tentar abrir de novo
                   </button>
                 ) : null}
@@ -387,7 +387,7 @@ export function ChatView() {
                     void send();
                   }
                 }}
-                className="max-h-36 min-h-11 flex-1 resize-none rounded-lg border border-line-strong/80 bg-paper px-3.5 py-2.5 text-base leading-snug text-fg placeholder:text-subtle focus:border-brand/60 focus:outline-none focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-60 [field-sizing:content]"
+                className="max-h-36 min-h-11 flex-1 resize-none rounded-lg border border-line-strong/80 bg-card px-3.5 py-2.5 text-base leading-snug text-fg placeholder:text-subtle focus:border-brand/60 focus:outline-none focus-visible:outline-2 focus-visible:outline-brand disabled:opacity-60 [field-sizing:content]"
               />
               <button
                 type="submit"

@@ -50,9 +50,9 @@ function ScaleNextAction({ summary }: { summary: ScaleHomeSummary }) {
   const n = summary.next;
   const p = summary.progress;
   return (
-    <section className="mvf-on-wine rounded-2xl bg-wine-deep text-on-wine shadow-raised lg:col-span-2" aria-labelledby="next-step-title">
+    <section className="rounded-2xl bg-wine-deep text-on-wine shadow-raised lg:col-span-2" aria-labelledby="next-step-title">
       <div className="p-5 sm:p-8">
-        <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-accent uppercase">
+        <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-paper/78 uppercase">
           <Sparkles aria-hidden className="size-4" />
           Sua próxima ação
         </p>
@@ -140,7 +140,7 @@ function ScaleSummaryCard({ summary }: { summary: ScaleHomeSummary }) {
               const Icon = ROUTINE_ICON[r.id];
               return (
                 <li key={r.id} className="flex items-start gap-2.5 rounded-lg bg-canvas/70 px-2.5 py-2 text-sm">
-                  <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+                  <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
                   <span className="min-w-0">
                     <span className="block text-xs font-semibold text-subtle">{r.label}</span>
                     <span className="text-fg">{r.text}</span>
@@ -159,12 +159,12 @@ function ScaleSummaryCard({ summary }: { summary: ScaleHomeSummary }) {
 function SummaryRow({ icon, term, href, linkLabel, children }: { icon: React.ReactNode; term: string; href: string; linkLabel: string; children: React.ReactNode }) {
   return (
     <div className="flex items-start gap-2.5">
-      <span className="mt-0.5 text-brand">{icon}</span>
+      <span className="mt-0.5 text-accent">{icon}</span>
       <div className="min-w-0 flex-1">
         <dt className="text-xs text-muted">{term}</dt>
         <dd>{children}</dd>
         <dd>
-          <Link href={href} className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-brand hover:underline">
+          <Link href={href} className="inline-flex min-h-10 items-center gap-1 text-xs font-semibold text-accent hover:underline">
             {linkLabel}
             <ArrowRight aria-hidden className="size-3.5" />
           </Link>

@@ -1,60 +1,58 @@
 @import "tailwindcss";
+@import "./dani.css";
 
 /*
- * Design tokens do App MVF — PALETA DEFINITIVA (D127, 25/11/2026).
+ * Identidade do App MVF — MODO ESCURO ÚNICO (D184, especificação da Dani).
+ * Fonte: MVF_REDESIGN_DANI/design-escuro.css e PROMPT-PARA-O-CLAUDE-DO-DEV.md §1.
  *
- * Duas cores-base, nada além delas:
- *   BORGONHA  #800020   ·   OFF-WHITE  #FAF9F6
- * Tudo o mais é transparência/mistura dessas duas (pré-calculada aqui para não
- * somar camadas de alpha). Sem branco puro, sem rosa, sem cinza, sem cores de
- * estado: o estado se lê por ícone, texto, borda e opacidade.
- *   Fundo claro → off-white · texto nele → borgonha.
- *   Superfície escura → borgonha · texto nela → off-white.
- * Contraste conferido: todo texto ≥ 4,5:1.
- *
- * EXCEÇÃO CONGELADA: o menu inferior (bottom-nav + .mvf-glass) usa os tokens
- * --nav-* abaixo, com os valores aprovados anteriormente. Não altere.
+ * Só existe o tema escuro: sem alternador e sem consulta ao tema do sistema (há teste).
+ * Os tokens --bg … --ok-soft abaixo são os da seção 1.1, com os valores exatos. Os nomes
+ * semânticos antigos do app (--mvf-*, usados pelas telas existentes) apontam para eles, para
+ * que toda tela receba a identidade nova sem mudar de layout. Cor nova só se existir no CSS
+ * da Dani (o teste lê o arquivo original e recusa qualquer outra).
  */
 :root {
-  /* Semânticos — off-white */
-  --mvf-canvas: #faf9f6; /* background */
-  --mvf-card: #faf9f6; /* surface neutra (cards, campos) */
-  --mvf-paper: #faf9f6; /* “claro” do app (no lugar do branco) */
-  --mvf-surface: #f6f2f0; /* surface sutil: borgonha 3% */
-  --mvf-blush: #f3eae9; /* interactive hover / seleção: borgonha 6% */
-  --mvf-blush-strong: #ebdbdc; /* trilhos e realces: borgonha 12% */
+  /* ===== Tokens da Dani (seção 1.1) ===== */
+  --bg: #150a0e; /* fundo do app */
+  --surface: #211217; /* cartões, campos, menu inferior */
+  --surface2: #2a171d; /* trilhos de progresso, áreas secundárias */
+  --ink: #f7ecef; /* texto principal */
+  --muted: #bd99a2; /* texto secundário */
+  --line: #3b232a; /* bordas e divisores */
+  --brand: #b3173b; /* botão principal, progresso, destaque */
+  --brand-ink: #ffffff; /* texto sobre --brand */
+  --brand-soft: #3b1520; /* fundo de destaque suave */
+  --accent-text: #ff93aa; /* texto de destaque, links, foco */
+  --ok: #62d49d; /* confirmado / passou */
+  --ok-soft: #173326; /* fundo de confirmado */
+  --page: #0c0507; /* fundo fora do celular (no app: só o fundo do diálogo) */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+  --font: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Semânticos — borgonha */
-  --mvf-brand: #800020; /* primary / interactive */
-  --mvf-brand-hover: #8f1e3a; /* off-white 12% sobre borgonha */
-  --mvf-coral: #800020;
-  --mvf-wine: #800020; /* superfície destacada */
-  --mvf-wine-deep: #800020; /* superfície destacada */
-  --mvf-wine-soft: #8f1e3a; /* realce dentro da superfície borgonha (off-white 12%) */
-  --mvf-on-wine: #faf9f6; /* foreground sobre borgonha */
-  --mvf-on-wine-muted: #e4cccf; /* muted sobre borgonha (off-white 82%) */
-  --mvf-accent: #faf9f6; /* accent/focus sobre borgonha */
-  --mvf-ink: #800020;
-  --mvf-ink-soft: #8f1e3a;
-
-  /* Texto e linhas sobre off-white */
-  --mvf-fg: #800020; /* foreground */
-  --mvf-muted: #98324b; /* muted: borgonha 80% */
-  --mvf-subtle: #9c3c53; /* rótulos: borgonha 76% */
-  --mvf-border: #e6d1d4; /* border: borgonha 16% */
-  --mvf-border-strong: #d5aeb6; /* border forte: borgonha 30% */
-
-  /* Estados — mesma paleta */
-  --mvf-success: #800020;
-  --mvf-success-soft: #f3eae9;
-  --mvf-warning: #800020;
-  --mvf-warning-soft: #f3eae9;
-
-  /* ===== MENU INFERIOR — CONGELADO (valores aprovados; não derivar da paleta) ===== */
-  --nav-glass: 164 5 45;
-  --nav-fg: #fffbf8;
-  --nav-fg-muted: #f2d9dc;
-  --nav-accent: #f6efe0;
+  /* ===== Nomes semânticos das telas existentes → tokens da Dani ===== */
+  --mvf-canvas: var(--bg);
+  --mvf-card: var(--surface);
+  --mvf-surface: var(--surface2);
+  --mvf-paper: var(--brand-ink); /* claro sobre o vinho (.btn.light, textos sobre --brand) */
+  --mvf-on-paper: #7d0a26; /* texto do .btn.light */
+  --mvf-blush: var(--brand-soft);
+  --mvf-blush-strong: var(--surface2);
+  --mvf-brand: var(--brand);
+  --mvf-brand-hover: var(--brand);
+  --mvf-wine: var(--brand); /* superfície destacada (.now) */
+  --mvf-wine-soft: #7d0a26;
+  --mvf-on-wine: var(--brand-ink);
+  --mvf-on-wine-muted: rgba(255, 255, 255, 0.85); /* .now .meta */
+  --mvf-accent: var(--accent-text);
+  --mvf-player: #2a0710; /* .player */
+  --mvf-fg: var(--ink);
+  --mvf-muted: var(--muted);
+  --mvf-border: var(--line);
+  --mvf-success: var(--ok);
+  --mvf-success-soft: var(--ok-soft);
+  --mvf-warning: var(--accent-text);
+  --mvf-warning-soft: var(--brand-soft);
 }
 
 @theme inline {
@@ -62,40 +60,36 @@
   --color-surface: var(--mvf-surface);
   --color-card: var(--mvf-card);
   --color-paper: var(--mvf-paper);
+  --color-on-paper: var(--mvf-on-paper);
   --color-blush: var(--mvf-blush);
   --color-blush-strong: var(--mvf-blush-strong);
   --color-brand: var(--mvf-brand);
   --color-brand-hover: var(--mvf-brand-hover);
-  --color-coral: var(--mvf-coral);
+  --color-coral: var(--mvf-brand);
   --color-wine: var(--mvf-wine);
-  --color-wine-deep: var(--mvf-wine-deep);
+  --color-wine-deep: var(--mvf-wine);
   --color-wine-soft: var(--mvf-wine-soft);
   --color-on-wine: var(--mvf-on-wine);
   --color-on-wine-muted: var(--mvf-on-wine-muted);
   --color-accent: var(--mvf-accent);
-  /* Menu inferior (congelado) */
-  --color-nav-fg: var(--nav-fg);
-  --color-nav-fg-muted: var(--nav-fg-muted);
-  --color-nav-accent: var(--nav-accent);
-  --color-ink: var(--mvf-ink);
-  --color-ink-soft: var(--mvf-ink-soft);
+  --color-player: var(--mvf-player);
   --color-fg: var(--mvf-fg);
   --color-muted: var(--mvf-muted);
-  --color-subtle: var(--mvf-subtle);
+  --color-subtle: var(--mvf-muted);
   --color-line: var(--mvf-border);
-  --color-line-strong: var(--mvf-border-strong);
+  --color-line-strong: var(--mvf-border);
   --color-success: var(--mvf-success);
   --color-success-soft: var(--mvf-success-soft);
   --color-warning: var(--mvf-warning);
   --color-warning-soft: var(--mvf-warning-soft);
 
-  /* Uma família de produto (Inter) para tudo; `font-serif` vira o “display” do app. */
-  --font-sans: var(--font-body);
-  --font-serif: var(--font-body);
+  /* Plus Jakarta Sans (next/font, servida pelo próprio app) para tudo. */
+  --font-sans: var(--font);
+  --font-serif: var(--font);
 
-  /* Sombras discretas e neutras (nada de brilho rosado). */
-  --shadow-card: 0 1px 2px rgb(128 0 32 / 0.06);
-  --shadow-raised: 0 1px 2px rgb(128 0 32 / 0.08), 0 12px 28px -14px rgb(128 0 32 / 0.32);
+  /* Cartões da Dani não têm sombra (só borda); destaque = sombra do .now. */
+  --shadow-card: none;
+  --shadow-raised: 0 8px 22px rgba(125, 10, 38, 0.28);
 }
 
 /* Raios mais sóbrios no app inteiro (menos “candy”): xl 10 px, 2xl 12 px, 3xl 16 px. */
@@ -106,64 +100,54 @@
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
 }
 
+/* Corpo da Dani: Plus Jakarta Sans, 15 px, line-height 1.45, antialiased. No celular real o app ocupa
+   a tela inteira, então o fundo é --bg (o --page era só o entorno do telefone no protótipo). */
 body {
-  background: var(--mvf-canvas);
-  color: var(--mvf-fg);
-  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  font-feature-settings: "cv11", "ss01";
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Títulos (antiga serifada): mesma família, peso e espaçamento de produto. */
-.font-serif {
-  letter-spacing: -0.018em;
-}
-
-/* Foco visível consistente para teclado. */
+/* Foco da Dani: contorno 3 px em --accent-text, afastado 2 px, raio 10 px. */
 :focus-visible {
-  outline: 2px solid var(--mvf-brand);
+  outline: 3px solid var(--accent-text);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 10px;
+}
+/* Como no protótipo (`.qin:focus{outline:0}` vence a regra acima): campo do quiz usa só borda + anel. */
+.dani .qin:focus {
+  outline: 0;
 }
 
 /*
- * Vidro bordô (barra inferior flutuante): bordô principal a 85% + blur, para
- * perceber o conteúdo passando por trás sem perder a leitura (texto ≥ 6:1,
- * rótulo inativo ≥ 4,7:1 mesmo com conteúdo claro atrás). Fica em
- * @layer components para utilitários poderem sobrescrever.
+ * Sete abas (D190). O `.tabs` gerado da Dani tem 5 colunas; aqui só a distribuição muda (mesmas cores,
+ * fonte e pílula). Colunas iguais com minmax(0,1fr) evitam rolagem horizontal; a pílula encolhe com a
+ * coluna (até 44 px) e, abaixo de 400 px, o rótulo cai para 10 px (sem cortar palavras).
  */
-@layer components {
-  .mvf-glass {
-    background-color: rgb(var(--nav-glass) / 0.85);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    backdrop-filter: blur(16px) saturate(150%);
-    border: 1px solid rgb(255 251 248 / 0.14);
-    box-shadow:
-      inset 0 1px 0 rgb(255 251 248 / 0.16),
-      0 14px 32px -12px rgb(164 5 45 / 0.45);
+.dani .tabs.tabs-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding-inline: 2px;
+}
+.dani .tabs-7 .tab {
+  min-width: 0;
+  padding-inline: 0;
+  line-height: 1.2;
+}
+.dani .tabs-7 .tab .ico {
+  width: min(44px, 100%);
+}
+@media (max-width: 399.98px) {
+  .dani .tabs-7 .tab {
+    font-size: 10px;
+    letter-spacing: -0.01em;
   }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .mvf-glass {
-      background-color: rgb(var(--nav-glass) / 0.97);
-    }
-  }
-}
-
-/* Menu inferior (congelado): foco no bege aprovado. */
-.mvf-nav :focus-visible {
-  outline-color: var(--nav-accent);
-}
-
-/* Sobre a moldura vinho, o foco usa o rosa de destaque (bordô some no vinho). */
-.mvf-on-wine :focus-visible {
-  outline-color: var(--mvf-accent);
-}
-/* Painéis claros dentro da moldura vinho voltam ao foco bordô. */
-.mvf-on-wine .mvf-light :focus-visible {
-  outline-color: var(--mvf-brand);
 }
 
 /* Âncoras não ficam escondidas atrás do header fixo. */
@@ -178,7 +162,7 @@ body {
 
 /* Drawer e painéis com <dialog> nativo. */
 dialog::backdrop {
-  background: rgb(128 0 32 / 0.35);
+  background: rgba(12, 5, 7, 0.7); /* --page */
 }
 
 @media (prefers-reduced-motion: no-preference) {

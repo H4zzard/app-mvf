@@ -83,7 +83,7 @@ export function AppUpdater() {
       <>
         <RefreshCw aria-hidden className="size-4 shrink-0" />
         <span className="min-w-0">App atualizado.</span>
-        <button type="button" onClick={dismissJustUpdated} aria-label="Fechar aviso" className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-paper">
+        <button type="button" onClick={dismissJustUpdated} aria-label="Fechar aviso" className="grid size-8 shrink-0 place-items-center rounded-full hover:bg-blush">
           <X aria-hidden className="size-3.5" />
         </button>
       </>
@@ -98,7 +98,7 @@ export function AppUpdater() {
       className="pointer-events-none fixed inset-x-0 top-0 z-[60] flex justify-center px-3 pt-[max(0.5rem,env(safe-area-inset-top))]"
     >
       {content ? (
-        <div role="status" className="pointer-events-auto flex max-w-md items-center gap-2 rounded-2xl border border-brand/25 bg-blush px-3 py-2 text-xs leading-snug text-brand shadow-card">
+        <div role="status" className="pointer-events-auto flex max-w-md items-center gap-2 rounded-2xl border border-brand/25 bg-blush px-3 py-2 text-xs leading-snug text-accent shadow-card">
           {content}
         </div>
       ) : null}

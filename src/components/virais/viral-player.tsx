@@ -129,7 +129,7 @@ export function ViralPlayer({
         if (e.target === e.currentTarget) dialogRef.current?.close();
       }}
       className={cn(
-        "fixed m-0 max-h-none max-w-none overflow-y-auto bg-wine p-0 text-on-wine mvf-on-wine",
+        "fixed m-0 max-h-none max-w-none overflow-y-auto bg-wine p-0 text-on-wine ",
         "inset-0 h-dvh w-full",
         "lg:inset-auto lg:left-1/2 lg:top-1/2 lg:h-[min(88dvh,860px)] lg:w-[min(1000px,94vw)] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:overflow-hidden lg:rounded-3xl lg:bg-canvas lg:text-fg lg:shadow-raised",
       )}
@@ -182,7 +182,7 @@ export function ViralPlayer({
                       retried.current = false;
                       void load(true);
                     }}
-                    className="min-h-11 rounded-lg bg-canvas px-4 text-sm font-semibold text-brand"
+                    className="min-h-11 rounded-lg bg-canvas px-4 text-sm font-semibold text-accent"
                   >
                     Tentar de novo
                   </button>
@@ -205,7 +205,7 @@ export function ViralPlayer({
         </div>
 
         {/* Detalhes */}
-        <div className="mvf-light flex flex-col rounded-t-3xl bg-canvas text-fg lg:min-h-0 lg:overflow-y-auto lg:rounded-none">
+        <div className="flex flex-col rounded-t-3xl bg-canvas text-fg lg:min-h-0 lg:overflow-y-auto lg:rounded-none">
           <div className="hidden items-start justify-between gap-3 px-6 pt-5 lg:flex">
             <h2 id={titleId} className="font-serif text-xl font-semibold">
               {card.title}
@@ -253,7 +253,7 @@ export function ViralPlayer({
 
             {card.product ? (
               <section className="flex items-center gap-3 rounded-2xl border border-line p-3">
-                <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-blush text-brand">
+                <span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-blush text-accent">
                   {card.product.imageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element -- imagem pequena já otimizada
                     <img src={card.product.imageUrl} alt="" width={112} height={112} className="size-full object-cover" />
@@ -265,13 +265,13 @@ export function ViralPlayer({
                   <p className="text-xs font-semibold uppercase tracking-wider text-subtle">{card.product.marketplaceId ? "Produto no Marketplace MVF" : "Produto do vídeo"}</p>
                   <p className="break-words text-sm font-semibold">{card.product.name}</p>
                   {card.product.price ? (
-                    <p className="text-sm font-semibold tabular-nums text-brand">
+                    <p className="text-sm font-semibold tabular-nums text-accent">
                       {card.product.price}
                       {card.product.priceVerifiedAt ? <span className="ml-1 text-xs font-normal text-muted">· informado em {formatDate(card.product.priceVerifiedAt)}</span> : null}
                     </p>
                   ) : null}
                   {card.product.marketplaceId ? (
-                    <Link href={`/marketplace/${card.product.marketplaceId}`} className="mt-1 inline-flex min-h-10 items-center text-sm font-semibold text-brand hover:underline">
+                    <Link href={`/marketplace/${card.product.marketplaceId}`} className="mt-1 inline-flex min-h-10 items-center text-sm font-semibold text-accent hover:underline">
                       Ver no Marketplace
                     </Link>
                   ) : (
@@ -290,7 +290,7 @@ export function ViralPlayer({
                 aria-pressed={saved}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line-strong px-4 text-sm font-semibold text-fg hover:bg-blush"
               >
-                {saved ? <BookmarkCheck aria-hidden className="size-4 text-brand" /> : <Bookmark aria-hidden className="size-4" />}
+                {saved ? <BookmarkCheck aria-hidden className="size-4 text-accent" /> : <Bookmark aria-hidden className="size-4" />}
                 {saved ? "Salvo" : "Salvar"}
               </button>
               <button

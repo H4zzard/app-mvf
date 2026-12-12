@@ -12,7 +12,7 @@ export function SalesView() {
     <div className="space-y-5">
       <PageHeader title="Minhas Vendas" description="Acompanhe vendas e comissões a partir de fontes verificáveis." />
       <Card className="p-6 text-center sm:p-8">
-        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-blush text-brand">
+        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-blush text-accent">
           <Wallet aria-hidden className="size-6" />
         </span>
         <h2 className="mt-4 font-serif text-xl font-semibold text-fg">A conexão de vendas ainda não existe</h2>
@@ -26,14 +26,14 @@ export function SalesView() {
       </Card>
       <div className="grid gap-3 sm:grid-cols-2">
         <Card className="flex items-start gap-3 p-4">
-          <ShieldCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+          <ShieldCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
           <p className="text-sm text-muted">
             <strong className="font-semibold text-fg">Verificado × autodeclarado.</strong> Os valores serão sempre identificados pela
             origem.
           </p>
         </Card>
         <Card className="flex items-start gap-3 p-4">
-          <PlugZap aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+          <PlugZap aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" />
           <p className="text-sm text-muted">
             <strong className="font-semibold text-fg">Sem promessas.</strong> O app acompanha o seu caminho; resultados dependem de
             muitos fatores.

@@ -315,7 +315,7 @@ function ExportBox({ ok, errors, summary, actions }: { ok: boolean; errors: stri
         </p>
       ) : (
         <div className="text-sm">
-          <p className="flex items-center gap-2 font-medium text-brand">
+          <p className="flex items-center gap-2 font-medium text-accent">
             <CircleAlert aria-hidden className="size-4" /> A exportação não passou na validação:
           </p>
           <ul className="mt-1 list-disc pl-5 text-fg">

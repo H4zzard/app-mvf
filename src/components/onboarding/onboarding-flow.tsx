@@ -210,7 +210,7 @@ export function OnboardingFlow() {
     <div className="mx-auto max-w-3xl">
       {/* Cabeçalho do onboarding */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="flex items-center gap-2 text-sm font-semibold text-brand">
+        <p className="flex items-center gap-2 text-sm font-semibold text-accent">
           <MessageCircleHeart aria-hidden className="size-4" />
           {editing ? "Ajustar minhas respostas" : "Monte seu plano personalizado"}
         </p>
@@ -237,15 +237,15 @@ export function OnboardingFlow() {
             <AssistantMessage ref={headingRef} title={ONBOARDING_GREETING} compact />
             <ul className="ml-12 grid gap-2 text-sm text-muted sm:grid-cols-3">
               <li className="flex items-center gap-2 rounded-xl bg-card px-3 py-2 ring-1 ring-line">
-                <ListChecks aria-hidden className="size-4 text-brand" />
+                <ListChecks aria-hidden className="size-4 text-accent" />
                 Até 11 perguntas rápidas
               </li>
               <li className="flex items-center gap-2 rounded-xl bg-card px-3 py-2 ring-1 ring-line">
-                <Clock aria-hidden className="size-4 text-brand" />
+                <Clock aria-hidden className="size-4 text-accent" />
                 Cerca de 2 minutos
               </li>
               <li className="flex items-center gap-2 rounded-xl bg-card px-3 py-2 ring-1 ring-line">
-                <ArrowLeft aria-hidden className="size-4 text-brand" />
+                <ArrowLeft aria-hidden className="size-4 text-accent" />
                 Dá para voltar e ajustar
               </li>
             </ul>
@@ -324,7 +324,7 @@ export function OnboardingFlow() {
       </div>
 
       {saveError ? (
-        <p role="alert" className="mt-4 rounded-xl bg-blush px-4 py-3 text-sm text-brand">
+        <p role="alert" className="mt-4 rounded-xl bg-blush px-4 py-3 text-sm text-accent">
           {saveError}
         </p>
       ) : null}
@@ -383,10 +383,10 @@ function QuestionStep({
           <AssistantMessage title={ONBOARDING_GREETING} compact />
           <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted sm:ml-12">
             <span className="inline-flex items-center gap-1">
-              <ListChecks aria-hidden className="size-3.5 text-brand" /> Até 11 perguntas, uma por vez
+              <ListChecks aria-hidden className="size-3.5 text-accent" /> Até 11 perguntas, uma por vez
             </span>
             <span className="inline-flex items-center gap-1">
-              <Clock aria-hidden className="size-3.5 text-brand" /> Cerca de 2 minutos
+              <Clock aria-hidden className="size-3.5 text-accent" /> Cerca de 2 minutos
             </span>
           </p>
         </div>
@@ -425,7 +425,7 @@ function QuestionStep({
         </div>
       </div>
       {error && !empty ? (
-        <p role="alert" className="text-sm text-brand sm:ml-12">
+        <p role="alert" className="text-sm text-accent sm:ml-12">
           {error}
         </p>
       ) : !optional && empty ? (

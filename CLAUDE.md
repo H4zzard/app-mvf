@@ -50,9 +50,11 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - `src/demo/` — **fixtures de demonstração**, isoladas. Nada de dado real aqui.
 - `src/lib/` — funções puras (seletores do plano, `cn`).
 - Tokens de design: `src/app/globals.css` (`:root` + `@theme`). Não espalhe hex pelas páginas.
-  PALETA DEFINITIVA (D127, `docs/IDENTIDADE_VISUAL.md`): só borgonha `#800020` e off-white `#FAF9F6` (e misturas/alpha).
-  Nada de branco, preto, cinza, rosa, cores do Tailwind ou hex soltos (há teste). Use os tokens semânticos.
-  MENU INFERIOR CONGELADO (D128): usa só `--nav-*`/`.mvf-nav`/`.mvf-glass`; não alterar. Topo sem marca (só o sino).
+  MODO ESCURO ÚNICO DA DANI (D184, substitui D127/D128; `docs/IDENTIDADE_VISUAL.md`): tokens da §1.1 com valores
+  exatos; sem tema claro, alternador ou `prefers-color-scheme`. Cor nova só se existir em `MVF_REDESIGN_DANI/design-escuro.css`
+  (há teste). Texto de destaque/link = `text-accent` (nunca `text-brand` sobre o fundo); `bg-paper text-on-paper` = `.btn.light`.
+  `src/app/dani.css` é GERADO (`npm run dani-css`), nunca editar à mão; ícones do protótipo em `dani-icons.ts`/`<DaniIcon>`.
+  `MVF_REDESIGN_DANI/` = originais da Dani: nunca editar (SHA256SUMS), fora do deploy. Topo sem marca (só o sino).
   Sem selos de demonstração decorativos (D129): `DemoBadge` é nota discreta, só onde evita confundir simulação com realidade.
   Se o CSS novo não aparecer no dev, o cache do Turbopack está velho: pare o servidor e apague `.next`.
 
@@ -86,8 +88,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   veem “Em breve” até existir dado real. Nunca renderizar fixture fora da demo.
 - Estado da demo: `DemoProvider` + redutor puro `src/lib/demo/store.ts` (memória). Plano continua
   só no `PlanProvider`. Dados de exemplo em `src/demo/` sempre rotulados (“exemplo”, “demonstrativo”).
-- Navegação: 7 destinos fixos (`src/lib/navigation/destinations.ts`), barra inferior < 1024 px e lateral no
-  desktop. Sem menu “Mais”. Rota nova precisa de destino dono (`owns`); regras em `docs/NAVEGACAO_MVF.md`.
+- Navegação (D190): 7 abas — Início, Plano, Aulas, Estúdio IA, Produtos, Vídeos Virais, Perfil (`src/lib/navigation/destinations.ts`),
+  menu inferior < 1024 px (`.tabs-7` em globals.css) e lateral no desktop. Tribo fica no Perfil (`PROFILE_AREA_LINKS`). Sem menu “Mais”. Rota nova precisa de destino dono (`owns`); regras em `docs/NAVEGACAO_MVF.md`.
 - Telas visitadas ficam no DOM escondidas por `<Activity>`: feche sheets no `useLayoutEffect` de
   limpeza e, nos testes de navegador, considere só elementos visíveis.
 
@@ -276,6 +278,47 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Mudou armazenamento no aparelho? Atualize `DEVICE_STORAGE` em `legal.ts` (há teste). Aviso de dados agora v5 (D180).
 - PWA (D181): manifesto em `src/config/pwa.ts`; nunca trocar `id`/`scope`; ícones só da logo oficial (`public/pwa/`).
   Na Vercel NÃO definir `deploymentId` no config (a Skew Protection define; valor diferente aborta o build).
+
+## Jornada da Dani — quiz, montando o plano, boas-vindas (etapa 02, D185)
+
+- Regras e pendências em `docs/REDESIGN_DANI.md`. Puro: `src/lib/jornada-dani/` (imports `.ts`); servidor `server.ts`;
+  Actions em `src/app/(app)/jornada/actions.ts`; telas em `src/components/jornada-dani/` (classes do `dani.css`).
+- Quiz NOVO ≠ triagem SCALE: textos/opções/condições = protótipo (há teste lendo o HTML original). IDs = números da Dani,
+  ordem real (Q13 antes de Q10). Nunca ler/converter respostas antigas. Q3–Q6/Q22 nunca entram na entrada do plano.
+- `/jornada` usa o portão SCALE + migration `20261213120000_jornada_dani.sql` (PROPOSTA local). Não substitui
+  `/primeiro-acesso` nem a porta de entrada sem nova decisão.
+- “Montando o plano” só chega a 100% com o servidor confirmando; senão 95%; erro = “Tentar de novo”.
+- Vídeos: só “assistido” pelo término real (`ended` + servidor: entrega registrada, ordem, ≥ metade da duração). Sem
+  “Pular”, sem timer. V1 sem vídeo = pendência (nunca outra aula). V2/V3 ligados por título idêntico (há teste).
+- Apresentação: sem `PRESENTATION_CHANNEL` nada é publicado nem anunciado como publicado.
+- Prévias `?passo=`/`?simular=` e o rótulo “Só nesta sessão (desenvolvimento)” só existem na memória do dev.
+- Motor (etapa 03, D186): `src/lib/jornada-dani/motor.ts` = cópia de `blocks()`/`PLANO`/`nextStep` (teste roda o código
+  ORIGINAL numa sandbox e compara com a tabela 9.2). Nunca renumerar os 39 IDs. Divergência descrição × protótipo: vale o
+  protótipo e entra em `DIVERGENCIAS_DANI` (há teste); nunca “corrigir” por conta própria.
+- Progresso por ID estável (`DaniProgress`); nada apaga feito (banco: `progress_locked`). Comando de progresso só com
+  boas-vindas concluídas; V1–V3/PRES só por término real/publicação. Mapa em `/jornada/plano` (com abas); prévia
+  `?perfil=1..10&q11=sim|nao` só na memória do dev.
+  Migration `20261214120000_jornada_dani_progresso.sql` é PROPOSTA local.
+- Cards (etapa 04, D187): `src/content/dani-cards.json` é GERADO do protótipo (`npm run dani-cards`; nunca editar à mão).
+  Molde `card-render.ts` = `renderCard` original (teste compara o HTML). Catálogo inteiro só no servidor (`cards-data.ts`).
+  Prints em `public/jornada-dani/` = bytes de `assets/`. Aula só por título idêntico (`CARD_LESSON_IDS`). PostIQ sem link
+  aprovado nunca vira link. Prévia `?card=ID`.
+- Ferramentas (etapa 05, D188): `src/lib/jornada-dani/ferramentas.ts` (redutor + HTML = handlers/`renderCard` do protótipo,
+  teste dispara os ouvintes ORIGINAIS) e `fase.ts` (“Mudei de fase”). Estado em `tools` (chaves do `state.chk`, só da
+  lista; índices pelo card da aluna); texto = compare-and-set. B03 conclui B04–B06 só em `progress.auto` (nunca apaga
+  “Já fiz”). Recalcular só no servidor (`applyPhaseChange`, `generation.fases` + 1, respostas visíveis); “Cancelar” não
+  grava. Divergências em `DIVERGENCIAS_FERRAMENTAS` (há teste). Migration `20261215120000_jornada_dani_ferramentas.sql`
+  é PROPOSTA local. Recomeço semanal do B36 e mentorada do B18 continuam pendentes.
+- Etapa 06 (D189): pendências em `docs/REDESIGN_DANI_PENDENCIAS_FINAIS.md`, publicação em `docs/REDESIGN_DANI_PUBLICACAO.md`.
+  No `lancamento`, a jornada só grava com `DANI_PRIVACY_NOTICE` aprovado (`liberacao.ts`; nunca aprovar sem o operador).
+  Gestão lê a jornada por `dani_admin_detail` (migration `20261216120000`, PROPOSTA local); comerciais só admin + pedido.
+  O reset SCALE NÃO toca `dani_*` e não existe reset da jornada nova. Guias da Nina da jornada nova só em
+  `src/content/nina/aplicativo-dani.rascunho.json` (rascunho, literais da spec, nunca carregados; há teste).
+  Verificação somente leitura: `supabase/checks/jornada_dani_estado_somente_leitura.sql`.
+- D190 (produção): nome na Gestão só de fontes da aluna (nunca do e-mail); “Reiniciar jornada da Dani” (admin, arquivo,
+  motivo, época `reset_count` — toda Action da jornada manda `daniEpoch()`); ciência do aviso (`dani_ack_privacy`) antes
+  da 1ª pergunta; portão da jornada = SCALE sem A7; jornada só vira entrada sem `daniEntryBlockers` (V1 + canal).
+  Migration `20261217120000_gestao_nomes_e_reinicio_dani.sql`. Grafia/pontuação: `CARD_LESSON_SPELLING` (há teste).
 
 ## Vídeos Virais 2.0
 

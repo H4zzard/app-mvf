@@ -27,12 +27,12 @@ export function RealGestaoShell({ permissions, children }: { permissions: Permis
               </Link>
             ))}
           </nav>
-          <Link href="/inicio" className="ml-auto inline-flex min-h-11 items-center text-sm font-medium text-brand hover:underline">
+          <Link href="/inicio" className="ml-auto inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline">
             Voltar ao app
           </Link>
         </div>
         <p className="mx-auto flex max-w-6xl items-center gap-1.5 px-4 pb-2 text-xs text-muted sm:px-6">
-          <ShieldCheck aria-hidden className="size-3.5 text-brand" />
+          <ShieldCheck aria-hidden className="size-3.5 text-accent" />
           Operação real: cada consulta a dados de alunas fica registrada.
         </p>
       </header>

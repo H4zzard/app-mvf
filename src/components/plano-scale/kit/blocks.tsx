@@ -22,7 +22,7 @@ export function OpeningHero({ plan, onStart }: { plan: ScalePlan; onStart: () =>
   const text = plan.stages.flatMap((s) => s.blocks).find((b) => b.blockId === "B00")?.items[0]?.text;
   if (!text) return null;
   return (
-    <section aria-labelledby="abertura" className="mvf-on-wine space-y-4 rounded-2xl bg-wine-deep p-5 text-on-wine sm:p-6">
+    <section aria-labelledby="abertura" className="space-y-4 rounded-2xl bg-wine-deep p-5 text-on-wine sm:p-6">
       <Sparkles aria-hidden className="size-6 text-on-wine-muted" />
       <h2 id="abertura" className="font-serif text-xl leading-snug font-semibold sm:text-2xl">
         {text}
@@ -208,7 +208,7 @@ export function GrowthBlock({ block }: { block: PlacedBlock }) {
     <div className="space-y-4">
       <div className="space-y-2 rounded-xl bg-surface p-3">
         <p className="flex items-start gap-2 text-[0.95rem] font-medium text-fg">
-          <TrendingUp aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+          <TrendingUp aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
           {intro?.text}
         </p>
         <dl className="grid gap-1 text-sm sm:grid-cols-2">
@@ -255,7 +255,7 @@ export function ShopLockedBanner({ stage }: { stage: PlanStageView }) {
   const growth = plan.stages.some((s) => s.blocks.some((b) => b.blockId === "B07"));
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-line-strong bg-surface p-4 sm:flex-row sm:items-center">
-      <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-blush text-brand">
+      <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-blush text-accent">
         <Lock className="size-5" />
       </span>
       <div className="min-w-0 flex-1 space-y-0.5">

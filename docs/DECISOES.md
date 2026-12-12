@@ -464,10 +464,10 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
 
 ## 25/11/2026 — Identidade visual definitiva
 
-- **D127 · Paleta definitiva: borgonha `#800020` + off-white `#FAF9F6`.** Substitui D117 e D122. Tokens
+- **D127 · Paleta definitiva: borgonha `#800020` + off-white `#FAF9F6`.** _(SUBSTITUÍDA pela D184.)_ Substitui D117 e D122. Tokens
   semânticos em `globals.css` (todos derivados das duas cores); `success`/`warning` em borgonha. Referência:
   `docs/IDENTIDADE_VISUAL.md`. Teste `src/lib/design/palette.test.ts` barra hex/rgb fora da paleta.
-- **D128 · Menu inferior congelado.** Tokens próprios `--nav-*` com os valores aprovados (vidro 164 5 45 a
+- **D128 · Menu inferior congelado.** _(SUBSTITUÍDA pela D184.)_ Tokens próprios `--nav-*` com os valores aprovados (vidro 164 5 45 a
   85%, rótulos `#FFFBF8`/`#F2D9DC`, foco `#F6EFE0`) e classe `.mvf-nav`; a paleta global não o altera
   (verificado por estilo computado e teste).
 - **D129 · Sem selos de desenvolvimento.** `DemoBadge` virou nota de texto discreta; removidos os selos de
@@ -937,3 +937,166 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
 - Data da primeira venda do MVF (início da importação) e lista final de produtos que dão acesso.
 - Política para `refund_requested`/`pending_refund` (hoje: mantém o acesso até `refunded`).
 - Provedor de SMTP, domínio de envio e domínio do app.
+
+## 12/12/2026 — Redesign da Dani, etapa 01/06 (fundação escura e navegação)
+
+- **D184 · Identidade escura única da Dani e menu de cinco abas.** Substitui D127 (paleta borgonha/off-white) e
+  D128 (menu inferior congelado). Fonte de verdade: `MVF_REDESIGN_DANI/` (originais intactos, conferidos pelo
+  `SHA256SUMS.txt`; fora do deploy pelo `.vercelignore`). Em divergência entre texto e protótipo vale o protótipo.
+  - Só modo escuro: tokens da §1.1 com os valores exatos em `globals.css`, `color-scheme: dark`, sem alternador e sem
+    consulta ao tema do sistema. Os nomes semânticos antigos (`bg-canvas`, `bg-card`, `text-fg`…) apontam para os tokens
+    da Dani, para toda tela receber a identidade sem mudar de layout. Texto de destaque e link = `--accent-text`
+    (`text-accent`); `--brand` fica para botão, progresso, borda e destaque; `.btn.light` = `bg-paper text-on-paper`.
+  - Componentes: `src/app/dani.css` é GERADO de `design-escuro.css` (`npm run dani-css`), escopado em `.dani`, sem a
+    moldura do protótipo (telefone, barra de status simulada, “Tela/Testar caso”, Claro/Escuro, notas, “Todos os cards”).
+    Únicas mudanças: `.ring` → `.pring` e keyframes `dani-*` (colidiam com o Tailwind). Ícones: cópia literal do
+    `ICONS` do protótipo (`src/lib/design/dani-icons.ts`). Teste compara tudo com os originais e recusa cor fora do CSS da Dani.
+  - Tipografia: Plus Jakarta Sans 400–800 via `next/font` (servida pelo app, sem chamada ao Google no navegador); corpo
+    15 px / 1,45; foco 3 px em `--accent-text`.
+  - Navegação: cinco abas — Início, Plano, Aulas, Estúdio IA, Perfil — no menu inferior (`.tabs/.tab`, largura toda) e
+    na lateral do desktop. Produtos e Tribo saíram das abas e ficam no Perfil (`PROFILE_AREA_LINKS`, mesmos rótulos e
+    rotas); `/marketplace`, `/minhas-vendas`, `/comunidade` e `/lives` pertencem ao Perfil.
+  - PWA: `theme_color`/`background_color` = `--bg`; barra do iPhone “black”; `id`/`scope` e atualização intactos.
+  - Telas não desenhadas pela Dani (login, aulas, estúdio, suporte, gestão…) só trocaram cores/fonte; estrutura igual.
+
+## 13/12/2026 — Redesign da Dani, etapa 02/06 (quiz, montando o plano, boas-vindas)
+
+- **D185 · Jornada da Dani em rota própria, mesmo portão do SCALE, sem mudar a entrada das alunas.** Quiz (§3),
+  “Montando seu plano” (§4), três vídeos obrigatórios e apresentação (§5) em `/jornada` (tela cheia, coluna de 400 px
+  como o celular do protótipo). Fonte de verdade: protótipo; textos, opções, condições e tempos são cópia literal e há
+  teste comparando com o código dele (todas as combinações de Q7/Q8/Q9/Q13/Q10).
+  - Quiz novo ≠ triagem SCALE: módulo próprio `src/lib/jornada-dani/` (versão `dani-quiz-1`), tabelas próprias
+    (`dani_journeys`, `dani_team_answers`). Nada da triagem antiga é lido, convertido ou apagado.
+  - Portão = `getScaleContext` (memória só no dev local; persistido só com grupo autorizado) + migration
+    `20261213120000_jornada_dani.sql` (PROPOSTA local, não aplicada). Sem ela, 404. `/primeiro-acesso`, `/onboarding` e
+    a porta de entrada (D170) continuam iguais até o mapa (etapa 03) existir; trocar a entrada = nova decisão.
+  - Persistência (A.1, parte desta etapa): respostas com data de cada atualização, cursor do quiz, entrada validada do
+    plano, vídeos (entregue/assistido, hora do servidor) e rascunho da apresentação. Q3–Q6 e Q22 em tabela separada e
+    nunca na entrada do plano. Mesmo modelo da D162 (RLS sem política, funções definer só `service_role`, revisão otimista).
+  - Geração: o servidor valida TODAS as respostas e monta a entrada do motor (`DaniPlanInput`: caminho + respostas
+    visíveis que mudam o plano). A tela só chega a 100% com essa confirmação; sem ela para em 95%; erro = “Tentar de novo”.
+    Depois de gerado, o quiz trava (editar = “Mudei de fase”, etapa 05).
+  - Vídeos: V2 = `l-tribo-das-senhoras`, V3 = `l-decisao-para-se-tornar-uma-senhora` (título idêntico à §12.1, URL
+    assinada do R2 pelo mesmo caminho das aulas, com o portão `MVF_AULAS_MODE`). V1 sem vídeo no bucket: pendência
+    visível, nunca outra aula, nunca “assistido”. “Assistido” só pelo `ended` real; na conta real o servidor exige a
+    entrega registrada, a ordem V1→V2→V3 e ao menos metade da duração do manifesto. Sem “Pular”; saltos à frente são desfeitos.
+    Para os cards V1–V3, assistir aqui É a conclusão (spec §5), diferente da regra geral das aulas.
+  - Apresentação: texto, exemplo e validação literais; sem canal definido (§5/§13) o botão não publica e a tela diz que
+    nada foi publicado (`PRESENTATION_CHANNEL = null`). Só o rascunho é gravado.
+  - Dev (memória): nada é gravado; “Só nesta sessão (desenvolvimento)” no lugar de “Salvo na sua conta”. Prévia
+    `?passo=video-1|video-2|video-3|apresentacao` (abre a tela sem marcar nada) e `?simular=demora|erro` (95%/erro).
+
+## 13/12/2026 — Redesign da Dani, etapa 03/06 (motor, quatro caminhos e mapa personalizado)
+
+- **D186 · Motor do plano da Dani = cópia de `blocks()` do protótipo; divergências com a tabela 9.2 vão para a Dani.**
+  Motor puro `src/lib/jornada-dani/motor.ts` (sem IA, sem relógio, sem rede): mesmas respostas + mesmo “Cheguei a
+  1.000” = mesmo plano. Reproduz o protótipo linha a linha (lista `PLANO[caminho]` + acréscimos a/b/c + condições de
+  cada card; fase = a da lista; ordem = fase e posição). Teste executa o `blocks()`/`nextStep()` ORIGINAIS numa sandbox
+  e compara as 5.184 combinações de respostas que mudam o plano, com e sem “Cheguei a 1.000” (10.368 planos); compara também cada um dos
+  10 perfis × Q11 DIRETO com a tabela 9.2 (lida da spec) e com `plano-por-perfil.html` (que concordam entre si).
+  - Precedência usada (regra das próprias instruções da entrega): “em divergência entre descrição e protótipo, vale o
+    protótipo e avise a Dani”; o Prompt 03 repete: “se houver discrepância, siga o HTML e registre para a Dani”.
+    Divergências encontradas (todas registradas em `DIVERGENCIAS_DANI` e testadas): B13 no perfil 8 (tabela não tem; a
+    própria matriz põe em “Para você decidir”); ordem na fase TikTok Shop (B39 e B31/B35) e na fase Produto (B13 antes
+    de B11/B32/B33); “Cheguei a 1.000” marca só o B07 como feito (a §6 diz B02–B06/B37 também); B29 “Importante para
+    você” pela Q10 (a §6 diz trava/Q20). Nenhuma foi “corrigida” por conta própria.
+  - IDs originais dos 39 cards (V1–V3, PRES, B01…B42 com lacunas); nunca renumerar. Metadados do mapa (fase, título,
+    tempo, meta) literais do protótipo/§11; o conteúdo dos cards é da etapa 04.
+  - Geração (etapa 02) agora roda o motor no SERVIDOR: sem plano válido não há “plano pronto”; grava a versão do motor
+    (`dani-motor-1`) e a lista calculada só como registro. O mapa sempre recalcula a partir da entrada validada.
+  - Progresso por ID estável (`DaniProgress`: feitos, “Fazer depois”, “Cheguei a 1.000”, histórico), separado de
+    qualquer registro antigo. Nenhum comando apaga feito; o banco também recusa (`progress_locked`). Comandos de
+    progresso exigem plano gerado E boas-vindas concluídas (3 vídeos assistidos + apresentação publicada): o mapa não é
+    atalho para pular vídeo/apresentação. V1–V3/PRES só pelo término real/publicação, nunca por “concluir”.
+  - Mapa em `/jornada/plano` (com as abas, como no protótipo; o quiz/vídeos seguem em tela cheia). Conta real só entra
+    com as boas-vindas concluídas; `/jornada` redireciona para o mapa depois disso. Cheguei a 1.000 funciona (servidor).
+    Abrir card e “Mudei de fase” mostram só o topo da tela + “Em breve” (molde dos cards = etapa 04; recálculo = 05).
+  - Prévia local dos 10 perfis só na memória do dev (`/jornada/plano?perfil=1..10&q11=sim|nao`, opcionais `q2=nao`,
+    `q15=sim`, `k1=1`, `feitos=`, `depois=`). Nunca marca V1–V3/PRES; não existe na conta real.
+  - Migration `20261214120000_jornada_dani_progresso.sql` (coluna `progress`, `dani_save` com `p_progress`, versão 2):
+    PROPOSTA local, não aplicada. A entrada das alunas reais continua igual (sem migração automática de ninguém).
+  - Borda da caixa “Revisão de métricas da semana”: o protótipo usa uma cor que não existe no `design-escuro.css`
+    (fallback de `--accent`, token inexistente). Pela D184 nenhuma cor nova entra: usa `--brand`. Pendência para a Dani.
+- **D187 · Os 39 cards da Dani são GERADOS do protótipo (não digitados) e desenhados pelo mesmo molde do `renderCard`.**
+  Catálogo `src/content/dani-cards.json` gerado por `npm run dani-cards` (`scripts/dani-cards.ts` →
+  `src/lib/jornada-dani/cards-build.ts`): executa o `blocks()` ORIGINAL do `prototipo-plano-mvf.html` em sandbox para
+  as 5.184 combinações de respostas que mudam o plano × “Cheguei a 1.000” × tela de revisão, variando as respostas
+  livres, e guarda o estado inicial de cada card (títulos, textos com o HTML do protótipo, passos, prints com círculo,
+  checklist, aulas). Nada foi redigido, resumido ou corrigido. Eixos de variação descobertos e provados (mesma chave ⇒
+  mesmo conteúdo em todas as execuções): Q11 (B03, B04, B05), nome com sobrenome (B05), Shop liberado (B09, B18, B21),
+  categorias (B13), “o que tem em casa” (B14), menos de 1.000 (B16), caminho (B19), horas (B41), dia (B23), meta (B26).
+  Respostas livres entram por sentinelas trocadas e escapadas no servidor.
+  - Molde: `src/lib/jornada-dani/card-render.ts` = `renderCard`/`tarefa`/`guia`/`resumoRegras` do protótipo; o teste
+    compara o HTML com o `renderCard` ORIGINAL em mais de 5 mil telas (10 perfis × Q11 × “Cheguei a 1.000” × 6 estados:
+    inicial, passos feitos, passo a passo aberto, regras abertas, checklist marcado, concluído) — idênticos.
+  - Adaptações do app (só estas): ferramentas da etapa 05 (Anexo A) visíveis no estado inicial mas DESABILITADAS com
+    “Em breve” (B03, B05, B06, B07 marco, B13/B15/B32/B33 calculadora, B18 aluna/mentorada, B26, B29, B35 “Já sei”,
+    B37, B41 seletor); o controle “Só no protótipo, para testar” do B18 não vai ao app; PostIQ sem link aprovado
+    (spec §13, `src/config/postiq.ts`) = botão desabilitado + aviso; aulas → aula oficial do R2 só por título idêntico
+    (23 dos 44 títulos; os outros 21 “Em breve”, nunca outra aula); “Falar com o suporte” → `/suporte/chat`; “Abrir o Estúdio
+    IA” → `/estudio-ia`; rodapé fixo acima do menu de abas (< 1024 px); colunas do B41 encolhem em 375 px.
+  - O catálogo inteiro fica no servidor (`cards-data.ts`, server-only); a aluna recebe só a versão das respostas dela.
+  - “Já fiz ✓”/“Fazer depois” = contratos da etapa 03 (conta real: só com confirmação do banco). Card aberto por
+    botão-link que não é do plano dela não grava nada (o contrato recusa) e só volta à origem. V1–V3/PRES: player e
+    apresentação reais; checklist desabilitado enquanto não houver término real/publicação. Passos e checklist marcados
+    ficam só na tela até a etapa 05 (Anexo A.1).
+  - Botão-link (A.12): abre o card de destino com as respostas DA ALUNA (o protótipo usa as respostas fixas da tela de
+    revisão `allBlocks`, ferramenta de QA) e “Voltar {origem}” com os rótulos exatos do protótipo; B19 → B21 para quem
+    não quer aparecer. Card do plano mostra a posição no plano; card fora do plano, a do catálogo (como o protótipo).
+  - Prints: as 88 imagens (`IMG` 86 + `PRINTS` 2) copiadas byte a byte para `public/jornada-dani/` (conferido contra o
+    base64 embutido no protótipo e contra `assets/`).
+  - Prévia local dos 39 cards e de todas as versões alcançáveis pelos perfis só na memória do dev
+    (`/jornada/plano`, índice “Os 39 cards”; `?card=ID`). Nunca marca vídeo nem publica apresentação.
+- **D188 · Etapa 05 da Dani: ferramentas do Anexo A, persistência por aluna, metas e “Mudei de fase”, copiadas do
+  JavaScript do protótipo.** Redutor puro `src/lib/jornada-dani/ferramentas.ts` (+ `fase.ts`) com as constantes
+  literais do protótipo (`BIOS`, `ROTEIRO`, `MULT`, `ACOES`, `PERGUNTAS`, diagnóstico, calculadora); o teste executa os
+  ouvintes ORIGINAIS de `click`/`input` do `prototipo-plano-mvf.html` em sandbox com sequências aleatórias e compara
+  estado, conclusões automáticas, “Cheguei a 1.000”, toast e o HTML (mais de 3 mil telas, 20 combinações perfil × Q11).
+  - Estado por aluna em `dani_journeys.tools` (chaves do `state.chk` do protótipo, só as da lista); `progress.auto`
+    separado do `done` imutável (B03 conclui/volta B04–B06 sem apagar “Já fiz”). Navegador manda intenção; servidor
+    valida (sessão, acesso, portão, boas-vindas, card e limites da aluna, revisão otimista; texto compare-and-set).
+  - “Mudei de fase”: recálculo pelo motor da etapa 03 só no servidor, com as respostas visíveis; `generation.fases` + 1
+    é a única forma de mudar `plan_input` (trava no banco); histórico com Entraram/Saíram; nada de progresso é apagado.
+    “Mudar minha meta” zera só as 4 semanas. Item 0 do B07 liga/desliga o “Cheguei a 1.000” (como o protótipo).
+  - Onde descrição e protótipo divergem vale o protótipo, exceto quando ele apagaria um feito ou se contradiz; as nove
+    divergências ficam em `DIVERGENCIAS_FERRAMENTAS` para a Dani (nada decidido em nome dela).
+  - Migration `20261215120000_jornada_dani_ferramentas.sql` (coluna `tools`, versão 3, `dani_save` com `p_tools`):
+    PROPOSTA local, não aplicada. Entrada das alunas reais inalterada; nenhuma migração automática.
+- **D189 · Etapa 06 da Dani: validação integral e preparação da publicação (sem publicar).**
+  - Validação: suíte completa, 46 rotas × 375/390/768/1440 com o sistema em modo claro (app sempre escuro), jornada no
+    navegador (7 caminhos do quiz, geração, boas-vindas, 39 cards, ferramentas), motor original em sandbox, banco local.
+  - Trava de privacidade própria da jornada: no modo `lancamento`, `/jornada` só grava com `DANI_PRIVACY_NOTICE`
+    aprovado (`src/lib/jornada-dani/liberacao.ts`); homologação segue o portão SCALE. Aprovar = decisão do operador.
+  - Gestão lê a jornada nova por `dani_admin_detail` (sessão da equipe, admin/support/expert; Q3–Q6/Q22 só admin com
+    pedido explícito; auditado `dani.detail`/`dani.detail.team`), no cartão “Jornada da Dani (nova)”, separado do SCALE.
+    Migration `20261216120000_jornada_dani_gestao.sql` é PROPOSTA local. Não existe reinício da jornada nova (o reset
+    SCALE D178 não toca `dani_*`): pendência com autorização própria.
+  - Guias da Nina para a jornada nova: rascunho separado (`src/content/nina/aplicativo-dani.rascunho.json`), só frases
+    literais da especificação, não carregados; a Nina continua sem fase “jornada da Dani” (decisão de arquitetura pendente).
+  - Correções: Gestão atrás de `<Suspense>`; chips do Estúdio → Roteiros sem estouro em 375 px.
+  - Publicação, migrations, variáveis, rollback: `docs/REDESIGN_DANI_PUBLICACAO.md`; pendências:
+    `docs/REDESIGN_DANI_PENDENCIAS_FINAIS.md`; privacidade: `docs/PRIVACIDADE_JORNADA_DANI.md`. Nada remoto foi executado.
+
+- **D190 · Finalização para produção (autorizada pelo operador em 12/12/2026).** Substitui a navegação da D184 e
+  ajusta D178/D185/D189 nos pontos abaixo. Aprovações jurídicas NÃO foram registradas (continuam pendentes).
+  - **Sete abas** (autorização expressa): Início, Plano, Aulas, Estúdio IA, Produtos, Vídeos Virais, Perfil, nesta
+    ordem, no menu inferior e na lateral. Rotas de sempre (`/marketplace`, `/videos-virais`); Tribo continua no Perfil.
+    Estilo escuro da Dani; Produtos/Vídeos Virais usam os ícones que já tinham (o protótipo não tem ícone para eles);
+    no celular “Virais” (nome acessível “Vídeos Virais”) e “Estúdio” abaixo de 400 px. Validado em 320–1440 px.
+  - **Nomes na Gestão**: nome = o que a aluna informou (Q1 da jornada → triagem SCALE → perfil → questionário antigo →
+    metadados da conta); nunca do e-mail; a compra não guarda nome. Sem nome: e-mail + “nome ainda não informado”.
+    Busca usa o mesmo nome, antes da paginação. Migration `20261217120000_gestao_nomes_e_reinicio_dani.sql`.
+  - **Reiniciar jornada da Dani** (≠ “Reiniciar triagem SCALE”, que continua só para contas de teste): só admin,
+    conta real ou de teste, uma por vez, motivo + confirmação, revisão da prévia; arquiva tudo em
+    `dani_journey_archive` antes de limpar; auditado (`dani.reset`). `reset_count` = época: aba/aparelho anterior ao
+    reinício é recusado (todas as Actions da jornada mandam a época).
+  - **Ciência do aviso de dados antes da 1ª pergunta**: texto = proposta de `docs/PRIVACIDADE_JORNADA_DANI.md` §3
+    (versão `dani-aviso-1`, rotulada “Texto em revisão” enquanto pendente); grava versão + hora do servidor
+    (`dani_ack_privacy`, só servidor); sem ela nenhuma Action grava. `DANI_PRIVACY_NOTICE` segue
+    `aguardando_aprovacao`: no `lancamento` a jornada continua fechada (D189).
+  - **Transição**: portão da jornada = portão SCALE sem a regra A7 “manter” (alunas antigas também entram; nada antigo é
+    lido, convertido ou apagado). A jornada vira PORTA DE ENTRADA de todas (`decideEntry`, fato `dani`) só quando pode ser
+    concluída (`daniEntryBlockers`: V1 com vídeo E canal da apresentação definidos). Hoje os dois faltam: a entrada
+    atual continua (funcional). Sem laços (teste com todos os estados).
+  - **Aulas**: 2 vínculos de card com diferença só de grafia/pontuação (`CARD_LESSON_SPELLING`: B29 “…por quê”, B16
+    “…gratuita”); diferenças de palavra continuam pendentes. V1 continua ausente no R2 (inventário 12/12: 79 vídeos).

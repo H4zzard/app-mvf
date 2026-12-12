@@ -9,7 +9,7 @@ export function PersonalizeBanner() {
       className="flex flex-col gap-3 rounded-xl border border-line bg-card p-4 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-5"
     >
       <div className="flex min-w-0 items-start gap-4">
-        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-blush text-brand">
+        <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-blush text-accent">
           <MessageCircleHeart aria-hidden className="size-5" />
         </span>
         <div className="min-w-0">
@@ -38,9 +38,9 @@ export function PersonalizeHero({ titleId = "personalize-hero-title" }: { titleI
     { icon: Sparkles, text: "Ajuste suas respostas quando quiser, sem perder o que já fez." },
   ];
   return (
-    <section className="mvf-on-wine relative overflow-hidden rounded-2xl bg-wine-deep text-on-wine shadow-raised" aria-labelledby={titleId}>
+    <section className="relative overflow-hidden rounded-2xl bg-wine-deep text-on-wine shadow-raised" aria-labelledby={titleId}>
       <div className="relative p-6 sm:p-8">
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-paper/78">
           <MessageCircleHeart aria-hidden className="size-4" />
           Primeiro passo
         </p>
@@ -54,7 +54,7 @@ export function PersonalizeHero({ titleId = "personalize-hero-title" }: { titleI
         <ol className="mt-5 grid gap-3 sm:grid-cols-3">
           {steps.map(({ icon: Icon, text }, i) => (
             <li key={text} className="flex gap-3 rounded-lg bg-wine-soft/60 p-3 text-sm text-on-wine">
-              <span className="grid size-8 shrink-0 place-items-center rounded-md bg-wine text-accent ring-1 ring-paper/10">
+              <span className="grid size-8 shrink-0 place-items-center rounded-md bg-wine text-paper ring-1 ring-paper/10">
                 <Icon aria-hidden className="size-4" />
                 <span className="sr-only">Passo {i + 1}</span>
               </span>

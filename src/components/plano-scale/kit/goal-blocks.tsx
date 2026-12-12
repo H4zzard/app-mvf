@@ -36,7 +36,7 @@ export function ThirtyDayBlock({ block }: { block: PlacedBlock }) {
         {item.weeks.map((w, k) => (
           <li key={w.number} className="relative flex gap-3 pb-5 last:pb-0">
             {k < item.weeks!.length - 1 ? <span aria-hidden className="absolute top-8 bottom-0 left-[0.9375rem] w-px bg-line-strong" /> : null}
-            <span aria-hidden className="relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full border border-brand bg-paper text-sm font-semibold text-brand">
+            <span aria-hidden className="relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full border border-brand bg-card text-sm font-semibold text-accent">
               {w.number}
             </span>
             <div className="min-w-0 flex-1 space-y-2 pt-0.5">
@@ -78,7 +78,7 @@ export function LevelBlock({ block }: { block: PlacedBlock }) {
   return (
     <div className="space-y-4">
       {current ? (
-        <div className="mvf-on-wine rounded-2xl bg-wine-deep px-4 py-3.5 text-on-wine">
+        <div className="rounded-2xl bg-wine-deep px-4 py-3.5 text-on-wine">
           <p className="text-xs text-on-wine-muted">Seu nível no método</p>
           <p className="font-serif text-xl font-semibold">{current.label}</p>
           <p className="mt-1 text-sm">
@@ -88,7 +88,7 @@ export function LevelBlock({ block }: { block: PlacedBlock }) {
         </div>
       ) : null}
 
-      <Panel title="Os 5 níveis do método" icon={<TrendingUp aria-hidden className="size-4 text-brand" />}>
+      <Panel title="Os 5 níveis do método" icon={<TrendingUp aria-hidden className="size-4 text-accent" />}>
         <ol className="space-y-1.5">
           {levels.map((l, k) => (
             <li

@@ -4,8 +4,10 @@ import { can, type Permission } from "@/lib/auth/permissions";
 import { readConfig } from "@/lib/config/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { gestaoRealAllowed } from "./access.ts";
-import { RESET_REASON_MAX, RESET_REASON_MIN, STUDENTS_PAGE_SIZE, type AccountFilter, isUuid, toConversationRows, toResetPreview, toStaffMessages, toStudentDetail, toStudentRows, type ResetPreview, type StudentDetail, type StudentRow } from "./gestao-real.ts";
+import { RESET_REASON_MAX, RESET_REASON_MIN, STUDENTS_PAGE_SIZE, type AccountFilter, isUuid, toConversationRows, toDaniResetPreview, toResetPreview, toStaffMessages, toStudentDetail, toStudentRows, type DaniResetPreview, type ResetPreview, type StudentDetail, type StudentRow } from "./gestao-real.ts";
 import { METHODOLOGY_VERSION } from "@/lib/plano-scale/catalog";
+import { journeyFromRow } from "@/lib/jornada-dani/db-store";
+import { daniGestaoSummary, type DaniGestaoSummary } from "@/lib/jornada-dani/gestao";
 
 /**
  * Gestão REAL (Etapa 06). Três barreiras em toda leitura: (1) modo real ligado, (2) `can()` com o
@@ -52,6 +54,22 @@ export async function getScaleStudent(id: string, includeTeam: boolean): Promise
   if (error) return { ok: false, error: error.code === "42501" ? "sem_permissao" : error.code === "P0002" ? "nao_encontrado" : "falha" };
   const detail = toStudentDetail(data, new Date().toISOString(), METHODOLOGY_VERSION);
   return detail ? { ok: true, detail, canSensitive } : { ok: false, error: "nao_encontrado" };
+}
+
+/**
+ * Jornada da Dani (D189): mesma sessão da equipe e mesmas barreiras de `getScaleStudent`; respostas comerciais
+ * (Q3–Q6/Q22) só com `students:sensitive` E pedido explícito. Sem a migration 20261216120000 → `banco_desatualizado`
+ * (a tela avisa; nunca mostra “sem jornada” por engano). `summary: null` = conta sem jornada nova.
+ */
+export async function getDaniStudent(id: string, includeTeam: boolean): Promise<{ ok: true; summary: DaniGestaoSummary | null } | { ok: false; error: GestaoError }> {
+  const auth = await gestaoViewer("students:read");
+  if (!auth.ok) return auth;
+  if (!isUuid(id)) return { ok: false, error: "nao_encontrado" };
+  if (includeTeam && !can(auth.roles as never, "students:sensitive")) return { ok: false, error: "sem_permissao" };
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("dani_admin_detail", { p_student: id, p_include_team: includeTeam });
+  if (error) return { ok: false, error: error.code === "42501" ? "sem_permissao" : error.code === "P0002" ? "nao_encontrado" : isMissingFunction(error) ? "banco_desatualizado" : "falha" };
+  return { ok: true, summary: daniGestaoSummary(journeyFromRow(data), includeTeam) };
 }
 
 export async function listNinaConversations(filters: { status: string | null; idPrefix: string | null; handoffOnly: boolean }) {
@@ -126,6 +144,47 @@ export async function resetTestTriage(input: { id: string; triageRevision: numbe
   if (error) {
     const msg = error.message ?? "";
     if (/not_test_account/.test(msg)) return { ok: false, error: "nao_teste" };
+    if (error.code === "40001" || /revision_conflict/.test(msg)) return { ok: false, error: "mudou" };
+    if (/nothing_to_reset/.test(msg)) return { ok: false, error: "nada" };
+    if (error.code === "42501") return { ok: false, error: "sem_permissao" };
+    return { ok: false, error: "falha" };
+  }
+  const archiveId = Number((data as { archive_id?: unknown } | null)?.archive_id);
+  return Number.isFinite(archiveId) ? { ok: true, archiveId } : { ok: false, error: "falha" };
+}
+
+/* ---------------- Reinício da jornada da Dani (D190) ---------------- */
+
+/** Prévia do reinício da jornada da Dani (só admin; banco confere de novo e audita). Função ausente → `banco_desatualizado`. */
+export async function getDaniResetPreview(id: string): Promise<{ ok: true; preview: DaniResetPreview } | { ok: false; error: GestaoError }> {
+  const auth = await gestaoViewer("students:reset");
+  if (!auth.ok) return auth;
+  if (!isUuid(id)) return { ok: false, error: "nao_encontrado" };
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("dani_admin_reset_preview", { p_student: id });
+  if (error) {
+    return { ok: false, error: error.code === "42501" ? "sem_permissao" : error.code === "P0002" ? "nao_encontrado" : isMissingFunction(error) ? "banco_desatualizado" : "falha" };
+  }
+  const preview = toDaniResetPreview(data);
+  return preview ? { ok: true, preview } : { ok: false, error: "falha" };
+}
+
+export type DaniResetOutcome = { ok: true; archiveId: number } | { ok: false; error: GestaoError | "mudou" | "nada" | "invalido" };
+
+/**
+ * Reinicia a jornada da Dani de UMA conta (real ou de teste). Reautoriza no servidor (`students:reset`);
+ * o banco confere papel admin e a revisão vista na prévia, arquiva, limpa e audita numa transação.
+ */
+export async function resetDaniJourney(input: { id: string; revision: number; reason: string }): Promise<DaniResetOutcome> {
+  const auth = await gestaoViewer("students:reset");
+  if (!auth.ok) return auth;
+  const reason = input.reason.trim();
+  if (!isUuid(input.id) || !Number.isInteger(input.revision) || input.revision < 1) return { ok: false, error: "invalido" };
+  if (reason.length < RESET_REASON_MIN || reason.length > RESET_REASON_MAX) return { ok: false, error: "invalido" };
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("dani_admin_reset", { p_student: input.id, p_expected_revision: input.revision, p_reason: reason });
+  if (error) {
+    const msg = error.message ?? "";
     if (error.code === "40001" || /revision_conflict/.test(msg)) return { ok: false, error: "mudou" };
     if (/nothing_to_reset/.test(msg)) return { ok: false, error: "nada" };
     if (error.code === "42501") return { ok: false, error: "sem_permissao" };

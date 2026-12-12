@@ -39,7 +39,7 @@ export function GuidedSteps({ block, focusTaskId, extra }: { block: PlacedBlock;
         </p>
       ))}
 
-      <section aria-labelledby={`passo-${step.taskId}`} className="space-y-3 rounded-2xl border border-line bg-paper p-4" id={`tarefa-${step.taskId}`}>
+      <section aria-labelledby={`passo-${step.taskId}`} className="space-y-3 rounded-2xl border border-line bg-card p-4" id={`tarefa-${step.taskId}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-semibold text-subtle">
             {step.group ? `${step.group} · ` : ""}
@@ -54,7 +54,7 @@ export function GuidedSteps({ block, focusTaskId, extra }: { block: PlacedBlock;
         {step.printPending ? <PrintFigure itemId={step.taskId!} /> : null}
         {step.expected ? (
           <p className="flex items-start gap-2 text-sm text-fg">
-            <Target aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+            <Target aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
             <span>
               <span className="font-semibold">Como saber que deu certo: </span>
               {step.expected}
@@ -139,7 +139,7 @@ export function RelatedLinks({ related, returnTo }: { related?: RelatedRef[]; re
 /** Acesso real à Central de Ajuda existente (a Nina aparece lá quando o chat está disponível). */
 export function SupportLink() {
   return (
-    <Link href="/suporte" className="flex min-h-11 items-center gap-2 rounded-xl border border-brand/60 px-3 text-sm font-semibold text-brand hover:bg-blush">
+    <Link href="/suporte" className="flex min-h-11 items-center gap-2 rounded-xl border border-brand/60 px-3 text-sm font-semibold text-accent hover:bg-blush">
       <LifeBuoy aria-hidden className="size-4 shrink-0" />
       Abrir a Central de Ajuda do MVF
     </Link>
@@ -152,7 +152,7 @@ function HelpLine({ hasLesson }: { hasLesson: boolean }) {
       <CircleHelp aria-hidden className="mt-0.5 size-4 shrink-0" />
       <span>
         {`Não conseguiu? ${hasLesson ? "Veja a aula de apoio ou " : ""}`}
-        <Link href="/suporte" className="font-semibold text-brand underline underline-offset-2">
+        <Link href="/suporte" className="font-semibold text-accent underline underline-offset-2">
           fale com o suporte
         </Link>
         . Nunca envie senha, código, CPF ou dados bancários para o app.

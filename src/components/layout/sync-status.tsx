@@ -12,7 +12,7 @@ export function SyncStatus() {
     return (
       <div
         role="alert"
-        className="flex max-w-[min(22rem,60vw)] items-center gap-2 rounded-full border border-brand/30 bg-blush py-1 pl-3 pr-1 text-xs text-brand"
+        className="flex max-w-[min(22rem,60vw)] items-center gap-2 rounded-full border border-brand/30 bg-blush py-1 pl-3 pr-1 text-xs text-accent"
       >
         <CircleAlert aria-hidden className="size-4 shrink-0" />
         <span className="min-w-0 truncate">{sync.error}</span>
@@ -25,7 +25,7 @@ export function SyncStatus() {
           type="button"
           onClick={dismissSyncError}
           aria-label="Fechar aviso"
-          className="grid size-7 shrink-0 place-items-center rounded-full hover:bg-paper"
+          className="grid size-7 shrink-0 place-items-center rounded-full hover:bg-blush"
         >
           <X aria-hidden className="size-3.5" />
         </button>
@@ -42,7 +42,7 @@ export function SyncStatus() {
         </>
       ) : (
         <>
-          <CloudCheck aria-hidden className="size-3.5 text-brand" />
+          <CloudCheck aria-hidden className="size-3.5 text-accent" />
           Progresso salvo
         </>
       )}

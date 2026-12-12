@@ -35,14 +35,14 @@ export function ToolShortcuts() {
                 data-tool={t.navId}
                 className="group flex min-h-16 items-center gap-3 rounded-xl border border-line bg-card p-3 shadow-card transition-colors hover:border-brand/30 sm:p-4"
               >
-                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-blush text-brand">
+                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-blush text-accent">
                   <Icon className="size-5" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold text-fg">{t.title}</span>
                   <span className="block text-xs text-muted">{t.text}</span>
                 </span>
-                {soon ? <SoonBadge /> : <ChevronRight aria-hidden className="size-4 shrink-0 text-subtle group-hover:text-brand" />}
+                {soon ? <SoonBadge /> : <ChevronRight aria-hidden className="size-4 shrink-0 text-subtle group-hover:text-accent" />}
               </Link>
             </li>
           );

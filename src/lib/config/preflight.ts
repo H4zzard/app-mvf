@@ -19,6 +19,7 @@ export interface Finding {
 
 import { SCALE_APPROVALS, SCALE_LEGACY_DECISION, type LegacyDecision, type ScaleApprovals } from "../../config/scale-lancamento.ts";
 import { PRIVACY_NOTICE } from "../../config/primeiro-acesso.ts";
+import { DANI_PRIVACY_NOTICE } from "../../config/jornada-dani.ts";
 import { COMPANY } from "../../config/legal.ts";
 import { readR2Config } from "../aulas-r2/config.ts";
 
@@ -67,7 +68,13 @@ export const SECRET_ENV_NAMES = [
   "R2_READ_SECRET_ACCESS_KEY",
 ] as const;
 
-export function checkEnv(env: Env, target: PreflightTarget, approvals: LaunchApprovals = CURRENT_APPROVALS, legacyDecision: LegacyDecision = SCALE_LEGACY_DECISION): Finding[] {
+export function checkEnv(
+  env: Env,
+  target: PreflightTarget,
+  approvals: LaunchApprovals = CURRENT_APPROVALS,
+  legacyDecision: LegacyDecision = SCALE_LEGACY_DECISION,
+  daniPrivacy: "aguardando_aprovacao" | "aprovado" = DANI_PRIVACY_NOTICE.status,
+): Finding[] {
   const out: Finding[] = [];
   const add = (level: Level, key: string, message: string) => out.push({ level, key, message });
   const remote = target !== "development";
@@ -229,6 +236,9 @@ export function checkEnv(env: Env, target: PreflightTarget, approvals: LaunchApp
       add("ok", "MVF_SCALE_MODE", `Modo ${scaleMode} (exige a migration SCALE aplicada e conta no grupo controlado).`);
     }
   }
+  // Jornada da Dani (D189): no lançamento só grava com o aviso próprio aprovado (falha fechada, não bloqueia o SCALE).
+  if (scaleMode === "lancamento" && daniPrivacy !== "aprovado")
+    add("warn", "DANI_PRIVACY_NOTICE", "Jornada da Dani (/jornada) continua fechada no lançamento: aviso de uso de dados da jornada aguardando aprovação (src/config/jornada-dani.ts).");
   const legacy = val(env, "MVF_SCALE_LEGACY");
   if (legacy && !["manter", "convite"].includes(legacy)) add("error", "MVF_SCALE_LEGACY", "Valor desconhecido (use manter ou convite). O app trata como manter.");
   else if ((legacy ?? "manter") !== legacyDecision) {

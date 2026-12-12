@@ -100,7 +100,7 @@ export function RecordingTool() {
 
       {inspiration ? (
         <div className="flex items-start gap-2 rounded-xl border border-brand/25 bg-blush/60 p-3 text-sm text-fg">
-          <Sparkles aria-hidden className="mt-0.5 size-4 shrink-0 text-brand" />
+          <Sparkles aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
           <div className="min-w-0 flex-1">
             <p>
               {inspiration.product ? "Produto do Marketplace:" : "Inspirado em:"} <strong className="font-semibold">{inspiration.from}</strong>
@@ -123,7 +123,7 @@ export function RecordingTool() {
             ) : null}
             {inspiration.viral ? <ViralReference viral={inspiration.viral} /> : null}
           </div>
-          <button type="button" onClick={() => setInspiration(null)} aria-label="Dispensar aviso" className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-paper">
+          <button type="button" onClick={() => setInspiration(null)} aria-label="Dispensar aviso" className="grid size-10 shrink-0 place-items-center rounded-full text-muted hover:bg-blush">
             <X aria-hidden className="size-4" />
           </button>
         </div>
@@ -136,7 +136,7 @@ export function RecordingTool() {
               <p className="mb-2 text-xs text-muted">Escolha um produto do Marketplace (preenche descrição e modo de uso cadastrados) ou escreva:</p>
               <div className="flex flex-wrap gap-1.5">
                 {STUDIO_PRODUCTS.slice(0, 7).map((p) => (
-                  <Chip key={p.id} active={brief.productName === studioName(p.name)} onClick={() => selectProduct(p.id)} className="min-h-9 px-3 text-xs">
+                  <Chip key={p.id} active={brief.productName === studioName(p.name)} onClick={() => selectProduct(p.id)} className="min-h-9 max-w-full whitespace-normal! px-3 py-1.5 text-left text-xs">
                     {studioName(p.name)}
                     {p.origin === "demonstrativo" ? <span className="text-[0.65rem] font-normal">exemplo</span> : null}
                   </Chip>
@@ -255,7 +255,7 @@ export function RecordingTool() {
           ) : (
             <Card className="grid min-h-48 place-items-center border-dashed p-6 text-center">
               <div>
-                <span className="mx-auto grid size-12 place-items-center rounded-full bg-blush text-brand">
+                <span className="mx-auto grid size-12 place-items-center rounded-full bg-blush text-accent">
                   <Video aria-hidden className="size-5" />
                 </span>
                 <p className="mt-3 font-serif text-lg font-semibold text-fg">Seus 10 roteiros aparecem aqui</p>
@@ -313,9 +313,9 @@ function ScriptCard({
           onClick={onFavorite}
           aria-pressed={favorite}
           aria-label={favorite ? `Remover “${s.title}” dos favoritos` : `Favoritar “${s.title}”`}
-          className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:text-brand"
+          className="grid size-11 shrink-0 place-items-center rounded-full text-muted hover:text-accent"
         >
-          <Star aria-hidden className={cn("size-5", favorite && "fill-brand text-brand")} />
+          <Star aria-hidden className={cn("size-5", favorite && "fill-brand text-accent")} />
         </button>
       </div>
 

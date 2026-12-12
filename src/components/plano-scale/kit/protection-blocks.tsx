@@ -64,13 +64,13 @@ export function ProtectionBlock({ block }: { block: PlacedBlock }) {
 
   return (
     <div className="space-y-4">
-      <Panel title={rules?.text ?? "Antes de publicar vídeos de venda, confira:"} icon={<ShieldCheck aria-hidden className="size-4 text-brand" />}>
+      <Panel title={rules?.text ?? "Antes de publicar vídeos de venda, confira:"} icon={<ShieldCheck aria-hidden className="size-4 text-accent" />}>
         <ul className="space-y-2">
           {options.map((text, k) =>
             k === SAMPLE_RULE_INDEX ? (
               <li key={k} className="space-y-2 rounded-xl border border-line px-3 py-2.5">
                 <p className="text-sm text-fg">
-                  <span className="mr-1.5 font-semibold text-brand">{k + 1}.</span>
+                  <span className="mr-1.5 font-semibold text-accent">{k + 1}.</span>
                   {text}
                 </p>
                 <div role="radiogroup" aria-label={`Cuidado ${k + 1}: ${text}`} className="flex flex-wrap gap-2">
@@ -95,7 +95,7 @@ export function ProtectionBlock({ block }: { block: PlacedBlock }) {
                     className="mt-0.5 size-5 shrink-0 accent-brand"
                   />
                   <span className="min-w-0 text-sm text-fg">
-                    <span className="mr-1.5 font-semibold text-brand">{k + 1}.</span>
+                    <span className="mr-1.5 font-semibold text-accent">{k + 1}.</span>
                     {text}
                   </span>
                 </label>
@@ -107,7 +107,7 @@ export function ProtectionBlock({ block }: { block: PlacedBlock }) {
       </Panel>
 
       {confirm?.taskId ? (
-        <div id={`tarefa-${confirm.taskId}`} className="scroll-mt-4 space-y-2.5 rounded-xl border border-line bg-paper p-3">
+        <div id={`tarefa-${confirm.taskId}`} className="scroll-mt-4 space-y-2.5 rounded-xl border border-line bg-card p-3">
           <p className={cn("text-[0.95rem] leading-relaxed", done ? "text-muted" : "text-fg")}>{confirm.text}</p>
           {done ? (
             <>
@@ -133,7 +133,7 @@ export function ProtectionBlock({ block }: { block: PlacedBlock }) {
       </p>
 
       {punish ? (
-        <Panel title="Em caso de punição" icon={<TriangleAlert aria-hidden className="size-4 text-brand" />}>
+        <Panel title="Em caso de punição" icon={<TriangleAlert aria-hidden className="size-4 text-accent" />}>
           <p className="text-sm leading-relaxed text-fg">{punish.text}</p>
           <p className="text-xs text-muted">
             “Continue postando” vale para o que continua permitido na sua conta: respeite qualquer restrição ou suspensão do TikTok, não tente contornar a decisão e não crie outra conta
@@ -191,7 +191,7 @@ export function DiagnosisBlock({ block }: { block: PlacedBlock }) {
       ) : null}
 
       {table ? (
-        <Panel title={DIAGNOSIS_QUESTION} icon={<Gauge aria-hidden className="size-4 text-brand" />}>
+        <Panel title={DIAGNOSIS_QUESTION} icon={<Gauge aria-hidden className="size-4 text-accent" />}>
           <div role="radiogroup" aria-label={DIAGNOSIS_QUESTION} className="grid gap-2 sm:grid-cols-2">
             {DIAGNOSIS_IDS.map((id) => {
               const active = current === id;
@@ -338,7 +338,7 @@ export function OptimizeBlock({ block }: { block: PlacedBlock }) {
 
 function StepCard({ item, label }: { item: ItemView; label: string }) {
   return (
-    <div id={item.taskId ? `tarefa-${item.taskId}` : undefined} className="scroll-mt-4 space-y-2 rounded-xl border border-line bg-paper p-3">
+    <div id={item.taskId ? `tarefa-${item.taskId}` : undefined} className="scroll-mt-4 space-y-2 rounded-xl border border-line bg-card p-3">
       <p className="text-xs font-semibold text-subtle">{label}</p>
       <p className={cn("text-[0.95rem] leading-relaxed", item.state === "concluida" ? "text-muted" : "text-fg")}>{item.text}</p>
       <TaskActions item={item} />
@@ -378,7 +378,7 @@ function OptimizationNotes() {
   }
 
   return (
-    <Panel title="Anotações da semana (opcional)" icon={<NotebookPen aria-hidden className="size-4 text-brand" />}>
+    <Panel title="Anotações da semana (opcional)" icon={<NotebookPen aria-hidden className="size-4 text-accent" />}>
       <p className="text-xs text-muted">Tudo aqui é o que você escreve: nada vem do TikTok e nenhum número é calculado. Fica só nesta sessão (some ao recarregar a página).</p>
       <div className="grid gap-2.5 sm:grid-cols-2">
         {NOTE_FIELDS.map((f) => (
@@ -405,7 +405,7 @@ function OptimizationNotes() {
         ))}
       </div>
       {error ? (
-        <p role="alert" className="text-xs font-medium text-brand">
+        <p role="alert" className="text-xs font-medium text-accent">
           {error}
         </p>
       ) : null}

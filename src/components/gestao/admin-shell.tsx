@@ -134,7 +134,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   useLayoutEffect(() => () => setMenu(false), []);
   return (
     <div className="min-h-dvh bg-canvas">
-      <div role="note" className="flex items-center justify-center gap-2 bg-ink px-4 py-2 text-center text-xs text-paper/90">
+      <div role="note" className="flex items-center justify-center gap-2 bg-player px-4 py-2 text-center text-xs text-paper/90">
         <FlaskConical aria-hidden className="size-3.5 shrink-0" />
         <span>
           <strong className="font-semibold text-paper">Painel demonstrativo local.</strong> Nada é salvo no banco ou nos arquivos; recarregar descarta as edições.

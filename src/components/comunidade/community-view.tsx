@@ -86,7 +86,7 @@ export function CommunityView() {
             EU
           </span>
           <span className="flex-1 text-sm text-muted">Compartilhe algo com a comunidade…</span>
-          <PenSquare aria-hidden className="size-5 text-brand" />
+          <PenSquare aria-hidden className="size-5 text-accent" />
         </button>
         <div role="group" aria-label="Começar com um modelo" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden">
           {POST_TEMPLATES.map((t) => (
@@ -97,7 +97,7 @@ export function CommunityView() {
               aria-haspopup="dialog"
               className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 text-sm font-medium text-fg hover:border-brand/30 hover:bg-blush"
             >
-              <Plus aria-hidden className="size-3.5 text-brand" />
+              <Plus aria-hidden className="size-3.5 text-accent" />
               {t.label}
             </button>
           ))}
@@ -140,7 +140,7 @@ export function CommunityView() {
 
       {locked && current ? (
         <Card className="p-6 text-center">
-          <span className="mx-auto grid size-12 place-items-center rounded-full bg-ink text-paper">
+          <span className="mx-auto grid size-12 place-items-center rounded-full bg-player text-paper">
             <Lock aria-hidden className="size-5" />
           </span>
           <h2 className="mt-3 font-serif text-xl font-semibold text-fg">{current.label}</h2>
@@ -233,7 +233,7 @@ export function CommunityView() {
       {/* Simulações da demo: sempre rotuladas, nunca autorização real. */}
       <details className="group rounded-2xl border border-dashed border-line-strong bg-surface p-4">
         <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-fg [&::-webkit-details-marker]:hidden">
-          <FlaskConical aria-hidden className="size-4 text-brand" />
+          <FlaskConical aria-hidden className="size-4 text-accent" />
           Ferramentas da demonstração
           <span className="ml-auto text-xs font-normal text-muted">
             {TIER_LABEL[tier]} · {viewAs === "moderacao" ? "Moderação" : "Aluna"}

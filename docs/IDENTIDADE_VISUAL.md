@@ -1,73 +1,63 @@
-# Identidade visual — App MVF (definitiva, 25/11/2026)
+# Identidade visual — App MVF (D184: modo escuro único da Dani)
 
-Fonte única: `src/app/globals.css` (`:root` + `@theme inline`). Componentes usam só os tokens
-semânticos (`bg-canvas`, `text-fg`, `bg-brand`…), nunca hex. Há teste: `src/lib/design/palette.test.ts`.
+Fonte de verdade: `MVF_REDESIGN_DANI/design-escuro.css`, `prototipo-plano-mvf.html` e a seção 1 de
+`PROMPT-PARA-O-CLAUDE-DO-DEV.md` (originais intactos). Em divergência entre texto e protótipo vale o
+protótipo. Substitui a paleta borgonha/off-white (D127) e o menu congelado (D128).
 
-## Paleta
+**Só existe o modo escuro.** Sem alternador, sem `prefers-color-scheme`, `color-scheme: dark`.
 
-| Cor-base | Valor |
-|---|---|
-| Borgonha | `#800020` |
-| Off-white | `#FAF9F6` |
+## Tokens (seção 1.1, valores exatos — `src/app/globals.css`)
 
-Nada além delas. Tudo o mais é **transparência ou mistura** dessas duas (pré-calculada nos tokens
-para não somar camadas de alpha). Proibido: branco puro, preto, cinza, rosa, cores do Tailwind
-(`red-500`…), hex soltos e gradientes de outras cores. Fotos, capas, vídeos e logos oficiais não
-são recoloridos (os degradês de leitura sobre fotos usam borgonha).
-
-## Tokens semânticos
-
-| Papel | Token (classe) | Valor |
+| Token | Valor | Uso |
 |---|---|---|
-| Background | `canvas` | `#FAF9F6` |
-| Surface (cards, campos) | `card`, `paper` | `#FAF9F6` |
-| Surface sutil | `surface` | borgonha 3% (`#F6F2F0`) |
-| Interactive hover / seleção | `blush` | borgonha 6% (`#F3EAE9`) |
-| Trilhos, realces | `blush-strong` | borgonha 12% (`#EBDBDC`) |
-| Primary / interactive | `brand` | `#800020` |
-| Primary hover | `brand-hover` | off-white 12% sobre borgonha (`#8F1E3A`) |
-| Foreground | `fg` | `#800020` |
-| Muted | `muted` | borgonha 80% (`#98324B`) |
-| Subtle (rótulos) | `subtle` | borgonha 76% (`#9C3C53`) |
-| Border | `line` / `line-strong` | borgonha 16% / 30% |
-| Superfície destacada | `wine`, `wine-deep`, `ink` | `#800020` |
-| Realce dentro do borgonha | `wine-soft` | `#8F1E3A` |
-| Texto sobre borgonha | `on-wine` / `on-wine-muted` | `#FAF9F6` / off-white 82% |
-| Accent / focus sobre borgonha | `accent` | `#FAF9F6` |
-| Focus sobre claro | (global) | contorno `brand` |
-| Disabled | opacidade 55% do próprio componente | — |
-| Estados (sucesso, aviso) | `success`, `warning` | borgonha — o estado é dito por ícone e texto |
+| `--bg` | `#150a0e` | fundo do app |
+| `--surface` | `#211217` | cartões, campos, menu inferior |
+| `--surface2` | `#2a171d` | trilhos de progresso, áreas secundárias |
+| `--ink` | `#f7ecef` | texto principal |
+| `--muted` | `#bd99a2` | texto secundário |
+| `--line` | `#3b232a` | bordas e divisores |
+| `--brand` | `#b3173b` | botão principal, progresso, destaque |
+| `--brand-ink` | `#ffffff` | texto sobre `--brand` |
+| `--brand-soft` | `#3b1520` | fundo de destaque suave |
+| `--accent-text` | `#ff93aa` | texto de destaque, links, foco |
+| `--ok` | `#62d49d` | confirmado / passou |
+| `--ok-soft` | `#173326` | fundo de confirmado |
+| `--page` | `#0c0507` | (protótipo: fora do celular; no app só o fundo do diálogo) |
+| `--shadow` | `0 10px 30px rgba(0,0,0,.5)` | (protótipo: sombra do celular) |
 
-Contraste: todo texto ≥ 4,5:1 (auditado no navegador em 320–1440 px).
+## Classes Tailwind das telas existentes → tokens da Dani
 
-## Aplicação
-
-- Fundo claro `#FAF9F6`, texto borgonha. Superfície escura borgonha, texto off-white.
-- Botão primário: borgonha com texto off-white. Secundário: off-white, texto e borda borgonha.
-- Campos: off-white com borda borgonha 30%. Blocos de prompt do Estúdio: borgonha com texto off-white.
-- Card destacado (próxima ação, mapa, perfil): borgonha. Cards neutros: off-white com borda.
-- Hierarquia por opacidade, borda e espaçamento — não por cores novas. No Início, um único bloco
-  borgonha (a próxima ação).
-
-## Exceção congelada: menu inferior
-
-O menu inferior (`src/components/layout/bottom-nav.tsx` + `.mvf-glass`) foi aprovado e **não muda**
-com a paleta global. Usa tokens próprios com os valores aprovados:
-
-| Token | Valor |
+| Classe | Token |
 |---|---|
-| `--nav-glass` | `164 5 45` (vidro a 85%, blur 16 px, saturação 150%) |
-| `--nav-fg` | `#FFFBF8` (rótulo ativo; bolha 15% + anel 30%) |
-| `--nav-fg-muted` | `#F2D9DC` (rótulo inativo) |
-| `--nav-accent` | `#F6EFE0` (foco) |
+| `bg-canvas` | `--bg` |
+| `bg-card` | `--surface` |
+| `bg-surface`, `bg-blush-strong` | `--surface2` |
+| `bg-blush` | `--brand-soft` |
+| `bg-brand`, `bg-wine`, `border-brand`, `ring-brand` | `--brand` |
+| `text-fg` | `--ink` |
+| `text-muted`, `text-subtle` | `--muted` |
+| `border-line`, `border-line-strong` | `--line` |
+| `text-accent` (destaque, link) | `--accent-text` |
+| `bg-success`/`bg-success-soft` | `--ok` / `--ok-soft` |
+| `text-paper`, `text-on-wine` (sobre `--brand`) | `--brand-ink` |
+| `bg-paper text-on-paper` | `.btn.light` (`#fff` / `#7d0a26`) — variante de botão, **não** é modo claro |
+| `bg-player` | `.player` (`#2a0710`), fundo de vídeo/imagem |
 
-O teste de paleta só aceita esses valores dentro do menu. Para mudar o menu, é preciso decisão nova.
+Regra: texto em `--brand` sobre o fundo escuro não tem contraste; use `text-accent`. Cor nova só se existir
+no CSS da Dani — o teste `src/lib/design/palette.test.ts` lê o original e recusa qualquer outra.
 
-## Selos de demonstração
+## Componentes da Dani
 
-Sem selos decorativos em cabeçalhos, títulos e cards. `DemoBadge` virou uma **nota de texto discreta**,
-usada só onde evita confusão entre simulação e realidade (resultado do Estúdio “modelo local (sem IA)”,
-“Produto demonstrativo”, “Aula de exemplo”, solicitações “só nesta sessão, nada foi enviado”, salvamento
-“só nesta aba”). Avisos contextuais (Lives, Marketplace, Regras, Avisos NUMI, publicação/denúncia
-simuladas) continuam. Controles internos da demo: Perfil (celular), lateral (desktop), painel recolhido
-no fim da Tribo e `/gestao`.
+`src/app/dani.css` é **gerado** (`npm run dani-css`) a partir do original: mesmos valores, escopado em `.dani`
+(telas desenhadas por ela), sem a moldura do protótipo. Diferenças: `.ring` → `.pring` e keyframes `dani-*`.
+Não editar à mão. Ícones: `src/lib/design/dani-icons.ts` + `<DaniIcon>` (cópia literal do `ICONS` do protótipo).
+
+## Tipografia
+
+Plus Jakarta Sans 400, 500, 600, 700, 800 (`next/font/google`, servida pelo próprio app). Fallback
+`system-ui, -apple-system, Segoe UI, sans-serif`. Corpo 15 px, `line-height: 1.45`.
+
+## Foco e movimento
+
+Foco: `outline: 3px solid var(--accent-text); outline-offset: 2px; border-radius: 10px`. Animações da Dani
+respeitam `prefers-reduced-motion` (regras dela) e o redutor global do app.

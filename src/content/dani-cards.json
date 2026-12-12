@@ -1,0 +1,5265 @@
+{
+ "version": "dani-cards-1",
+ "prototypeSha256": "9fd30ed293a46ed1b508c5b66408d20cfa4aebba0b822afd1521f1ab06120281",
+ "axes": {
+  "V1": [],
+  "V2": [],
+  "V3": [],
+  "PRES": [],
+  "B01": [],
+  "B02": [],
+  "B03": [
+   "ap"
+  ],
+  "B04": [
+   "ap"
+  ],
+  "B05": [
+   "ap",
+   "nm"
+  ],
+  "B06": [],
+  "B07": [],
+  "B37": [],
+  "B09": [
+   "s"
+  ],
+  "B10": [],
+  "B31": [],
+  "B35": [],
+  "B39": [],
+  "B11": [],
+  "B13": [
+   "c"
+  ],
+  "B14": [
+   "x"
+  ],
+  "B15": [],
+  "B16": [
+   "m"
+  ],
+  "B18": [
+   "s"
+  ],
+  "B32": [],
+  "B33": [],
+  "B12": [],
+  "B19": [
+   "n"
+  ],
+  "B21": [
+   "s"
+  ],
+  "B22": [],
+  "B28": [],
+  "B40": [],
+  "B41": [
+   "h"
+  ],
+  "B29": [],
+  "B23": [
+   "dd"
+  ],
+  "B24": [],
+  "B36": [],
+  "B26": [
+   "g"
+  ],
+  "B38": [],
+  "B42": []
+ },
+ "variants": {
+  "V1": {
+   "": {
+    "id": "V1",
+    "t": "Assista: Como funciona o seu app 🎥",
+    "min": 3,
+    "steps": [],
+    "check": [
+     "Assisti o vídeo até o fim"
+    ],
+    "lessons": [
+     [
+      "Como o curso funciona",
+      "Módulo 1"
+     ]
+    ]
+   }
+  },
+  "V2": {
+   "": {
+    "id": "V2",
+    "t": "Assista: Tribo das senhoras 🎥",
+    "min": 3,
+    "steps": [],
+    "check": [
+     "Assisti o vídeo até o fim"
+    ],
+    "lessons": [
+     [
+      "Tribo das senhoras",
+      "Módulo 1"
+     ]
+    ]
+   }
+  },
+  "V3": {
+   "": {
+    "id": "V3",
+    "t": "Assista: Como se tornar uma senhora 🎥",
+    "min": 3,
+    "steps": [],
+    "check": [
+     "Assisti o vídeo até o fim"
+    ],
+    "lessons": [
+     [
+      "Decisão para se tornar uma senhora",
+      "Módulo 1"
+     ]
+    ]
+   }
+  },
+  "PRES": {
+   "": {
+    "id": "PRES",
+    "t": "Se apresente na tribo 💗",
+    "min": 5,
+    "steps": [],
+    "check": [
+     "Publiquei minha apresentação"
+    ],
+    "lessons": [
+     [
+      "Como acessar a comunidade de avisos MVF",
+      "Módulo 2"
+     ]
+    ]
+   }
+  },
+  "B01": {
+   "": {
+    "id": "B01",
+    "t": "Ligue a VPN para vender no Brasil 🌎",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Baixe uma VPN no celular",
+      "d": "ProtonVPN ou Windscribe. A versão gratuita funciona."
+     },
+     {
+      "t": "Ative a VPN e escolha Brasil",
+      "d": "Siga o print da VPN que você baixou.",
+      "h": "<div class=\"prints\"><figure><figcaption>ProtonVPN: toque em <b>Brazil</b></figcaption><div class=\"print\"><img src=\"/jornada-dani/proton.jpg\" alt=\"Tela da ProtonVPN com a lista de países\"><em class=\"pino\" style=\"left:31%;top:82%\">1</em></div></figure>\n<figure><figcaption>Windscribe: <b>1</b> toque em Locations e escolha Brazil · <b>2</b> ligue no botão</figcaption><div class=\"print\"><img src=\"/jornada-dani/wind.jpg\" alt=\"Tela da Windscribe\"><em class=\"pino\" style=\"left:54%;top:78%\">1</em><em class=\"pino\" style=\"left:86%;top:32%\">2</em></div></figure></div>"
+     },
+     {
+      "t": "Com a VPN ligada, abra o TikTok",
+      "d": "Se for criar a conta, selecione Brasil como país."
+     },
+     {
+      "t": "Ligue a VPN sempre antes de entrar no TikTok",
+      "d": ""
+     }
+    ],
+    "check": [
+     "A VPN está ligada no Brasil"
+    ],
+    "lessons": [
+     [
+      "Como começar estando fora do Brasil",
+      "Módulo 5"
+     ]
+    ]
+   }
+  },
+  "B02": {
+   "": {
+    "id": "B02",
+    "t": "Crie a conta do jeito certo",
+    "min": 20,
+    "steps": [
+     {
+      "t": "Crie um e-mail novo",
+      "d": "Use esse e-mail somente para o trabalho. É por ele que o TikTok vai se comunicar com você, e você não vai querer perder um e-mail.",
+      "g": {
+       "t": [
+        [
+         "g1",
+         "Entre em workspace.google.com/intl/pt-BR/gmail e clique em Criar uma conta.",
+         [
+          5,
+          74,
+          15,
+          13
+         ],
+         null
+        ],
+        [
+         "g2",
+         "Clique em Para uso pessoal.",
+         [
+          54,
+          35,
+          35,
+          14
+         ],
+         null
+        ],
+        [
+         "g3",
+         "Coloque seu nome e sobrenome.",
+         [
+          52,
+          28,
+          45,
+          37
+         ],
+         null
+        ],
+        [
+         "g4",
+         "Coloque suas informações básicas.",
+         [
+          52,
+          28,
+          45,
+          33
+         ],
+         null
+        ],
+        [
+         "g5",
+         "Crie um endereço de e-mail.",
+         [
+          52,
+          46,
+          45,
+          25
+         ],
+         null
+        ],
+        [
+         "g6",
+         "Crie sua senha.",
+         [
+          52,
+          27,
+          45,
+          34
+         ],
+         null
+        ],
+        [
+         "g7",
+         "Siga o passo a passo para confirmar a conta.",
+         null,
+         null
+        ]
+       ],
+       "link": [
+        "https://workspace.google.com/intl/pt-BR/gmail/",
+        "Abrir o Gmail"
+       ]
+      }
+     },
+     {
+      "t": "Crie a conta do TikTok com esse e-mail",
+      "d": "Jamais use outra rede social para entrar no TikTok.",
+      "g": {
+       "t": [
+        [
+         "c1",
+         "Toque em Criar uma conta.",
+         [
+          35,
+          84,
+          30,
+          4
+         ],
+         null
+        ],
+        [
+         "c2",
+         "Coloque a sua data de nascimento.",
+         [
+          8,
+          32.5,
+          84,
+          5
+         ],
+         null
+        ],
+        [
+         "c3",
+         "Toque em Usar e-mail e use o e-mail que você criou.",
+         [
+          4,
+          43.5,
+          28,
+          8
+         ],
+         null
+        ],
+        [
+         "c4",
+         "Crie uma senha forte.",
+         [
+          6,
+          25,
+          88,
+          11
+         ],
+         null
+        ],
+        [
+         "c5",
+         "Coloque o seu nome.",
+         [
+          6,
+          53,
+          88,
+          15
+         ],
+         null
+        ]
+       ],
+       "cel": true
+      }
+     },
+     {
+      "t": "Sua conta precisa ser uma conta pessoal",
+      "d": "Como você criou a conta do zero, ela já nasceu como pessoal. Nunca mude para conta comercial.",
+      "ok": true
+     },
+     {
+      "t": "Ative a verificação de duas etapas",
+      "d": "Proteja sua conta: é ali que o seu dinheiro vai estar armazenado antes de ser transferido para a sua conta bancária. Recomendo ativar pelo menos 2 formas.",
+      "g": {
+       "t": [
+        [
+         "t1",
+         "Toque nos 3 risquinhos.",
+         [
+          88,
+          18,
+          10,
+          9
+         ],
+         null
+        ],
+        [
+         "t2",
+         "Toque em Configurações e privacidade.",
+         [
+          19,
+          57,
+          79,
+          5
+         ],
+         null
+        ],
+        [
+         "t3",
+         "Toque em Segurança e permissões.",
+         [
+          3,
+          76.5,
+          94,
+          5
+         ],
+         null
+        ],
+        [
+         "t5",
+         "Toque em Verificação em duas etapas.",
+         [
+          3,
+          85.5,
+          94,
+          9
+         ],
+         null
+        ],
+        [
+         "t6",
+         "Ative pelo menos 2 formas.",
+         [
+          2,
+          34.5,
+          96,
+          43
+         ],
+         null
+        ]
+       ],
+       "cel": true
+      }
+     },
+     {
+      "t": "Leia as diretrizes da comunidade",
+      "d": "Não se preocupe, eu resumi pra você (:",
+      "rules": true
+     }
+    ],
+    "check": [
+     "A conta é pessoal",
+     "A verificação em duas etapas está ligada"
+    ],
+    "lessons": [
+     [
+      "Criando sua conta do jeito certo",
+      "Módulo 5"
+     ]
+    ]
+   }
+  },
+  "B03": {
+   "ap=0": {
+    "id": "B03",
+    "t": "Confira a conta que você já tem",
+    "min": 10,
+    "steps": [],
+    "check": [
+     "Respondi as 4 perguntas",
+     "Conferi foto, nome, @ e bio"
+    ],
+    "lessons": [
+     [
+      "Criando sua conta do jeito certo",
+      "Módulo 5"
+     ]
+    ],
+    "extra": "<h3>Responda sobre a sua conta</h3><div class=\"todo\"><div class=\"item \"><div class=\"row\"><span class=\"box\">1</span><b>A sua conta é pessoal?</b></div>\n    <div class=\"yn\"><button class=\"\" data-act=\"sn\" data-i=\"0\" data-v=\"sim\" aria-pressed=\"false\">Sim</button><button class=\"\" data-act=\"sn\" data-i=\"0\" data-v=\"nao\" aria-pressed=\"false\">Não</button></div>\n    <button class=\"mini\" data-act=\"qhow\" data-i=\"0\" aria-expanded=\"false\">Quero o passo a passo</button>\n    </div><div class=\"item \"><div class=\"row\"><span class=\"box\">2</span><b>O público dessa conta é o mesmo que vai comprar de você?</b></div>\n    <div class=\"yn\"><button class=\"\" data-act=\"sn\" data-i=\"1\" data-v=\"sim\" aria-pressed=\"false\">Sim</button><button class=\"\" data-act=\"sn\" data-i=\"1\" data-v=\"nao\" aria-pressed=\"false\">Não</button></div>\n    \n    </div><div class=\"item \"><div class=\"row\"><span class=\"box\">3</span><b>A sua conta está pública?</b></div>\n    <div class=\"yn\"><button class=\"\" data-act=\"sn\" data-i=\"2\" data-v=\"sim\" aria-pressed=\"false\">Sim</button><button class=\"\" data-act=\"sn\" data-i=\"2\" data-v=\"nao\" aria-pressed=\"false\">Não</button></div>\n    <button class=\"mini\" data-act=\"qhow\" data-i=\"2\" aria-expanded=\"false\">Quero o passo a passo</button>\n    </div><div class=\"item \"><div class=\"row\"><span class=\"box\">4</span><b>A verificação em duas etapas está ligada?</b></div>\n    <div class=\"yn\"><button class=\"\" data-act=\"sn\" data-i=\"3\" data-v=\"sim\" aria-pressed=\"false\">Sim</button><button class=\"\" data-act=\"sn\" data-i=\"3\" data-v=\"nao\" aria-pressed=\"false\">Não</button></div>\n    <button class=\"mini\" data-act=\"qhow\" data-i=\"3\" aria-expanded=\"false\">Quero o passo a passo</button>\n    </div></div><p class=\"shot-note\" style=\"margin-top:6px\">Prints ilustrativos. Os reais vêm da equipe.</p>\n    <h3 style=\"margin-top:20px\">Compare com o seu perfil</h3><div class=\"pfs\"><div class=\"pf ok\"><div class=\"pf-h\">✅ Certo</div><img class=\"av\" src=\"/jornada-dani/dani.jpg\" alt=\"Foto de perfil da Danielle\">\n    <b>Danielle</b><small>@danireiscreator</small><p>Aqui eu indico meus produtos que mais amo ❤️👇🏻</p></div><div class=\"pf no\"><div class=\"pf-h\">❌ Errado</div><img class=\"av\" src=\"/jornada-dani/loja.jpg\" alt=\"Logo Loja da Ana\">\n    <b>Loja da Ana</b><small>@cremesdabeleza</small><p>Creme que acaba com a celulite</p></div></div><div class=\"todo\" style=\"margin-top:10px\"><div class=\"item \"><div><b>Foto</b><div class=\"muted small\">Rosto nítido, boa luz, receptiva</div></div><div class=\"yn\"><button class=\"\" data-act=\"yn\" data-k=\"foto\" data-v=\"ok\">Está certo</button><button class=\"\" data-act=\"yn\" data-k=\"foto\" data-v=\"fix\">Ajustar</button></div></div><div class=\"item \"><div><b>Nome</b><div class=\"muted small\">Seu nome ou o da personagem</div></div><div class=\"yn\"><button class=\"\" data-act=\"yn\" data-k=\"nome\" data-v=\"ok\">Está certo</button><button class=\"\" data-act=\"yn\" data-k=\"nome\" data-v=\"fix\">Ajustar</button></div></div><div class=\"item \"><div><b>@</b><div class=\"muted small\">Simples e neutro, sem produto nem nicho</div></div><div class=\"yn\"><button class=\"\" data-act=\"yn\" data-k=\"arroba\" data-v=\"ok\">Está certo</button><button class=\"\" data-act=\"yn\" data-k=\"arroba\" data-v=\"fix\">Ajustar</button></div></div><div class=\"item \"><div><b>Bio</b><div class=\"muted small\">Curta, sem nome de produto e sem promessa</div></div><div class=\"yn\"><button class=\"\" data-act=\"yn\" data-k=\"bio\" data-v=\"ok\">Está certo</button><button class=\"\" data-act=\"yn\" data-k=\"bio\" data-v=\"fix\">Ajustar</button></div></div></div>"
+   },
+   "ap=1": {
+    "id": "B03",
+    "t": "Confira a conta que você já tem",
+    "min": 10,
+    "steps": [],
+    "check": [
+     "Respondi as 4 perguntas",
+     "Conferi foto, nome, @ e bio"
+    ],
+    "lessons": [
+     [
+      "Criando sua conta do jeito certo",
+      "Módulo 5"
+     ]
+    ],
+    "extra": "<h3>Responda sobre a sua conta</h3><div class=\"todo\"><div class=\"item \"><div class=\"row\"><span class=\"box\">1</span><b>A sua conta é pessoal?</b></div>\n    <div class=\"yn\"><button class=\"\" data-act=\"sn\" data-i=\"0\" data-v=\"sim\" aria-pressed=\"false\">Sim</button><button class=\"\" data-act=\"sn\" data-i=\"0\" data-v=\"nao\" aria-pressed=\"false\">Não</button></div>\n    <button class=\"mini\" data-act=\"qhow\" data-i=\"0\" aria-expanded=\"false\">Quero o passo a passo</button>\n    </div><div class=\"item \"><div class=\"row\"><span class=\"box\">2</span><b>O público dessa conta é o mesmo que vai comprar de você?</b></div>\n    <div class=\"yn\"><button class=\"\" data-act=\"sn\" data-i=\"1\" data-v=\"sim\" aria-pressed=\"false\">Sim</button><button class=\"\" data-act=\"sn\" data-i=\"1\" data-v=\"nao\" aria-pressed=\"false\">Não</button></div>\n    \n    </div><div class=\"item \"><div class=\"row\"><span class=\"box\">3</span><b>A sua conta está pública?</b></div>\n    <div class=\"yn\"><button class=\"\" data-act=\"sn\" data-i=\"2\" data-v=\"sim\" aria-pressed=\"false\">Sim</button><button class=\"\" data-act=\"sn\" data-i=\"2\" data-v=\"nao\" aria-pressed=\"false\">Não</button></div>\n    <button class=\"mini\" data-act=\"qhow\" data-i=\"2\" aria-expanded=\"false\">Quero o passo a passo</button>\n    </div><div class=\"item \"><div class=\"row\"><span class=\"box\">4</span><b>A verificação em duas etapas está ligada?</b></div>\n    <div class=\"yn\"><button class=\"\" data-act=\"sn\" data-i=\"3\" data-v=\"sim\" aria-pressed=\"false\">Sim</button><button class=\"\" data-act=\"sn\" data-i=\"3\" data-v=\"nao\" aria-pressed=\"false\">Não</button></div>\n    <button class=\"mini\" data-act=\"qhow\" data-i=\"3\" aria-expanded=\"false\">Quero o passo a passo</button>\n    </div></div><p class=\"shot-note\" style=\"margin-top:6px\">Prints ilustrativos. Os reais vêm da equipe.</p>\n    <h3 style=\"margin-top:20px\">Compare com o seu perfil</h3><div class=\"pfs\"><div class=\"pf ok\"><div class=\"pf-h\">✅ Certo</div><img class=\"av\" src=\"/jornada-dani/dani.jpg\" alt=\"Foto de perfil da Danielle\">\n    <b>Danielle</b><small>@danireiscreator</small><p>Aqui eu indico meus produtos que mais amo ❤️👇🏻</p></div><div class=\"pf no\"><div class=\"pf-h\">❌ Errado</div><img class=\"av\" src=\"/jornada-dani/loja.jpg\" alt=\"Logo Loja da Ana\">\n    <b>Loja da Ana</b><small>@cremesdabeleza</small><p>Creme que acaba com a celulite</p></div></div><div class=\"todo\" style=\"margin-top:10px\"><div class=\"item \"><div><b>Foto</b><div class=\"muted small\">Parece uma pessoa real</div></div><div class=\"yn\"><button class=\"\" data-act=\"yn\" data-k=\"foto\" data-v=\"ok\">Está certo</button><button class=\"\" data-act=\"yn\" data-k=\"foto\" data-v=\"fix\">Ajustar</button></div></div><div class=\"item \"><div><b>Nome</b><div class=\"muted small\">Seu nome ou o da personagem</div></div><div class=\"yn\"><button class=\"\" data-act=\"yn\" data-k=\"nome\" data-v=\"ok\">Está certo</button><button class=\"\" data-act=\"yn\" data-k=\"nome\" data-v=\"fix\">Ajustar</button></div></div><div class=\"item \"><div><b>@</b><div class=\"muted small\">Simples e neutro, sem produto nem nicho</div></div><div class=\"yn\"><button class=\"\" data-act=\"yn\" data-k=\"arroba\" data-v=\"ok\">Está certo</button><button class=\"\" data-act=\"yn\" data-k=\"arroba\" data-v=\"fix\">Ajustar</button></div></div><div class=\"item \"><div><b>Bio</b><div class=\"muted small\">Curta, sem nome de produto e sem promessa</div></div><div class=\"yn\"><button class=\"\" data-act=\"yn\" data-k=\"bio\" data-v=\"ok\">Está certo</button><button class=\"\" data-act=\"yn\" data-k=\"bio\" data-v=\"fix\">Ajustar</button></div></div></div>"
+   }
+  },
+  "B04": {
+   "ap=0": {
+    "id": "B04",
+    "t": "Coloque a foto de perfil certa 📸",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Escolha uma foto sua",
+      "d": "Bem iluminada e receptiva. Nunca logotipo de produto."
+     },
+     {
+      "t": "Troque a foto",
+      "d": "Toque no lápis acima do nome e em Alterar foto.",
+      "g": {
+       "t": [
+        [
+         "t1",
+         "Toque no lápis, acima do seu nome.",
+         [
+          3.5,
+          18,
+          8,
+          7
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Toque em Alterar Foto.",
+         [
+          35,
+          28.5,
+          30,
+          5
+         ],
+         null
+        ],
+        [
+         null,
+         "Escolha a nova foto na sua galeria.",
+         null,
+         null
+        ]
+       ],
+       "cel": true
+      }
+     }
+    ],
+    "check": [
+     "Meu rosto está nítido e com boa luz"
+    ],
+    "lessons": [
+     [
+      "Criando sua conta do jeito certo",
+      "Módulo 5"
+     ]
+    ],
+    "extraTitle": "Certo e errado",
+    "extra": "<div class=\"pfs\"><div class=\"pf ok\"><div class=\"pf-h\">✅ Certo</div><img class=\"av\" src=\"/jornada-dani/dani.jpg\" alt=\"Foto da Danielle, rosto nítido\"><p>Seu rosto, com boa luz</p></div><div class=\"pf no\"><div class=\"pf-h\">❌ Errado</div><img class=\"av\" src=\"/jornada-dani/loja.jpg\" alt=\"Logo Loja da Ana\"><p>Logo de loja ou produto</p></div></div>"
+   },
+   "ap=1": {
+    "id": "B04",
+    "t": "Coloque a foto de perfil certa 📸",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Pesquise uma foto de referência",
+      "d": "No Google: menina tirando foto com o celular no rosto pinterest. Salve uma."
+     },
+     {
+      "t": "Gere a foto no Gemini",
+      "d": "Envie a referência e cole o texto abaixo."
+     },
+     {
+      "t": "Confira se parece uma pessoa real",
+      "d": "Salve e coloque no perfil.",
+      "g": {
+       "t": [
+        [
+         "t1",
+         "Toque no lápis, acima do seu nome.",
+         [
+          3.5,
+          18,
+          8,
+          7
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Toque em Alterar Foto.",
+         [
+          35,
+          28.5,
+          30,
+          5
+         ],
+         null
+        ],
+        [
+         null,
+         "Escolha a nova foto na sua galeria.",
+         null,
+         null
+        ]
+       ],
+       "cel": true
+      }
+     }
+    ],
+    "check": [
+     "A foto parece uma pessoa real"
+    ],
+    "lessons": [
+     [
+      "Criando sua conta do jeito certo",
+      "Módulo 5"
+     ]
+    ],
+    "extraTitle": "Texto para colar no Gemini",
+    "extra": "<div class=\"copybox\"><p id=\"prompt\">Crie uma foto realista de uma mulher brasileira, natural, cabelos [castanhos/loiros/ruivos/crespos/ondulados], tirando uma foto no espelho, com o celular no rosto. Essa foto vai ser usada de perfil em uma rede social, então ela precisa ser nítida. Anexei um exemplo de foto pra você ter referência.</p><button class=\"mini\" data-act=\"copy\" data-from=\"prompt\">Copiar texto</button></div><div class=\"pfs\"><div class=\"pf ok\"><div class=\"pf-h\">✅ Certo</div><img class=\"av\" src=\"/jornada-dani/dani.jpg\" alt=\"Foto da Danielle, rosto nítido\"><p>Seu rosto, com boa luz</p></div><div class=\"pf no\"><div class=\"pf-h\">❌ Errado</div><img class=\"av\" src=\"/jornada-dani/loja.jpg\" alt=\"Logo Loja da Ana\"><p>Logo de loja ou produto</p></div></div>"
+   }
+  },
+  "B05": {
+   "ap=0|nm=0": {
+    "id": "B05",
+    "t": "Escolha seu nome e @",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Escolha um @ simples e neutro",
+      "d": "Sem nome de produto nem de nicho.",
+      "fiz": true,
+      "h": "<div class=\"print solo\"><img src=\"/jornada-dani/pf.jpg\" alt=\"O @ circulado no perfil\"><em class=\"anel\" style=\"left:2.5%;top:30%;width:29%;height:6.5%\"></em></div>"
+     },
+     {
+      "t": "No nome do perfil, use o seu nome",
+      "d": "É o nome que aparece em destaque.",
+      "fiz": true,
+      "h": "<div class=\"print solo\"><img src=\"/jornada-dani/pf.jpg\" alt=\"O nome circulado no perfil\"><em class=\"anel\" style=\"left:2.5%;top:18.5%;width:33%;height:10.5%\"></em></div>"
+     },
+     {
+      "t": "Passo a passo para trocar seu nome e @",
+      "d": "Nome de usuário (@): só pode alterar uma vez a cada 30 dias. Nome: só a cada 7 dias.",
+      "g": {
+       "t": [
+        [
+         "t1",
+         "Toque no lápis, acima do seu nome.",
+         [
+          3.5,
+          18,
+          8,
+          7
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Para mudar o nome, toque em Nome. Só dá para alterar a cada 7 dias.",
+         [
+          2,
+          37,
+          93,
+          5.5
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Para mudar o @, toque em Nome de usuário. Só dá para alterar a cada 30 dias.",
+         [
+          2,
+          45,
+          93,
+          7.8
+         ],
+         null
+        ]
+       ],
+       "cel": true
+      }
+     }
+    ],
+    "check": [
+     "Escolhi meu @",
+     "Coloquei o nome no perfil"
+    ],
+    "lessons": [
+     [
+      "Criando sua conta do jeito certo",
+      "Módulo 5"
+     ]
+    ],
+    "extraTitle": "Toque no @ que você gostou",
+    "extra": "<label class=\"small muted\" for=\"sob\">Seu sobrenome (para montar uma das opções)</label><input class=\"num\" id=\"sob\" data-n=\"qqnomeqq\" value=\"\" placeholder=\"Sobrenome\" style=\"width:100%;margin:4px 0 8px\"><div class=\"pills\"><button class=\"\" data-act=\"at\" data-i=\"0\" data-h=\"qqnomeqq.dicas\">@qqnomeqq.dicas</button><button class=\"\" data-act=\"at\" data-i=\"1\" data-h=\"qqnomeqqsobrenome\">@qqnomeqqsobrenome</button><button class=\"\" data-act=\"at\" data-i=\"2\" data-h=\"dicasdaqqnomeqq\">@dicasdaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"3\" data-h=\"qqnomeqq.daily\">@qqnomeqq.daily</button><button class=\"\" data-act=\"at\" data-i=\"4\" data-h=\"dailydaqqnomeqq\">@dailydaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"5\" data-h=\"qqnomeqq.rotina\">@qqnomeqq.rotina</button><button class=\"\" data-act=\"at\" data-i=\"6\" data-h=\"rotinadaqqnomeqq\">@rotinadaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"7\" data-h=\"qqnomeqqdicasdaily\">@qqnomeqqdicasdaily</button></div><p class=\"small muted\">Não trave aqui. O @ não precisa ser perfeito.</p>"
+   },
+   "ap=0|nm=1": {
+    "id": "B05",
+    "t": "Escolha seu nome e @",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Escolha um @ simples e neutro",
+      "d": "Sem nome de produto nem de nicho.",
+      "fiz": true,
+      "h": "<div class=\"print solo\"><img src=\"/jornada-dani/pf.jpg\" alt=\"O @ circulado no perfil\"><em class=\"anel\" style=\"left:2.5%;top:30%;width:29%;height:6.5%\"></em></div>"
+     },
+     {
+      "t": "No nome do perfil, use o seu nome",
+      "d": "É o nome que aparece em destaque.",
+      "fiz": true,
+      "h": "<div class=\"print solo\"><img src=\"/jornada-dani/pf.jpg\" alt=\"O nome circulado no perfil\"><em class=\"anel\" style=\"left:2.5%;top:18.5%;width:33%;height:10.5%\"></em></div>"
+     },
+     {
+      "t": "Passo a passo para trocar seu nome e @",
+      "d": "Nome de usuário (@): só pode alterar uma vez a cada 30 dias. Nome: só a cada 7 dias.",
+      "g": {
+       "t": [
+        [
+         "t1",
+         "Toque no lápis, acima do seu nome.",
+         [
+          3.5,
+          18,
+          8,
+          7
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Para mudar o nome, toque em Nome. Só dá para alterar a cada 7 dias.",
+         [
+          2,
+          37,
+          93,
+          5.5
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Para mudar o @, toque em Nome de usuário. Só dá para alterar a cada 30 dias.",
+         [
+          2,
+          45,
+          93,
+          7.8
+         ],
+         null
+        ]
+       ],
+       "cel": true
+      }
+     }
+    ],
+    "check": [
+     "Escolhi meu @",
+     "Coloquei o nome no perfil"
+    ],
+    "lessons": [
+     [
+      "Criando sua conta do jeito certo",
+      "Módulo 5"
+     ]
+    ],
+    "extraTitle": "Toque no @ que você gostou",
+    "extra": "<label class=\"small muted\" for=\"sob\">Seu sobrenome (para montar uma das opções)</label><input class=\"num\" id=\"sob\" data-n=\"qqnomeqq\" value=\"\" placeholder=\"Sobrenome\" style=\"width:100%;margin:4px 0 8px\"><div class=\"pills\"><button class=\"\" data-act=\"at\" data-i=\"0\" data-h=\"qqnomeqq.dicas\">@qqnomeqq.dicas</button><button class=\"\" data-act=\"at\" data-i=\"1\" data-h=\"qqnomeqqqqsobreqq\">@qqnomeqqqqsobreqq</button><button class=\"\" data-act=\"at\" data-i=\"2\" data-h=\"dicasdaqqnomeqq\">@dicasdaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"3\" data-h=\"qqnomeqq.daily\">@qqnomeqq.daily</button><button class=\"\" data-act=\"at\" data-i=\"4\" data-h=\"dailydaqqnomeqq\">@dailydaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"5\" data-h=\"qqnomeqq.rotina\">@qqnomeqq.rotina</button><button class=\"\" data-act=\"at\" data-i=\"6\" data-h=\"rotinadaqqnomeqq\">@rotinadaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"7\" data-h=\"qqnomeqqdicasdaily\">@qqnomeqqdicasdaily</button></div><p class=\"small muted\">Não trave aqui. O @ não precisa ser perfeito.</p>"
+   },
+   "ap=1|nm=0": {
+    "id": "B05",
+    "t": "Escolha seu nome e @",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Escolha um @ simples e neutro",
+      "d": "Sem nome de produto nem de nicho.",
+      "fiz": true,
+      "h": "<div class=\"print solo\"><img src=\"/jornada-dani/pf.jpg\" alt=\"O @ circulado no perfil\"><em class=\"anel\" style=\"left:2.5%;top:30%;width:29%;height:6.5%\"></em></div>"
+     },
+     {
+      "t": "No nome do perfil, use o nome da personagem",
+      "d": "É o nome que aparece em destaque.",
+      "fiz": true,
+      "h": "<div class=\"print solo\"><img src=\"/jornada-dani/pf.jpg\" alt=\"O nome circulado no perfil\"><em class=\"anel\" style=\"left:2.5%;top:18.5%;width:33%;height:10.5%\"></em></div>"
+     },
+     {
+      "t": "Passo a passo para trocar seu nome e @",
+      "d": "Nome de usuário (@): só pode alterar uma vez a cada 30 dias. Nome: só a cada 7 dias.",
+      "g": {
+       "t": [
+        [
+         "t1",
+         "Toque no lápis, acima do seu nome.",
+         [
+          3.5,
+          18,
+          8,
+          7
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Para mudar o nome, toque em Nome. Só dá para alterar a cada 7 dias.",
+         [
+          2,
+          37,
+          93,
+          5.5
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Para mudar o @, toque em Nome de usuário. Só dá para alterar a cada 30 dias.",
+         [
+          2,
+          45,
+          93,
+          7.8
+         ],
+         null
+        ]
+       ],
+       "cel": true
+      }
+     }
+    ],
+    "check": [
+     "Escolhi meu @",
+     "Coloquei o nome no perfil"
+    ],
+    "lessons": [
+     [
+      "Criando sua conta do jeito certo",
+      "Módulo 5"
+     ]
+    ],
+    "extraTitle": "Toque no @ que você gostou",
+    "extra": "<label class=\"small muted\" for=\"sob\">Seu sobrenome (para montar uma das opções)</label><input class=\"num\" id=\"sob\" data-n=\"qqnomeqq\" value=\"\" placeholder=\"Sobrenome\" style=\"width:100%;margin:4px 0 8px\"><div class=\"pills\"><button class=\"\" data-act=\"at\" data-i=\"0\" data-h=\"qqnomeqq.dicas\">@qqnomeqq.dicas</button><button class=\"\" data-act=\"at\" data-i=\"1\" data-h=\"qqnomeqqsobrenome\">@qqnomeqqsobrenome</button><button class=\"\" data-act=\"at\" data-i=\"2\" data-h=\"dicasdaqqnomeqq\">@dicasdaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"3\" data-h=\"qqnomeqq.daily\">@qqnomeqq.daily</button><button class=\"\" data-act=\"at\" data-i=\"4\" data-h=\"dailydaqqnomeqq\">@dailydaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"5\" data-h=\"qqnomeqq.rotina\">@qqnomeqq.rotina</button><button class=\"\" data-act=\"at\" data-i=\"6\" data-h=\"rotinadaqqnomeqq\">@rotinadaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"7\" data-h=\"qqnomeqqdicasdaily\">@qqnomeqqdicasdaily</button></div><p class=\"small muted\">Não trave aqui. O @ não precisa ser perfeito.</p>"
+   },
+   "ap=1|nm=1": {
+    "id": "B05",
+    "t": "Escolha seu nome e @",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Escolha um @ simples e neutro",
+      "d": "Sem nome de produto nem de nicho.",
+      "fiz": true,
+      "h": "<div class=\"print solo\"><img src=\"/jornada-dani/pf.jpg\" alt=\"O @ circulado no perfil\"><em class=\"anel\" style=\"left:2.5%;top:30%;width:29%;height:6.5%\"></em></div>"
+     },
+     {
+      "t": "No nome do perfil, use o nome da personagem",
+      "d": "É o nome que aparece em destaque.",
+      "fiz": true,
+      "h": "<div class=\"print solo\"><img src=\"/jornada-dani/pf.jpg\" alt=\"O nome circulado no perfil\"><em class=\"anel\" style=\"left:2.5%;top:18.5%;width:33%;height:10.5%\"></em></div>"
+     },
+     {
+      "t": "Passo a passo para trocar seu nome e @",
+      "d": "Nome de usuário (@): só pode alterar uma vez a cada 30 dias. Nome: só a cada 7 dias.",
+      "g": {
+       "t": [
+        [
+         "t1",
+         "Toque no lápis, acima do seu nome.",
+         [
+          3.5,
+          18,
+          8,
+          7
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Para mudar o nome, toque em Nome. Só dá para alterar a cada 7 dias.",
+         [
+          2,
+          37,
+          93,
+          5.5
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Para mudar o @, toque em Nome de usuário. Só dá para alterar a cada 30 dias.",
+         [
+          2,
+          45,
+          93,
+          7.8
+         ],
+         null
+        ]
+       ],
+       "cel": true
+      }
+     }
+    ],
+    "check": [
+     "Escolhi meu @",
+     "Coloquei o nome no perfil"
+    ],
+    "lessons": [
+     [
+      "Criando sua conta do jeito certo",
+      "Módulo 5"
+     ]
+    ],
+    "extraTitle": "Toque no @ que você gostou",
+    "extra": "<label class=\"small muted\" for=\"sob\">Seu sobrenome (para montar uma das opções)</label><input class=\"num\" id=\"sob\" data-n=\"qqnomeqq\" value=\"\" placeholder=\"Sobrenome\" style=\"width:100%;margin:4px 0 8px\"><div class=\"pills\"><button class=\"\" data-act=\"at\" data-i=\"0\" data-h=\"qqnomeqq.dicas\">@qqnomeqq.dicas</button><button class=\"\" data-act=\"at\" data-i=\"1\" data-h=\"qqnomeqqqqsobreqq\">@qqnomeqqqqsobreqq</button><button class=\"\" data-act=\"at\" data-i=\"2\" data-h=\"dicasdaqqnomeqq\">@dicasdaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"3\" data-h=\"qqnomeqq.daily\">@qqnomeqq.daily</button><button class=\"\" data-act=\"at\" data-i=\"4\" data-h=\"dailydaqqnomeqq\">@dailydaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"5\" data-h=\"qqnomeqq.rotina\">@qqnomeqq.rotina</button><button class=\"\" data-act=\"at\" data-i=\"6\" data-h=\"rotinadaqqnomeqq\">@rotinadaqqnomeqq</button><button class=\"\" data-act=\"at\" data-i=\"7\" data-h=\"qqnomeqqdicasdaily\">@qqnomeqqdicasdaily</button></div><p class=\"small muted\">Não trave aqui. O @ não precisa ser perfeito.</p>"
+   }
+  },
+  "B06": {
+   "": {
+    "id": "B06",
+    "t": "Crie sua bio magnética ✨",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Escolha um modelo",
+      "d": "Toque no que mais combina com você, ajuste com a sua cara e copie. Bio curta, sem nome de produto e sem promessa.",
+      "fiz": true,
+      "h": "<div class=\"models\" style=\"margin-top:10px\"><button class=\"model on\" data-act=\"bio\" data-i=\"0\"><span class=\"rad\"></span><span><small>Modelo 1</small>Mostro os produtos que eu testo e indico só os que eu AMO✨ Veja minha vitrine👇</span></button><button class=\"model \" data-act=\"bio\" data-i=\"1\"><span class=\"rad\"></span><span><small>Modelo 2</small>Mostro os produtos que eu uso e que valem a pena (e os que não) Veja meus favoritos 👇</span></button><button class=\"model \" data-act=\"bio\" data-i=\"2\"><span class=\"rad\"></span><span><small>Modelo 3</small>Testo e indico só o que funciona de verdade.</span></button><button class=\"model \" data-act=\"bio\" data-i=\"3\"><span class=\"rad\"></span><span><small>Modelo 4</small>Só indico o que eu realmente gosto na minha vitrine 👇</span></button><button class=\"model \" data-act=\"bio\" data-i=\"4\"><span class=\"rad\"></span><span><small>Modelo 5</small>Amiga que vai te ajudar a encontrar produtos no precinho aqui 👇🩷</span></button><button class=\"model \" data-act=\"bio\" data-i=\"5\"><span class=\"rad\"></span><span><small>Modelo 6</small>comprinhas que valem a pena 🩷✨</span></button><button class=\"model \" data-act=\"bio\" data-i=\"6\"><span class=\"rad\"></span><span><small>Modelo 7</small>testando coisas do dia a dia que valem muito a pena! ✨Mas eu só indico o que eu AMO MUITO 🩷</span></button><button class=\"model \" data-act=\"bio\" data-i=\"7\"><span class=\"rad\"></span><span><small>Modelo 8</small>Coisinhas que eu uso e indico pras amigas 🩷✨</span></button><button class=\"model \" data-act=\"bio\" data-i=\"8\"><span class=\"rad\"></span><span><small>Modelo 9</small>descobrindo produtos bons e indicando o que funciona aqui 💛</span></button><button class=\"model \" data-act=\"bio\" data-i=\"9\"><span class=\"rad\"></span><span><small>Modelo 10</small>Sua amiga que te indica os melhores produtinhos 💛✨</span></button></div><label class=\"small muted\" for=\"biotxt\" style=\"display:block;margin:12px 0 4px\">Edite a sua bio aqui</label><textarea id=\"biotxt\" class=\"edit\">Mostro os produtos que eu testo e indico só os que eu AMO✨ Veja minha vitrine👇</textarea><button class=\"mini\" data-act=\"copy\" data-from=\"biotxt\">Copiar minha bio</button>"
+     },
+     {
+      "t": "Copie e cole na bio",
+      "d": "Cole no campo Descrição do seu perfil e salve.",
+      "g": {
+       "t": [
+        [
+         "t1",
+         "Toque no lápis, acima do seu nome.",
+         [
+          3.5,
+          18,
+          8,
+          7
+         ],
+         null
+        ],
+        [
+         "f2",
+         "Toque em Descrição, cole a bio que você copiou e salve.",
+         [
+          2,
+          69,
+          93,
+          11.8
+         ],
+         null
+        ]
+       ],
+       "cel": true
+      }
+     }
+    ],
+    "check": [
+     "Colei a bio no meu perfil"
+    ],
+    "lessons": [
+     [
+      "Bio magnética",
+      "Módulo 5"
+     ]
+    ]
+   }
+  },
+  "B07": {
+   "": {
+    "id": "B07",
+    "t": "Chegue a 1.000 seguidores e libere sua vitrine 🚀",
+    "min": 15,
+    "steps": [
+     {
+      "t": "Faça o aquecimento todos os dias",
+      "d": "Siga a sua rotina 30-30-30.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B23\">Ir para a rotina 30-30-30</button>"
+     },
+     {
+      "t": "Entre em lives de crescimento todos os dias",
+      "d": "É o jeito mais rápido de ganhar os primeiros seguidores.",
+      "g": {
+       "t": [
+        [
+         "s1",
+         "Clique na lupa.",
+         [
+          89.5,
+          19,
+          8,
+          34
+         ],
+         null
+        ],
+        [
+         "s2",
+         "Busque por \"live de crescimento\".",
+         [
+          10.5,
+          1,
+          77,
+          5
+         ],
+         230
+        ],
+        [
+         "s2",
+         "Entre na live e siga o que o apresentador está falando para você ganhar seguidores.",
+         [
+          1.5,
+          12,
+          48,
+          37.5
+         ],
+         230
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Faça b-rolls da trend \"garotas apoiam garotas\"",
+      "d": "Para atrair pessoas.",
+      "g": {
+       "t": [
+        [
+         "s1",
+         "Clique na lupa.",
+         [
+          89.5,
+          19,
+          8,
+          34
+         ],
+         null
+        ],
+        [
+         "s3",
+         "Escreva \"garotas apoiam garotas\".",
+         [
+          10.5,
+          3,
+          77,
+          47
+         ],
+         null
+        ],
+        [
+         "s4",
+         "Se inspire nos vídeos e crie o seu próprio.",
+         null,
+         240
+        ]
+       ]
+      }
+     }
+    ],
+    "check": [
+     "Consegui alcançar meus 1.000 seguidores e liberar minha vitrine"
+    ],
+    "lessons": [
+     [
+      "Como conseguir seus 2 mil seguidores",
+      "Módulo 9"
+     ],
+     [
+      "A técnica do aquecimento",
+      "Módulo 5"
+     ]
+    ],
+    "goal": "Meta: 7 dias",
+    "extra": "<p class=\"small muted\">Seguidor de live não é cliente: ele ajuda a liberar a vitrine, quem compra chega pelo seu conteúdo. O TikTok pode remover seguidores que considerar artificiais, então o prazo varia.</p>"
+   }
+  },
+  "B37": {
+   "": {
+    "id": "B37",
+    "t": "Meu diário rumo aos 1.000 ✅",
+    "min": 10,
+    "steps": [],
+    "check": [
+     "Fiz as 3 ações nos 7 dias"
+    ],
+    "lessons": [],
+    "goal": "Todos os dias",
+    "intro": "Marque o que você fez hoje. Siga o seu plano normalmente e vá somando seguidores para liberar a vitrine.",
+    "extra": "<div class=\"pills\"><button class=\"on\" data-act=\"gdia\" data-i=\"0\" aria-pressed=\"true\">Dia 1</button><button class=\"\" data-act=\"gdia\" data-i=\"1\" aria-pressed=\"false\">Dia 2</button><button class=\"\" data-act=\"gdia\" data-i=\"2\" aria-pressed=\"false\">Dia 3</button><button class=\"\" data-act=\"gdia\" data-i=\"3\" aria-pressed=\"false\">Dia 4</button><button class=\"\" data-act=\"gdia\" data-i=\"4\" aria-pressed=\"false\">Dia 5</button><button class=\"\" data-act=\"gdia\" data-i=\"5\" aria-pressed=\"false\">Dia 6</button><button class=\"\" data-act=\"gdia\" data-i=\"6\" aria-pressed=\"false\">Dia 7</button></div>\n  <div class=\"check\" style=\"margin-top:10px\"><button class=\"chk \" data-act=\"gac\" data-i=\"0\" role=\"checkbox\" aria-checked=\"false\"><span class=\"box\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.2 4.2L19 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span>Fiz o aquecimento de conta</span></button><button class=\"chk \" data-act=\"gac\" data-i=\"1\" role=\"checkbox\" aria-checked=\"false\"><span class=\"box\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.2 4.2L19 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span>Entrei em uma live de crescimento</span></button><button class=\"chk \" data-act=\"gac\" data-i=\"2\" role=\"checkbox\" aria-checked=\"false\"><span class=\"box\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.2 4.2L19 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span>Postei um b-roll da trend</span></button></div>\n  <p class=\"small muted\">0 de 7 dias completos</p>\n  <label class=\"small muted\" for=\"seg\" style=\"display:block;margin:12px 0 4px\">Quantos seguidores você tem hoje?</label>\n  <input class=\"num\" id=\"seg\" data-k=\"seg\" inputmode=\"numeric\" value=\"\" placeholder=\"Ex.: 250\" style=\"width:100%\">\n  <div style=\"height:10px;border-radius:6px;background:var(--surface2);margin-top:8px;overflow:hidden\"><i id=\"segbar\" style=\"display:block;height:100%;width:0%;background:var(--brand)\"></i></div>\n  <p class=\"small muted\">Meta: 1.000 seguidores</p>"
+   }
+  },
+  "B09": {
+   "s=0": {
+    "id": "B09",
+    "t": "Faça seu cadastro de afiliada",
+    "min": 20,
+    "steps": [
+     {
+      "t": "Separe os documentos",
+      "d": "CPF, documento com foto (RG ou CNH), seu endereço e uma conta bancária ou chave PIX no seu nome.",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Faça a sua inscrição",
+      "d": "Pelo TikTok Studio, no TikTok Shop para criadores. A aprovação é automática.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Toque em TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "r11",
+         "Toque em Apply (inscrever-se).",
+         [
+          14,
+          90.5,
+          74,
+          6.5
+         ],
+         230
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Verifique sua identidade e seu endereço",
+      "d": "Primeiro a identidade, com nome e CPF. Depois o endereço, que é a única análise: leva de 1 a 3 dias úteis.",
+      "g": {
+       "t": [
+        [
+         "r5",
+         "Toque em Verificar.",
+         [
+          4,
+          92.5,
+          92,
+          7
+         ],
+         250
+        ],
+        [
+         "r6",
+         "Preencha nome, sobrenome, data de nascimento e CPF, iguais aos do documento, e toque em Enviar.",
+         [
+          4,
+          94,
+          92,
+          5.5
+         ],
+         220
+        ],
+        [
+         "r4",
+         "Depois, verifique o seu endereço.",
+         [
+          13,
+          66,
+          80,
+          22
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Cadastre sua conta ou PIX",
+      "d": "No mesmo CPF do cadastro.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Toque em TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "r10",
+         "Toque em Receita.",
+         [
+          48,
+          32,
+          18,
+          60
+         ],
+         null
+        ],
+        [
+         "r7",
+         "Toque em Definir.",
+         [
+          10,
+          70,
+          15,
+          13
+         ],
+         null
+        ],
+        [
+         "r8",
+         "Toque em Adicionar método de retirada.",
+         [
+          17,
+          79,
+          66,
+          17
+         ],
+         null
+        ],
+        [
+         "r9",
+         "Cadastre sua conta bancária ou seu PIX.",
+         [
+          2,
+          49,
+          96,
+          49
+         ],
+         null
+        ]
+       ]
+      }
+     }
+    ],
+    "check": [
+     "Fiz todo meu cadastro"
+    ],
+    "lessons": [
+     [
+      "Como se cadastrar no TikTok Shop",
+      "Módulo 9"
+     ]
+    ],
+    "extra": "<button class=\"btn ghost\" data-act=\"criar\" data-id=\"B10\">Meu cadastro não foi aprovado</button><button class=\"btn ghost\" data-act=\"criar\" data-id=\"B39\" style=\"margin-top:8px\">Ganhar comissões antes dos 1.000 seguidores</button>"
+   },
+   "s=1": {
+    "id": "B09",
+    "t": "Faça seu cadastro de afiliada",
+    "min": 20,
+    "steps": [
+     {
+      "t": "Separe os documentos",
+      "d": "CPF, documento com foto (RG ou CNH), seu endereço e uma conta bancária ou chave PIX no seu nome.",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Faça a sua inscrição",
+      "d": "Pelo TikTok Studio, no TikTok Shop para criadores. A aprovação é automática.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Toque em TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "r11",
+         "Toque em Apply (inscrever-se).",
+         [
+          14,
+          90.5,
+          74,
+          6.5
+         ],
+         230
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Verifique sua identidade e seu endereço",
+      "d": "Primeiro a identidade, com nome e CPF. Depois o endereço, que é a única análise: leva de 1 a 3 dias úteis.",
+      "g": {
+       "t": [
+        [
+         "r5",
+         "Toque em Verificar.",
+         [
+          4,
+          92.5,
+          92,
+          7
+         ],
+         250
+        ],
+        [
+         "r6",
+         "Preencha nome, sobrenome, data de nascimento e CPF, iguais aos do documento, e toque em Enviar.",
+         [
+          4,
+          94,
+          92,
+          5.5
+         ],
+         220
+        ],
+        [
+         "r4",
+         "Depois, verifique o seu endereço.",
+         [
+          13,
+          66,
+          80,
+          22
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Cadastre sua conta ou PIX",
+      "d": "No mesmo CPF do cadastro.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Toque em TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "r10",
+         "Toque em Receita.",
+         [
+          48,
+          32,
+          18,
+          60
+         ],
+         null
+        ],
+        [
+         "r7",
+         "Toque em Definir.",
+         [
+          10,
+          70,
+          15,
+          13
+         ],
+         null
+        ],
+        [
+         "r8",
+         "Toque em Adicionar método de retirada.",
+         [
+          17,
+          79,
+          66,
+          17
+         ],
+         null
+        ],
+        [
+         "r9",
+         "Cadastre sua conta bancária ou seu PIX.",
+         [
+          2,
+          49,
+          96,
+          49
+         ],
+         null
+        ]
+       ]
+      }
+     }
+    ],
+    "check": [
+     "Fiz todo meu cadastro"
+    ],
+    "lessons": [
+     [
+      "Como se cadastrar no TikTok Shop",
+      "Módulo 9"
+     ]
+    ],
+    "extra": "<button class=\"btn ghost\" data-act=\"criar\" data-id=\"B10\">Meu cadastro não foi aprovado</button>"
+   }
+  },
+  "B10": {
+   "": {
+    "id": "B10",
+    "t": "Resolva o cadastro não aprovado",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Leia o motivo informado pelo TikTok",
+      "d": "",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Se tiver opção, corrija e envie de novo",
+      "d": "",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Não tem opção de tentar novamente?",
+      "d": "Recomendamos criar uma conta do zero, porque provavelmente a sua conta está com restrição.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B02\">Ver o passo a passo para criar a conta</button>"
+     }
+    ],
+    "check": [
+     "Reenviei ou vou criar uma nova conta"
+    ],
+    "lessons": [
+     [
+      "Como se cadastrar no TikTok Shop",
+      "Módulo 9"
+     ]
+    ]
+   }
+  },
+  "B31": {
+   "": {
+    "id": "B31",
+    "t": "Conheça o painel de creator e o saque 💰",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Abra a Central de Criadores",
+      "d": "3 risquinhos, TikTok Studio, TikTok Shop para criadores.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Toque em TikTok Shop para criadores (Central do Criador).",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Veja a saúde da sua conta",
+      "d": "Na parte de cima aparece a sua conta e o status dela. O ideal é aparecer Íntegra.",
+      "ok": true,
+      "fiz": true,
+      "h": "<div class=\"print\" style=\"margin-top:8px\"><img src=\"/jornada-dani/v8.jpg\" alt=\"Status da conta no topo do painel\"><em class=\"anel\" style=\"left:21%;top:31%;width:28%;height:14%\"></em></div>"
+     },
+     {
+      "t": "Acompanhe o seu nível",
+      "d": "Fica logo abaixo. Conforme você sobe de nível, aparece ali.",
+      "ok": true,
+      "fiz": true,
+      "h": "<div class=\"print\" style=\"margin-top:8px\"><img src=\"/jornada-dani/v8.jpg\" alt=\"Nível no painel\"><em class=\"anel\" style=\"left:3%;top:72%;width:87%;height:22%\"></em></div>"
+     },
+     {
+      "t": "Veja as suas vendas",
+      "d": "Em GMV atribuído, itens vendidos e comissão estimada.",
+      "ok": true,
+      "fiz": true,
+      "h": "<div class=\"print\" style=\"margin-top:8px\"><img src=\"/jornada-dani/v9.jpg\" alt=\"Vendas no painel\"><em class=\"anel\" style=\"left:2%;top:38%;width:96%;height:60%\"></em></div>"
+     },
+     {
+      "t": "Conheça o kit de ferramentas",
+      "d": "Ali você gerencia a vitrine e os produtos, entra no mercado de produtos, vê a sua receita e troca a conta bancária, vê os convites de colaboração das marcas e acessa desafios, academia e seus benefícios.",
+      "ok": true,
+      "fiz": true,
+      "h": "<div class=\"print\" style=\"margin-top:8px;max-width:240px\"><img src=\"/jornada-dani/v10.jpg\" alt=\"Kit de ferramentas TikTok Shop\"></div>"
+     },
+     {
+      "t": "Veja o saque",
+      "d": "Fica dentro de Receita. O TikTok transfere às quartas-feiras.",
+      "g": {
+       "t": [
+        [
+         "r10",
+         "No kit de ferramentas, toque em Receita.",
+         [
+          48,
+          32,
+          18,
+          60
+         ],
+         null
+        ],
+        [
+         "v7",
+         "Aqui você vê o seu saldo e o histórico de ganhos.",
+         [
+          3,
+          3,
+          94,
+          57
+         ],
+         null
+        ],
+        [
+         "r7",
+         "Para cadastrar ou trocar a conta, toque em Definir.",
+         [
+          10,
+          70,
+          15,
+          13
+         ],
+         null
+        ],
+        [
+         "r8",
+         "Toque em Adicionar método de retirada.",
+         [
+          17,
+          79,
+          66,
+          17
+         ],
+         null
+        ],
+        [
+         "r9",
+         "Cadastre sua conta bancária ou seu PIX.",
+         [
+          2,
+          49,
+          96,
+          49
+         ],
+         null
+        ]
+       ]
+      }
+     }
+    ],
+    "check": [
+     "Entendi como usar o painel"
+    ],
+    "lessons": []
+   }
+  },
+  "B35": {
+   "": {
+    "id": "B35",
+    "t": "O que você já sabe fazer?",
+    "min": 5,
+    "steps": [],
+    "check": [
+     "Sei fazer tudo desta lista"
+    ],
+    "lessons": [],
+    "intro": "Marque o que você já sabe. No que não souber, toque em “Quero o passo a passo”.",
+    "extra": "<div class=\"item side\"><span class=\"box\">1</span><div class=\"tx\"><b style=\"display:block\">Mexer no painel de creator</b><button class=\"mini\" style=\"margin-right:6px;background:transparent;border:1px solid var(--muted);color:var(--ink)\" data-act=\"sk\" data-i=\"0\" aria-pressed=\"false\">Já sei</button> <button class=\"mini\" data-act=\"criar\" data-id=\"B31\">Quero o passo a passo</button></div></div><div class=\"item side\"><span class=\"box\">2</span><div class=\"tx\"><b style=\"display:block\">Montar a vitrine</b><button class=\"mini\" style=\"margin-right:6px;background:transparent;border:1px solid var(--muted);color:var(--ink)\" data-act=\"sk\" data-i=\"1\" aria-pressed=\"false\">Já sei</button> <button class=\"mini\" data-act=\"criar\" data-id=\"B11\">Quero o passo a passo</button></div></div><div class=\"item side\"><span class=\"box\">3</span><div class=\"tx\"><b style=\"display:block\">Colocar o link do produto no vídeo</b><button class=\"mini\" style=\"margin-right:6px;background:transparent;border:1px solid var(--muted);color:var(--ink)\" data-act=\"sk\" data-i=\"2\" aria-pressed=\"false\">Já sei</button> <button class=\"mini\" data-act=\"criar\" data-id=\"B12\">Quero o passo a passo</button></div></div><div class=\"item side\"><span class=\"box\">4</span><div class=\"tx\"><b style=\"display:block\">Pedir amostra reembolsável ou gratuita</b><button class=\"mini\" style=\"margin-right:6px;background:transparent;border:1px solid var(--muted);color:var(--ink)\" data-act=\"sk\" data-i=\"3\" aria-pressed=\"false\">Já sei</button> <button class=\"mini\" data-act=\"criar\" data-id=\"B16\">Quero o passo a passo</button></div></div><div class=\"item side\"><span class=\"box\">5</span><div class=\"tx\"><b style=\"display:block\">Ver as métricas</b><button class=\"mini\" style=\"margin-right:6px;background:transparent;border:1px solid var(--muted);color:var(--ink)\" data-act=\"sk\" data-i=\"4\" aria-pressed=\"false\">Já sei</button> <button class=\"mini\" data-act=\"criar\" data-id=\"B36\">Quero o passo a passo</button></div></div><div class=\"item side\"><span class=\"box\">6</span><div class=\"tx\"><b style=\"display:block\">Sacar o dinheiro</b><button class=\"mini\" style=\"margin-right:6px;background:transparent;border:1px solid var(--muted);color:var(--ink)\" data-act=\"sk\" data-i=\"5\" aria-pressed=\"false\">Já sei</button> <button class=\"mini\" data-act=\"criar\" data-id=\"B31\">Quero o passo a passo</button></div></div>"
+   }
+  },
+  "B39": {
+   "": {
+    "id": "B39",
+    "t": "Ganhe comissões com o Linkshare antes dos 1.000 seguidores 🔗",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Faça a verificação de idade",
+      "d": "Sem ela aprovada, o link funciona como um link comum e não paga comissão. Se já tinha gerado um link, gere de novo depois da aprovação.",
+      "g": {
+       "t": [
+        [
+         "r12",
+         "Toque em Verificar.",
+         [
+          16,
+          67,
+          68,
+          8
+         ],
+         230
+        ]
+       ]
+      },
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Escolha o produto certo",
+      "d": "Escolha pelas métricas antes de divulgar. É também o próximo passo do seu plano.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B13\">Ir para a escolha do produto</button>"
+     },
+     {
+      "t": "Gere e compartilhe o seu link",
+      "d": "Em Perfil, Central do Criador, escolha o produto que quer recomendar.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Toque em TikTok Shop para criadores (Central do Criador).",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "v1",
+         "Clique em Mercado de produtos.",
+         [
+          48,
+          32,
+          18,
+          52
+         ],
+         null
+        ],
+        [
+         "v2",
+         "Selecione o produto.",
+         [
+          3,
+          69,
+          94,
+          30
+         ],
+         240
+        ],
+        [
+         "v3",
+         "Clique em Compartilhar.",
+         [
+          3,
+          90.5,
+          46,
+          8.5
+         ],
+         240
+        ],
+        [
+         "v4",
+         "Clique em Copiar link. O produto vai direto para a sua vitrine.",
+         [
+          3,
+          80.5,
+          16,
+          16
+         ],
+         240
+        ]
+       ]
+      }
+     },
+     {
+      "t": "No vídeo, peça o comentário",
+      "d": "Quando criar conteúdo desse produto, na chamada para ação, peça para a pessoa comentar que você envia o link de compra no direct.",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Veja os seus produtos",
+      "d": "Dentro de Mercado de produtos, em Gerenciar.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Toque em TikTok Shop para criadores (Central do Criador).",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "v1",
+         "Clique em Mercado de produtos.",
+         [
+          48,
+          32,
+          18,
+          52
+         ],
+         null
+        ],
+        [
+         "v5",
+         "Clique em Gerenciar.",
+         [
+          51,
+          7,
+          22,
+          13
+         ],
+         null
+        ],
+        [
+         "v6",
+         "Aqui ficam os seus produtos.",
+         [
+          3,
+          69,
+          94,
+          30
+         ],
+         260
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Acompanhe os resultados",
+      "d": "Na Central do Criador você vê pedidos, produtos vendidos e comissão estimada.",
+      "fiz": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Fiz a verificação e compartilhei meu primeiro link"
+    ],
+    "lessons": [],
+    "intro": "O Linkshare é um link de produto ligado à sua conta. Você envia no WhatsApp, Instagram, Facebook ou TikTok e ganha comissão quando a compra vem por ele.",
+    "extraTitle": "Como a comissão é calculada",
+    "extra": "<ul class=\"dont\"><li>Comprou o produto que você enviou: em geral, 100% da comissão</li><li>Comprou outro produto pelo seu link: em geral, cerca de 50%</li><li>Vale para compras em até 14 dias depois do clique</li><li>Só conta pedido concluído, sem cancelamento ou reembolso</li><li>Cada link vale por até 100 dias</li></ul><a class=\"lnk\" href=\"https://seller-br.tiktok.com/university/essay?knowledge_id=924877269190418\" target=\"_blank\" rel=\"noopener\">Ler o guia oficial do TikTok ↗</a>"
+   }
+  },
+  "B11": {
+   "": {
+    "id": "B11",
+    "t": "Monte sua vitrine 🛒",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Escolha o produto certo",
+      "d": "Escolha pelas métricas antes de colocar na vitrine.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B13\">Ir para a escolha do produto</button>"
+     },
+     {
+      "t": "Adicione à vitrine",
+      "d": "Pelo TikTok Shop para criadores, no Mercado de produtos.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Abra o TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "v1",
+         "Entre no Mercado de produtos.",
+         [
+          48,
+          32,
+          18,
+          52
+         ],
+         null
+        ],
+        [
+         "v5",
+         "Pesquise o produto escolhido.",
+         [
+          3,
+          26,
+          94,
+          17
+         ],
+         null
+        ],
+        [
+         "w1",
+         "Quando escolher o produto, clique em Adicionar. Ele vai direto para a vitrine.",
+         [
+          3,
+          93,
+          48,
+          6
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Confira a sua vitrine",
+      "d": "Pelo botão Vitrine no seu perfil.",
+      "g": {
+       "t": [
+        [
+         "w2",
+         "No seu perfil, clique em Vitrine.",
+         [
+          66,
+          66,
+          22,
+          14
+         ],
+         null
+        ]
+       ]
+      }
+     }
+    ],
+    "check": [
+     "O produto está na minha vitrine"
+    ],
+    "lessons": [
+     [
+      "Como criar sua vitrine no perfil e adicionar produtos",
+      "Módulo 9"
+     ]
+    ],
+    "intro": "A vitrine é a sua loja dentro do TikTok: é onde ficam os produtos que você vende."
+   }
+  },
+  "B13": {
+   "c=0": {
+    "id": "B13",
+    "t": "Escolha o produto campeão 🏆",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Veja a sua categoria",
+      "d": "É nela que você vai pesquisar.",
+      "fiz": true,
+      "h": "<p class=\"small muted\">No Kalodata, busque categorias relacionadas com o que combina com você.</p>"
+     },
+     {
+      "t": "Crie sua conta no Kalodata",
+      "d": "Na conta gratuita você tem 10 pesquisas por dia.",
+      "g": {
+       "t": [
+        [
+         "k1",
+         "Baixe o app Kalodata no seu celular.",
+         null,
+         200
+        ],
+        [
+         "k2",
+         "Cadastre-se com o seu e-mail.",
+         [
+          5,
+          77,
+          90,
+          20
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Veja os 10 que mais venderam na semana",
+      "d": "De graça, você vê os 10 top produtos da categoria nos últimos 7 dias.",
+      "g": {
+       "t": [
+        [
+         "k3",
+         "Ao lado de Top produtos, toque em Mais. Confira se no topo está Brasil.",
+         [
+          81,
+          63,
+          16,
+          8
+         ],
+         null
+        ],
+        [
+         "k4",
+         "Toque em Categorias.",
+         [
+          28,
+          43,
+          26,
+          7
+         ],
+         null
+        ],
+        [
+         "k5",
+         "Selecione a sua categoria.",
+         null,
+         240
+        ],
+        [
+         "k4",
+         "Agora toque em Últimos 30 dias.",
+         [
+          55,
+          43,
+          33,
+          7
+         ],
+         null
+        ],
+        [
+         "k6",
+         "Mude para Últimos 7 dias.",
+         [
+          2,
+          45,
+          96,
+          12
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Filtre pela afinidade",
+      "d": "Desses 10, qual você se identifica em divulgar e qual o seu público teria mais chance de comprar?",
+      "fiz": true,
+      "h": "<div class=\"tip\"><span>💡</span><div><b>Exemplo</b>Pode aparecer roupa íntima, tapa peito ou sutiã que não faz sentido para você divulgar, ou que o seu público não compraria.</div></div>"
+     },
+     {
+      "t": "Veja se tem valor agregado",
+      "d": "Parece mais caro do que custa? Está mais barato no TikTok do que na loja? Pergunte isso para cada produto.",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Pesquise o nome no TikTok Shop",
+      "d": "Anote o nome do produto que viu no Kalodata e pesquise por ele.",
+      "fiz": true,
+      "h": "<div class=\"print\" style=\"margin-top:8px\"><img src=\"/jornada-dani/v5.jpg\" alt=\"Busca no mercado de produtos\"><em class=\"anel\" style=\"left:3%;top:26%;width:94%;height:17%\"></em></div>"
+     },
+     {
+      "t": "Escolha a melhor loja",
+      "d": "O mesmo produto pode ter vários fornecedores. Fique com a loja com mais avaliações, estoque e entregas. Menos de 50 vendas e nenhuma avaliação, não afilie.",
+      "g": {
+       "t": [
+        [
+         "k7",
+         "No produto, olhe a nota, as avaliações e quantos foram vendidos.",
+         [
+          3,
+          85,
+          64,
+          11
+         ],
+         null
+        ],
+        [
+         "k8",
+         "Em Avaliações, role até a loja e veja as vendas e as entregas.",
+         [
+          3,
+          10,
+          94,
+          82
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Confira as métricas do produto",
+      "d": "Estoque e números ficam nos detalhes da promoção.",
+      "g": {
+       "t": [
+        [
+         "k9",
+         "No produto, toque nas duas setinhas, onde aparece Ganhe por venda.",
+         [
+          2,
+          62,
+          96,
+          28
+         ],
+         null
+        ],
+        [
+         "k10",
+         "Veja quantos produtos a loja tem em estoque.",
+         [
+          68,
+          13,
+          26,
+          39
+         ],
+         null
+        ],
+        [
+         "k11",
+         "Role e veja as métricas do produto nos últimos 7 dias.",
+         [
+          2,
+          29,
+          95,
+          68
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Na dúvida, qual link colocar?",
+      "d": "Teste o mais barato. Se a loja ou as métricas forem ruins, teste o que está anunciado e depois o da loja mais forte.",
+      "fiz": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Passei o produto pelos critérios"
+    ],
+    "lessons": [
+     [
+      "Como buscar produtos campeões",
+      "Módulo 9"
+     ],
+     [
+      "Critérios para escolher seu produto",
+      "Módulo 3"
+     ]
+    ],
+    "intro": "Se você está começando, escolha no máximo 3 produtos. Grave pelo menos 20 vídeos de um produto antes de trocar.",
+    "extraTitle": "Ferramenta: confira os números (últimos 7 dias)",
+    "extra": "<div class=\"calc\"><label>CTR (%)<input class=\"num\" id=\"n-ctr\" inputmode=\"decimal\" data-k=\"ctr\" value=\"\" placeholder=\"mínimo 4%\"><i id=\"r-ctr\"></i></label><label>Conversão (%)<input class=\"num\" id=\"n-cv\" inputmode=\"decimal\" data-k=\"cv\" value=\"\" placeholder=\"mínimo 10%\"><i id=\"r-cv\"></i></label><label>Criadores vendendo<input class=\"num\" id=\"n-cr\" inputmode=\"decimal\" data-k=\"cr\" value=\"\" placeholder=\"no máximo 2.000\"><i id=\"r-cr\"></i></label><p class=\"small muted\">Conversão = quem comprou dividido por quem pôs no carrinho. No TikTok, divida Pedidos por Usuários que adicionaram ao carrinho. Nenhuma métrica decide sozinha: olhe o conjunto.</p></div>"
+   },
+   "c=1": {
+    "id": "B13",
+    "t": "Escolha o produto campeão 🏆",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Veja a sua categoria",
+      "d": "É nela que você vai pesquisar.",
+      "fiz": true,
+      "h": "<p class=\"small muted\">Você marcou: Zzcategoriazz. No Kalodata, busque categorias relacionadas com isso.</p>"
+     },
+     {
+      "t": "Crie sua conta no Kalodata",
+      "d": "Na conta gratuita você tem 10 pesquisas por dia.",
+      "g": {
+       "t": [
+        [
+         "k1",
+         "Baixe o app Kalodata no seu celular.",
+         null,
+         200
+        ],
+        [
+         "k2",
+         "Cadastre-se com o seu e-mail.",
+         [
+          5,
+          77,
+          90,
+          20
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Veja os 10 que mais venderam na semana",
+      "d": "De graça, você vê os 10 top produtos da categoria nos últimos 7 dias.",
+      "g": {
+       "t": [
+        [
+         "k3",
+         "Ao lado de Top produtos, toque em Mais. Confira se no topo está Brasil.",
+         [
+          81,
+          63,
+          16,
+          8
+         ],
+         null
+        ],
+        [
+         "k4",
+         "Toque em Categorias.",
+         [
+          28,
+          43,
+          26,
+          7
+         ],
+         null
+        ],
+        [
+         "k5",
+         "Selecione a sua categoria.",
+         null,
+         240
+        ],
+        [
+         "k4",
+         "Agora toque em Últimos 30 dias.",
+         [
+          55,
+          43,
+          33,
+          7
+         ],
+         null
+        ],
+        [
+         "k6",
+         "Mude para Últimos 7 dias.",
+         [
+          2,
+          45,
+          96,
+          12
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Filtre pela afinidade",
+      "d": "Desses 10, qual você se identifica em divulgar e qual o seu público teria mais chance de comprar?",
+      "fiz": true,
+      "h": "<div class=\"tip\"><span>💡</span><div><b>Exemplo</b>Pode aparecer roupa íntima, tapa peito ou sutiã que não faz sentido para você divulgar, ou que o seu público não compraria.</div></div>"
+     },
+     {
+      "t": "Veja se tem valor agregado",
+      "d": "Parece mais caro do que custa? Está mais barato no TikTok do que na loja? Pergunte isso para cada produto.",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Pesquise o nome no TikTok Shop",
+      "d": "Anote o nome do produto que viu no Kalodata e pesquise por ele.",
+      "fiz": true,
+      "h": "<div class=\"print\" style=\"margin-top:8px\"><img src=\"/jornada-dani/v5.jpg\" alt=\"Busca no mercado de produtos\"><em class=\"anel\" style=\"left:3%;top:26%;width:94%;height:17%\"></em></div>"
+     },
+     {
+      "t": "Escolha a melhor loja",
+      "d": "O mesmo produto pode ter vários fornecedores. Fique com a loja com mais avaliações, estoque e entregas. Menos de 50 vendas e nenhuma avaliação, não afilie.",
+      "g": {
+       "t": [
+        [
+         "k7",
+         "No produto, olhe a nota, as avaliações e quantos foram vendidos.",
+         [
+          3,
+          85,
+          64,
+          11
+         ],
+         null
+        ],
+        [
+         "k8",
+         "Em Avaliações, role até a loja e veja as vendas e as entregas.",
+         [
+          3,
+          10,
+          94,
+          82
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Confira as métricas do produto",
+      "d": "Estoque e números ficam nos detalhes da promoção.",
+      "g": {
+       "t": [
+        [
+         "k9",
+         "No produto, toque nas duas setinhas, onde aparece Ganhe por venda.",
+         [
+          2,
+          62,
+          96,
+          28
+         ],
+         null
+        ],
+        [
+         "k10",
+         "Veja quantos produtos a loja tem em estoque.",
+         [
+          68,
+          13,
+          26,
+          39
+         ],
+         null
+        ],
+        [
+         "k11",
+         "Role e veja as métricas do produto nos últimos 7 dias.",
+         [
+          2,
+          29,
+          95,
+          68
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Na dúvida, qual link colocar?",
+      "d": "Teste o mais barato. Se a loja ou as métricas forem ruins, teste o que está anunciado e depois o da loja mais forte.",
+      "fiz": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Passei o produto pelos critérios"
+    ],
+    "lessons": [
+     [
+      "Como buscar produtos campeões",
+      "Módulo 9"
+     ],
+     [
+      "Critérios para escolher seu produto",
+      "Módulo 3"
+     ]
+    ],
+    "intro": "Se você está começando, escolha no máximo 3 produtos. Grave pelo menos 20 vídeos de um produto antes de trocar.",
+    "extraTitle": "Ferramenta: confira os números (últimos 7 dias)",
+    "extra": "<div class=\"calc\"><label>CTR (%)<input class=\"num\" id=\"n-ctr\" inputmode=\"decimal\" data-k=\"ctr\" value=\"\" placeholder=\"mínimo 4%\"><i id=\"r-ctr\"></i></label><label>Conversão (%)<input class=\"num\" id=\"n-cv\" inputmode=\"decimal\" data-k=\"cv\" value=\"\" placeholder=\"mínimo 10%\"><i id=\"r-cv\"></i></label><label>Criadores vendendo<input class=\"num\" id=\"n-cr\" inputmode=\"decimal\" data-k=\"cr\" value=\"\" placeholder=\"no máximo 2.000\"><i id=\"r-cr\"></i></label><p class=\"small muted\">Conversão = quem comprou dividido por quem pôs no carrinho. No TikTok, divida Pedidos por Usuários que adicionaram ao carrinho. Nenhuma métrica decide sozinha: olhe o conjunto.</p></div>"
+   }
+  },
+  "B14": {
+   "x=0": {
+    "id": "B14",
+    "t": "Audite os produtos que você tem em casa 🏠",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Procure o mesmo produto no TikTok Shop",
+      "d": "Não importa que seja de loja diferente, mas precisa ser exatamente o mesmo produto, senão você vai tomar restrição.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Abra o TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "v1",
+         "Entre no Mercado de produtos.",
+         [
+          48,
+          32,
+          18,
+          52
+         ],
+         null
+        ],
+        [
+         "v5",
+         "Pesquise o produto escolhido.",
+         [
+          3,
+          26,
+          94,
+          17
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Passe o produto pelo filtro",
+      "d": "Veja afinidade, valor agregado, loja e métricas.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B13\">Ver o filtro do produto campeão</button>"
+     },
+     {
+      "t": "Se passou no filtro, você pode usar",
+      "d": "Se não passou, escolha outro pelo produto campeão.",
+      "fiz": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Escolhi meu primeiro produto"
+    ],
+    "lessons": [
+     [
+      "Critérios para escolher seu produto",
+      "Módulo 3"
+     ]
+    ],
+    "intro": "Só vale para produto que você realmente tem em casa."
+   },
+   "x=1": {
+    "id": "B14",
+    "t": "Audite os produtos que você tem em casa 🏠",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Procure o mesmo produto no TikTok Shop",
+      "d": "Não importa que seja de loja diferente, mas precisa ser exatamente o mesmo produto, senão você vai tomar restrição.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Abra o TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "v1",
+         "Entre no Mercado de produtos.",
+         [
+          48,
+          32,
+          18,
+          52
+         ],
+         null
+        ],
+        [
+         "v5",
+         "Pesquise o produto escolhido.",
+         [
+          3,
+          26,
+          94,
+          17
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Passe o produto pelo filtro",
+      "d": "Veja afinidade, valor agregado, loja e métricas.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B13\">Ver o filtro do produto campeão</button>"
+     },
+     {
+      "t": "Se passou no filtro, você pode usar",
+      "d": "Se não passou, escolha outro pelo produto campeão.",
+      "fiz": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Escolhi meu primeiro produto"
+    ],
+    "lessons": [
+     [
+      "Critérios para escolher seu produto",
+      "Módulo 3"
+     ]
+    ],
+    "intro": "Você escreveu: Zzemcasazz"
+   }
+  },
+  "B15": {
+   "": {
+    "id": "B15",
+    "t": "Escolha o produto campeão para seu vídeo com IA 👗",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Escolha roupas e moda feminina",
+      "d": "No Kalodata, busque categorias relacionadas a isso.",
+      "fiz": true,
+      "h": "<div class=\"tip\"><span>💡</span><div><b>Por que roupa?</b>Os vídeos de IA que mais vendem e entregam no TikTok são os que não falam e mostram a roupa sendo usada.</div></div>"
+     },
+     {
+      "t": "Crie sua conta no Kalodata",
+      "d": "Na conta gratuita você tem 10 pesquisas por dia.",
+      "g": {
+       "t": [
+        [
+         "k1",
+         "Baixe o app Kalodata no seu celular.",
+         null,
+         200
+        ],
+        [
+         "k2",
+         "Cadastre-se com o seu e-mail.",
+         [
+          5,
+          77,
+          90,
+          20
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Veja os 10 que mais venderam na semana",
+      "d": "De graça, você vê os 10 top produtos da categoria nos últimos 7 dias.",
+      "g": {
+       "t": [
+        [
+         "k3",
+         "Ao lado de Top produtos, toque em Mais. Confira se no topo está Brasil.",
+         [
+          81,
+          63,
+          16,
+          8
+         ],
+         null
+        ],
+        [
+         "k4",
+         "Toque em Categorias.",
+         [
+          28,
+          43,
+          26,
+          7
+         ],
+         null
+        ],
+        [
+         "k5",
+         "Selecione a sua categoria.",
+         null,
+         240
+        ],
+        [
+         "k4",
+         "Agora toque em Últimos 30 dias.",
+         [
+          55,
+          43,
+          33,
+          7
+         ],
+         null
+        ],
+        [
+         "k6",
+         "Mude para Últimos 7 dias.",
+         [
+          2,
+          45,
+          96,
+          12
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Filtre pela afinidade",
+      "d": "Desses 10, qual você se identifica em divulgar e qual o seu público teria mais chance de comprar?",
+      "fiz": true,
+      "h": "<div class=\"tip\"><span>💡</span><div><b>Exemplo</b>Pode aparecer roupa íntima, tapa peito ou sutiã que não faz sentido para você divulgar, ou que o seu público não compraria.</div></div>"
+     },
+     {
+      "t": "Veja se tem valor agregado",
+      "d": "Parece mais caro do que custa? Está mais barato no TikTok do que na loja? Pergunte isso para cada produto.",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Pesquise o nome no TikTok Shop",
+      "d": "Anote o nome do produto que viu no Kalodata e pesquise por ele.",
+      "fiz": true,
+      "h": "<div class=\"print\" style=\"margin-top:8px\"><img src=\"/jornada-dani/v5.jpg\" alt=\"Busca no mercado de produtos\"><em class=\"anel\" style=\"left:3%;top:26%;width:94%;height:17%\"></em></div>"
+     },
+     {
+      "t": "Escolha a melhor loja",
+      "d": "O mesmo produto pode ter vários fornecedores. Fique com a loja com mais avaliações, estoque e entregas. Menos de 50 vendas e nenhuma avaliação, não afilie.",
+      "g": {
+       "t": [
+        [
+         "k7",
+         "No produto, olhe a nota, as avaliações e quantos foram vendidos.",
+         [
+          3,
+          85,
+          64,
+          11
+         ],
+         null
+        ],
+        [
+         "k8",
+         "Em Avaliações, role até a loja e veja as vendas e as entregas.",
+         [
+          3,
+          10,
+          94,
+          82
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Confira as métricas do produto",
+      "d": "Estoque e números ficam nos detalhes da promoção.",
+      "g": {
+       "t": [
+        [
+         "k9",
+         "No produto, toque nas duas setinhas, onde aparece Ganhe por venda.",
+         [
+          2,
+          62,
+          96,
+          28
+         ],
+         null
+        ],
+        [
+         "k10",
+         "Veja quantos produtos a loja tem em estoque.",
+         [
+          68,
+          13,
+          26,
+          39
+         ],
+         null
+        ],
+        [
+         "k11",
+         "Role e veja as métricas do produto nos últimos 7 dias.",
+         [
+          2,
+          29,
+          95,
+          68
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Na dúvida, qual link colocar?",
+      "d": "Teste o mais barato. Se a loja ou as métricas forem ruins, teste o que está anunciado e depois o da loja mais forte.",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Salve as fotos do produto",
+      "d": "Use as fotos que a marca disponibilizou no próprio produto. Elas vão criar o seu vídeo.",
+      "fiz": true,
+      "h": "<div class=\"print\" style=\"margin-top:8px;max-width:230px\"><img src=\"/jornada-dani/k12.jpg\" alt=\"Fotos da marca na página do produto\"></div>"
+     },
+     {
+      "t": "Crie o seu vídeo",
+      "d": "Com as fotos salvas, é só ir para a PostIQ.",
+      "fiz": true,
+      "h": "<a class=\"btn\" href=\"https://www.postiq.com.br\" target=\"_blank\" rel=\"noopener\" style=\"display:block;text-align:center;text-decoration:none;box-sizing:border-box\">Criar meu vídeo de IA influencer em 5 cliques</a>"
+     }
+    ],
+    "check": [
+     "Escolhi meu produto e salvei as fotos"
+    ],
+    "lessons": [],
+    "intro": "Recomendo escolher somente roupas e moda feminina. Se você está começando, no máximo 3 produtos.",
+    "extraTitle": "Ferramenta: confira os números (últimos 7 dias)",
+    "extra": "<div class=\"calc\"><label>CTR (%)<input class=\"num\" id=\"n-ctr\" inputmode=\"decimal\" data-k=\"ctr\" value=\"\" placeholder=\"mínimo 4%\"><i id=\"r-ctr\"></i></label><label>Conversão (%)<input class=\"num\" id=\"n-cv\" inputmode=\"decimal\" data-k=\"cv\" value=\"\" placeholder=\"mínimo 10%\"><i id=\"r-cv\"></i></label><label>Criadores vendendo<input class=\"num\" id=\"n-cr\" inputmode=\"decimal\" data-k=\"cr\" value=\"\" placeholder=\"no máximo 2.000\"><i id=\"r-cr\"></i></label><p class=\"small muted\">Conversão = quem comprou dividido por quem pôs no carrinho. No TikTok, divida Pedidos por Usuários que adicionaram ao carrinho. Nenhuma métrica decide sozinha: olhe o conjunto.</p></div>"
+   }
+  },
+  "B16": {
+   "m=0": {
+    "id": "B16",
+    "t": "Comprar ou pedir amostra 📦",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Se for comprar",
+      "d": "Compre uma unidade de um produto que passou no filtro.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Se for pedir amostra reembolsável",
+      "d": "Você paga, cria o conteúdo, bate a meta da marca e recebe o dinheiro de volta.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Se for pedir amostra gratuita",
+      "d": "Geralmente dão a partir do nível 1, ou seja, você precisa já ter faturado alguma coisa.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Antes de pedir, leia as condições",
+      "d": "Recebeu a amostra, tem que postar, ou você pode ser punida.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Pedi ou comprei o produto"
+    ],
+    "lessons": [
+     [
+      "Amostras reembolsáveis e gratuita",
+      "Módulo 9"
+     ],
+     [
+      "Como pedir suas amostras na prática",
+      "Módulo 9"
+     ]
+    ],
+    "intro": "Escolha um caminho: comprar o produto ou pedir amostra."
+   },
+   "m=1": {
+    "id": "B16",
+    "t": "Compre o seu produto 📦",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Compre uma unidade",
+      "d": "De um produto que passou no filtro.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Comprei o produto"
+    ],
+    "lessons": [
+     [
+      "Amostras reembolsáveis e gratuita",
+      "Módulo 9"
+     ],
+     [
+      "Como pedir suas amostras na prática",
+      "Módulo 9"
+     ]
+    ],
+    "intro": "Com menos de 1.000 seguidores você ainda não consegue pedir amostra. Por enquanto, o caminho é comprar."
+   }
+  },
+  "B18": {
+   "s=0": {
+    "id": "B18",
+    "t": "Conheça a NUMI e ganhe mais comissão como parceira 🩷",
+    "min": 5,
+    "steps": [
+     {
+      "t": "Pegue o seu desconto",
+      "d": "Você tem 20% de desconto como aluna. Use o código no site www.usenumi.com.br.",
+      "fiz": true,
+      "h": "<div class=\"copybox row2\"><p id=\"cupom\">ALUNA20</p><button class=\"mini\" data-act=\"copy\" data-from=\"cupom\">Copiar código</button></div><a class=\"btn ghost\" href=\"https://www.usenumi.com.br\" target=\"_blank\" rel=\"noopener\" style=\"display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:8px\">Usar no site usenumi.com.br</a><p class=\"small muted\" style=\"margin:8px 0 4px\">Só no protótipo, para testar. No app, o sistema identifica sozinho:</p><div class=\"pills\"><button class=\"on\" data-act=\"ment\" data-i=\"0\">Aluna</button><button class=\"\" data-act=\"ment\" data-i=\"1\">Mentorada</button></div>"
+     },
+     {
+      "t": "Venda no Instagram",
+      "d": "Use o seu link direto de parceira, da Kiwify.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"lesson\">Ver como pegar meu link de parceira</button>"
+     },
+     {
+      "t": "Venda no TikTok Shop",
+      "d": "A NUMI também está no TikTok Shop. Pesquise por NUMI e compartilhe pelo Linkshare.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Toque em TikTok Shop para criadores (Central do Criador).",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "v1",
+         "Clique em Mercado de produtos.",
+         [
+          48,
+          32,
+          18,
+          52
+         ],
+         null
+        ],
+        [
+         "v2",
+         "Selecione o produto.",
+         [
+          3,
+          69,
+          94,
+          30
+         ],
+         240
+        ],
+        [
+         "v3",
+         "Clique em Compartilhar.",
+         [
+          3,
+          90.5,
+          46,
+          8.5
+         ],
+         240
+        ],
+        [
+         "v4",
+         "Clique em Copiar link. O produto vai direto para a sua vitrine.",
+         [
+          3,
+          80.5,
+          16,
+          16
+         ],
+         240
+        ]
+       ]
+      }
+     }
+    ],
+    "check": [
+     "Sei como ser parceira da NUMI"
+    ],
+    "lessons": [
+     [
+      "Como pegar seu link de parceira NUMI",
+      "Vídeo · 3 min"
+     ],
+     [
+      "Seu desconto exclusivo",
+      "Material"
+     ],
+     [
+      "Materiais para parceiras NUMI",
+      "Material"
+     ],
+     [
+      "SAC da NUMI",
+      "Vídeo · 1 min"
+     ]
+    ],
+    "intro": "A NUMI é uma marca exclusiva MVF. Nossas alunas e mentoradas ganham mais comissão, premiações e plano de carreira."
+   },
+   "s=1": {
+    "id": "B18",
+    "t": "Conheça a NUMI e ganhe mais comissão como parceira 🩷",
+    "min": 5,
+    "steps": [
+     {
+      "t": "Pegue o seu desconto",
+      "d": "Você tem 20% de desconto como aluna. Use o código no site www.usenumi.com.br.",
+      "fiz": true,
+      "h": "<div class=\"copybox row2\"><p id=\"cupom\">ALUNA20</p><button class=\"mini\" data-act=\"copy\" data-from=\"cupom\">Copiar código</button></div><a class=\"btn ghost\" href=\"https://www.usenumi.com.br\" target=\"_blank\" rel=\"noopener\" style=\"display:block;text-align:center;text-decoration:none;box-sizing:border-box;margin-top:8px\">Usar no site usenumi.com.br</a><p class=\"small muted\" style=\"margin:8px 0 4px\">Só no protótipo, para testar. No app, o sistema identifica sozinho:</p><div class=\"pills\"><button class=\"on\" data-act=\"ment\" data-i=\"0\">Aluna</button><button class=\"\" data-act=\"ment\" data-i=\"1\">Mentorada</button></div>"
+     },
+     {
+      "t": "Venda no Instagram",
+      "d": "Use o seu link direto de parceira, da Kiwify.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"lesson\">Ver como pegar meu link de parceira</button>"
+     },
+     {
+      "t": "Venda no TikTok Shop",
+      "d": "A NUMI também está no TikTok Shop. Pesquise por NUMI e adicione à sua vitrine.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Abra o TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "v1",
+         "Entre no Mercado de produtos.",
+         [
+          48,
+          32,
+          18,
+          52
+         ],
+         null
+        ],
+        [
+         "v5",
+         "Pesquise o produto escolhido.",
+         [
+          3,
+          26,
+          94,
+          17
+         ],
+         null
+        ],
+        [
+         "w1",
+         "Quando escolher o produto, clique em Adicionar. Ele vai direto para a vitrine.",
+         [
+          3,
+          93,
+          48,
+          6
+         ],
+         null
+        ]
+       ]
+      }
+     }
+    ],
+    "check": [
+     "Sei como ser parceira da NUMI"
+    ],
+    "lessons": [
+     [
+      "Como pegar seu link de parceira NUMI",
+      "Vídeo · 3 min"
+     ],
+     [
+      "Seu desconto exclusivo",
+      "Material"
+     ],
+     [
+      "Materiais para parceiras NUMI",
+      "Material"
+     ],
+     [
+      "SAC da NUMI",
+      "Vídeo · 1 min"
+     ]
+    ],
+    "intro": "A NUMI é uma marca exclusiva MVF. Nossas alunas e mentoradas ganham mais comissão, premiações e plano de carreira."
+   }
+  },
+  "B32": {
+   "": {
+    "id": "B32",
+    "t": "Auditoria da sua vitrine 🔍",
+    "min": 15,
+    "steps": [
+     {
+      "t": "Abra o Gerenciar vitrine",
+      "d": "Pelo TikTok Studio, no TikTok Shop para criadores.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Abra o TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "k13",
+         "Toque em Gerenciar vitrine.",
+         [
+          3,
+          30,
+          19,
+          64
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Veja a afinidade",
+      "d": "Você se identifica em divulgar? O seu público compraria? Se não, tire.",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Veja o valor agregado",
+      "d": "Parece mais caro do que custa? Se não, tire.",
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Confira a loja",
+      "d": "Avaliações, estoque e entregas. Se a loja for ruim, troque o link pelo de uma loja melhor com o mesmo produto.",
+      "g": {
+       "t": [
+        [
+         "k7",
+         "No produto, olhe a nota, as avaliações e quantos foram vendidos.",
+         [
+          3,
+          85,
+          64,
+          11
+         ],
+         null
+        ],
+        [
+         "k8",
+         "Em Avaliações, role até a loja e veja as vendas e as entregas.",
+         [
+          3,
+          10,
+          94,
+          82
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Confira as métricas dos últimos 7 dias",
+      "d": "Se estiverem ruins, troque o link.",
+      "g": {
+       "t": [
+        [
+         "k9",
+         "No produto, toque nas duas setinhas, onde aparece Ganhe por venda.",
+         [
+          2,
+          62,
+          96,
+          28
+         ],
+         null
+        ],
+        [
+         "k10",
+         "Veja quantos produtos a loja tem em estoque.",
+         [
+          68,
+          13,
+          26,
+          39
+         ],
+         null
+        ],
+        [
+         "k11",
+         "Role e veja as métricas do produto nos últimos 7 dias.",
+         [
+          2,
+          29,
+          95,
+          68
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Passou nas métricas e não vende?",
+      "d": "Se você está testando muito um produto que passou nas métricas e ele não vende, talvez o problema seja o conteúdo.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B29\">Descubra onde está o erro</button>"
+     },
+     {
+      "t": "Remova o que não passou",
+      "d": "Não existe limite, mas evite colocar tudo na vitrine sem necessidade. Se parar de divulgar um produto, pode deixar.",
+      "g": {
+       "t": [
+        [
+         "k14",
+         "Em Gerenciar, toque nos 3 pontinhos ao lado do produto.",
+         [
+          87,
+          55,
+          10,
+          8
+         ],
+         null
+        ],
+        [
+         "k15",
+         "Toque em Remover.",
+         [
+          2,
+          84,
+          38,
+          11
+         ],
+         null
+        ]
+       ]
+      }
+     }
+    ],
+    "check": [
+     "Auditei minha vitrine e deixei só o que passou"
+    ],
+    "lessons": [],
+    "intro": "Deixe na vitrine só o que você está divulgando. Confira produto por produto.",
+    "extraTitle": "Ferramenta: confira os números (últimos 7 dias)",
+    "extra": "<div class=\"calc\"><label>CTR (%)<input class=\"num\" id=\"n-ctr\" inputmode=\"decimal\" data-k=\"ctr\" value=\"\" placeholder=\"mínimo 4%\"><i id=\"r-ctr\"></i></label><label>Conversão (%)<input class=\"num\" id=\"n-cv\" inputmode=\"decimal\" data-k=\"cv\" value=\"\" placeholder=\"mínimo 10%\"><i id=\"r-cv\"></i></label><label>Criadores vendendo<input class=\"num\" id=\"n-cr\" inputmode=\"decimal\" data-k=\"cr\" value=\"\" placeholder=\"no máximo 2.000\"><i id=\"r-cr\"></i></label><p class=\"small muted\">Conversão = quem comprou dividido por quem pôs no carrinho. No TikTok, divida Pedidos por Usuários que adicionaram ao carrinho. Nenhuma métrica decide sozinha: olhe o conjunto.</p></div>"
+   }
+  },
+  "B33": {
+   "": {
+    "id": "B33",
+    "t": "Auditoria do seu produto 🔍",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Você testou o suficiente?",
+      "d": "Grave mais de 20 vídeos desse produto, feitos da maneira certa.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B19\">Como gravar um vídeo que vende</button>"
+     },
+     {
+      "t": "Veja as suas vendas",
+      "d": "Ele está vendendo todos os dias?",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Abra o TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "v9",
+         "Veja os itens vendidos e a comissão. Toque em Últimos 7 dias para ver a semana.",
+         [
+          2,
+          38,
+          96,
+          60
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Confira a loja",
+      "d": "Estoque, avaliações e entregas. Se a loja for ruim, troque o link.",
+      "g": {
+       "t": [
+        [
+         "k7",
+         "No produto, olhe a nota, as avaliações e quantos foram vendidos.",
+         [
+          3,
+          85,
+          64,
+          11
+         ],
+         null
+        ],
+        [
+         "k8",
+         "Em Avaliações, role até a loja e veja as vendas e as entregas.",
+         [
+          3,
+          10,
+          94,
+          82
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Confira as métricas do produto",
+      "d": "Olhe os últimos 7 dias.",
+      "g": {
+       "t": [
+        [
+         "k9",
+         "No produto, toque nas duas setinhas, onde aparece Ganhe por venda.",
+         [
+          2,
+          62,
+          96,
+          28
+         ],
+         null
+        ],
+        [
+         "k10",
+         "Veja quantos produtos a loja tem em estoque.",
+         [
+          68,
+          13,
+          26,
+          39
+         ],
+         null
+        ],
+        [
+         "k11",
+         "Role e veja as métricas do produto nos últimos 7 dias.",
+         [
+          2,
+          29,
+          95,
+          68
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Decida o que fazer",
+      "d": "Veja em qual caso o seu produto está.",
+      "fiz": true,
+      "h": "<div class=\"tip\"><span>🏆</span><div><b>Vende todos os dias</b>É um produto campeão. Continue com ele.</div></div><div class=\"tip\"><span>🎬</span><div><b>Ainda não completou 20 vídeos</b>Continue testando antes de decidir.</div></div><div class=\"tip\"><span>🔁</span><div><b>Mais de 20 vídeos feitos da maneira certa e nenhum sinal de venda</b>Troque de produto.</div></div><button class=\"mini\" data-act=\"criar\" data-id=\"B13\">Escolher outro produto</button>"
+     }
+    ],
+    "check": [
+     "Auditei o produto que estou divulgando"
+    ],
+    "lessons": [],
+    "intro": "Um produto mostra que é campeão quando começa a vender todos os dias.",
+    "extraTitle": "Ferramenta: confira os números (últimos 7 dias)",
+    "extra": "<div class=\"calc\"><label>CTR (%)<input class=\"num\" id=\"n-ctr\" inputmode=\"decimal\" data-k=\"ctr\" value=\"\" placeholder=\"mínimo 4%\"><i id=\"r-ctr\"></i></label><label>Conversão (%)<input class=\"num\" id=\"n-cv\" inputmode=\"decimal\" data-k=\"cv\" value=\"\" placeholder=\"mínimo 10%\"><i id=\"r-cv\"></i></label><label>Criadores vendendo<input class=\"num\" id=\"n-cr\" inputmode=\"decimal\" data-k=\"cr\" value=\"\" placeholder=\"no máximo 2.000\"><i id=\"r-cr\"></i></label><p class=\"small muted\">Conversão = quem comprou dividido por quem pôs no carrinho. No TikTok, divida Pedidos por Usuários que adicionaram ao carrinho. Nenhuma métrica decide sozinha: olhe o conjunto.</p></div>"
+   }
+  },
+  "B12": {
+   "": {
+    "id": "B12",
+    "t": "Como colocar o link do produto no seu vídeo 🛒",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Clique no + para adicionar o seu vídeo",
+      "d": "",
+      "g": {
+       "t": [
+        [
+         "lv1i",
+         "Toque no + para adicionar o seu vídeo.",
+         [
+          43,
+          8,
+          14,
+          72
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Adicione o vídeo e clique em Avançar",
+      "d": "",
+      "g": {
+       "t": [
+        [
+         "lv2i",
+         "Adicione o vídeo e toque em Avançar.",
+         [
+          50,
+          69,
+          48,
+          20
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Coloque a legenda e clique em Adicionar link",
+      "d": "",
+      "g": {
+       "t": [
+        [
+         "lv3i",
+         "Escreva a legenda e toque em Adicionar link.",
+         [
+          2,
+          46,
+          96,
+          12
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Clique em Produto",
+      "d": "",
+      "g": {
+       "t": [
+        [
+         "lv4i",
+         "Toque em Produto.",
+         [
+          4,
+          25,
+          92,
+          16
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Escolha um produto e clique em Adicionar",
+      "d": "Para adicionar um produto ao vídeo, ele precisa estar na sua vitrine.",
+      "g": {
+       "t": [
+        [
+         "lv5i",
+         "Escolha o produto e toque em Adicionar. Só dá para escolher produtos que estão na sua vitrine.",
+         [
+          68,
+          60,
+          27,
+          12
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Confirme que o vídeo é do produto",
+      "d": "Certifique-se de que o vídeo é realmente do produto que você está colocando o link e clique em Adicionar.",
+      "g": {
+       "t": [
+        [
+         "lv6i",
+         "Confirme que o vídeo é mesmo desse produto e toque em Adicionar.",
+         [
+          15,
+          64,
+          69,
+          18
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Renomeie o produto, se quiser",
+      "d": "Você pode mudar como o nome dele vai aparecer no vídeo.",
+      "g": {
+       "t": [
+        [
+         "lv7i",
+         "Se quiser, renomeie o produto para como ele vai aparecer no vídeo.",
+         [
+          2,
+          20,
+          96,
+          48
+         ],
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "t": "Publique o vídeo",
+      "d": "O produto fica anexado ao seu vídeo, e a pessoa compra direto nele.",
+      "g": {
+       "t": [
+        [
+         "lv8i",
+         "Toque em Publicar. O produto fica anexado ao vídeo.",
+         [
+          50,
+          83,
+          48,
+          14
+         ],
+         null
+        ]
+       ]
+      }
+     }
+    ],
+    "check": [
+     "Publiquei o vídeo com o produto anexado"
+    ],
+    "lessons": [
+     [
+      "Como colocar o link do produto no seu vídeo",
+      "Módulo 9"
+     ]
+    ]
+   }
+  },
+  "B19": {
+   "n=1": {
+    "id": "B19",
+    "t": "Formato: Falado 🗣️",
+    "min": 20,
+    "steps": [
+     {
+      "t": "Gancho",
+      "d": "Vá na lupa do For You, pesquise o nome do produto e veja os vídeos que mais estão bombando. Modele o gancho e o que está escrito na tela.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Conteúdo",
+      "d": "Fale como uma amiga indicando o produto, olhando para a câmera, perto de uma janela, com o produto visível.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Chamada para ação",
+      "d": "Peça para comentar que você envia o link no direct, com urgência. Exemplo: “Entrou em promo! Comenta que eu te mando o link pra você ver se ainda tem em estoque.”",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Escreva a legenda",
+      "d": "Como mensagem para uma amiga. Seu perfil não pode parecer catálogo.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Gravei meu vídeo"
+    ],
+    "lessons": [
+     [
+      "Vídeo falado na prática",
+      "Vídeo · 6 min"
+     ]
+    ],
+    "intro": "Tarefa extra: grave um vídeo de 15 segundos com o produto, sem compromisso de postar.",
+    "extraTitle": "Meus vídeos de exemplo",
+    "extra": "<a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7693746295151840564\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 1 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7717804631769828615\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 2 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7716285151176674568\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 3 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7706658501573086472\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 4 ↗</a>"
+   },
+   "n=2": {
+    "id": "B19",
+    "t": "Formato: Falado 🗣️",
+    "min": 20,
+    "steps": [
+     {
+      "t": "Gancho",
+      "d": "Vá na lupa do For You, pesquise o nome do produto e veja os vídeos que mais estão bombando. Modele o gancho e o que está escrito na tela.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Conteúdo",
+      "d": "Fale como uma amiga indicando o produto, olhando para a câmera, perto de uma janela, com o produto visível.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Chamada para ação",
+      "d": "Gosto que tenha urgência. Exemplos: “Toca no carrinho laranja e vê se ainda tem disponível” ou “Entrou em promo, então toca no carrinho laranja pra ver se ainda tem em estoque.”",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Escreva a legenda",
+      "d": "Como mensagem para uma amiga. Seu perfil não pode parecer catálogo.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Gravei meu vídeo"
+    ],
+    "lessons": [
+     [
+      "Vídeo falado na prática",
+      "Vídeo · 6 min"
+     ]
+    ],
+    "intro": "Tarefa extra: grave um vídeo de 15 segundos com o produto, sem compromisso de postar.",
+    "extraTitle": "Meus vídeos de exemplo",
+    "extra": "<a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7693746295151840564\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 1 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7717804631769828615\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 2 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7716285151176674568\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 3 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7706658501573086472\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 4 ↗</a>"
+   },
+   "n=3": {
+    "id": "B19",
+    "t": "Formato: Falado 🗣️",
+    "min": 20,
+    "steps": [
+     {
+      "t": "Gancho",
+      "d": "Vá na lupa do For You, pesquise o nome do produto e veja os vídeos que mais estão bombando. Modele o gancho e o que está escrito na tela.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Conteúdo",
+      "d": "Fale como uma amiga indicando o produto, olhando para a câmera, perto de uma janela, com o produto visível.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Chamada para ação",
+      "d": "Gosto que tenha urgência. Exemplos: “Toca no carrinho laranja e vê se ainda tem disponível” ou “Entrou em promo, então toca no carrinho laranja pra ver se ainda tem em estoque.”",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Escreva a legenda",
+      "d": "Como mensagem para uma amiga. Seu perfil não pode parecer catálogo.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Gravei meu vídeo"
+    ],
+    "lessons": [
+     [
+      "Vídeo falado na prática",
+      "Vídeo · 6 min"
+     ]
+    ],
+    "intro": "Tarefa extra: grave um vídeo de 15 segundos com o produto, sem compromisso de postar.",
+    "extraTitle": "Meus vídeos de exemplo",
+    "extra": "<a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7693746295151840564\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 1 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7717804631769828615\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 2 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7716285151176674568\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 3 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7706658501573086472\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 4 ↗</a>"
+   },
+   "n=4": {
+    "id": "B19",
+    "t": "Formato: Falado 🗣️",
+    "min": 20,
+    "steps": [
+     {
+      "t": "Gancho",
+      "d": "Vá na lupa do For You, pesquise o nome do produto e veja os vídeos que mais estão bombando. Modele o gancho e o que está escrito na tela.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Conteúdo",
+      "d": "Fale como uma amiga indicando o produto, olhando para a câmera, perto de uma janela, com o produto visível.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Chamada para ação",
+      "d": "Gosto que tenha urgência. Exemplos: “Toca no carrinho laranja e vê se ainda tem disponível” ou “Entrou em promo, então toca no carrinho laranja pra ver se ainda tem em estoque.”",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Escreva a legenda",
+      "d": "Como mensagem para uma amiga. Seu perfil não pode parecer catálogo.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Gravei meu vídeo"
+    ],
+    "lessons": [
+     [
+      "Vídeo falado na prática",
+      "Vídeo · 6 min"
+     ]
+    ],
+    "extraTitle": "Meus vídeos de exemplo",
+    "extra": "<a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7693746295151840564\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 1 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7717804631769828615\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 2 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7716285151176674568\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 3 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7706658501573086472\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 4 ↗</a>"
+   }
+  },
+  "B21": {
+   "s=0": {
+    "id": "B21",
+    "t": "Formato: em terceira pessoa 🤲",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Falado em terceira pessoa",
+      "d": "Nesse formato usamos a estrutura de gancho, conteúdo e chamada para ação. A câmera está virada para o produto e você conduz mexendo no produto com suas mãos.",
+      "fiz": true,
+      "h": "",
+      "exp": "<div class=\"tip\"><span>🔎</span><div><b>Gancho</b>Vá na lupa do For You, pesquise o nome do produto e veja os vídeos que mais estão bombando. Modele o gancho e o que está escrito na tela.</div></div><div class=\"tip\"><span>💬</span><div><b>Conteúdo</b>É você falando e indicando o produto como uma amiga.</div></div><div class=\"tip\"><span>🛒</span><div><b>Chamada para ação</b>Peça para comentar que você envia o link no direct, com urgência. Exemplo: “Entrou em promo! Comenta que eu te mando o link pra você ver se ainda tem em estoque.”</div></div><p class=\"small\"><b>Meus vídeos de exemplo</b></p><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7708951930550111506\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 1 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7708879306423848200\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 2 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7708878358360100104\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 3 ↗</a>"
+     },
+     {
+      "t": "B-roll ou POV",
+      "d": "Só o vídeo, com uma música e um gancho na tela.",
+      "fiz": true,
+      "h": "",
+      "exp": "<div class=\"tip\"><span>🔎</span><div><b>Gancho</b>Vá na lupa do For You, pesquise o nome do produto e veja os vídeos que mais estão bombando. Modele o gancho e o que está escrito na tela.</div></div><p class=\"small\"><b>Meus vídeos de exemplo</b></p><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7716736056120429831\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 1 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7715582760198376712\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 2 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7715582669928598791\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 3 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7712619865231691015\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 4 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7708954534596316423\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 5 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7708537132016569618\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 6 ↗</a>"
+     }
+    ],
+    "check": [
+     "Gravei meu vídeo sem aparecer"
+    ],
+    "lessons": [
+     [
+      "Como criar takes sem mostrar o rosto",
+      "Vídeo · 8 min"
+     ],
+     [
+      "Falado sem mostrar o rosto na prática",
+      "Vídeo · 3 min"
+     ]
+    ],
+    "cab": "Escolha seu formato"
+   },
+   "s=1": {
+    "id": "B21",
+    "t": "Formato: em terceira pessoa 🤲",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Falado em terceira pessoa",
+      "d": "Nesse formato usamos a estrutura de gancho, conteúdo e chamada para ação. A câmera está virada para o produto e você conduz mexendo no produto com suas mãos.",
+      "fiz": true,
+      "h": "",
+      "exp": "<div class=\"tip\"><span>🔎</span><div><b>Gancho</b>Vá na lupa do For You, pesquise o nome do produto e veja os vídeos que mais estão bombando. Modele o gancho e o que está escrito na tela.</div></div><div class=\"tip\"><span>💬</span><div><b>Conteúdo</b>É você falando e indicando o produto como uma amiga.</div></div><div class=\"tip\"><span>🛒</span><div><b>Chamada para ação</b>Gosto que tenha urgência. Exemplos: “Toca no carrinho laranja e vê se ainda tem disponível” ou “Entrou em promo, então toca no carrinho laranja pra ver se ainda tem em estoque.”</div></div><p class=\"small\"><b>Meus vídeos de exemplo</b></p><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7708951930550111506\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 1 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7708879306423848200\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 2 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7708878358360100104\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 3 ↗</a>"
+     },
+     {
+      "t": "B-roll ou POV",
+      "d": "Só o vídeo, com uma música e um gancho na tela.",
+      "fiz": true,
+      "h": "",
+      "exp": "<div class=\"tip\"><span>🔎</span><div><b>Gancho</b>Vá na lupa do For You, pesquise o nome do produto e veja os vídeos que mais estão bombando. Modele o gancho e o que está escrito na tela.</div></div><p class=\"small\"><b>Meus vídeos de exemplo</b></p><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7716736056120429831\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 1 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7715582760198376712\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 2 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7715582669928598791\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 3 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7712619865231691015\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 4 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7708954534596316423\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 5 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7708537132016569618\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 6 ↗</a>"
+     }
+    ],
+    "check": [
+     "Gravei meu vídeo sem aparecer"
+    ],
+    "lessons": [
+     [
+      "Como criar takes sem mostrar o rosto",
+      "Vídeo · 8 min"
+     ],
+     [
+      "Falado sem mostrar o rosto na prática",
+      "Vídeo · 3 min"
+     ]
+    ],
+    "cab": "Escolha seu formato"
+   }
+  },
+  "B22": {
+   "": {
+    "id": "B22",
+    "t": "Formato: avatar de IA 🤖",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Opção 1: PostIQ, o jeito mais fácil",
+      "d": "Em 5 cliques o vídeo sai pronto.",
+      "fiz": true,
+      "h": "<a class=\"btn\" href=\"https://www.postiq.com.br\" target=\"_blank\" rel=\"noopener\" style=\"display:block;text-align:center;text-decoration:none;box-sizing:border-box\">Criar meu vídeo na PostIQ</a>"
+     },
+     {
+      "t": "Opção 2: nosso Estúdio de IA",
+      "d": "Te damos o prompt pronto para você criar o seu avatar e animar o seu avatar usando o Google Flow, com base no seu produto escolhido.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-tab=\"ia\">Abrir o Estúdio IA</button>"
+     }
+    ],
+    "check": [
+     "Verifiquei que o vídeo está sem erros",
+     "O aviso de conteúdo gerado por IA está ligado"
+    ],
+    "lessons": [
+     [
+      "Como criar vídeos usando IA",
+      "Vídeo · 7 min"
+     ],
+     [
+      "PostIQ: cadastro, plano e configurações",
+      "Vídeo · 3 min"
+     ],
+     [
+      "PostIQ: como adicionar créditos avulsos",
+      "Vídeo · 2 min"
+     ],
+     [
+      "PostIQ: vídeo IA UGC com produto na mão",
+      "Vídeo · 9 min"
+     ],
+     [
+      "PostIQ: vídeo IA UGC vestindo o produto",
+      "Vídeo · 4 min"
+     ],
+     [
+      "PostIQ: vídeo IA UGC sem produto nenhum (B-roll)",
+      "Vídeo · 4 min"
+     ],
+     [
+      "PostIQ: vídeo IA UGC com produto na mesa",
+      "Vídeo · 4 min"
+     ],
+     [
+      "PostIQ: histórico e download de vídeos antigos",
+      "Vídeo · 1 min"
+     ],
+     [
+      "Google Flow: criando uma imagem e vídeo POV",
+      "Vídeo · 11 min"
+     ],
+     [
+      "Google Flow: criando vídeo POV",
+      "Vídeo · 8 min"
+     ]
+    ],
+    "cab": "Suas opções"
+   }
+  },
+  "B28": {
+   "": {
+    "id": "B28",
+    "t": "Proteja sua conta de punição 🛡️",
+    "min": 10,
+    "steps": [
+     {
+      "t": "✅ Mostre o produto de verdade no vídeo",
+      "d": "O produto do vídeo precisa ser o mesmo do carrinho. Não use só foto de catálogo ou imagem de IA sem mostrar o produto.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "❌ Não prometa resultado garantido nem prazo",
+      "d": "Evite frases como “perde X kg em X dias”. Não diga que o produto cura, trata ou previne doença.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "❌ Não fale mal de outra marca nem use marca alheia sem autorização",
+      "d": "",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "✅ Recebeu amostra gratuita? Você precisa postar no tempo estipulado pelo TikTok",
+      "d": "O prazo é de 14 dias depois que a amostra chega. Confira o prazo no pedido da amostra.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Li as regras antes de postar"
+    ],
+    "lessons": [
+     [
+      "Como não tomar punição no TikTok Shop",
+      "Módulo 9"
+     ]
+    ],
+    "intro": "Leia antes de gravar o seu primeiro vídeo de venda. Assim você evita punição na sua conta."
+   }
+  },
+  "B40": {
+   "": {
+    "id": "B40",
+    "t": "Formato: B-roll e POV 🎞️",
+    "min": 20,
+    "steps": [
+     {
+      "t": "Gancho na tela",
+      "d": "Vá na lupa do For You, pesquise o nome do produto e veja os vídeos que mais estão bombando. Modele o gancho e o que está escrito na tela.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Grave sem falar",
+      "d": "Takes de 5 a 7 segundos de você com o produto: da dor ou desejo e do uso. Coloque o texto na tela e uma música.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Escreva a legenda",
+      "d": "Como mensagem para uma amiga. Seu perfil não pode parecer catálogo.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Gravei meu vídeo"
+    ],
+    "lessons": [
+     [
+      "B-roll e POV na prática",
+      "Vídeo · 4 min"
+     ]
+    ],
+    "extraTitle": "Meus vídeos de exemplo",
+    "extra": "<a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7715582975630413063\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 1 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7712258373785373960\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 2 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7711918087959776530\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 3 ↗</a><a class=\"lnk\" style=\"display:block;margin:8px 0\" href=\"https://www.tiktok.com/@danireiscreator/video/7709308493710314760\" target=\"_blank\" rel=\"noopener\">▶ Ver exemplo 4 ↗</a>"
+   }
+  },
+  "B41": {
+   "h=0": {
+    "id": "B41",
+    "t": "Método de multiplicação de vídeos 🎬",
+    "min": 30,
+    "steps": [
+     {
+      "t": "Escolha o produto do seu bloco",
+      "d": "Cada bloco de vídeos é de um produto só.",
+      "fiz": true,
+      "ent": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B13\">Escolher o produto campeão</button>"
+     },
+     {
+      "t": "Grave 5 ganchos separados",
+      "d": "Cada gancho tem de 10 a 16 segundos e precisa ter fala + ação. A frase mais impactante aparece nos primeiros 3 segundos.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Grave 3 desenvolvimentos com a chamada para ação no final",
+      "d": "O desenvolvimento é você falando sobre o produto com as suas próprias palavras. Termine com a chamada para ação de forma natural e, de preferência, usando um gatilho de urgência.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Grave 1 vídeo livre e 2 B-rolls",
+      "d": "Esses vídeos complementam o bloco. O vídeo livre pode ser em terceira pessoa ou falado.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Mude o gancho escrito na tela em cada vídeo",
+      "d": "Assim cada combinação vira um vídeo diferente.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Escolha quantos vídeos vai postar por dia",
+      "d": "Escolha abaixo. Você pode mudar quando quiser.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Gravei os pedaços do meu primeiro bloco",
+     "Escolhi quantos vídeos vou postar"
+    ],
+    "lessons": [
+     [
+      "Como planejar uma semana de conteúdo em um dia",
+      "Módulo 6"
+     ]
+    ],
+    "intro": "Você não grava vídeo por vídeo. Grava pedaços e combina na edição.",
+    "extraTitle": "Como funciona um bloco",
+    "extra": "<div class=\"mm\"><div><b>🎣 Gancho</b><span>Fala + ação. De 10 a 16 segundos.</span></div><i>+</i><div><b>🎬 Desenvolvimento</b><span>Você fala do produto com suas palavras e termina com a chamada para ação.</span></div><i>=</i><div><b>▶ 1 vídeo</b><span>Gancho + desenvolvimento.</span></div></div>\n    <div class=\"grid43\" aria-label=\"5 ganchos vezes 3 desenvolvimentos\"><span></span><b>Desenv. 1</b><b>Desenv. 2</b><b>Desenv. 3</b><b>Gancho 1</b><i>▶</i><i>▶</i><i>▶</i><b>Gancho 2</b><i>▶</i><i>▶</i><i>▶</i><b>Gancho 3</b><i>▶</i><i>▶</i><i>▶</i><b>Gancho 4</b><i>▶</i><i>▶</i><i>▶</i><b>Gancho 5</b><i>▶</i><i>▶</i><i>▶</i></div>\n    <div class=\"result\"><b>5 ganchos x 3 desenvolvimentos = 15 vídeos</b><span>+ 1 vídeo livre + 2 B-rolls = <b>18 vídeos por bloco</b></span><span>Você grava 11 pedaços: 5 ganchos, 3 desenvolvimentos, 1 vídeo livre e 2 B-rolls.</span></div>\n    <h4>Exemplo: protetor solar em bastão</h4><p class=\"small muted\">Toque em cada pedaço para ver.</p>\n    <h5>1. Os 5 ganchos</h5><details class=\"peca\"><summary>🎣 Gancho 1: Ele não gruda nada</summary><p><b>Texto na tela:</b> “QUEM TEM PELE OLEOSA PRECISA VER ISSO 😳”</p><p><b>Ação:</b> Comece encostando os dedos no rosto, mostrando o acabamento da pele. Depois pegue o protetor, aproxime da câmera e mostre a textura na mão.</p><p><b>Fala:</b> “Ele não gruda nada! Quem tem pele oleosa, pele mista, sabe o desafio que é manter essa pele sem brilho durante o dia. E eu encontrei um produto que mudou toda essa questão pra mim, que é esse protetor solar com cor da ADCOS, fator 80. Amiga, olha isso aqui!”</p></details><details class=\"peca\"><summary>🎣 Gancho 2: Maquiagem intacta e pele protegida</summary><p><b>Texto na tela:</b> “PARECE MAQUIAGEM, MAS É PROTETOR SOLAR 😱”</p><p><b>Ação:</b> Comece com o rosto já preparado, mostrando a pele de perto. Em seguida, pegue o protetor e mostre a embalagem. Pode inserir um corte aplicando o produto em metade do rosto.</p><p><b>Fala:</b> “Maquiagem intacta e pele protegida, claro! Depois que eu descobri esse protetor solar com cor, que tem um acabamento lindo na minha pele, virou um dos meus queridinhos. É aquele tipo de produto que eu gosto de usar no dia a dia, na praia, na piscina… Gente, olha a cobertura disso aqui!”</p></details><details class=\"peca\"><summary>🎣 Gancho 3: Você ainda usa base durante o dia?</summary><p><b>Texto na tela:</b> “VOCÊ AINDA USA BASE TODO DIA? 😳”</p><p><b>Ação:</b> Comece segurando uma base em uma mão e o protetor solar na outra. Coloque a base de lado, aproxime o protetor da câmera e mostre uma parte do rosto com o produto aplicado.</p><p><b>Fala:</b> “Você ainda usa base durante o dia? Amiga, olha isso aqui! É um protetor solar com cor que ajuda a uniformizar a aparência das manchas, deixa a pele com acabamento de maquiagem e ainda tem fator de proteção 80. Você acredita nisso?”</p></details><details class=\"peca\"><summary>🎣 Gancho 4: Isso não é uma base</summary><p><b>Texto na tela:</b> “ISSO AQUI NÃO É BASE! 😱”</p><p><b>Ação:</b> Comece mostrando uma espinha ou marquinha real no rosto. Aplique o protetor em uma pequena região e aproxime a câmera para mostrar a diferença entre os dois lados.</p><p><b>Fala:</b> “Olha a qualidade disso aqui! Olha isso! Olha essa espinha. Isso não é uma base, é um protetor solar, você acredita, amiga? E olha o acabamento que ele deixa na minha pele! Não fica com aquele aspecto pesado de maquiagem. Gente, olha essa cobertura!”</p></details><details class=\"peca\"><summary>🎣 Gancho 5: Parece base, mas é protetor solar</summary><p><b>Texto na tela:</b> “PARECE BASE, MAS É PROTETOR SOLAR FPS 80 😳”</p><p><b>Ação:</b> Comece aplicando o protetor em metade do rosto. Mostre a diferença entre o lado com produto e o lado sem produto. Depois aproxime a embalagem da câmera.</p><p><b>Fala:</b> “Parece base, mas é protetor solar! Com essa cobertura absurda, você olha e nem acredita que é um protetor com cor. E o detalhe que me chamou atenção: esse aqui é da ADCOS e tem FPS 80! Amiga, olha a diferença desse lado pro outro!”</p></details>\n    <h5>2. Os 3 desenvolvimentos, cada um com a chamada no final</h5><details class=\"peca\"><summary>🎬 Desenvolvimento A: Metade do rosto com, metade sem (com a chamada no final)</summary><p><b>Início da fala:</b> “Mas olha isso aqui de pertinho, porque é quando eu mostro a diferença entre um lado e o outro que dá pra entender por que eu gostei tanto desse protetor…”</p><p><b>Ação:</b> Mostre o rosto com produto em um lado e sem produto no outro, usando a mesma iluminação.</p><p><b>Você desenvolve:</b> Comente espontaneamente a cobertura, a uniformização do tom, a aparência das marquinhas e o acabamento na sua própria pele. Mostre o resultado real, sem filtro, e depois complete a aplicação na quantidade indicada pelo fabricante para obter a proteção informada no rótulo.</p><p><b>Ideia central:</b> Fazer a pessoa pensar: “Se esse é o resultado de um protetor solar, eu quero ver de perto.”</p><p><b>🛒 Chamada para ação:</b> Olha o preço</p><p><b>Ação:</b> Segure o protetor e aponte discretamente para o carrinho laranja.</p><p><b>Fala:</b> “Amiga, se você também ama um protetor solar com cor e acabamento bonito, dá uma olhadinha no valor desse aqui. Vou deixar no carrinho laranja pra você conferir.”</p></details><details class=\"peca\"><summary>🎬 Desenvolvimento B: O teste da pele oleosa (com a chamada no final)</summary><p><b>Início da fala:</b> “Agora, se você tem pele oleosa ou mista, presta atenção nesse detalhe aqui, porque não adianta ter uma cobertura bonita e ficar com aquela sensação grudenta no rosto…”</p><p><b>Ação:</b> Mostre a textura do protetor nos dedos, espalhe na pele e aproxime a câmera para mostrar o acabamento.</p><p><b>Você desenvolve:</b> Fale sobre como o produto espalha, a sensação na pele e se o acabamento fica mais seco ou luminoso nela. Pode encostar delicadamente um papel limpo na pele para mostrar a aparência do acabamento naquele momento, sem afirmar que o resultado será igual em todas as pessoas.</p><p><b>Ideia central:</b> Criar identificação com quem tem dificuldade de encontrar protetor solar com cor que combine com sua pele.</p><p><b>🛒 Chamada para ação:</b> Dica de amiga</p><p><b>Ação:</b> Aproxime o protetor da câmera e mostre a embalagem.</p><p><b>Fala:</b> “Se você tava procurando um protetor com cor pra usar no dia a dia, vale conhecer esse aqui. Vou deixar no carrinho laranja pra você conferir as cores e todos os detalhes.”</p></details><details class=\"peca\"><summary>🎬 Desenvolvimento C: A praticidade de dois produtos em um (com a chamada no final)</summary><p><b>Início da fala:</b> “E sabe o que eu acho mais interessante nesse tipo de produto? É poder sair de casa com a pele protegida e com aquele acabamento bonito, sem precisar fazer uma maquiagem completa…”</p><p><b>Ação:</b> Segure uma base e o protetor solar. Coloque a base de lado e mostre o protetor na câmera.</p><p><b>Você desenvolve:</b> Conte como gosta de usar protetor com cor na rotina, mostre a aplicação e comente se a cobertura é suficiente para o acabamento que você procura no dia a dia. Destaque a praticidade do produto, lembrando que a proteção depende da quantidade correta e da reaplicação conforme o rótulo.</p><p><b>Ideia central:</b> Fazer a pessoa enxergar o protetor como uma opção prática para a rotina de beleza e proteção solar.</p><p><b>🛒 Chamada para ação:</b> Protetor ou base?</p><p><b>Ação:</b> Aponte para o acabamento do seu rosto e depois mostre o produto.</p><p><b>Fala:</b> “Agora me conta: você prefere usar base ou protetor com cor durante o dia? Eu vou deixar esse da ADCOS no carrinho laranja pra você dar uma olhadinha.”</p></details>\n    <h5>3. Os complementos</h5><p class=\"small\">1 vídeo livre, em terceira pessoa ou falado, e 2 B-rolls (só o texto da tela).</p><details class=\"peca\"><summary>🎞️ B-roll 1: Cobertura de base</summary><p><b>Texto na tela:</b> “pov: voce descobriu o protetor solar que tem cobertura de base”</p></details><details class=\"peca\"><summary>🎞️ B-roll 2: Não vivo sem</summary><p><b>Texto na tela:</b> “comprei por indicacao e agora não vivo sem esse protetor solar”</p></details>\n    <h5>4. Juntando tudo</h5><p class=\"small\">Cada gancho combina com cada desenvolvimento:</p><table class=\"tabj\"><tr><th></th><th>Desenv. A</th><th>Desenv. B</th><th>Desenv. C</th></tr><tr><th>Gancho 1</th><td>Gancho 1 + A</td><td>Gancho 1 + B</td><td>Gancho 1 + C</td></tr><tr><th>Gancho 2</th><td>Gancho 2 + A</td><td>Gancho 2 + B</td><td>Gancho 2 + C</td></tr><tr><th>Gancho 3</th><td>Gancho 3 + A</td><td>Gancho 3 + B</td><td>Gancho 3 + C</td></tr><tr><th>Gancho 4</th><td>Gancho 4 + A</td><td>Gancho 4 + B</td><td>Gancho 4 + C</td></tr><tr><th>Gancho 5</th><td>Gancho 5 + A</td><td>Gancho 5 + B</td><td>Gancho 5 + C</td></tr><tr class=\"ex\"><th>Complementos</th><td>Vídeo livre</td><td>B-roll 1</td><td>B-roll 2</td></tr></table><p class=\"small\"><b>15 combinações + 3 complementos = 18 vídeos.</b></p>\n    <p class=\"small\">Trocando só o gancho ou o desenvolvimento, e mudando o texto na tela, você tem outro vídeo.</p>\n    <h4>Quantos vídeos por dia?</h4><div class=\"pills\"><button class=\"\" data-act=\"mult\" data-i=\"0\">1</button><button class=\"on\" data-act=\"mult\" data-i=\"1\">2</button><button class=\"\" data-act=\"mult\" data-i=\"2\">3</button><button class=\"\" data-act=\"mult\" data-i=\"3\">5</button><button class=\"\" data-act=\"mult\" data-i=\"4\">10</button><button class=\"\" data-act=\"mult\" data-i=\"5\">20</button><button class=\"\" data-act=\"mult\" data-i=\"6\">30</button><button class=\"\" data-act=\"mult\" data-i=\"7\">40</button></div>\n    <div class=\"result\"><b>14 vídeos por semana</b><span>Um bloco rende 18 vídeos.</span><span>Seu bloco dura cerca de 9 dias.</span></div>"
+   },
+   "h=1": {
+    "id": "B41",
+    "t": "Método de multiplicação de vídeos 🎬",
+    "min": 30,
+    "steps": [
+     {
+      "t": "Escolha o produto do seu bloco",
+      "d": "Cada bloco de vídeos é de um produto só.",
+      "fiz": true,
+      "ent": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B13\">Escolher o produto campeão</button>"
+     },
+     {
+      "t": "Grave 5 ganchos separados",
+      "d": "Cada gancho tem de 10 a 16 segundos e precisa ter fala + ação. A frase mais impactante aparece nos primeiros 3 segundos.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Grave 3 desenvolvimentos com a chamada para ação no final",
+      "d": "O desenvolvimento é você falando sobre o produto com as suas próprias palavras. Termine com a chamada para ação de forma natural e, de preferência, usando um gatilho de urgência.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Grave 1 vídeo livre e 2 B-rolls",
+      "d": "Esses vídeos complementam o bloco. O vídeo livre pode ser em terceira pessoa ou falado.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Mude o gancho escrito na tela em cada vídeo",
+      "d": "Assim cada combinação vira um vídeo diferente.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Escolha quantos vídeos vai postar por dia",
+      "d": "Escolha abaixo. Você pode mudar quando quiser.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Gravei os pedaços do meu primeiro bloco",
+     "Escolhi quantos vídeos vou postar"
+    ],
+    "lessons": [
+     [
+      "Como planejar uma semana de conteúdo em um dia",
+      "Módulo 6"
+     ]
+    ],
+    "intro": "Você não grava vídeo por vídeo. Grava pedaços e combina na edição.",
+    "extraTitle": "Como funciona um bloco",
+    "extra": "<div class=\"mm\"><div><b>🎣 Gancho</b><span>Fala + ação. De 10 a 16 segundos.</span></div><i>+</i><div><b>🎬 Desenvolvimento</b><span>Você fala do produto com suas palavras e termina com a chamada para ação.</span></div><i>=</i><div><b>▶ 1 vídeo</b><span>Gancho + desenvolvimento.</span></div></div>\n    <div class=\"grid43\" aria-label=\"5 ganchos vezes 3 desenvolvimentos\"><span></span><b>Desenv. 1</b><b>Desenv. 2</b><b>Desenv. 3</b><b>Gancho 1</b><i>▶</i><i>▶</i><i>▶</i><b>Gancho 2</b><i>▶</i><i>▶</i><i>▶</i><b>Gancho 3</b><i>▶</i><i>▶</i><i>▶</i><b>Gancho 4</b><i>▶</i><i>▶</i><i>▶</i><b>Gancho 5</b><i>▶</i><i>▶</i><i>▶</i></div>\n    <div class=\"result\"><b>5 ganchos x 3 desenvolvimentos = 15 vídeos</b><span>+ 1 vídeo livre + 2 B-rolls = <b>18 vídeos por bloco</b></span><span>Você grava 11 pedaços: 5 ganchos, 3 desenvolvimentos, 1 vídeo livre e 2 B-rolls.</span></div>\n    <h4>Exemplo: protetor solar em bastão</h4><p class=\"small muted\">Toque em cada pedaço para ver.</p>\n    <h5>1. Os 5 ganchos</h5><details class=\"peca\"><summary>🎣 Gancho 1: Ele não gruda nada</summary><p><b>Texto na tela:</b> “QUEM TEM PELE OLEOSA PRECISA VER ISSO 😳”</p><p><b>Ação:</b> Comece encostando os dedos no rosto, mostrando o acabamento da pele. Depois pegue o protetor, aproxime da câmera e mostre a textura na mão.</p><p><b>Fala:</b> “Ele não gruda nada! Quem tem pele oleosa, pele mista, sabe o desafio que é manter essa pele sem brilho durante o dia. E eu encontrei um produto que mudou toda essa questão pra mim, que é esse protetor solar com cor da ADCOS, fator 80. Amiga, olha isso aqui!”</p></details><details class=\"peca\"><summary>🎣 Gancho 2: Maquiagem intacta e pele protegida</summary><p><b>Texto na tela:</b> “PARECE MAQUIAGEM, MAS É PROTETOR SOLAR 😱”</p><p><b>Ação:</b> Comece com o rosto já preparado, mostrando a pele de perto. Em seguida, pegue o protetor e mostre a embalagem. Pode inserir um corte aplicando o produto em metade do rosto.</p><p><b>Fala:</b> “Maquiagem intacta e pele protegida, claro! Depois que eu descobri esse protetor solar com cor, que tem um acabamento lindo na minha pele, virou um dos meus queridinhos. É aquele tipo de produto que eu gosto de usar no dia a dia, na praia, na piscina… Gente, olha a cobertura disso aqui!”</p></details><details class=\"peca\"><summary>🎣 Gancho 3: Você ainda usa base durante o dia?</summary><p><b>Texto na tela:</b> “VOCÊ AINDA USA BASE TODO DIA? 😳”</p><p><b>Ação:</b> Comece segurando uma base em uma mão e o protetor solar na outra. Coloque a base de lado, aproxime o protetor da câmera e mostre uma parte do rosto com o produto aplicado.</p><p><b>Fala:</b> “Você ainda usa base durante o dia? Amiga, olha isso aqui! É um protetor solar com cor que ajuda a uniformizar a aparência das manchas, deixa a pele com acabamento de maquiagem e ainda tem fator de proteção 80. Você acredita nisso?”</p></details><details class=\"peca\"><summary>🎣 Gancho 4: Isso não é uma base</summary><p><b>Texto na tela:</b> “ISSO AQUI NÃO É BASE! 😱”</p><p><b>Ação:</b> Comece mostrando uma espinha ou marquinha real no rosto. Aplique o protetor em uma pequena região e aproxime a câmera para mostrar a diferença entre os dois lados.</p><p><b>Fala:</b> “Olha a qualidade disso aqui! Olha isso! Olha essa espinha. Isso não é uma base, é um protetor solar, você acredita, amiga? E olha o acabamento que ele deixa na minha pele! Não fica com aquele aspecto pesado de maquiagem. Gente, olha essa cobertura!”</p></details><details class=\"peca\"><summary>🎣 Gancho 5: Parece base, mas é protetor solar</summary><p><b>Texto na tela:</b> “PARECE BASE, MAS É PROTETOR SOLAR FPS 80 😳”</p><p><b>Ação:</b> Comece aplicando o protetor em metade do rosto. Mostre a diferença entre o lado com produto e o lado sem produto. Depois aproxime a embalagem da câmera.</p><p><b>Fala:</b> “Parece base, mas é protetor solar! Com essa cobertura absurda, você olha e nem acredita que é um protetor com cor. E o detalhe que me chamou atenção: esse aqui é da ADCOS e tem FPS 80! Amiga, olha a diferença desse lado pro outro!”</p></details>\n    <h5>2. Os 3 desenvolvimentos, cada um com a chamada no final</h5><details class=\"peca\"><summary>🎬 Desenvolvimento A: Metade do rosto com, metade sem (com a chamada no final)</summary><p><b>Início da fala:</b> “Mas olha isso aqui de pertinho, porque é quando eu mostro a diferença entre um lado e o outro que dá pra entender por que eu gostei tanto desse protetor…”</p><p><b>Ação:</b> Mostre o rosto com produto em um lado e sem produto no outro, usando a mesma iluminação.</p><p><b>Você desenvolve:</b> Comente espontaneamente a cobertura, a uniformização do tom, a aparência das marquinhas e o acabamento na sua própria pele. Mostre o resultado real, sem filtro, e depois complete a aplicação na quantidade indicada pelo fabricante para obter a proteção informada no rótulo.</p><p><b>Ideia central:</b> Fazer a pessoa pensar: “Se esse é o resultado de um protetor solar, eu quero ver de perto.”</p><p><b>🛒 Chamada para ação:</b> Olha o preço</p><p><b>Ação:</b> Segure o protetor e aponte discretamente para o carrinho laranja.</p><p><b>Fala:</b> “Amiga, se você também ama um protetor solar com cor e acabamento bonito, dá uma olhadinha no valor desse aqui. Vou deixar no carrinho laranja pra você conferir.”</p></details><details class=\"peca\"><summary>🎬 Desenvolvimento B: O teste da pele oleosa (com a chamada no final)</summary><p><b>Início da fala:</b> “Agora, se você tem pele oleosa ou mista, presta atenção nesse detalhe aqui, porque não adianta ter uma cobertura bonita e ficar com aquela sensação grudenta no rosto…”</p><p><b>Ação:</b> Mostre a textura do protetor nos dedos, espalhe na pele e aproxime a câmera para mostrar o acabamento.</p><p><b>Você desenvolve:</b> Fale sobre como o produto espalha, a sensação na pele e se o acabamento fica mais seco ou luminoso nela. Pode encostar delicadamente um papel limpo na pele para mostrar a aparência do acabamento naquele momento, sem afirmar que o resultado será igual em todas as pessoas.</p><p><b>Ideia central:</b> Criar identificação com quem tem dificuldade de encontrar protetor solar com cor que combine com sua pele.</p><p><b>🛒 Chamada para ação:</b> Dica de amiga</p><p><b>Ação:</b> Aproxime o protetor da câmera e mostre a embalagem.</p><p><b>Fala:</b> “Se você tava procurando um protetor com cor pra usar no dia a dia, vale conhecer esse aqui. Vou deixar no carrinho laranja pra você conferir as cores e todos os detalhes.”</p></details><details class=\"peca\"><summary>🎬 Desenvolvimento C: A praticidade de dois produtos em um (com a chamada no final)</summary><p><b>Início da fala:</b> “E sabe o que eu acho mais interessante nesse tipo de produto? É poder sair de casa com a pele protegida e com aquele acabamento bonito, sem precisar fazer uma maquiagem completa…”</p><p><b>Ação:</b> Segure uma base e o protetor solar. Coloque a base de lado e mostre o protetor na câmera.</p><p><b>Você desenvolve:</b> Conte como gosta de usar protetor com cor na rotina, mostre a aplicação e comente se a cobertura é suficiente para o acabamento que você procura no dia a dia. Destaque a praticidade do produto, lembrando que a proteção depende da quantidade correta e da reaplicação conforme o rótulo.</p><p><b>Ideia central:</b> Fazer a pessoa enxergar o protetor como uma opção prática para a rotina de beleza e proteção solar.</p><p><b>🛒 Chamada para ação:</b> Protetor ou base?</p><p><b>Ação:</b> Aponte para o acabamento do seu rosto e depois mostre o produto.</p><p><b>Fala:</b> “Agora me conta: você prefere usar base ou protetor com cor durante o dia? Eu vou deixar esse da ADCOS no carrinho laranja pra você dar uma olhadinha.”</p></details>\n    <h5>3. Os complementos</h5><p class=\"small\">1 vídeo livre, em terceira pessoa ou falado, e 2 B-rolls (só o texto da tela).</p><details class=\"peca\"><summary>🎞️ B-roll 1: Cobertura de base</summary><p><b>Texto na tela:</b> “pov: voce descobriu o protetor solar que tem cobertura de base”</p></details><details class=\"peca\"><summary>🎞️ B-roll 2: Não vivo sem</summary><p><b>Texto na tela:</b> “comprei por indicacao e agora não vivo sem esse protetor solar”</p></details>\n    <h5>4. Juntando tudo</h5><p class=\"small\">Cada gancho combina com cada desenvolvimento:</p><table class=\"tabj\"><tr><th></th><th>Desenv. A</th><th>Desenv. B</th><th>Desenv. C</th></tr><tr><th>Gancho 1</th><td>Gancho 1 + A</td><td>Gancho 1 + B</td><td>Gancho 1 + C</td></tr><tr><th>Gancho 2</th><td>Gancho 2 + A</td><td>Gancho 2 + B</td><td>Gancho 2 + C</td></tr><tr><th>Gancho 3</th><td>Gancho 3 + A</td><td>Gancho 3 + B</td><td>Gancho 3 + C</td></tr><tr><th>Gancho 4</th><td>Gancho 4 + A</td><td>Gancho 4 + B</td><td>Gancho 4 + C</td></tr><tr><th>Gancho 5</th><td>Gancho 5 + A</td><td>Gancho 5 + B</td><td>Gancho 5 + C</td></tr><tr class=\"ex\"><th>Complementos</th><td>Vídeo livre</td><td>B-roll 1</td><td>B-roll 2</td></tr></table><p class=\"small\"><b>15 combinações + 3 complementos = 18 vídeos.</b></p>\n    <p class=\"small\">Trocando só o gancho ou o desenvolvimento, e mudando o texto na tela, você tem outro vídeo.</p>\n    <h4>Quantos vídeos por dia?</h4><div class=\"pills\"><button class=\"\" data-act=\"mult\" data-i=\"0\">1</button><button class=\"on\" data-act=\"mult\" data-i=\"1\">2</button><button class=\"\" data-act=\"mult\" data-i=\"2\">3</button><button class=\"\" data-act=\"mult\" data-i=\"3\">5</button><button class=\"\" data-act=\"mult\" data-i=\"4\">10</button><button class=\"\" data-act=\"mult\" data-i=\"5\">20</button><button class=\"\" data-act=\"mult\" data-i=\"6\">30</button><button class=\"\" data-act=\"mult\" data-i=\"7\">40</button></div>\n    <div class=\"result\"><b>14 vídeos por semana</b><span>Um bloco rende 18 vídeos.</span><span>Seu bloco dura cerca de 9 dias.</span><span class=\"muted\">Você marcou Zzhoraszz por semana para produzir.</span></div>"
+   }
+  },
+  "B29": {
+   "": {
+    "id": "B29",
+    "t": "Descubra onde está o erro 🔎",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Abra os números do vídeo",
+      "d": "Veja o tempo assistido, as visualizações e os novos seguidores do vídeo.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "an87",
+         "Toque em Análises.",
+         [
+          3,
+          33,
+          94,
+          57
+         ],
+         null
+        ],
+        [
+         "an89",
+         "Toque em Conteúdo e escolha um vídeo para analisar.",
+         [
+          2,
+          54,
+          96,
+          19
+         ],
+         null
+        ],
+        [
+         "an90",
+         "Veja as visualizações, os novos seguidores e o tempo assistido daquele vídeo.",
+         [
+          5,
+          65.6,
+          90,
+          33
+         ],
+         null
+        ]
+       ]
+      },
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Abra os números do produto",
+      "d": "No TikTok Shop para criadores, veja os cliques no produto e os itens vendidos.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Abra o TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "an91",
+         "Toque onde está o GMV atribuído.",
+         [
+          2,
+          20,
+          96,
+          75
+         ],
+         null
+        ],
+        [
+         "an92",
+         "Veja o desempenho geral do faturamento.",
+         [
+          3,
+          1,
+          94,
+          38
+         ],
+         null
+        ],
+        [
+         "an92",
+         "E o desempenho de cada produto, para achar o campeão.",
+         [
+          3,
+          74,
+          94,
+          26
+         ],
+         null
+        ]
+       ]
+      },
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Sei o que ajustar no próximo vídeo"
+    ],
+    "lessons": [
+     [
+      "Quais métricas importam e por quê",
+      "Módulo 9"
+     ],
+     [
+      "Como ver suas métricas na prática",
+      "Módulo 9"
+     ]
+    ],
+    "intro": "Se o vídeo não vendeu ou não cresceu, veja onde está o problema.",
+    "cab": "Veja o que está acontecendo",
+    "extraTitle": "O que está acontecendo no seu vídeo?",
+    "extra": "<button class=\"diag \" data-act=\"diag\" data-i=\"0\"><b>Saem logo no começo</b></button><button class=\"diag \" data-act=\"diag\" data-i=\"1\"><b>Muita visualização e poucos cliques no produto</b></button><button class=\"diag \" data-act=\"diag\" data-i=\"2\"><b>Muitos cliques e poucas vendas</b></button><button class=\"diag \" data-act=\"diag\" data-i=\"3\"><b>Poucos cliques, mas quem clica compra</b></button><button class=\"diag \" data-act=\"diag\" data-i=\"4\"><b>Mais de 20 vídeos feitos do jeito certo e nenhum sinal de venda</b></button><p class=\"small muted\">Produto campeão é o que vende todo dia, não o que teve um vídeo viral.</p>"
+   }
+  },
+  "B23": {
+   "dd=0": {
+    "id": "B23",
+    "t": "Sua rotina 30-30-30 ⏱️",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Reserve seus horários",
+      "d": "De manhã, 30 minutos. Dia de gravação: um dia da semana. À noite, 30 minutos.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "De manhã, 30 minutos: pesquise e interaja",
+      "d": "Pesquise o que seu público consome, assista até o final, salve o link, comente algo de verdade e curta.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "No dia de gravação: grave seus pedaços",
+      "d": "Separe por produto, modele ganchos do seu jeito e deixe tudo nos rascunhos.",
+      "fiz": true,
+      "ent": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B41\">Abrir o método de multiplicação de vídeos</button>"
+     },
+     {
+      "t": "À noite, 30 minutos: responda os comentários",
+      "d": "Pergunta nos comentários vira vídeo novo.",
+      "fiz": true,
+      "ent": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B24\">Abrir responda comentários que vendem</button>"
+     }
+    ],
+    "check": [
+     "Reservei os horários"
+    ],
+    "lessons": [
+     [
+      "Plano de execução: Método 30-30-30",
+      "Módulo 6"
+     ]
+    ],
+    "intro": "30-30-30 é o nome do método da Dani. Sua semana tem três momentos: manhã, dia de gravação e noite."
+   },
+   "dd=1": {
+    "id": "B23",
+    "t": "Sua rotina 30-30-30 ⏱️",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Reserve seus horários",
+      "d": "De manhã, 30 minutos. Dia de gravação: Zzdiazz. À noite, 30 minutos.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "De manhã, 30 minutos: pesquise e interaja",
+      "d": "Pesquise o que seu público consome, assista até o final, salve o link, comente algo de verdade e curta.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "No dia de gravação: grave seus pedaços",
+      "d": "Separe por produto, modele ganchos do seu jeito e deixe tudo nos rascunhos.",
+      "fiz": true,
+      "ent": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B41\">Abrir o método de multiplicação de vídeos</button>"
+     },
+     {
+      "t": "À noite, 30 minutos: responda os comentários",
+      "d": "Pergunta nos comentários vira vídeo novo.",
+      "fiz": true,
+      "ent": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B24\">Abrir responda comentários que vendem</button>"
+     }
+    ],
+    "check": [
+     "Reservei os horários"
+    ],
+    "lessons": [
+     [
+      "Plano de execução: Método 30-30-30",
+      "Módulo 6"
+     ]
+    ],
+    "intro": "30-30-30 é o nome do método da Dani. Sua semana tem três momentos: manhã, dia de gravação e noite."
+   }
+  },
+  "B24": {
+   "": {
+    "id": "B24",
+    "t": "Responda comentários que vendem 💬",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Abra os comentários do vídeo",
+      "d": "",
+      "g": {
+       "t": [
+        [
+         "cm1",
+         "Abra os comentários do vídeo e procure um comentário que pode atrair mais gente para comprar.",
+         [
+          2,
+          63,
+          96,
+          35
+         ],
+         null
+        ]
+       ]
+      },
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Segure em cima do comentário e toque em Responder com vídeo",
+      "d": "Vai abrir um menu.",
+      "g": {
+       "t": [
+        [
+         "cm1",
+         "Segure em cima do comentário até abrir um menu.",
+         [
+          2,
+          63,
+          96,
+          35
+         ],
+         null
+        ],
+        [
+         "cm2",
+         "Toque em Responder com vídeo.",
+         [
+          3,
+          52,
+          94,
+          19
+         ],
+         null
+        ]
+       ]
+      },
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Grave o vídeo falado respondendo ao comentário",
+      "d": "",
+      "g": {
+       "t": [
+        [
+         "cm3",
+         "O comentário aparece na tela do seu vídeo.",
+         [
+          7,
+          8,
+          50,
+          82
+         ],
+         null
+        ],
+        [
+         "cm4",
+         "Grave o vídeo falado, respondendo ao comentário.",
+         [
+          38,
+          35,
+          24,
+          55
+         ],
+         null
+        ]
+       ]
+      },
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Marque o produto de que você está falando no carrinho",
+      "d": "O produto precisa estar na sua vitrine.",
+      "g": {
+       "t": [
+        [
+         "lv3i",
+         "Escreva a legenda e toque em Adicionar link.",
+         [
+          2,
+          46,
+          96,
+          12
+         ],
+         null
+        ],
+        [
+         "lv4i",
+         "Toque em Produto.",
+         [
+          4,
+          25,
+          92,
+          16
+         ],
+         null
+        ],
+        [
+         "lv5i",
+         "Escolha o produto e toque em Adicionar. Só dá para escolher produtos que estão na sua vitrine.",
+         [
+          68,
+          60,
+          27,
+          12
+         ],
+         null
+        ]
+       ]
+      },
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Respondi um comentário em vídeo",
+     "Respondi por texto quem perguntou"
+    ],
+    "lessons": [
+     [
+      "Respondendo comentários que vendem",
+      "Módulo 8"
+     ]
+    ],
+    "intro": "Responda um comentário em vídeo quando ele puder atrair mais gente para comprar. Quem pergunta “onde compra?” já quer comprar.",
+    "extraTitle": "Responda todo mundo que pergunta",
+    "extra": "<div class=\"tip\"><span>💬</span><div><b>Não responda só em vídeo.</b>Responda os comentários de todo mundo que pergunta. A pessoa está interessada e a um passo de comprar.</div></div><h4>Ganchos para se inspirar</h4><p class=\"small muted\">Não são para copiar. São para inspirar o começo do seu vídeo.</p><div class=\"copybox\"><p>Essa pergunta aparece muito aqui...</p></div><div class=\"copybox\"><p>Eu também achei que não ia funcionar no começo...</p></div><div class=\"copybox\"><p>Muita gente que me segue me pergunta isso...</p></div>"
+   }
+  },
+  "B36": {
+   "": {
+    "id": "B36",
+    "t": "Revisão de métricas da semana 📅",
+    "min": 20,
+    "steps": [
+     {
+      "t": "Abra suas Análises",
+      "d": "Veja como foi a sua semana, comparando com a semana anterior.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "an87",
+         "Toque em Análises.",
+         [
+          3,
+          33,
+          94,
+          57
+         ],
+         null
+        ],
+        [
+         "an88",
+         "Veja como foi a sua semana. Em 7 dias, compare com a semana anterior.",
+         [
+          4,
+          41,
+          92,
+          56
+         ],
+         null
+        ]
+       ]
+      },
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Se você tem menos de 1.000 seguidores, veja o crescimento do perfil",
+      "d": "Para quem tem menos de 1.000 seguidores, é importante ver como o perfil está crescendo. Anote os seguidores líquidos da semana e veja quais vídeos atraíram mais seguidores: os vídeos de atrair, como a trend “garotas apoiam garotas”, e os vídeos de produto no Linkshare.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "an87",
+         "Toque em Análises.",
+         [
+          3,
+          33,
+          94,
+          57
+         ],
+         null
+        ],
+        [
+         "an89",
+         "Toque em Conteúdo. Depois toque em “A maioria dos novos seguidores” para ver os vídeos que trouxeram seguidores.",
+         [
+          5,
+          41,
+          90,
+          8
+         ],
+         null
+        ]
+       ]
+      },
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Veja o produto que trouxe mais cliques e vendas",
+      "d": "No TikTok Shop para criadores, veja o desempenho geral do faturamento e o de cada produto. O que trouxe mais cliques e vendas é o seu campeão.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Abra o TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "an91",
+         "Toque onde está o GMV atribuído.",
+         [
+          2,
+          20,
+          96,
+          75
+         ],
+         null
+        ],
+        [
+         "an92",
+         "Veja o desempenho geral do faturamento.",
+         [
+          3,
+          1,
+          94,
+          38
+         ],
+         null
+        ],
+        [
+         "an92",
+         "E o desempenho de cada produto, para achar o campeão.",
+         [
+          3,
+          74,
+          94,
+          26
+         ],
+         null
+        ]
+       ]
+      },
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Veja quais vídeos venderam",
+      "d": "Na mesma tela, em Desempenho do conteúdo, veja exatamente quais vídeos venderam. Veja qual gancho, qual formato e qual forma de falar deram mais certo. Esse é o conteúdo para replicar.",
+      "g": {
+       "t": [
+        [
+         "r1",
+         "Clique nos 3 risquinhos.",
+         [
+          88.5,
+          4,
+          9.5,
+          13
+         ],
+         null
+        ],
+        [
+         "r2",
+         "Toque em TikTok Studio.",
+         [
+          3,
+          41,
+          94,
+          16
+         ],
+         null
+        ],
+        [
+         "r3",
+         "Abra o TikTok Shop para criadores.",
+         [
+          6,
+          22,
+          44,
+          74
+         ],
+         null
+        ],
+        [
+         "an91",
+         "Toque onde está o GMV atribuído.",
+         [
+          2,
+          20,
+          96,
+          75
+         ],
+         null
+        ],
+        [
+         "an93",
+         "Na mesma tela, em Desempenho do conteúdo, veja exatamente quais vídeos venderam.",
+         [
+          3,
+          49,
+          94,
+          24
+         ],
+         null
+        ]
+       ]
+      },
+      "fiz": true,
+      "h": ""
+     },
+     {
+      "t": "Decida o que fazer com cada produto",
+      "d": "Campeão: faça mais vídeos dele, com ganchos diferentes. Muitos cliques e poucas vendas: revise o produto e a loja.",
+      "fiz": true,
+      "h": "<button class=\"mini\" data-act=\"criar\" data-id=\"B33\">Abrir a auditoria do produto</button>"
+     },
+     {
+      "t": "Saia com hipóteses para testar",
+      "d": "Escreva 1 ou 2 ideias para a próxima semana. Replique o que deu certo e mude uma coisa por vez, como o gancho.",
+      "fiz": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Fiz a revisão desta semana"
+    ],
+    "lessons": [
+     [
+      "Quais métricas importam · Como ver suas métricas na prática",
+      "Módulo 9"
+     ]
+    ],
+    "goal": "1 vez por semana",
+    "intro": "Uma vez por semana, sempre comparando com a semana anterior."
+   }
+  },
+  "B26": {
+   "g=Ativar o TikTok Shop e chegar a 1.000 seguidores": {
+    "id": "B26",
+    "t": "Seu roteiro de 30 dias 🗓️",
+    "min": 10,
+    "steps": [],
+    "check": [
+     "Sei o que fazer na semana 1"
+    ],
+    "lessons": [],
+    "intro": "Sua meta: Ativar o TikTok Shop e chegar a 1.000 seguidores",
+    "extra": "<div class=\"mudameta\"><button class=\"mini\" data-act=\"goalopen\">Mudar minha meta</button></div><div class=\"weeks\"><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"0\"><i>1</i><span><b>Semana 1</b>Escolha o produto campeão e comece a postar pelo Linkshare</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B13\">Escolher o produto campeão</button><button class=\"mini\" data-act=\"criar\" data-id=\"B39\">Vender pelo Linkshare</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"1\"><i>2</i><span><b>Semana 2</b>Entrar em lives de crescimento e vídeos todos os dias</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B37\">Meu diário rumo aos 1.000</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"2\"><i>3</i><span><b>Semana 3</b>Completar os 20 vídeos do produto e ler os números</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B36\">Revisão de métricas da semana</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"3\"><i>4</i><span><b>Semana 4</b>Repetir o que funcionou e ativar o TikTok Shop ao chegar nos 1.000</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B29\">Descubra onde está o erro</button><button class=\"mini\" data-act=\"criar\" data-id=\"B09\">Cadastro de afiliada</button></div></div></div>"
+   },
+   "g=Quero escalar mais ainda minhas vendas": {
+    "id": "B26",
+    "t": "Seu roteiro de 30 dias 🗓️",
+    "min": 10,
+    "steps": [],
+    "check": [
+     "Sei o que fazer na semana 1"
+    ],
+    "lessons": [],
+    "intro": "Sua meta: Quero escalar mais ainda minhas vendas",
+    "extra": "<div class=\"mudameta\"><button class=\"mini\" data-act=\"goalopen\">Mudar minha meta</button></div><div class=\"weeks\"><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"0\"><i>1</i><span><b>Semana 1</b>Ler os números dos produtos atuais</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B36\">Revisão de métricas da semana</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"1\"><i>2</i><span><b>Semana 2</b>Mais vídeos do que vende</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B23\">Sua rotina 30-30-30</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"2\"><i>3</i><span><b>Semana 3</b>Repost e comentários</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B24\">Responda comentários que vendem</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"3\"><i>4</i><span><b>Semana 4</b>Testar um segundo produto para achar o produto campeão</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B13\">Escolher o produto campeão</button></div></div></div>"
+   },
+   "g=Tenho 1.000 seguidores e quero fazer minha primeira venda": {
+    "id": "B26",
+    "t": "Seu roteiro de 30 dias 🗓️",
+    "min": 10,
+    "steps": [],
+    "check": [
+     "Sei o que fazer na semana 1"
+    ],
+    "lessons": [],
+    "intro": "Sua meta: Tenho 1.000 seguidores e quero fazer minha primeira venda",
+    "extra": "<div class=\"mudameta\"><button class=\"mini\" data-act=\"goalopen\">Mudar minha meta</button></div><div class=\"weeks\"><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"0\"><i>1</i><span><b>Semana 1</b>Perfil e produto</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B13\">Escolher o produto campeão</button><button class=\"mini\" data-act=\"criar\" data-id=\"B11\">Montar a vitrine</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"1\"><i>2</i><span><b>Semana 2</b>20 vídeos em andamento</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B19\">Formato do vídeo</button><button class=\"mini\" data-act=\"criar\" data-id=\"B12\">Colocar o link no vídeo</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"2\"><i>3</i><span><b>Semana 3</b>Completar 20 e ler os números</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B36\">Revisão de métricas da semana</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"3\"><i>4</i><span><b>Semana 4</b>Repetir o que funcionou ou ver o que precisa mudar</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B29\">Descubra onde está o erro</button></div></div></div>"
+   },
+   "g=Vendi pouco e quero achar meu produto campeão": {
+    "id": "B26",
+    "t": "Seu roteiro de 30 dias 🗓️",
+    "min": 10,
+    "steps": [],
+    "check": [
+     "Sei o que fazer na semana 1"
+    ],
+    "lessons": [],
+    "intro": "Sua meta: Vendi pouco e quero achar meu produto campeão",
+    "extra": "<div class=\"mudameta\"><button class=\"mini\" data-act=\"goalopen\">Mudar minha meta</button></div><div class=\"weeks\"><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"0\"><i>1</i><span><b>Semana 1</b>Auditar a vitrine</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B32\">Auditoria da sua vitrine</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"1\"><i>2</i><span><b>Semana 2</b>Mais vídeos dos produtos que passaram</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B19\">Formato do vídeo</button><button class=\"mini\" data-act=\"criar\" data-id=\"B12\">Colocar o link no vídeo</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"2\"><i>3</i><span><b>Semana 3</b>Auditar o produto</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B33\">Auditoria do seu produto</button></div></div><div class=\"wk\"><button class=\"\" data-act=\"week\" data-i=\"3\"><i>4</i><span><b>Semana 4</b>Ler os números e decidir o que fica</span></button><div class=\"wkl\"><button class=\"mini\" data-act=\"criar\" data-id=\"B36\">Revisão de métricas da semana</button><button class=\"mini\" data-act=\"criar\" data-id=\"B29\">Descubra onde está o erro</button></div></div></div>"
+   }
+  },
+  "B38": {
+   "": {
+    "id": "B38",
+    "t": "Edição de vídeo ✂️",
+    "min": 10,
+    "steps": [],
+    "check": [
+     "Aprendi a editar meu vídeo"
+    ],
+    "lessons": [
+     [
+      "Edição de vídeo no TikTok",
+      ""
+     ],
+     [
+      "Edição de vídeo no CapCut",
+      ""
+     ]
+    ],
+    "intro": "Você pode editar o seu vídeo no TikTok ou no CapCut. Veja as aulas e escolha o que for mais fácil para você."
+   }
+  },
+  "B42": {
+   "": {
+    "id": "B42",
+    "t": "Tomou punição? Veja o que fazer 🚨",
+    "min": 10,
+    "steps": [
+     {
+      "t": "Leia o motivo da punição",
+      "d": "",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Junte fotos do produto e prints",
+      "d": "Mostre que o produto do vídeo é o mesmo do carrinho.",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Peça revisão manual",
+      "d": "",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     },
+     {
+      "t": "Continue postando",
+      "d": "",
+      "fiz": true,
+      "ent": true,
+      "h": ""
+     }
+    ],
+    "check": [
+     "Sei o que fazer se tomar punição"
+    ],
+    "lessons": [
+     [
+      "O que fazer se eu tomar uma punição?",
+      "Módulo 9"
+     ]
+    ],
+    "intro": "Se você tomou punição, não pare de postar. Siga estes passos."
+   }
+  }
+ },
+ "fallback": {
+  "V1": "",
+  "V2": "",
+  "V3": "",
+  "PRES": "",
+  "B01": "",
+  "B02": "",
+  "B03": "ap=0",
+  "B04": "ap=0",
+  "B05": "ap=0|nm=0",
+  "B06": "",
+  "B07": "",
+  "B37": "",
+  "B09": "s=0",
+  "B10": "",
+  "B31": "",
+  "B35": "",
+  "B39": "",
+  "B11": "",
+  "B14": "x=0",
+  "B15": "",
+  "B16": "m=0",
+  "B18": "s=1",
+  "B32": "",
+  "B33": "",
+  "B12": "",
+  "B19": "n=2",
+  "B21": "s=1",
+  "B22": "",
+  "B28": "",
+  "B40": "",
+  "B29": "",
+  "B24": "",
+  "B36": "",
+  "B26": "g=Tenho 1.000 seguidores e quero fazer minha primeira venda",
+  "B38": "",
+  "B42": ""
+ },
+ "images": [
+  "cm1",
+  "cm2",
+  "cm3",
+  "cm4",
+  "an87",
+  "an88",
+  "an89",
+  "an90",
+  "an91",
+  "an92",
+  "an93",
+  "lv1i",
+  "lv2i",
+  "lv3i",
+  "lv4i",
+  "lv5i",
+  "lv6i",
+  "lv7i",
+  "lv8i",
+  "k13",
+  "k14",
+  "k15",
+  "k12",
+  "k1",
+  "k2",
+  "k3",
+  "k4",
+  "k5",
+  "k6",
+  "k7",
+  "k8",
+  "k9",
+  "k10",
+  "k11",
+  "w1",
+  "w2",
+  "v7",
+  "v8",
+  "v9",
+  "v10",
+  "v1",
+  "v2",
+  "v3",
+  "v4",
+  "v5",
+  "v6",
+  "r12",
+  "r11",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8",
+  "r9",
+  "r10",
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "pf",
+  "f2",
+  "t7",
+  "t8",
+  "dani",
+  "loja",
+  "t5",
+  "t6",
+  "g1",
+  "g2",
+  "g3",
+  "g4",
+  "g5",
+  "g6",
+  "g7",
+  "c1",
+  "c2",
+  "c3",
+  "c4",
+  "c5",
+  "t1",
+  "t2",
+  "t3",
+  "t4",
+  "proton",
+  "wind"
+ ],
+ "guides": {
+  "pessoal": {
+   "t": [
+    [
+     "t1",
+     "No perfil, toque nos 3 risquinhos.",
+     [
+      88,
+      18,
+      10,
+      9
+     ],
+     null
+    ],
+    [
+     "t2",
+     "Toque em Configurações e privacidade.",
+     [
+      19,
+      57,
+      79,
+      5
+     ],
+     null
+    ],
+    [
+     "t3",
+     "Toque em Conta.",
+     [
+      3,
+      70,
+      94,
+      5
+     ],
+     null
+    ],
+    [
+     "t4",
+     "Toque em Trocar para a Conta Pessoal. Se não aparecer essa opção, a sua conta já é pessoal.",
+     null,
+     null
+    ]
+   ],
+   "cel": true
+  },
+  "publica": {
+   "t": [
+    [
+     "t1",
+     "Toque nos 3 risquinhos.",
+     [
+      88,
+      18,
+      10,
+      9
+     ],
+     null
+    ],
+    [
+     "t2",
+     "Toque em Configurações e privacidade.",
+     [
+      19,
+      57,
+      79,
+      5
+     ],
+     null
+    ],
+    [
+     "t7",
+     "Toque em Conta Privada.",
+     [
+      3,
+      62,
+      94,
+      4.5
+     ],
+     null
+    ],
+    [
+     "t8",
+     "O botão precisa estar cinza. Se estiver verde, sua conta está privada: toque nele para desligar.",
+     [
+      80,
+      36,
+      16,
+      19
+     ],
+     null
+    ]
+   ],
+   "cel": true
+  },
+  "duas": {
+   "t": [
+    [
+     "t1",
+     "Toque nos 3 risquinhos.",
+     [
+      88,
+      18,
+      10,
+      9
+     ],
+     null
+    ],
+    [
+     "t2",
+     "Toque em Configurações e privacidade.",
+     [
+      19,
+      57,
+      79,
+      5
+     ],
+     null
+    ],
+    [
+     "t3",
+     "Toque em Segurança e permissões.",
+     [
+      3,
+      76.5,
+      94,
+      5
+     ],
+     null
+    ],
+    [
+     "t5",
+     "Toque em Verificação em duas etapas.",
+     [
+      3,
+      85.5,
+      94,
+      9
+     ],
+     null
+    ],
+    [
+     "t6",
+     "Ative pelo menos 2 formas.",
+     [
+      2,
+      34.5,
+      96,
+      43
+     ],
+     null
+    ]
+   ],
+   "cel": true
+  }
+ }
+}

@@ -9,13 +9,13 @@ const formatDate = (iso: string) => iso.split("-").reverse().join("/");
 export function LegalPage({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
   return (
     <PublicShell className="max-w-2xl">
-      <Link href="/inicio" className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-brand hover:bg-blush">
+      <Link href="/inicio" className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-accent hover:bg-blush">
         <ArrowLeft aria-hidden className="size-4" /> Voltar ao app
       </Link>
       <h1 className="mt-2 font-serif text-2xl font-semibold text-fg">{title}</h1>
       <p className="mt-1 text-sm text-muted">Última atualização: {formatDate(LEGAL_STATUS.updatedAt)}</p>
       {LEGAL_STATUS.draft ? (
-        <p role="note" className="mt-4 rounded-xl bg-blush px-3 py-2 text-sm text-brand">
+        <p role="note" className="mt-4 rounded-xl bg-blush px-3 py-2 text-sm text-accent">
           Versão em validação. Itens marcados como “{TO_CONFIRM}” ainda dependem de confirmação oficial da empresa.
         </p>
       ) : null}
@@ -45,9 +45,9 @@ export function Fact({ label, value, href }: { label: string; value: string | nu
   return (
     <div className="flex flex-col gap-0.5 border-b border-line py-2 last:border-0 sm:flex-row sm:gap-3">
       <dt className="shrink-0 font-semibold text-fg sm:w-48">{label}</dt>
-      <dd className={value ? "text-fg" : "font-semibold text-brand"}>
+      <dd className={value ? "text-fg" : "font-semibold text-accent"}>
         {link ? (
-          <a href={link} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline underline-offset-2">
+          <a href={link} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-2">
             {value}
           </a>
         ) : (

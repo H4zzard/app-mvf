@@ -23,7 +23,7 @@ export function HelpFooter({ title = "Precisa de ajuda?", className }: { title?:
             <li key={l.href}>
               <Link
                 href={l.href}
-                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-3.5 text-sm font-medium text-fg transition-colors hover:border-brand/30 hover:text-brand"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-3.5 text-sm font-medium text-fg transition-colors hover:border-brand/30 hover:text-accent"
               >
                 <Icon aria-hidden className="size-4 text-muted" />
                 {i === 1 ? "FAQ" : l.label}

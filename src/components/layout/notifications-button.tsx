@@ -42,7 +42,7 @@ export function NotificationsButton() {
         aria-controls={panelId}
         onClick={() => setOpenOn(open ? null : pathname)}
         className={cn(
-          "grid size-11 place-items-center rounded-xl border border-line bg-card text-brand shadow-card transition-colors hover:border-line-strong hover:bg-blush",
+          "grid size-11 place-items-center rounded-xl border border-line bg-card text-accent shadow-card transition-colors hover:border-line-strong hover:bg-blush",
           open && "border-brand/40 bg-blush",
         )}
       >

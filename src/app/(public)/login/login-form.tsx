@@ -23,7 +23,7 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
           <li>• Não chegou? Veja a caixa de spam e promoções.</li>
           <li>• Abra o link neste celular ou computador e toque em “Entrar”.</li>
         </ul>
-        <a href="/login" className="mt-5 inline-flex min-h-10 items-center text-sm font-semibold text-brand hover:underline">
+        <a href="/login" className="mt-5 inline-flex min-h-10 items-center text-sm font-semibold text-accent hover:underline">
           Usar outro e-mail
         </a>
         <p className="mt-1 text-xs text-subtle">Para pedir outro link para o mesmo e-mail, aguarde 1 minuto.</p>
@@ -55,7 +55,7 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
         </p>
       </div>
       {state.status === "error" && state.message ? (
-        <p id="login-error" role="alert" className="rounded-xl bg-blush px-3 py-2 text-sm text-brand">
+        <p id="login-error" role="alert" className="rounded-xl bg-blush px-3 py-2 text-sm text-accent">
           {state.message}
         </p>
       ) : null}

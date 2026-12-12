@@ -9,7 +9,7 @@ export function ConfigPendingScreen() {
   const isDev = process.env.NODE_ENV === "development";
   return (
     <PublicShell>
-      <span className="grid size-12 place-items-center rounded-full bg-blush text-brand">
+      <span className="grid size-12 place-items-center rounded-full bg-blush text-accent">
         <LockKeyhole aria-hidden className="size-5" />
       </span>
       <h1 className="mt-4 font-serif text-2xl font-semibold text-fg">Plataforma em configuração</h1>

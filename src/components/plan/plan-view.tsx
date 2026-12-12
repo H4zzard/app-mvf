@@ -65,7 +65,7 @@ function JourneyMap() {
     <div className="mx-auto max-w-2xl space-y-6">
       <header>
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Meu Plano</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-paper/78">Meu Plano</span>
         </div>
         <p className="mt-3 text-sm text-muted">Olá, {greetingName(profile)}</p>
         <h1 className="mt-0.5 font-serif text-[1.65rem] font-semibold leading-tight text-fg sm:text-[2.1rem]">
@@ -81,10 +81,10 @@ function JourneyMap() {
       {!personalized ? <PersonalizeBanner /> : null}
 
       {/* Próxima ação — o que fazer agora */}
-      <section aria-labelledby="proxima-acao" className="mvf-on-wine rounded-2xl bg-wine-deep p-4 text-on-wine shadow-raised sm:p-6">
+      <section aria-labelledby="proxima-acao" className="rounded-2xl bg-wine-deep p-4 text-on-wine shadow-raised sm:p-6">
         {current ? (
           <>
-            <p id="proxima-acao" className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+            <p id="proxima-acao" className="text-xs font-semibold uppercase tracking-[0.14em] text-paper/78">
               Próxima ação
             </p>
             <p className="mt-2 font-serif text-[1.35rem] font-semibold leading-snug text-on-wine">{current.step.title}</p>
@@ -173,7 +173,7 @@ function PhaseBlock({ view, number, isCurrent }: { view: PhaseView; number: numb
             {view.phase.title}
           </h2>
           <p className="text-xs text-muted">
-            {isCurrent && !view.complete ? <span className="font-semibold text-brand">Fase atual · </span> : null}
+            {isCurrent && !view.complete ? <span className="font-semibold text-accent">Fase atual · </span> : null}
             {view.done} de {view.total} etapas{view.complete ? " · concluída" : ""}
           </p>
         </div>
@@ -232,7 +232,7 @@ function StepNode({ view: v, offset, last }: { view: StepView; offset: string; l
             "relative z-10 grid shrink-0 place-items-center rounded-full font-semibold transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-safe:active:scale-95",
             current ? "size-14 bg-brand text-paper shadow-raised ring-4 ring-brand/15" : "size-12",
             v.state === "concluida" && "bg-wine text-on-wine",
-            v.state === "disponivel" && "bg-card text-brand ring-2 ring-brand/60",
+            v.state === "disponivel" && "bg-card text-accent ring-2 ring-brand/60",
             v.state === "bloqueada" && "bg-surface text-subtle ring-1 ring-line-strong/70",
           )}
         >

@@ -1,0 +1,47 @@
+import "server-only";
+import { cache } from "react";
+import { getViewer } from "@/lib/auth/viewer";
+import { getScaleContext } from "@/lib/plano-scale/server";
+import { lessonDurationSec } from "@/lib/aulas-r2/server";
+import { DANI_PRIVACY_NOTICE, WELCOME_VIDEO_LESSONS } from "@/config/jornada-dani";
+import { daniPersistBlock } from "./liberacao.ts";
+import type { VideoSlot } from "./boas-vindas.ts";
+import { daniSchemaVersion, DANI_SCHEMA_VERSION, loadDaniState, type DaniRpc } from "./db-store.ts";
+import { EMPTY_JOURNEY, type ApplyContext, type DaniJourneyState } from "./registro.ts";
+import { cardLimits } from "./cards-data.ts";
+
+/**
+ * Servidor da jornada da Dani (D185). Mesmo portão do SCALE (`getScaleContext`, decidido por requisição):
+ * - `memoria`: só desenvolvimento local; nada é gravado e tudo some ao recarregar;
+ * - `persistido`: conta real no grupo autorizado E migration `dani_*` presente (versão conferida);
+ * - no modo `lancamento`, também o aviso de uso de dados da jornada aprovado (`daniPersistBlock`, D189);
+ * - alunas antigas (plano anterior) também entram (transição autorizada, D190); nada antigo é convertido;
+ * - qualquer outro caso: `null` → 404 (falha fechada). A porta de entrada só manda para cá quando a jornada
+ *   pode ser concluída (`daniEntryBlockers`, D190).
+ */
+export type DaniContext =
+  | { mode: "memoria"; state: DaniJourneyState }
+  | { mode: "persistido"; userId: string; rpc: DaniRpc; state: DaniJourneyState };
+
+export const getDaniContext = cache(async (): Promise<DaniContext | null> => {
+  const ctx = await getScaleContext();
+  // Portão próprio da jornada (D190): o do SCALE sem a regra A7 “manter” (alunas antigas também entram).
+  const { gate, member } = ctx.dani;
+  if (gate.mode === "memoria") return { mode: "memoria", state: EMPTY_JOURNEY };
+  if (gate.mode !== "persistido" || !member) return null;
+  if (daniPersistBlock(gate.envMode, DANI_PRIVACY_NOTICE.status)) return null;
+  const viewer = await getViewer();
+  if (viewer.kind !== "member" || viewer.userId !== member.userId) return null;
+  const rpc: DaniRpc = member.rpc;
+  if ((await daniSchemaVersion(rpc)) !== DANI_SCHEMA_VERSION) return null;
+  return { mode: "persistido", userId: member.userId, rpc, state: await loadDaniState(rpc, member.userId) };
+});
+
+/** Duração real do vídeo de cada tela (manifesto do R2); V1 sem vídeo → null. */
+export function welcomeDuration(slot: VideoSlot): number | null {
+  const lesson = WELCOME_VIDEO_LESSONS[slot];
+  return lesson ? lessonDurationSec(lesson) : null;
+}
+
+/** Contexto do redutor: hora do SERVIDOR, duração dos vídeos e tamanho de cada card (catálogo). */
+export const applyContext = (): ApplyContext => ({ now: new Date().toISOString(), durationSec: welcomeDuration, cardLimits });

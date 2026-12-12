@@ -1,5 +1,7 @@
 /**
- * Navegação 2.0 — os SETE destinos principais (fonte única, pura e testável).
+ * Navegação (D190, autorizada pelo operador; substitui as cinco abas da D184) — as SETE abas:
+ * Início, Plano, Aulas, Estúdio IA, Produtos, Vídeos Virais, Perfil, nesta ordem (fonte única, pura e
+ * testável). Tribo (e as demais áreas secundárias) continuam sendo abertas pelo Perfil (`PROFILE_AREA_LINKS`).
  *
  * A barra inferior (celular/tablet) e a lateral (desktop) mostram exatamente
  * estes destinos, nesta ordem. Não existe menu “Mais”: toda rota do app tem um
@@ -9,7 +11,7 @@
  * para que os testes rodem com `node --test`.
  */
 
-export type DestinationId = "inicio" | "plano" | "aulas" | "estudio" | "produtos" | "tribo" | "perfil";
+export type DestinationId = "inicio" | "plano" | "aulas" | "estudio" | "produtos" | "virais" | "perfil";
 
 export interface Destination {
   id: DestinationId;
@@ -32,18 +34,20 @@ export interface Destination {
 
 export const DESTINATIONS: readonly Destination[] = [
   { id: "inicio", label: "Início", fullLabel: "Início", a11yLabel: "Início", href: "/inicio", owns: ["/inicio"] },
-  { id: "plano", label: "Plano", fullLabel: "Meu Plano", a11yLabel: "Meu Plano", href: "/meu-plano", owns: ["/meu-plano", "/onboarding", "/primeiro-acesso"] },
+  { id: "plano", label: "Plano", fullLabel: "Meu Plano", a11yLabel: "Meu Plano", href: "/meu-plano", owns: ["/meu-plano", "/onboarding", "/primeiro-acesso", "/jornada"] },
   { id: "aulas", label: "Aulas", fullLabel: "Aulas", a11yLabel: "Aulas", href: "/aulas", owns: ["/aulas", "/materiais"] },
-  { id: "estudio", label: "Estúdio", fullLabel: "Estúdio IA", compactLabel: "IA", a11yLabel: "Estúdio IA", href: "/estudio-ia", owns: ["/estudio-ia", "/videos-virais"] },
-  { id: "produtos", label: "Produtos", fullLabel: "Produtos", compactLabel: "Loja", a11yLabel: "Loja de produtos", href: "/marketplace", owns: ["/marketplace", "/minhas-vendas"] },
-  { id: "tribo", label: "Tribo", fullLabel: "Tribo", a11yLabel: "Tribo, Comunidade MVF", href: "/comunidade", owns: ["/comunidade", "/lives"] },
+  { id: "estudio", label: "Estúdio IA", fullLabel: "Estúdio IA", compactLabel: "Estúdio", a11yLabel: "Estúdio IA", href: "/estudio-ia", owns: ["/estudio-ia"] },
+  { id: "produtos", label: "Produtos", fullLabel: "Produtos", a11yLabel: "Produtos", href: "/marketplace", owns: ["/marketplace", "/minhas-vendas"] },
+  // Na barra do celular cabe só “Virais”; o nome acessível CONTÉM a palavra visível (WCAG 2.5.3).
+  { id: "virais", label: "Virais", fullLabel: "Vídeos Virais", a11yLabel: "Vídeos Virais", href: "/videos-virais", owns: ["/videos-virais"] },
   {
     id: "perfil",
     label: "Perfil",
     fullLabel: "Perfil",
     a11yLabel: "Perfil",
     href: "/perfil",
-    owns: ["/perfil", "/desafios", "/ranking", "/conquistas", "/recompensas", "/suporte", "/regras-faq", "/admin", "/mais"],
+    // Tribo (/comunidade, /lives) e a evolução pertencem ao Perfil, de onde são abertas.
+    owns: ["/perfil", "/desafios", "/ranking", "/conquistas", "/recompensas", "/suporte", "/regras-faq", "/admin", "/mais", "/comunidade", "/lives"],
   },
 ];
 
@@ -75,6 +79,8 @@ export const FOCUS_ROUTE_PREFIXES: readonly string[] = [
   "/suporte/chat",
   // Primeiro acesso com vídeos + triagem oficial MVF SCALE (Etapa 01; só no desenvolvimento).
   "/primeiro-acesso",
+  // Jornada da Dani (D185): quiz, montando o plano, vídeos e apresentação em tela cheia.
+  "/jornada",
 ];
 
 /**
@@ -85,8 +91,12 @@ export const FOCUS_ROUTE_PREFIXES: readonly string[] = [
  * Login, confirmação de e-mail, recuperação de acesso e /gestao têm layouts
  * próprios, fora do App Shell — a barra nem existe lá.
  */
+/** Subrotas de foco que mostram a navegação: o mapa da Dani tem o menu de abas (protótipo). */
+export const FOCUS_ROUTE_EXCEPTIONS: readonly string[] = ["/jornada/plano"];
+
 export function isAppNavHidden(pathname: string, ctx: { hasProfile: boolean }): boolean {
   const path = pathname.split(/[?#]/)[0] || "/";
+  if (FOCUS_ROUTE_EXCEPTIONS.some((p) => matches(path, p))) return false;
   if (FOCUS_ROUTE_PREFIXES.some((p) => matches(path, p))) return true;
   return matches(path, "/onboarding") && !ctx.hasProfile;
 }
@@ -102,6 +112,14 @@ export interface SecondaryLink {
   description: string;
   href: string;
 }
+
+/**
+ * Perfil › áreas do app que não são abas. Produtos voltou a ser aba (D190); a Tribo continua aqui.
+ * Mesmos rótulos e rotas de antes. Nada novo é criado.
+ */
+export const PROFILE_AREA_LINKS: readonly SecondaryLink[] = [
+  { navId: "comunidade", label: "Tribo", description: "Comunidade MVF", href: "/comunidade" },
+];
 
 /** Perfil › Minha evolução. Levam às telas já existentes (gamificação não muda). */
 export const EVOLUTION_LINKS: readonly SecondaryLink[] = [

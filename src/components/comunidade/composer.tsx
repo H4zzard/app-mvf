@@ -113,7 +113,7 @@ export function Composer({
               <p className="mb-2 text-sm font-semibold text-fg">Espaço</p>
               <ChipGroup label="Espaço da publicação" wrap value={spaceId} onChange={(v) => (setSpaceId(v), setErrors((x) => ({ ...x, space: undefined })))} options={spaces.map((s) => ({ value: s.id, label: s.label }))} />
               {errors.space ? (
-                <p role="alert" className="mt-1.5 text-sm text-brand">
+                <p role="alert" className="mt-1.5 text-sm text-accent">
                   {errors.space}
                 </p>
               ) : null}
@@ -124,7 +124,7 @@ export function Composer({
         <div>
           <label htmlFor={ids.body} className="mb-2 flex items-baseline justify-between text-sm font-semibold text-fg">
             Mensagem
-            <span className={cn("text-xs font-normal", body.length > max ? "text-brand" : "text-muted")}>
+            <span className={cn("text-xs font-normal", body.length > max ? "text-accent" : "text-muted")}>
               {body.length}/{max}
             </span>
           </label>
@@ -142,7 +142,7 @@ export function Composer({
             className="w-full resize-none rounded-xl border border-line bg-card px-4 py-3 text-base text-fg placeholder:text-subtle focus:outline-none focus-visible:outline-2 focus-visible:outline-brand"
           />
           {errors.body ? (
-            <p id={`${ids.body}-err`} role="alert" className="mt-1.5 text-sm text-brand">
+            <p id={`${ids.body}-err`} role="alert" className="mt-1.5 text-sm text-accent">
               {errors.body}
             </p>
           ) : null}
@@ -200,7 +200,7 @@ export function Composer({
             ) : null}
           </div>
           {errors.link ? (
-            <p role="alert" className="text-sm text-brand">
+            <p role="alert" className="text-sm text-accent">
               {errors.link}
             </p>
           ) : null}
