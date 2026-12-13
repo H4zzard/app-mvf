@@ -16,6 +16,7 @@ import { DEMO_PRODUCTS } from "@/demo/products";
 import { viralsFile } from "@/lib/virais";
 import { toOverlay, type ContentKind, type PublishedOverlay } from "./kinds.ts";
 import { effectiveCatalogFile, effectiveLives, effectivePresets, effectiveProducts, effectiveVirals } from "./effective.ts";
+import { cardOverlayFrom } from "./cards";
 
 const lastGood = new Map<ContentKind, PublishedOverlay>();
 const isMissingFunction = (e: { code?: string; message?: string }) => e.code === "PGRST202" || e.code === "42883" || /Could not find the function/i.test(e.message ?? "");
@@ -27,7 +28,8 @@ export const publishedOverlay = cache(async (kind: ContentKind): Promise<Publish
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.rpc("content_published", { p_kind: kind });
   if (error) {
-    if (isMissingFunction(error)) return null;
+    // Função ausente (migration não aplicada) ou tipo ainda não aceito pelo banco (migration do tipo pendente): base.
+    if (isMissingFunction(error) || error.code === "22023") return null;
     if (error.code !== "42501") console.error("[conteudo] falha ao ler publicado", { kind, code: error.code ?? "?" });
     return error.code === "42501" ? null : (lastGood.get(kind) ?? null);
   }
@@ -45,6 +47,9 @@ export const effectiveCatalogForViewer = cache(async () => {
 });
 
 /** Produtos oficiais efetivos (os demonstrativos continuam vindo de `src/demo`, só na demo/prévia). */
+/** Associações publicadas dos cards da jornada da Dani (aulas complementares e prints, D193). */
+export const effectiveCardOverlayForViewer = cache(async () => cardOverlayFrom(await publishedOverlay("card")));
+
 export const effectiveProductsForViewer = cache(async () => effectiveProducts(officialProductsFile.products, await publishedOverlay("produto")));
 
 export const effectiveViralsForViewer = cache(async () => effectiveVirals(viralsFile.videos, await publishedOverlay("viral")));

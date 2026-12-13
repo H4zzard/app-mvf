@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronDown, Info } from "lucide-react";
-import { useDemo } from "@/components/demo/demo-provider";
+import { useStudioStore } from "@/components/estudio/studio-store";
 
 import { CopyButton } from "@/components/ui/copy-button";
 import type { Choice } from "@/lib/studio/contracts";
@@ -21,7 +21,7 @@ import { cn } from "@/lib/cn";
  * da demo e ao recarregar a página.
  */
 export function useStudioDraft<T extends NonNullable<StudioDrafts[StudioTool]>>(tool: StudioTool, initial: () => T) {
-  const { state, dispatch } = useDemo();
+  const { state, dispatch } = useStudioStore();
   const stored = state.studioDrafts[tool] as T | undefined;
   const [draft, setDraft] = useState<T>(() => stored ?? initial());
   const [prevStored, setPrevStored] = useState(stored);
@@ -41,7 +41,7 @@ export function useStudioDraft<T extends NonNullable<StudioDrafts[StudioTool]>>(
 
 /** Semente (Virais, Marketplace, ficha → Animador) destinada a esta ferramenta, consumida uma vez. */
 export function useStudioSeed(tool: StudioTool, apply: (seed: StudioSeed) => void) {
-  const { state, dispatch } = useDemo();
+  const { state, dispatch } = useStudioStore();
   const seed = state.studioSeed?.target === tool ? state.studioSeed : null;
   const [applied, setApplied] = useState<StudioSeed | null>(null);
   if (seed && seed !== applied) {

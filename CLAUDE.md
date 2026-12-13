@@ -117,6 +117,11 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   Gestão real com ID novo e só PUBLICADOS chegam à IA (D192, `effectivePresetsForViewer`); saída validada (nada
   inventado, sem preço/link); erro mantém o resultado anterior. `src/lib/studio` e `src/components/estudio` seguem sem rede.
   `Chip` tem `max-w-full` + quebra: nunca voltar ao `whitespace-nowrap` (causava rolagem lateral no Estúdio).
+- D193: Estúdio LIBERADO a toda aluna com acesso ativo (`MVF_ESTUDIO` todas|previa|desligado; `decideStudio` +
+  `studioAccess()` + `<StudioGate>`), sem depender de demo/prévia. Aluna real só vê produto oficial aprovado. Estado em
+  `StudioSessionProvider` (memória). Consumo da IA PERSISTENTE (`studio_ai_begin/finish`, migration `20261219120000`,
+  só service_role, `requestId` por pedido); sem a migration a IA fica desligada para alunas reais (modelo local).
+  Nunca limite só em memória para aluna real; registro de consumo nunca guarda texto.
 - Nunca alterar a fala aprovada ao dividir em takes. Nunca inventar fatos, preços, depoimentos ou alegações nos roteiros.
 - Resultado local sempre rotulado “modelo local (sem IA)”. Sem `fetch`, chave ou `NEXT_PUBLIC_*` em `src/lib/studio` e nos componentes (há teste).
 
@@ -339,6 +344,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Jornada da Dani na Gestão = inspetor somente leitura + propostas versionadas; publicar proposta é SEMPRE recusado.
 - Mídia de aula = chave de objeto já existente no R2, conferida só com a credencial de leitura. Sem upload pelo painel.
 - Verificação: `supabase/checks/gestao_conteudo_estado_somente_leitura.sql`.
+- Tipo `card` (D193, migration `20261219130000`): só aulas complementares + prints OFICIAIS reaproveitados por card
+  (`src/lib/gestao-conteudo/cards.ts`); texto/passos/aulas da Dani nunca. Links de aula dos cards = catálogo efetivo.
 
 ## Vídeos Virais 2.0
 
@@ -361,6 +368,7 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   `useAulas()` (`src/components/aulas/aulas-context.tsx`). Nível/resumo/prática ausentes são omitidos, nunca inventados.
 - Progresso das aulas só pelas funções `lesson_*` (migration `20261212120000_aulas_progresso.sql` é PROPOSTA local);
   verificação: `supabase/checks/aulas_estado_somente_leitura.sql`. Assistir nunca conclui tarefa do plano.
+- Sistema MVF (D193): 7 aulas PostIQ do B22 (`m-sistema-mvf`, chaves NFD exatas). 78 aulas / 13 módulos com aula.
 - SCALE: `LESSON_REFS` liga só título idêntico; mudar ligação = decisão + teste `integracoes.test.ts`.
 - CLI: `npm run aulas-r2 -- check|inventario [--sondar]|piloto [l-id]` (somente leitura; nunca imprime chave ou URL).
 

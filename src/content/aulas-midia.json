@@ -569,6 +569,62 @@
       "durationSec": 103.93,
       "width": 1280,
       "height": 720
+    },
+    "r2-cadastro-plano-e-configuracoes": {
+      "key": "Sistema MVF/Cadastro plano e configurações - Formação MVF.mp4",
+      "bytes": 17651728,
+      "contentType": "video/mp4",
+      "durationSec": 168.4,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-como-adicionar-creditos-avulsos": {
+      "key": "Sistema MVF/Como adicionar créditos avulsos - Formação MVF.mp4",
+      "bytes": 12906149,
+      "contentType": "video/mp4",
+      "durationSec": 129.033,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-video-ia-ugc-com-produto-na-mao": {
+      "key": "Sistema MVF/Vídeo IA UGC com produto na mão - Formação MVF.mp4",
+      "bytes": 76122479,
+      "contentType": "video/mp4",
+      "durationSec": 546.567,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-video-ia-ugc-vestindo-o-produto": {
+      "key": "Sistema MVF/Vídeo IA UGC vestindo o produto - Formação MVF.mp4",
+      "bytes": 39783268,
+      "contentType": "video/mp4",
+      "durationSec": 219.233,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-video-ia-ugc-sem-produto-nenhum-b-roll": {
+      "key": "Sistema MVF/Vídeo IA UGC sem produto nenhum B-Roll - Formação MVF.mp4",
+      "bytes": 37249210,
+      "contentType": "video/mp4",
+      "durationSec": 246.1,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-video-ia-ugc-com-produto-na-mesa": {
+      "key": "Sistema MVF/Vídeo IA UGC com produto na mesa - Formação MVF.mp4",
+      "bytes": 45230520,
+      "contentType": "video/mp4",
+      "durationSec": 230.1,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-historico-e-download-de-videos-antigos": {
+      "key": "Sistema MVF/Histórico e download de vídeos antigos - Formação MVF.mp4",
+      "bytes": 13472741,
+      "contentType": "video/mp4",
+      "durationSec": 69.3,
+      "width": 1280,
+      "height": 720
     }
   }
 }

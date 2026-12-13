@@ -2,12 +2,12 @@
 /**
  * Estúdio IA → Roteiro com IA (D191). Toda chamada reautoriza NO SERVIDOR:
  * - demo local (só existe em desenvolvimento) ou conta real com acesso ativo e o Estúdio liberado
- *   (mesma regra do portão da página: prévia autorizada `MVF_PREVIEW_MODULES`);
+ *   (mesma regra do portão da página: `studioAccess`, D193);
+ * - consumo reservado no BANCO antes de chamar a IA (por aluna, global, duplicado; D193);
  * - o briefing é validado de novo; o vídeo viral é recarregado pelo ID do catálogo (nada do navegador);
  * - a chave e o provedor nunca saem do servidor; a resposta devolve só os roteiros (sem dado técnico).
  */
-import { getViewer } from "@/lib/auth/viewer";
-import { canPreviewModules, readConfig } from "@/lib/config/env";
+import { studioAccess } from "@/lib/studio-ai/access";
 import { validateRecordingBrief } from "@/lib/studio/recording-scripts";
 import type { RecordingScript } from "@/lib/studio/contracts";
 import { parseScriptInput, type ViralAiReference } from "@/lib/studio-ai/prompt";
@@ -25,6 +25,9 @@ const MESSAGES: Record<string, string> = {
   limite_minuto: "Muitos pedidos seguidos. Espere um minuto e tente de novo.",
   limite_dia: "Você chegou ao limite de gerações de hoje. Amanhã libera de novo.",
   sobrecarga: "O Estúdio está com muitos pedidos agora. Tente de novo em instantes.",
+  duplicado: "Esse pedido já foi enviado. Espere o resultado ou peça de novo.",
+  limite_global: "A geração por IA atingiu o limite de hoje para todas as alunas. Amanhã libera de novo; enquanto isso, a geração sem IA continua disponível.",
+  pausa_provedor: "A IA está temporariamente indisponível. Tente de novo em alguns minutos.",
   timeout: "A IA demorou demais para responder. Seus roteiros anteriores continuam aqui: tente de novo.",
   indisponivel: "A IA não respondeu agora. Seus roteiros anteriores continuam aqui: tente de novo.",
   incompleta: "A IA devolveu um texto fora das regras (ou incompleto) e ele foi descartado. Tente de novo.",
@@ -32,11 +35,8 @@ const MESSAGES: Record<string, string> = {
 const fail = (code: string): ScriptAiResponse => ({ ok: false, message: MESSAGES[code] ?? MESSAGES.indisponivel });
 
 export async function generateScriptsWithAi(raw: unknown): Promise<ScriptAiResponse> {
-  const viewer = await getViewer();
-  let userKey: string;
-  if (viewer.kind === "demo") userKey = "demo-local";
-  else if (viewer.kind === "member" && canPreviewModules(readConfig(), viewer.email)) userKey = viewer.userId;
-  else return fail("sem_acesso");
+  const access = await studioAccess();
+  if (!access) return fail("sem_acesso");
 
   // Presets PUBLICADOS (base + Gestão, D192): só eles alimentam a IA. Texto da aluna nunca vira instrução.
   const presets = await effectivePresetsForViewer();
@@ -45,13 +45,14 @@ export async function generateScriptsWithAi(raw: unknown): Promise<ScriptAiRespo
 
   let viral: ViralAiReference | null = null;
   if (input.viralId) {
-    const card = (await viralCardsFor(viewer.kind)).find((c) => c.id === input.viralId);
+    const card = (await viralCardsFor(access.kind)).find((c) => c.id === input.viralId);
     if (card) viral = { title: card.title, caption: card.caption, script: card.script, productName: card.product?.name ?? null };
   }
 
   const result = await generateStudioScripts(
-    userKey,
+    access,
     input.mode === "dez" ? { mode: "dez", brief: input.brief, viral, presets } : { mode: "variacao", brief: input.brief, viral, angle: input.angle, avoid: input.avoid, presets },
+    input.requestId,
   );
   return result.ok ? { ok: true, scripts: result.scripts, warnings: result.warnings } : fail(result.code);
 }

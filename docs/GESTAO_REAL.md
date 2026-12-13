@@ -34,7 +34,8 @@ versões e descarta rascunhos; a publicação fica na fila “Revisar e publicar
   revisão) e `content_versions` (histórico imutável: base, rascunho, descartar, publicar, despublicar, restaurar,
   erro). RLS ligada e **nenhuma política**; tabelas revogadas de `anon`/`authenticated`. Tudo passa por funções
   `SECURITY DEFINER` com `search_path = ''` que conferem o papel via `auth.uid()` e gravam `admin_audit_log`.
-- Tipos: `modulo`, `aula`, `midia` (aula → chave no bucket privado), `produto`, `viral`, `preset`, `live`, `dani`.
+- Tipos: `modulo`, `aula`, `midia` (aula → chave no bucket privado), `produto`, `viral`, `preset`, `live`, `dani` e
+  `card` (D193, migration `20261219130000_gestao_conteudo_cards.sql`).
 - Estados exibidos: Rascunho · Alteração pendente · Publicado · Despublicado · Erro de publicação.
 - Concorrência: toda escrita leva a revisão conhecida; revisão velha é recusada (“outra pessoa alterou”).
 - Restaurar uma versão vira **rascunho** (nunca publica sozinho).
@@ -57,7 +58,7 @@ Ligações: Aulas (`effectiveOfficialCatalog`/`effectiveCatalogForViewer`; mídi
 
 ## 3. Regras por área
 
-- **Cursos e aulas**: base 71 aulas / 12 módulos com aula. IDs nunca mudam (campo bloqueado depois de criado). Capa só
+- **Cursos e aulas**: base 78 aulas / 13 módulos com aula (D193: + Sistema MVF). IDs nunca mudam (campo bloqueado depois de criado). Capa só
   entre as imagens oficiais existentes. Vídeo = chave de um objeto que JÁ está no bucket privado `mvf-aulas`; o botão
   “Conferir no bucket” usa a credencial de LEITURA (GET assinado + Range), nunca envia, move ou apaga. Sem upload pelo
   painel (as chaves `R2_UPLOAD_*` nunca entram no app).
@@ -72,6 +73,11 @@ Ligações: Aulas (`effectiveOfficialCatalog`/`effectiveCatalogForViewer`; mídi
   lido do mesmo código que monta os planos. Propostas de alteração são versionadas (`kind = dani`), mas **publicar é
   sempre recusado**: aplicar exige nova versão validada do motor, publicada explicitamente no app, sem recalcular planos
   nem apagar progresso.
+- **Associações dos cards (D193, `kind = card`, ID = card em minúsculas, ex.: `b22`)**: aulas COMPLEMENTARES (até 6,
+  do catálogo oficial efetivo, rotuladas “Aula complementar”, depois das aulas da Dani) e prints OFICIAIS da Dani
+  reaproveitados (até 6; arquivo ∈ `DANI_PRINT_KEYS`, passo com título exato, descrição 3–120). Publicar substitui as
+  complementares do card; despublicar volta à base (`CARD_LESSON_COMPLEMENTS`). Texto, passos e aulas da Dani nunca
+  mudam por aqui. Os links de aula dos cards usam o catálogo EFETIVO (aula publicada pela Gestão já vale nos cards).
 - **Lives**: data/hora em Brasília, link https, reprise só com autorização de uso. Sem live publicada, a aluna continua
   vendo a tela atual (demo/“Em breve”).
 - **Comunidade**: não existe backend real de posts/denúncias; a tela diz isso, sem inventar publicações. Canal de
@@ -86,7 +92,10 @@ Ligações: Aulas (`effectiveOfficialCatalog`/`effectiveCatalogForViewer`; mídi
    apaga nada). Nunca `db push`. Opcional: `supabase migration repair --status applied 20261218120000`.
 4. Rodar a verificação de novo (13 de 13 funções, RLS ligada, 0 políticas, anon “não”).
 5. Na Vercel: `MVF_GESTAO_MODE=real`, `MVF_ADMIN_DEMO` ausente, `MVF_DEMO_MODE` ausente.
-6. Entrar como admin → em cada área (Aulas, Módulos, Produtos, Virais, Presets) clicar “Importar base”. Nada muda para
+6. Aplicar também, na ordem, `20261219120000_estudio_ia_consumo.sql` (consumo do Estúdio; checagem
+   `supabase/checks/estudio_ia_estado_somente_leitura.sql`) e `20261219130000_gestao_conteudo_cards.sql` (tipo `card`;
+   depende da 20261218120000).
+7. Entrar como admin → em cada área (Aulas, Módulos, Produtos, Virais, Presets, Associações dos cards) clicar “Importar base”. Nada muda para
    as alunas até alguém publicar uma alteração.
 
 Sem o passo 3 o app funciona como antes: alunas veem o conteúdo do repositório e cada área da Gestão mostra “migration
@@ -96,8 +105,9 @@ pendente” no lugar dos editores.
 
 - `supabase/tests/gestao-conteudo.test.ts` (PGlite, migrations reais): rascunho/publicar/despublicar/histórico,
   restaurar, concorrência, descartar, erro de publicação, base idempotente, permissões (suporte, moderação, aluna,
-  anônimo, tabela direta), visão geral e auditoria, ponta a ponta com as 71 aulas reais (progresso intacto) e a
+  anônimo, tabela direta), visão geral e auditoria, ponta a ponta com as 78 aulas reais (progresso intacto) e a
   verificação somente leitura antes/depois da migration.
 - `src/lib/gestao-conteudo/gestao-conteudo.test.ts`: sobreposição, validação, normalização, base, lives, presets.
 - `src/lib/admin/gestao-real.test.ts`: Proxy por área, `areaAccess`, menu por papel.
-- `supabase/tests/seguranca.test.ts`: as 13 funções novas na lista de definers com `auth.uid()`.
+- `supabase/tests/seguranca.test.ts`: as 13 funções novas na lista de definers com `auth.uid()` (+ `studio_ai_admin_summary`).
+- `supabase/tests/estudio-ia-consumo.test.ts`: limites, concorrência, duplicado, pausa, expiração, permissões.

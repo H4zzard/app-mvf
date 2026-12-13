@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AlertTriangle, BookmarkPlus, Check, Lightbulb, Loader2, PencilLine, RefreshCw, Shuffle, Sparkles, Star, Video, Wand2, X } from "lucide-react";
-import { useDemo } from "@/components/demo/demo-provider";
+import { useStudioStore } from "@/components/estudio/studio-store";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -33,6 +33,9 @@ import { ViralReference } from "./viral-reference";
 import { generateScriptsWithAi } from "@/app/(app)/estudio-ia/roteiros/actions";
 import { ChoiceSelect, Note, Section, StickyActions, TextArea, TextField, Toggle, ToolHeader, focusFirstError, scrollToResult, useStudioDraft, useStudioSeed } from "./studio-ui";
 
+/** Id do clique (D193): o servidor recusa o mesmo pedido duas vezes. Sem `crypto.randomUUID` (http na rede local), o servidor gera. */
+const newRequestId = () => (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function" ? crypto.randomUUID() : null);
+
 const initialDraft = (): RecordingDraft => ({ brief: defaultRecordingBrief(), scripts: null, warnings: [], favorites: [], resultKey: null });
 const opts = <T extends string>(labels: Record<T, string>) => (Object.keys(labels) as T[]).map((value) => ({ value, label: labels[value] }));
 /** Mesma fonte do Marketplace (oficiais + demonstrativos), sem os indisponíveis. */
@@ -45,7 +48,7 @@ const opts = <T extends string>(labels: Record<T, string>) => (Object.keys(label
 export function RecordingTool({ ai = false }: { ai?: boolean }) {
   const productCatalog = useProductCatalog();
   const STUDIO_PRODUCTS = productCatalog.all().filter((p) => p.availability !== "indisponivel");
-  const { dispatch } = useDemo();
+  const { dispatch } = useStudioStore();
   const [draft, setDraft] = useStudioDraft("roteiros", initialDraft);
   const [errors, setErrors] = useState<RecordingErrors>({});
   const [inspiration, setInspiration] = useState<StudioSeed | null>(null);
@@ -104,7 +107,7 @@ export function RecordingTool({ ai = false }: { ai?: boolean }) {
     setAiError(null);
     const sent = brief;
     try {
-      const res = await generateScriptsWithAi({ mode: "dez", brief: sent, viralId: draft.viralId ?? null });
+      const res = await generateScriptsWithAi({ mode: "dez", brief: sent, viralId: draft.viralId ?? null, requestId: newRequestId() });
       if (!res.ok) {
         // Falhou: o resultado anterior (se houver) continua intacto.
         setAiError({ scope: "dez", message: res.message });
@@ -129,7 +132,7 @@ export function RecordingTool({ ai = false }: { ai?: boolean }) {
     setPending(s.id);
     setAiError(null);
     try {
-      const res = await generateScriptsWithAi({ mode: "variacao", brief, viralId: draft.viralId ?? null, angle: s.angle, avoid: [s.fullSpeech] });
+      const res = await generateScriptsWithAi({ mode: "variacao", brief, viralId: draft.viralId ?? null, requestId: newRequestId(), angle: s.angle, avoid: [s.fullSpeech] });
       if (!res.ok || !res.scripts[0]) {
         setAiError({ scope: s.id, message: res.ok ? "A IA não devolveu uma versão nova. Tente de novo." : res.message });
         return;
@@ -291,7 +294,7 @@ export function RecordingTool({ ai = false }: { ai?: boolean }) {
                 <p className="text-sm text-muted">
                   {draft.source === "ia"
                     ? "Escritos por IA a partir só do que você informou, um para cada preset. A IA pode errar: confira cada frase com as informações oficiais do produto antes de gravar."
-                    : "Demonstração: estes textos foram montados por um modelo local a partir do que você escreveu. Nenhuma IA foi consultada. Revise e adapte antes de gravar."}
+                    : "Modelo local (sem IA): estes textos foram montados a partir do que você escreveu. Nenhuma IA foi consultada. Revise e adapte antes de gravar."}
                 </p>
                 {draft.warnings.map((w) => (
                   <Note key={w} tone="warning">
@@ -373,7 +376,7 @@ function ScriptCard({
   disabled?: boolean;
   error?: string | null;
 }) {
-  const { dispatch } = useDemo();
+  const { dispatch } = useStudioStore();
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState(false);
   const copied = () => dispatch({ type: "prompt/copied" });

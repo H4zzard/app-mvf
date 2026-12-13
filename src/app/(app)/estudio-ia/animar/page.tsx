@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
-import { DemoModule } from "@/components/demo/demo-module";
+import { StudioGate } from "@/components/estudio/studio-gate";
 import { AnimationTool } from "@/components/estudio/animation-tool";
+import { studioAccess } from "@/lib/studio-ai/access";
 import { ProductCatalogProvider } from "@/components/marketplace/product-catalog-context";
 import { officialProductsForClient } from "@/lib/gestao-conteudo/published";
 
-// Ferramenta de TEXTO do Estúdio IA (demo local). Fora da demo: “Em breve”, decidido no servidor.
+// Animador do Estúdio IA: escreve os PROMPTS por take (texto, modelo local, sem IA) para gerar o vídeo no Google Flow.
+// O app não gera vídeo. Liberado para toda aluna com acesso ativo (D193).
 export const metadata: Metadata = { title: "Animar Personagem · Estúdio IA" };
 
 export default function Page() {
   return (
-    <DemoModule featureId="estudio-ia">
+    <StudioGate>
       <Tool />
-    </DemoModule>
+    </StudioGate>
   );
 }
 
-/** Produtos oficiais efetivos (base + publicado na Gestão, D192). */
+/** Produtos oficiais efetivos (base + publicado na Gestão, D192); aluna real: só aprovados. */
 async function Tool() {
+  const access = await studioAccess();
   return (
-    <ProductCatalogProvider official={await officialProductsForClient()}>
+    <ProductCatalogProvider official={await officialProductsForClient()} scope={access?.scope}>
       <AnimationTool />
     </ProductCatalogProvider>
   );

@@ -62,6 +62,8 @@ const AUTHENTICATED_DEFINERS = new Set([
   "public.content_published",
   "public.gestao_overview",
   "public.gestao_audit_list",
+  // D193: resumo AGREGADO do consumo do Estúdio IA para a equipe (papel conferido via auth.uid(); sem aluna identificada).
+  "public.studio_ai_admin_summary",
 ]);
 
 interface Fn {

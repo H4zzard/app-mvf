@@ -233,12 +233,12 @@ test("app: aulas com link só por título idêntico; sem link = “Em breve”; 
   assert.ok(!h.includes('data-act="support"'));
 });
 
-test("aulas dos cards: 23 vínculos com título IDÊNTICO no catálogo oficial e mídia no R2; as demais não têm título idêntico", () => {
+test("aulas dos cards: 30 vínculos com título IDÊNTICO no catálogo oficial e mídia no R2; as demais não têm título idêntico", () => {
   const lessons = (rawCatalog as { lessons: { id: string; title: string; availability: string; media: { assetId?: string } }[] }).lessons;
   const assets = (rawManifest as { assets: Record<string, unknown> }).assets;
   const titles = new Set<string>();
   for (const v of Object.values(FILE.variants)) for (const m of Object.values(v)) for (const l of m.lessons) titles.add(l[0]);
-  assert.equal(Object.keys(CARD_LESSON_IDS).length, 23);
+  assert.equal(Object.keys(CARD_LESSON_IDS).length, 30);
   for (const [title, id] of Object.entries(CARD_LESSON_IDS)) {
     assert.ok(titles.has(title), `“${title}” é aula de algum card`);
     const l = lessons.find((x) => x.id === id);
@@ -297,11 +297,12 @@ test("aulas ligadas pelo conteúdo e complementares (D191): aula oficial dispon�
     assert.ok(m.evidence.length > 10, `${title}: evidência registrada`);
   }
   assert.match(readFileSync(new URL("./cards-data.ts", import.meta.url), "utf8"), /for \(const \[title, m\] of Object\.entries\(CARD_LESSON_SEMANTIC\)\)/);
-  // O que continua sem aula (pendência real): V1, NUMI (materiais/desconto) e PostIQ.
+  // O que continua sem aula (pendência real): V1 e NUMI (materiais/desconto). PostIQ ligada desde a D193 (Sistema MVF).
   const linked = new Set([...Object.keys(CARD_LESSON_IDS), ...Object.keys(CARD_LESSON_SPELLING), ...Object.keys(CARD_LESSON_SEMANTIC)]);
   const pending = [...titles].filter((t) => !linked.has(t)).sort();
   assert.ok(pending.includes("Como o curso funciona") && pending.includes("Seu desconto exclusivo") && pending.includes("Materiais para parceiras NUMI"));
-  assert.ok(pending.filter((t) => !t.startsWith("PostIQ")).length === 3, pending.join(" | "));
+  assert.equal(pending.length, 3, pending.join(" | "));
+  assert.ok(!pending.some((t) => t.startsWith("PostIQ")), "as 7 aulas PostIQ do B22 estão ligadas (D193)");
   for (const [card, list] of Object.entries(CARD_LESSON_COMPLEMENTS)) {
     assert.ok((CARD_IDS as readonly string[]).includes(card), card);
     for (const c of list) {

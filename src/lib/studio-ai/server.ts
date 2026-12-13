@@ -7,14 +7,18 @@ import "server-only";
  * base de conhecimento nem o histórico da Nina: as instruções são as do Estúdio (`./prompt.ts`).
  *
  * Proteções: chave nunca sai do servidor; entrada validada e limitada; `max_tokens`; timeout; limite por
- * aluna por minuto e por dia e de chamadas simultâneas (memória da instância — ver docs/ESTUDIO_IA.md);
+ * aluna por minuto e por dia, um por vez, duplicados e limite global PERSISTENTES no banco (D193, `./usage.ts`;
+ * a memória da instância só vale para a demo local);
  * saída validada (nada inventado, nada de preço/link). Logs sem texto, e-mail ou briefing.
  * Desligar: `MVF_ESTUDIO_AI=desligado`.
  */
 import { readSupportConfig } from "@/lib/support-ai/config";
 import { anonymousUserId, mapHttpError } from "@/lib/support-ai/deepseek";
 import type { AiTurn, ScriptRequest } from "./prompt";
-import { runGeneration, type CallResult, type StudioAiResult } from "./run";
+import { memoryLimiter, runGeneration, type CallResult, type StudioAiResult } from "./run";
+import { persistentLimiter, usageStoreReady } from "./usage";
+import { studioAccess, type StudioAccess } from "./access";
+import { requestedAngles } from "./prompt";
 
 type Env = Record<string, string | undefined>;
 
@@ -81,9 +85,22 @@ async function complete(cfg: StudioAiConfig, turns: AiTurn[], o: { userKey: stri
 
 export type { StudioAiResult } from "./run";
 
+/**
+ * A IA do Roteiro está disponível para QUEM está vendo? Chave configurada + não desligada + (demo local, ou
+ * controle de consumo do banco ativo). Sem o controle persistente, aluna real usa o modelo local rotulado.
+ */
+export async function studioAiAvailable(cfg = readStudioAiConfig()): Promise<boolean> {
+  if (!cfg.enabled) return false;
+  const access = await studioAccess();
+  if (!access) return false;
+  return access.kind === "demo" ? true : usageStoreReady();
+}
+
 /** Gera os roteiros com a DeepSeek (mesma conta da Nina, instruções próprias do Estúdio). */
-export async function generateStudioScripts(userKey: string, req: ScriptRequest, cfg = readStudioAiConfig()): Promise<StudioAiResult> {
+export async function generateStudioScripts(access: StudioAccess, req: ScriptRequest, requestId: string | null, cfg = readStudioAiConfig()): Promise<StudioAiResult> {
   if (!cfg.enabled || !cfg.deepseek) return { ok: false, code: "desligado" };
+  const userKey = access.kind === "demo" ? "demo-local" : access.userId;
+  const limiter = access.kind === "demo" ? memoryLimiter(userKey, cfg) : persistentLimiter(access.userId, req.mode, requestedAngles(req).length || 1, requestId);
   const signal = AbortSignal.timeout(cfg.timeoutMs);
-  return runGeneration(userKey, req, cfg, (turns, o) => complete(cfg, turns, { ...o, userKey, signal }));
+  return runGeneration(userKey, req, cfg, (turns, o) => complete(cfg, turns, { ...o, userKey, signal }), limiter);
 }

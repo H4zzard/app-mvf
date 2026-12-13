@@ -298,9 +298,12 @@ export function parseAiScripts(text: string, r: ScriptRequest, angles: string[] 
 /* ------------------------------ Entrada do navegador ------------------------------ */
 
 /** O que o navegador pode mandar: o briefing (que a aluna edita), o ID do viral e, na variação, o preset e o texto anterior. */
+/** `requestId` (D193): id do clique gerado no navegador (UUID) — o banco recusa o mesmo pedido duas vezes. */
 export type ScriptInput =
-  | { mode: "dez"; brief: RecordingScriptBrief; viralId: string | null }
-  | { mode: "variacao"; brief: RecordingScriptBrief; viralId: string | null; angle: string; avoid: string[] };
+  | { mode: "dez"; brief: RecordingScriptBrief; viralId: string | null; requestId: string | null }
+  | { mode: "variacao"; brief: RecordingScriptBrief; viralId: string | null; requestId: string | null; angle: string; avoid: string[] };
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 const STYLES = Object.keys(STYLE_LABEL);
 const DELIVERIES = Object.keys(DELIVERY_LABEL);
@@ -344,10 +347,12 @@ export function parseScriptInput(raw: unknown, presetIds: readonly string[] = BA
   } as RecordingScriptBrief;
   const viralId = r.viralId == null ? null : str(r.viralId, 120);
   if (r.viralId != null && !viralId) return null;
-  if (r.mode === "dez") return { mode: "dez", brief, viralId };
+  if (r.requestId != null && (typeof r.requestId !== "string" || !UUID.test(r.requestId))) return null;
+  const requestId = typeof r.requestId === "string" ? r.requestId : null;
+  if (r.mode === "dez") return { mode: "dez", brief, viralId, requestId };
   if (r.mode !== "variacao") return null;
   const angle = str(r.angle, 40);
   if (!angle || !presetIds.includes(angle)) return null;
   if (!Array.isArray(r.avoid) || r.avoid.length > 4 || r.avoid.some((t) => str(t, 3000) === null)) return null;
-  return { mode: "variacao", brief, viralId, angle, avoid: r.avoid as string[] };
+  return { mode: "variacao", brief, viralId, requestId, angle, avoid: r.avoid as string[] };
 }

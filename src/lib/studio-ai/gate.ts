@@ -1,0 +1,28 @@
+/**
+ * Liberação do Estúdio IA (D193). PURO (imports relativos, testável).
+ *
+ * `MVF_ESTUDIO` (servidor):
+ * - vazio / "todas" (padrão) → toda aluna com acesso ATIVO usa o Estúdio (só produtos oficiais aprovados);
+ * - "previa" → só as contas de `MVF_PREVIEW_MODULES` (comportamento anterior à D193);
+ * - "desligado" → nenhuma conta real (mostra “Em breve”). A demo local continua.
+ * A prévia (`MVF_PREVIEW_MODULES`) continua dando o catálogo completo (com demonstrativos rotulados).
+ */
+export type StudioRelease = "todas" | "previa" | "desligado";
+
+export function readStudioRelease(env: Record<string, string | undefined> = process.env): StudioRelease {
+  const v = (env.MVF_ESTUDIO ?? "").trim().toLowerCase();
+  if (["desligado", "off", "false", "0", "nao", "não"].includes(v)) return "desligado";
+  if (v === "previa" || v === "prévia") return "previa";
+  return "todas";
+}
+
+export type StudioViewer = { kind: "demo" } | { kind: "member"; preview: boolean } | { kind: "other" };
+export type StudioScope = "completo" | "publicado";
+
+/** null = sem Estúdio (o servidor mostra “Em breve” e recusa as Actions). */
+export function decideStudio(viewer: StudioViewer, release: StudioRelease): { scope: StudioScope } | null {
+  if (viewer.kind === "demo") return { scope: "completo" };
+  if (viewer.kind !== "member" || release === "desligado") return null;
+  if (viewer.preview) return { scope: "completo" };
+  return release === "todas" ? { scope: "publicado" } : null;
+}

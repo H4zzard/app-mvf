@@ -3,10 +3,10 @@
   "review": [
     "Títulos e capas dos módulos: oficiais (texto impresso nos pôsteres de imagens-area-membros/).",
     "A CONFIRMAR pela equipe: nome do curso, trilhos (agrupamento), ordem dos módulos e perfis recomendados.",
-    "Aulas oficiais (D183): 71 vídeos do bucket R2 mvf-aulas, um por aula. Módulo = pasta do bucket; título = nome do arquivo sem o sufixo “ - Formação MVF” e a extensão (“_” no fim vira “?” e “_ ” vira “: ”), com grafia e maiúsculas padronizadas (IDs e arquivos inalterados). Detalhes e pendências em docs/CATALOGO_AULAS_R2.md.",
+    "Aulas oficiais (D183, D193): 78 vídeos do bucket R2 mvf-aulas, um por aula. Módulo = pasta do bucket; título = nome do arquivo sem o sufixo “ - Formação MVF” e a extensão (“_” no fim vira “?” e “_ ” vira “: ”), com grafia e maiúsculas padronizadas (IDs e arquivos inalterados). Detalhes e pendências em docs/CATALOGO_AULAS_R2.md.",
     "A CONFIRMAR: ordem das aulas dentro de cada módulo. Os arquivos não têm numeração; a ordem segue a numeração das transcrições do curso (base da Nina) quando a aula tem transcrição, e as demais vêm depois em ordem alfabética.",
-    "Fora do catálogo até decisão da equipe: pasta “Sistema MVF” (7 vídeos, sem módulo/capa correspondente) e 1 arquivo sem nome em “Primeiros Passos” (nome = código).",
-    "Nível, resumo e atividade prática das aulas oficiais: não informados (a interface omite; nada inventado)."
+    "Nível, resumo e atividade prática das aulas oficiais: não informados (a interface omite; nada inventado).",
+    "Sistema MVF (D193): os 7 vídeos da pasta “Sistema MVF” são as 7 aulas “PostIQ: …” do card B22 da Dani (títulos e durações do protótipo conferem com os arquivos). Títulos e ordem = card B22; módulo = pasta do bucket; trilho “Avatar de IA” (o B22 é o formato avatar de IA). Sem capa oficial: usa o banner oficial da área de membros. Pendente: 1 arquivo sem nome em “Primeiros Passos” (nome = código)."
   ],
   "course": {
     "id": "mvf",
@@ -367,6 +367,18 @@
       "recommendedFor": [
         "bloqueio_organizacao"
       ]
+    },
+    {
+      "id": "m-sistema-mvf",
+      "courseId": "mvf",
+      "railId": "avatar",
+      "title": "Sistema MVF",
+      "tagline": "",
+      "cover": "/area-membros/banner-area-membros.jpg",
+      "order": 4,
+      "origin": "oficial",
+      "availability": "disponivel",
+      "recommendedFor": []
     }
   ],
   "lessons": [
@@ -1714,6 +1726,139 @@
       "media": {
         "kind": "proprio",
         "assetId": "r2-suporte-individual-como-acessar"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-postiq-cadastro-plano-e-configuracoes",
+      "moduleId": "m-sistema-mvf",
+      "title": "PostIQ: cadastro, plano e configurações",
+      "order": 1,
+      "durationMinutes": 3,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-cadastro-plano-e-configuracoes"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-postiq-como-adicionar-creditos-avulsos",
+      "moduleId": "m-sistema-mvf",
+      "title": "PostIQ: como adicionar créditos avulsos",
+      "order": 2,
+      "durationMinutes": 2,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-como-adicionar-creditos-avulsos"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-postiq-video-ia-ugc-com-produto-na-mao",
+      "moduleId": "m-sistema-mvf",
+      "title": "PostIQ: vídeo IA UGC com produto na mão",
+      "order": 3,
+      "durationMinutes": 9,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-video-ia-ugc-com-produto-na-mao"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-postiq-video-ia-ugc-vestindo-o-produto",
+      "moduleId": "m-sistema-mvf",
+      "title": "PostIQ: vídeo IA UGC vestindo o produto",
+      "order": 4,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-video-ia-ugc-vestindo-o-produto"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-postiq-video-ia-ugc-sem-produto-nenhum-b-roll",
+      "moduleId": "m-sistema-mvf",
+      "title": "PostIQ: vídeo IA UGC sem produto nenhum (B-roll)",
+      "order": 5,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-video-ia-ugc-sem-produto-nenhum-b-roll"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-postiq-video-ia-ugc-com-produto-na-mesa",
+      "moduleId": "m-sistema-mvf",
+      "title": "PostIQ: vídeo IA UGC com produto na mesa",
+      "order": 6,
+      "durationMinutes": 4,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-video-ia-ugc-com-produto-na-mesa"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-postiq-historico-e-download-de-videos-antigos",
+      "moduleId": "m-sistema-mvf",
+      "title": "PostIQ: histórico e download de vídeos antigos",
+      "order": 7,
+      "durationMinutes": 1,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-historico-e-download-de-videos-antigos"
       },
       "materialIds": [],
       "origin": "oficial",

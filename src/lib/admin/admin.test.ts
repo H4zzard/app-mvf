@@ -83,7 +83,7 @@ test("preflight acusa MVF_ADMIN_DEMO ligado em homologação/produção", () => 
 
 test("visão geral: indicadores reais do catálogo, sem números de alunas/vendas", () => {
   const m = Object.fromEntries(contentMetrics().map((x) => [x.label, x.value]));
-  assert.equal(m["Módulos cadastrados"], 23);
+  assert.equal(m["Módulos cadastrados"], 24);
   assert.equal(m["Aulas oficiais"], catalog.gaps().officialLessons);
   assert.equal(m["Aulas de exemplo"], catalog.gaps().demoLessons);
   assert.equal(m["Produtos oficiais"], officialProductsFile.products.length);
@@ -187,7 +187,7 @@ test("exportação do catálogo: só aulas aprovadas entram; arquivo validado; C
   assert.ok(exp.ok, exp.errors.join("\n"));
   assert.deepEqual(exp.included, ["l-nova-aula-teste"]);
   assert.deepEqual(exp.excluded.map((e) => e.id), ["l-rascunho-teste"]);
-  assert.equal(exp.file!.modules.length, 23);
+  assert.equal(exp.file!.modules.length, 24);
   assert.deepEqual(exp.file!.lessonAliases, officialCatalogFile.lessonAliases, "aliases preservados");
   const back = lessonsFromCsv(lessonsToCsv([s.lessons["l-nova-aula-teste"].data]));
   assert.deepEqual(back.errors, []);

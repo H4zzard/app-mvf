@@ -170,7 +170,25 @@ Roteiros. O selo decorativo do cabeçalho foi removido (D129).
   confirmado, link ou @; ou se a variação for parecida demais com a anterior. A IA nunca diz que viu o vídeo.
 - **Estados na tela:** pronto → “Gerando roteiros com IA…” (botões desabilitados, sem pedido duplicado) → resultado
   “escritos por IA” | erro com “Tentar de novo” (o resultado anterior continua). Nunca gera sozinho ao abrir a tela.
-- **Limites (variáveis opcionais):** `MVF_ESTUDIO_AI_POR_MINUTO` (4), `MVF_ESTUDIO_AI_POR_DIA` (40),
-  `MVF_ESTUDIO_AI_TIMEOUT_MS` (60000). Ficam na memória de cada instância do servidor (proteção básica); o teto de
-  custo real é o saldo da conta DeepSeek. Contador no banco = migration futura, se o uso crescer.
+- **Limites (variáveis opcionais, D193):** `MVF_ESTUDIO_AI_POR_MINUTO` (4), `MVF_ESTUDIO_AI_POR_DIA` (40),
+  `MVF_ESTUDIO_AI_SIMULTANEAS` (8, global), `MVF_ESTUDIO_AI_GLOBAL_POR_DIA` (3000), `MVF_ESTUDIO_AI_PAUSA_ERROS` (5),
+  `MVF_ESTUDIO_AI_TIMEOUT_MS` (60000). Para alunas reais o controle é PERSISTENTE e atômico no banco (ver abaixo); a
+  memória da instância só vale na demo local.
 - **Logs:** só métricas (`estudio.ia`: modo, pedidos, válidos, ms, código de erro); nunca briefing, texto ou e-mail.
+
+## Liberação oficial e consumo persistente (D193)
+
+- **Quem vê:** `MVF_ESTUDIO` = `todas` (padrão: toda aluna com acesso ativo) | `previa` (só equipe com
+  `MVF_PREVIEW_MODULES`) | `desligado`. Decisão pura `decideStudio` (`src/lib/studio-ai/gate.ts`) + `studioAccess()`
+  (`access.ts`, server-only: `getViewer` + `my_access`). Páginas atrás de `<StudioGate>`; Server Action reconfere.
+  Aluna real: escopo `publicado` (só produtos oficiais aprovados, nunca fixture). Demo local continua com tudo.
+- **Estado:** `StudioSessionProvider` (`src/components/estudio/studio-store.tsx`), em memória; componentes usam
+  `useStudioStore()` / `useOptionalStudioStore()`. Nunca localStorage.
+- **Consumo** (`supabase/migrations/20261219120000_estudio_ia_consumo.sql`): cada pedido leva um `requestId` (UUID do
+  navegador) e passa por `studio_ai_begin` antes de chamar a DeepSeek e `studio_ai_finish` depois (sempre, em `finally`).
+  Recusas: `ocupado`, `limite_minuto`, `limite_dia` (dia de São Paulo), `duplicado`, `sobrecarga`, `limite_global`,
+  `pausa_provedor`, `sem_acesso`. Registro só com conta, modo, quantidade, resultado e duração (90 dias).
+- **Sem a migration** a IA fica desligada para alunas reais (`usageStoreReady()`) e o Estúdio usa o modelo local
+  rotulado; depois de aplicada, liga sozinha (cache de 60 s). Erro do banco = recusa, nunca limite em memória.
+- Verificação: `supabase/checks/estudio_ia_estado_somente_leitura.sql`. Testes: `supabase/tests/estudio-ia-consumo.test.ts`.
+- Gestão → Visão geral mostra o consumo AGREGADO (`studio_ai_admin_summary`), nunca por aluna.

@@ -175,6 +175,20 @@ export const FIELDS: Record<ContentKind, FieldSpec[]> = {
     { key: "proposed", label: "Texto proposto", type: "textarea" },
     { key: "reason", label: "Motivo", type: "textarea", rows: 3 },
   ],
+  card: [
+    {
+      key: "aulas",
+      label: "Aulas complementares (uma por linha)",
+      type: "list",
+      help: "IDs de aulas do catálogo oficial (ex.: l-como-criar-videos-usando-ia). Aparecem depois das aulas da Dani, como “Aula complementar”. Publicar substitui a lista deste card.",
+    },
+    {
+      key: "prints",
+      label: "Prints reaproveitados da Dani",
+      type: "json",
+      help: 'Lista de {"passo": "título exato do passo", "arquivo": "v9", "descricao": "o que a imagem mostra"}. Só prints oficiais já existentes e só em passo sem imagem. [] = nenhum.',
+    },
+  ],
 };
 
 /** Valores de um item novo (o resto a equipe preenche). */
@@ -191,7 +205,9 @@ export const NEW_ITEM: Record<ContentKind, Record<string, unknown>> = {
   preset: { title: "", category: "outro", structure: "", instructions: "", example: "", firstPerson: false, warning: null, order: 100 },
   live: { title: "", kind: "live", host: "Equipe MVF", description: "", date: "", time: "20:00", durationMin: 60, streamUrl: null, replayUrl: null, replayAuthorized: false, cancelled: false, ended: false },
   dani: { title: "", target: "", current: "", proposed: "", reason: "" },
+  card: { aulas: [], prints: [] },
 };
 
 /** Título exibido na lista. */
-export const itemTitle = (data: Record<string, unknown> | null, id: string) => String(data?.title ?? data?.name ?? data?.key ?? id);
+export const itemTitle = (data: Record<string, unknown> | null, id: string) =>
+  /^(?:b\d{2}|v[1-3]|pres)$/.test(id) && data && Array.isArray(data.aulas) && !("title" in data) ? `Card ${id.toUpperCase()}` : String(data?.title ?? data?.name ?? data?.key ?? id);

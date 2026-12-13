@@ -16,6 +16,8 @@ import { overlayFromRows, toContentRow, toContentRows, toHistory, toQueue, type 
 import { isSeedable, seedItems } from "./seed.ts";
 import { validateContent, type ValidateContext } from "./validate.ts";
 import type { UserRole } from "@/types";
+import { CARD_IDS } from "@/lib/jornada-dani/motor";
+import { cardStepsIndex } from "@/lib/jornada-dani/cards-data";
 
 export type ContentError = GestaoError | "conflito" | "invalido" | "nada" | "banco_desatualizado";
 export type Result<T> = { ok: true; value: T } | { ok: false; error: ContentError; errors?: string[] };
@@ -52,7 +54,8 @@ export async function listContent(kind: ContentKind): Promise<Result<ContentRow[
   if (!a.ok) return a;
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.rpc("gestao_content_list", { p_kind: kind });
-  if (error) return { ok: false, error: mapError(error) };
+  // Tipo válido no app mas recusado pelo banco (22023) = migration do tipo ainda não aplicada.
+  if (error) return { ok: false, error: error.code === "22023" ? "banco_desatualizado" : mapError(error) };
   return { ok: true, value: toContentRows(data) };
 }
 
@@ -85,7 +88,12 @@ export async function validationContext(): Promise<ValidateContext> {
   const catalog = effectiveCatalogFile(officialCatalogFile, modules, lessons).file;
   const assets = new Set([...baseMediaAssetIds().filter((id) => !media?.hidden.includes(id)), ...(media?.items.map((i) => i.id) ?? [])]);
   const official = new Set(effectiveProducts(officialProductsFile.products, products).filter((p) => p.origin === "oficial").map((p) => p.id));
-  return { catalogFile: catalog, hasAsset: (id) => assets.has(id), isOfficialProduct: (id) => official.has(id) };
+  return {
+    catalogFile: catalog,
+    hasAsset: (id) => assets.has(id),
+    isOfficialProduct: (id) => official.has(id),
+    cards: { cardIds: CARD_IDS, cardSteps: cardStepsIndex },
+  };
 }
 
 export async function saveDraft(kind: ContentKind, id: string, data: unknown, expectedRevision: number): Promise<Result<{ row: ContentRow; pending: string[] }>> {
@@ -258,4 +266,25 @@ export async function listMany(kinds: ContentKind[]): Promise<Result<Record<stri
     out[k] = r.value;
   }
   return { ok: true, value: out };
+}
+
+/** Consumo do Estúdio IA (D193), AGREGADO, lido com a sessão da equipe. null = migration pendente ou sem permissão. */
+export interface StudioUsageSummary {
+  hoje: number;
+  hoje_ok: number;
+  hoje_erro: number;
+  hoje_recusados: number;
+  alunas_hoje: number;
+  em_andamento: number;
+  ultimos_7_dias: number;
+}
+export async function studioUsageSummary(): Promise<StudioUsageSummary | null> {
+  const a = await gestaoViewer("admin:access");
+  if (!a.ok) return null;
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("studio_ai_admin_summary");
+  if (error || !data || typeof data !== "object") return null;
+  const d = data as Record<string, unknown>;
+  const n = (k: string) => (typeof d[k] === "number" ? (d[k] as number) : 0);
+  return { hoje: n("hoje"), hoje_ok: n("hoje_ok"), hoje_erro: n("hoje_erro"), hoje_recusados: n("hoje_recusados"), alunas_hoje: n("alunas_hoje"), em_andamento: n("em_andamento"), ultimos_7_dias: n("ultimos_7_dias") };
 }

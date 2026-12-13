@@ -10,6 +10,7 @@ import { loadStudentState } from "@/lib/data/student-repo";
 import { primaryRole } from "@/lib/auth/permissions";
 import { greetingName } from "@/lib/greeting";
 import { canPreviewModules, readConfig } from "@/lib/config/env";
+import { StudioSessionProvider } from "@/components/estudio/studio-store";
 import { scaleShellState } from "@/lib/plano-scale/server";
 import { ScaleBootOffer } from "@/components/plano-scale/scale-boot-offer";
 import { aulasViewFor, readAulasMode } from "@/lib/aulas-r2/media";
@@ -77,10 +78,13 @@ async function PrivateApp({ children }: { children: React.ReactNode }) {
             </AppShell>
           </DemoProvider>
         ) : (
-          <AppShell scalePlan={scalePlan}>
-            {scaleOffer}
-            {children}
-          </AppShell>
+          // Estúdio IA (D193): rascunhos e envios do Marketplace/Virais em memória da sessão (nada de exemplo).
+          <StudioSessionProvider>
+            <AppShell scalePlan={scalePlan}>
+              {scaleOffer}
+              {children}
+            </AppShell>
+          </StudioSessionProvider>
         )}
       </PlanProvider>
     </SessionProvider>

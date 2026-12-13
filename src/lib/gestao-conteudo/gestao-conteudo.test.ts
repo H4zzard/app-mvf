@@ -45,13 +45,13 @@ test("mescla base + publicado: UMA lista; rascunho nunca aparece; base tirada do
 
 test("catálogo de aulas efetivo: base intacta sem banco; aula editada aparece; módulo fora do ar leva as aulas junto", () => {
   const same = effectiveCatalogFile(officialCatalogFile, null, null);
-  assert.equal(same.file.lessons.length, 71);
-  assert.equal(same.file.modules.filter((m) => same.file.lessons.some((l) => l.moduleId === m.id)).length, 12);
+  assert.equal(same.file.lessons.length, 78);
+  assert.equal(same.file.modules.filter((m) => same.file.lessons.some((l) => l.moduleId === m.id)).length, 13);
   const first = officialCatalogFile.lessons[0];
   const edited = effectiveCatalogFile(officialCatalogFile, null, { items: [{ id: first.id, data: { ...first, title: "Título revisado" }, version: 2 }], hidden: [] });
   assert.equal(edited.fallback, false);
   assert.equal(edited.file.lessons.find((l) => l.id === first.id)?.title, "Título revisado");
-  assert.equal(edited.file.lessons.length, 71, "IDs e demais aulas preservados");
+  assert.equal(edited.file.lessons.length, 78, "IDs e demais aulas preservados");
   const mod = first.moduleId;
   const hidden = effectiveCatalogFile(officialCatalogFile, { items: [], hidden: [mod] }, null);
   assert.ok(!hidden.file.lessons.some((l) => l.moduleId === mod));
@@ -136,8 +136,8 @@ test("lives oficiais: validação, fases (cancelada), links só quando cabem, or
 });
 
 test("base inicial: mesmos IDs do repositório; publicado = o que as alunas já veem hoje", () => {
-  assert.deepEqual([...SEEDABLE_KINDS], ["modulo", "aula", "produto", "viral", "preset"]);
-  assert.equal(seedItems("aula").length, 71);
+  assert.deepEqual([...SEEDABLE_KINDS], ["modulo", "aula", "produto", "viral", "preset", "card"]);
+  assert.equal(seedItems("aula").length, 78);
   assert.ok(seedItems("aula").every((s) => s.published));
   assert.deepEqual(seedItems("aula").map((s) => s.id), officialCatalogFile.lessons.map((l) => l.id));
   assert.equal(seedItems("viral").filter((s) => s.published).length, 9);
@@ -167,4 +167,63 @@ test("sem perfil simulado nem dado de exemplo na Gestão real; leitura das aluna
   assert.match(published, /rpc\("content_published"/);
   const probe = readFileSync("src/lib/gestao-conteudo/media-probe.ts", "utf8");
   assert.ok(!/R2_UPLOAD|PutObject|DeleteObject|CopyObject/.test(probe), "conferência de arquivo só lê");
+});
+
+/* ------------------------------ D193: associações dos cards da Dani ------------------------------ */
+import { readdirSync } from "node:fs";
+import { cardOverlayFrom, parseCardLink, printHtml } from "./cards.ts";
+import { DANI_PRINT_KEYS } from "../jornada-dani/print-files.ts";
+import { CARD_IDS } from "../jornada-dani/motor.ts";
+
+const cardCtx = {
+  cardIds: CARD_IDS,
+  cardSteps: (c: string) => (c === "B22" ? [{ title: "Opção 1: PostIQ, o jeito mais fácil", hasPrint: false }, { title: "Com imagem", hasPrint: true }] : []),
+  lessonExists: (id: string) => officialCatalogFile.lessons.some((l) => l.id === id),
+};
+
+test("prints permitidos = exatamente os prints oficiais da Dani publicados em public/jornada-dani", () => {
+  const files = readdirSync("public/jornada-dani").filter((f) => f.endsWith(".jpg")).map((f) => f.replace(/\.jpg$/, "")).sort();
+  assert.deepEqual([...DANI_PRINT_KEYS].sort(), files);
+});
+
+test("card: só aulas do catálogo, só print oficial em passo existente; nada de texto do card", () => {
+  const lesson = officialCatalogFile.lessons[0].id;
+  const ok = parseCardLink({ aulas: [lesson], prints: [{ passo: "Opção 1: PostIQ, o jeito mais fácil", arquivo: "v9", descricao: "Vendas no painel" }] }, "b22", cardCtx);
+  assert.deepEqual(ok.errors, []);
+  assert.deepEqual(ok.link?.aulas, [lesson]);
+  assert.match(parseCardLink({}, "b99", cardCtx).errors[0], /não existe/);
+  assert.ok(parseCardLink({ aulas: ["l-inexistente"] }, "b22", cardCtx).errors.some((e) => /não existe no catálogo/.test(e)));
+  assert.ok(parseCardLink({ aulas: [lesson, lesson] }, "b22", cardCtx).errors.some((e) => /repetida/.test(e)));
+  assert.ok(parseCardLink({ prints: [{ passo: "Passo inventado", arquivo: "v9", descricao: "x x x" }] }, "b22", cardCtx).errors.some((e) => /título exato/.test(e)));
+  assert.ok(parseCardLink({ prints: [{ passo: "Opção 1: PostIQ, o jeito mais fácil", arquivo: "foto-nova", descricao: "x x x" }] }, "b22", cardCtx).errors.some((e) => /print oficial/.test(e)));
+  assert.ok(parseCardLink({ prints: [{ passo: "Com imagem", arquivo: "v9", descricao: "abc" }] }, "b22", cardCtx).warnings.some((w) => /já tem imagem/.test(w)));
+  // HTML do print escapa a descrição (nada de HTML vindo da Gestão).
+  assert.equal(printHtml({ passo: "p", arquivo: "v9", descricao: '"><script>' }).includes("<script>"), false);
+  const ov = cardOverlayFrom({ items: [{ id: "b22", data: { aulas: [lesson], prints: [{ passo: "p", arquivo: "inventado", descricao: "x" }] } }], hidden: ["b07"] });
+  assert.deepEqual(ov.links.B22.aulas, [lesson]);
+  assert.deepEqual(ov.links.B22.prints, [], "print fora da lista oficial nunca chega à aluna");
+  assert.ok(ov.hidden.has("B07"));
+});
+
+test("card na Gestão: validação do servidor, base = complementares da D191, nunca texto da Dani", () => {
+  const v = validateContent("card", "b22", { aulas: [] }, { ...ctx, cards: { cardIds: CARD_IDS, cardSteps: cardCtx.cardSteps } }, true);
+  assert.equal(v.ok, true);
+  assert.equal(validateContent("card", "b22", { aulas: [] }, ctx, true).ok, false, "sem contexto de cards, recusa");
+  assert.equal(checkId("card", "B22"), "ID: minúsculas, números e hífen (até 80).");
+  const seeded = seedItems("card");
+  assert.ok(seeded.length > 0 && seeded.every((s) => /^b\d{2}$/.test(s.id) && Array.isArray(s.data.aulas) && s.published));
+  const src = readFileSync("src/lib/jornada-dani/cards-data.ts", "utf8");
+  assert.match(src, /export function lessonLinks\(catalog: CatalogFile = officialCatalogFile\)/, "links das aulas pelo catálogo EFETIVO");
+  assert.match(readFileSync("src/app/(app)/jornada/plano/page.tsx", "utf8"), /lessonComplements\(catalogFile, cardOverlay\)/);
+});
+
+test("Sistema MVF (D193): 7 aulas PostIQ do B22, mesmos títulos da Dani, mídia no bucket, módulo = pasta", () => {
+  const mod = officialCatalogFile.modules.find((m) => m.id === "m-sistema-mvf");
+  assert.ok(mod && mod.title === "Sistema MVF" && mod.railId === "avatar");
+  assert.equal(mod.cover, "/area-membros/banner-area-membros.jpg", "sem capa oficial: banner oficial, nunca foto inventada");
+  const lessons = officialCatalogFile.lessons.filter((l) => l.moduleId === "m-sistema-mvf").sort((a, b) => a.order - b.order);
+  assert.deepEqual(lessons.map((l) => l.durationMinutes), [3, 2, 9, 4, 4, 4, 1], "durações do card B22 da Dani");
+  assert.ok(lessons.every((l) => l.title.startsWith("PostIQ: ") && l.media.kind === "proprio"));
+  const media = JSON.parse(readFileSync("src/content/aulas-midia.json", "utf8")) as { assets: Record<string, { key: string }> };
+  for (const l of lessons) assert.match(media.assets[(l.media as { assetId: string }).assetId].key.normalize("NFC"), /^Sistema MVF\//);
 });

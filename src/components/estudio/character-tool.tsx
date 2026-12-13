@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BookmarkPlus, Check, Clapperboard, Dices, PencilLine, RefreshCw, Wand2 } from "lucide-react";
-import { useDemo } from "@/components/demo/demo-provider";
+import { useStudioStore } from "@/components/estudio/studio-store";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -55,7 +55,7 @@ const initialDraft = (): CharacterDraft => ({ brief: defaultCharacterBrief(), ad
 
 /** Menu 1 — gera TEXTO (prompt + JSON) para criar a imagem no Google Flow. */
 export function CharacterTool() {
-  const { state, dispatch } = useDemo();
+  const { state, dispatch } = useStudioStore();
   const router = useRouter();
   const [draft, setDraft] = useStudioDraft("personagem", initialDraft);
   const [errors, setErrors] = useState<CharacterErrors>({});

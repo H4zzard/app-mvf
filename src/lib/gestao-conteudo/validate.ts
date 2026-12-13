@@ -14,6 +14,7 @@ import { ASSET_ID_RE, isSafeObjectKey } from "../aulas-r2/media.ts";
 import { parsePreset } from "../studio-ai/presets.ts";
 import { ITEM_ID_RE, type ContentKind } from "./kinds.ts";
 import { parseLive } from "./lives.ts";
+import { parseCardLink, type CardContext } from "./cards.ts";
 
 export interface ValidateContext {
   /** Catálogo de aulas EFETIVO atual (base + publicado). */
@@ -22,6 +23,8 @@ export interface ValidateContext {
   hasAsset: (assetId: string) => boolean;
   /** Produto oficial existe (para o vínculo do viral)? */
   isOfficialProduct: (id: string) => boolean;
+  /** Cards da jornada da Dani (associações, D193). Ausente = tipo `card` recusado. */
+  cards?: Omit<CardContext, "lessonExists">;
 }
 
 export type Validation = { ok: true; data: Record<string, unknown>; warnings: string[] } | { ok: false; errors: string[]; warnings: string[] };
@@ -38,6 +41,7 @@ export const ID_RULE: Record<ContentKind, { re: RegExp; hint: string }> = {
   preset: { re: /^[a-z0-9][a-z0-9-]{1,39}$/, hint: "nome-do-preset" },
   live: { re: /^[a-z0-9]+(?:-[a-z0-9]+)*$/, hint: "live-2027-01-10" },
   dani: { re: /^[a-z0-9][a-z0-9-]{2,79}$/, hint: "proposta-b07-titulo" },
+  card: { re: /^(?:b\d{2}|v[1-3]|pres)$/, hint: "b22 (ID do card em minúsculas)" },
 };
 
 export function checkId(kind: ContentKind, id: string): string | null {
@@ -166,6 +170,17 @@ export function validateContent(kind: ContentKind, id: string, raw: unknown, ctx
     case "midia":
       errors = parseMediaAsset(data, id).errors;
       break;
+    case "card": {
+      if (!ctx.cards) {
+        errors = ["Cards da jornada indisponíveis para validação."];
+        break;
+      }
+      const lessons = new Set(ctx.catalogFile.lessons.map((l) => l.id));
+      const r = parseCardLink(data, id, { ...ctx.cards, lessonExists: (l) => lessons.has(l) });
+      errors = r.errors;
+      warnings = r.warnings;
+      break;
+    }
     case "dani":
       errors = parseDaniProposal(data, id).errors;
       if (forPublish) errors.push("Propostas da jornada da Dani não são aplicadas pela Gestão: exigem nova versão validada do motor (D192).");

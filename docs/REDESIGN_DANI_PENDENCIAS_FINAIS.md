@@ -59,13 +59,13 @@ Referências: especificação `MVF_REDESIGN_DANI/PROMPT-PARA-O-CLAUDE-DO-DEV.md`
 | B16 | Amostras reembolsáveis e gratuita (Módulo 9) | “Amostras reembolsáveis e gratuitas” (`l-amostras-reembolsaveis-e-gratuita`) | Plural diferente | Confirmar |
 | B18 | Seu desconto exclusivo (Material) | Nenhum | É material, não aula; não existe no catálogo | Enviar o material |
 | B18 | Materiais para parceiras NUMI (Material) | Nenhum equivalente (“Regras para ser parceira NUMI” é outro assunto) | É material, não aula | Enviar o material |
-| B22 | PostIQ: cadastro, plano e configurações | Nenhum | As 7 aulas da PostIQ não estão no bucket | Enviar as aulas |
-| B22 | PostIQ: como adicionar créditos avulsos | Nenhum | idem | idem |
-| B22 | PostIQ: vídeo IA UGC com produto na mão | Nenhum | idem | idem |
-| B22 | PostIQ: vídeo IA UGC vestindo o produto | Nenhum | idem | idem |
-| B22 | PostIQ: vídeo IA UGC sem produto nenhum (B-roll) | Nenhum | idem | idem |
-| B22 | PostIQ: vídeo IA UGC com produto na mesa | Nenhum | idem | idem |
-| B22 | PostIQ: histórico e download de vídeos antigos | Nenhum | idem | idem |
+| B22 | PostIQ: cadastro, plano e configurações | `l-postiq-…` (D193) | Resolvido: vídeo em `Sistema MVF/` | — |
+| B22 | PostIQ: como adicionar créditos avulsos | `l-postiq-…` (D193) | Resolvido: vídeo em `Sistema MVF/` | — |
+| B22 | PostIQ: vídeo IA UGC com produto na mão | `l-postiq-…` (D193) | Resolvido: vídeo em `Sistema MVF/` | — |
+| B22 | PostIQ: vídeo IA UGC vestindo o produto | `l-postiq-…` (D193) | Resolvido: vídeo em `Sistema MVF/` | — |
+| B22 | PostIQ: vídeo IA UGC sem produto nenhum (B-roll) | `l-postiq-…` (D193) | Resolvido: vídeo em `Sistema MVF/` | — |
+| B22 | PostIQ: vídeo IA UGC com produto na mesa | `l-postiq-…` (D193) | Resolvido: vídeo em `Sistema MVF/` | — |
+| B22 | PostIQ: histórico e download de vídeos antigos | `l-postiq-…` (D193) | Resolvido: vídeo em `Sistema MVF/` | — |
 | B22 | Google Flow: criando uma imagem e vídeo POV | “Criando uma imagem e vídeo POV” (`l-criando-uma-imagem-e-video-pov`) | Catálogo sem “Google Flow:” | Confirmar |
 | B22 | Google Flow: criando vídeo POV | “Criando vídeo POV” (`l-criando-video-pov`) | idem | Confirmar |
 | B41 | Como planejar uma semana de conteúdo em um dia (Módulo 6) | “Como planejar uma semana de conteúdo em um dia na prática” (`l-como-planejar-uma-semana-de-conteudo-em-um-dia-na-pratica`) | Título não idêntico | Confirmar |
@@ -97,7 +97,7 @@ não foi tocado.
 | B2 | **Variáveis da Vercel** | Conferência real | Vercel (Production e validação) | Conferir com o preflight no ambiente certo | Sim (sem elas nada liga) | — | Lista em `REDESIGN_DANI_PUBLICACAO.md` §2; nenhuma variável nova |
 | B3 | **Projeto Supabase da Production** | Confirmar o ref usado pela Vercel Production | Supabase | Confirmar | Sim | — | Verificações somente leitura prontas |
 | B4 | **Reinício da jornada nova para contas de teste** | Não existe. O “Reiniciar triagem” (D178) só arquiva/limpa o SCALE e **não toca** `dani_journeys`/`dani_team_answers` | Gestão → aluna de teste | Decidir se deve existir (e regras: arquivar, quem pode, só `scale_test_accounts`) + autorizar migration própria | Não | Repetir testes da jornada nova com a mesma conta | Isolamento por conta; a jornada nova nunca é apagada pelo reset SCALE |
-| B5 | **Mídia no R2** | V1 (A1); aulas da PostIQ (A4) | Bucket `mvf-aulas` | Enviar pela equipe | Ver A1 | Ver A4 | Leitura assinada; nada é enviado pelo app |
+| B5 | **Mídia no R2** | V1 (A1); aulas da PostIQ resolvidas (D193) | Bucket `mvf-aulas` | Enviar pela equipe | Ver A1 | Ver A4 | Leitura assinada; nada é enviado pelo app |
 
 ## C. Publicação e banco de dados
 
@@ -136,6 +136,6 @@ B19/B40/B41 estrutura do vídeo que vende; B28 o que não falar; B29 onde está 
 métricas na prática; B41 quantos vídeos por dia.
 
 **Sem aula no catálogo (pendência real):** V1 “Como o curso funciona” (transcrição 004 existe, vídeo não); B18 “Seu
-desconto exclusivo” e “Materiais para parceiras NUMI” (sem conteúdo no Notion nem no bucket); B22 as 7 aulas PostIQ
-(vídeos no R2 em `Sistema MVF/`, sem módulo/capa no catálogo). Conteúdo inexistente para tarefas sem referência:
+desconto exclusivo” e “Materiais para parceiras NUMI” (sem conteúdo no Notion nem no bucket) (as 7 aulas PostIQ do B22 foram
+ligadas na D193, módulo Sistema MVF). Conteúdo inexistente para tarefas sem referência:
 Linkshare (B39), Kalodata (B13/B15), método de multiplicação (B41), roteiro de 30 dias (B26).

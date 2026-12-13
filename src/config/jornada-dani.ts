@@ -67,6 +67,14 @@ export const CARD_LESSON_IDS: Readonly<Record<string, string>> = {
   "Como não tomar punição no TikTok Shop": "l-como-nao-tomar-punicao-no-tiktok-shop",
   "O que fazer se eu tomar uma punição?": "l-o-que-fazer-se-eu-tomar-uma-punicao",
   "Como ver suas métricas na prática": "l-como-ver-suas-metricas-na-pratica",
+  // D193: as 7 aulas da PostIQ do card B22 = pasta “Sistema MVF” do bucket (título e duração do protótipo conferem).
+  "PostIQ: cadastro, plano e configurações": "l-postiq-cadastro-plano-e-configuracoes",
+  "PostIQ: como adicionar créditos avulsos": "l-postiq-como-adicionar-creditos-avulsos",
+  "PostIQ: vídeo IA UGC com produto na mão": "l-postiq-video-ia-ugc-com-produto-na-mao",
+  "PostIQ: vídeo IA UGC vestindo o produto": "l-postiq-video-ia-ugc-vestindo-o-produto",
+  "PostIQ: vídeo IA UGC sem produto nenhum (B-roll)": "l-postiq-video-ia-ugc-sem-produto-nenhum-b-roll",
+  "PostIQ: vídeo IA UGC com produto na mesa": "l-postiq-video-ia-ugc-com-produto-na-mesa",
+  "PostIQ: histórico e download de vídeos antigos": "l-postiq-historico-e-download-de-videos-antigos",
 };
 
 /**

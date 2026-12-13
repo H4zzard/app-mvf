@@ -536,18 +536,7 @@ function Field({
         </label>
       );
     case "list":
-      return (
-        <label className="block space-y-1">
-          {label}
-          <textarea
-            value={Array.isArray(value) ? value.join("\n") : ""}
-            onChange={(e) => onChange(e.target.value.split("\n").map((s) => s.trim()).filter(Boolean))}
-            rows={3}
-            className={cn(input, "py-2")}
-          />
-          {help}
-        </label>
-      );
+      return <ListField label={label} help={help} value={value} onChange={onChange} />;
     case "json":
       return (
         <label className="block space-y-1">
@@ -637,4 +626,32 @@ function Field({
         </label>
       );
   }
+}
+
+/** Lista “uma por linha”: o texto digitado fica como está (linha vazia inclusive) e a lista limpa vai para o formulário. */
+function ListField({ label, help, value, onChange }: { label: React.ReactNode; help: React.ReactNode; value: unknown; onChange: (v: unknown) => void }) {
+  const joined = (Array.isArray(value) ? value.map(String) : []).join("\n");
+  const [text, setText] = useState(joined);
+  const [prev, setPrev] = useState(joined);
+  const clean = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean);
+  // Outro item aberto, versão restaurada ou rascunho descartado: o valor muda por fora e o texto acompanha.
+  if (joined !== prev) {
+    setPrev(joined);
+    if (clean(text).join("\n") !== joined) setText(joined);
+  }
+  return (
+    <label className="block space-y-1">
+      {label}
+      <textarea
+        value={text}
+        onChange={(e) => {
+          setText(e.target.value);
+          onChange(clean(e.target.value));
+        }}
+        rows={4}
+        className={cn(input, "py-2")}
+      />
+      {help}
+    </label>
+  );
 }

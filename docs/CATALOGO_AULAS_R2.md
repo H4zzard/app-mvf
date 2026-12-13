@@ -42,7 +42,7 @@ A pasta corresponde ao módulo **pelo nome**. Capas, títulos, trilhos e ordem d
 | Estratégias Secretas de Escala | `m-estrategias-secretas` | 3 |
 | Seja Reconhecida | `m-seja-reconhecida` | 0 (pasta vazia) |
 | Suporte Individual | `m-suporte-individual` | 10 (conteúdo mais amplo que o título: CPF/CNPJ, saque, produto — **a revisar**) |
-| **Sistema MVF** | **nenhum** (sem módulo nem capa) | 7 (§4) |
+| Sistema MVF | `m-sistema-mvf` (D193; capa = banner oficial) | 7 (aulas PostIQ do card B22) |
 
 Módulos do catálogo **sem pasta/vídeo** (não aparecem na área real; nada inventado): Crie seu influenciador digital,
 Roteirista invisível, Acompanhamento MVF Scale, Aulas ao vivo (área própria), 21 dias Desafio High Wealth, Frequências
@@ -207,16 +207,14 @@ Regras aplicadas (nada inventado):
 | Arquivo no bucket | Duração | Resolução | Tamanho | Motivo |
 |---|---|---|---|---|
 | `Primeiros Passos/f75e7a2b-8bfd-419b-a22c-4326fe319f82.mp4` | 0:39 | 1920×1080 | 25.5 MB | nome do arquivo é um código (sem título) |
-| `Sistema MVF/Cadastro plano e configurações - Formação MVF.mp4` | 2:48 | 1280×720 | 17.7 MB | pasta “Sistema MVF” sem módulo/capa no catálogo |
-| `Sistema MVF/Como adicionar créditos avulsos - Formação MVF.mp4` | 2:09 | 1280×720 | 12.9 MB | pasta “Sistema MVF” sem módulo/capa no catálogo |
-| `Sistema MVF/Histórico e download de vídeos antigos - Formação MVF.mp4` | 1:09 | 1280×720 | 13.5 MB | pasta “Sistema MVF” sem módulo/capa no catálogo |
-| `Sistema MVF/Vídeo IA UGC com produto na mesa - Formação MVF.mp4` | 3:50 | 1280×720 | 45.2 MB | pasta “Sistema MVF” sem módulo/capa no catálogo |
-| `Sistema MVF/Vídeo IA UGC com produto na mão - Formação MVF.mp4` | 9:07 | 1280×720 | 76.1 MB | pasta “Sistema MVF” sem módulo/capa no catálogo |
-| `Sistema MVF/Vídeo IA UGC sem produto nenhum B-Roll - Formação MVF.mp4` | 4:06 | 1280×720 | 37.2 MB | pasta “Sistema MVF” sem módulo/capa no catálogo |
-| `Sistema MVF/Vídeo IA UGC vestindo o produto - Formação MVF.mp4` | 3:39 | 1280×720 | 39.8 MB | pasta “Sistema MVF” sem módulo/capa no catálogo |
 
-O que decidir: (a) “Sistema MVF” vira módulo novo (precisa de capa oficial e trilho) ou entra num módulo existente;
-(b) o que é o vídeo de 39 s com nome-código em “Primeiros Passos” (1080p, como o Primeiro Acesso). Até lá, não aparecem.
+O que decidir: o que é o vídeo de 39 s com nome-código em “Primeiros Passos” (1080p, como o Primeiro Acesso). Até lá,
+não aparece.
+
+**Sistema MVF (resolvido, D193):** os 7 vídeos são as 7 aulas PostIQ do card B22 (títulos idênticos ao card sem o
+sufixo “ - Formação MVF”; ordem do card; durações 2:48 · 2:09 · 9:07 · 3:39 · 4:06 · 3:50 · 1:09 conferidas pela
+leitura assinada). Módulo `m-sistema-mvf`, IDs `l-postiq-…`, chaves exatas (NFD) em `aulas-midia.json`. Nenhum objeto foi
+alterado.
 
 ## 5. Referências do MVF SCALE (11)
 

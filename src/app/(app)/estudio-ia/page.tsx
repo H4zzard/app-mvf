@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
-import { DemoModule } from "@/components/demo/demo-module";
+import { StudioGate } from "@/components/estudio/studio-gate";
 import { StudioHub } from "@/components/estudio/studio-hub";
-import { readStudioAiConfig } from "@/lib/studio-ai/server";
+import { studioAiAvailable } from "@/lib/studio-ai/server";
 
-// Estúdio IA: três ferramentas de TEXTO (demo local e prévia autorizada). Alunas sem acesso: “Em breve”.
+// Estúdio IA: ferramentas de TEXTO. Liberado para toda aluna com acesso ativo (D193, `studioAccess`); senão “Em breve”.
 export const metadata: Metadata = { title: "Estúdio IA" };
 
 export default function Page() {
   return (
-    <DemoModule featureId="estudio-ia">
+    <StudioGate>
       <Hub />
-    </DemoModule>
+    </StudioGate>
   );
 }
 
 async function Hub() {
-  await connection();
-  return <StudioHub ai={readStudioAiConfig().enabled} />;
+  return <StudioHub ai={await studioAiAvailable()} />;
 }

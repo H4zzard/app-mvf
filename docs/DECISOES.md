@@ -1158,3 +1158,31 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - Produção: migration 20261218120000 depende de 1, 6–8 e 10–13 (todas já presentes no projeto publicado, conferido
     pela lista de funções da API) e precisa ser aplicada manualmente no SQL Editor (sem acesso SQL nesta máquina).
     Procedimento em `docs/GESTAO_REAL.md` §4.
+
+- **D193 · Estúdio IA liberado para todas as alunas com acesso ativo + controle persistente de consumo + Gestão
+  concluída (13/12/2026, autorização expressa do operador).**
+  - **Liberação:** `MVF_ESTUDIO` (`todas` = padrão | `previa` | `desligado`), decidida no servidor por
+    `decideStudio` (`src/lib/studio-ai/gate.ts`) + `studioAccess()` (sessão real + `my_access`). Não depende mais de
+    `MVF_DEMO_MODE` nem de `MVF_PREVIEW_MODULES`; sem lista de e-mails. Aluna real vê só produtos OFICIAIS APROVADOS
+    (escopo `publicado`), nunca fixture. Estado da sessão do Estúdio em memória (`StudioSessionProvider`), sem
+    localStorage. Marketplace → Estúdio e Virais → Modelar funcionam para alunas reais. Personagem e Animador continuam
+    texto local rotulado “modelo local (sem IA)” (o app nunca gera imagem/voz/vídeo).
+  - **Consumo persistente** (`20261219120000_estudio_ia_consumo.sql`, PROPOSTA local): `studio_ai_usage` (RLS sem
+    política, sem texto/briefing/e-mail) + `studio_ai_begin/finish` (só `service_role`, trava consultiva global,
+    atômico entre instâncias): 1 por vez, 4/min e 40/dia por aluna (dia de São Paulo), duplicado por `request_id`,
+    8 simultâneas e 3000/dia globais, pausa automática após 5 recusas de chave/saldo/limite do provedor em 10 min,
+    reserva esquecida expira em 180 s, retenção de 90 dias. Limites por `MVF_ESTUDIO_AI_*`, presos a faixas seguras no
+    SQL. Para alunas reais a IA só liga quando a migration existe (`usageStoreReady`); antes disso o Estúdio funciona com
+    o modelo local rotulado. Erro do banco = recusa (falha fechada), nunca limite em memória para aluna real.
+  - **13 presets** conferidos um a um com geração real (DeepSeek): 13/13 válidos, produto citado, sem preço/link.
+  - **Sistema MVF:** os 7 vídeos de `Sistema MVF/` no R2 são as 7 aulas PostIQ do B22. Evidência: títulos idênticos
+    (sem o sufixo “ - Formação MVF”) e a ordem do card; durações conferidas pela leitura assinada. Novo módulo
+    `m-sistema-mvf` (capa: banner oficial, por não haver capa própria), IDs `l-postiq-…`, títulos exatamente como no card.
+    Nenhum objeto do bucket foi alterado. PostIQ continua SEM link (A6).
+  - **Gestão:** novo tipo `card` (`20261219130000_gestao_conteudo_cards.sql`, PROPOSTA local): aulas complementares e
+    prints oficiais reaproveitados por card, validados (aula existe no catálogo efetivo, print ∈ arquivos da Dani, passo
+    com título exato), versionados e publicados só por admin. Texto, passos, quiz e motor da Dani continuam intocáveis.
+    Os links de aula dos cards passam a usar o catálogo EFETIVO. Visão geral mostra o consumo agregado do Estúdio.
+    Corrigido o campo de lista do editor (quebra de linha).
+  - **Privacidade:** `legal.ts` descreve o texto do Estúdio enviado à DeepSeek (não armazenado) e o registro de consumo
+    (90 dias). Isso é inventário, NÃO aprovação: `privacyNotice`, `LEGAL_STATUS` e `DANI_PRIVACY_NOTICE` seguem pendentes.

@@ -11,6 +11,7 @@ import { ackDaniPrivacy, loadDaniState, runDaniCommand } from "@/lib/jornada-dan
 import { applyContext, getDaniContext } from "@/lib/jornada-dani/server";
 import { cardsFor, cardsOtherK1, type DaniCardSet } from "@/lib/jornada-dani/cards-data";
 import { parseAnswers } from "@/lib/jornada-dani/quiz";
+import { effectiveCardOverlayForViewer } from "@/lib/gestao-conteudo/published";
 import {
   applyDaniCommand,
   applyPhaseChange,
@@ -146,7 +147,8 @@ export async function changePhase(changes: unknown, preview?: unknown, epoch?: u
     if (!r.ok) return { ok: false, message: REJECTION_MESSAGE[r.code] };
     const a = r.state.planInput?.answers ?? {};
     const k1 = !!r.state.progress.k1At;
-    return { ok: true, state: r.state, answers: a, full: r.state.answers, cards: cardsFor(a, k1), cardsOther: cardsOtherK1(a, k1) };
+    const overlay = await effectiveCardOverlayForViewer();
+    return { ok: true, state: r.state, answers: a, full: r.state.answers, cards: cardsFor(a, k1, overlay), cardsOther: cardsOtherK1(a, k1, overlay) };
   } catch {
     console.error("[jornada] falha ao recalcular o plano");
     return FAILED;

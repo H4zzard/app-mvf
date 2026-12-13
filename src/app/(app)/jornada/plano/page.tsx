@@ -15,6 +15,7 @@ import { nameOf, type DaniAnswers } from "@/lib/jornada-dani/quiz";
 import { EMPTY_JOURNEY, effectiveDone, EMPTY_PROGRESS, hasPrivacyAck, welcomeDone, type DaniProgress } from "@/lib/jornada-dani/registro";
 import { DANI_PRIVACY_NOTICE } from "@/config/jornada-dani";
 import { getDaniContext } from "@/lib/jornada-dani/server";
+import { effectiveCardOverlayForViewer, effectiveCatalogForViewer } from "@/lib/gestao-conteudo/published";
 
 export const metadata: Metadata = { title: "Meu Plano" };
 
@@ -56,6 +57,8 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/jornada/plano"
     const welcome = Object.fromEntries(WELCOME_CARD_IDS.filter((id) => done[id]).map((id) => [id, done[id]]));
     const a = s.planInput.answers;
     const k1 = !!s.progress.k1At;
+    // Catálogo e associações EFETIVOS (base + publicado na Gestão, D192/D193).
+    const [catalogFile, cardOverlay] = await Promise.all([effectiveCatalogForViewer(), effectiveCardOverlayForViewer()]);
     return (
       <>
       <DaniEpoch value={s.resets} />
@@ -65,13 +68,13 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/jornada/plano"
         answers={a}
         progress={s.progress}
         welcomeDone={welcome}
-        cards={cardsFor(a, k1)}
-        cardsOther={cardsOtherK1(a, k1)}
+        cards={cardsFor(a, k1, cardOverlay)}
+        cardsOther={cardsOtherK1(a, k1, cardOverlay)}
         tools={s.tools}
         faseAnswers={faseAnswersOf(s.answers)}
         guides={contaGuides()}
-        lessonLinks={lessonLinks()}
-        lessonComplements={lessonComplements()}
+        lessonLinks={lessonLinks(catalogFile)}
+        lessonComplements={lessonComplements(catalogFile, cardOverlay)}
         presentation={s.presentation}
         objetivo={objetivoOf(s.answers)}
       />

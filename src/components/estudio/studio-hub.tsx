@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Clapperboard, Flame, Library, Trash2, UserRound, Video, Wand2 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useDemo } from "@/components/demo/demo-provider";
+import { useStudioStore } from "@/components/estudio/studio-store";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -39,7 +39,7 @@ const TOOLS = [
 
 /** Entrada do Estúdio IA: exatamente três ferramentas independentes, todas de TEXTO. */
 export function StudioHub({ ai = false }: { ai?: boolean }) {
-  const { state, dispatch } = useDemo();
+  const { state, dispatch } = useStudioStore();
   const router = useRouter();
   const sheets = state.studioCharacters;
   const saved = state.prompts.saved;
@@ -115,7 +115,7 @@ export function StudioHub({ ai = false }: { ai?: boolean }) {
           O Estúdio só escreve texto. Imagens e vídeos são feitos fora do app, no Google Flow, e o resultado depende de lá.{" "}
           {ai
             ? "Os 10 roteiros são escritos por IA a partir do que você informa; os prompts de personagem e de animação vêm de um modelo local, sem IA."
-            : "Nesta demonstração os textos vêm de um modelo local, sem IA."}
+            : "Por enquanto os textos vêm de um modelo local, sem IA: revise e adapte antes de usar."}
         </p>
       </Card>
 
@@ -147,7 +147,7 @@ export function StudioHub({ ai = false }: { ai?: boolean }) {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-muted">Somem ao recarregar a página (demonstração em memória).</p>
+          <p className="mt-2 text-xs text-muted">Ficam só nesta sessão do app e somem ao recarregar a página.</p>
         </Card>
       ) : null}
 
@@ -173,7 +173,7 @@ export function StudioHub({ ai = false }: { ai?: boolean }) {
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-muted">Somem ao recarregar a página (demonstração em memória).</p>
+          <p className="mt-2 text-xs text-muted">Ficam só nesta sessão do app e somem ao recarregar a página.</p>
         </Card>
       ) : null}
     </div>

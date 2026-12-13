@@ -177,10 +177,10 @@ describe("conteúdo da Gestão (D192)", () => {
     };
     const seed = (kind: "modulo" | "aula") => call<{ inserted: number }>(ids.admin, "public.gestao_content_seed($1, $2::jsonb)", [kind, JSON.stringify(seedItems(kind))]);
     assert.equal((await seed("modulo")).inserted, officialCatalogFile.modules.length);
-    // A base já tinha 2 itens de teste em "aula"; os 71 reais entram sem sobrescrever nada.
-    assert.equal((await seed("aula")).inserted, 71);
+    // A base já tinha 2 itens de teste em "aula"; os 78 reais entram sem sobrescrever nada.
+    assert.equal((await seed("aula")).inserted, 78);
     const before = await studentCatalog();
-    assert.equal(before.lessons.length, 71, "importar a base não muda o que a aluna vê");
+    assert.equal(before.lessons.length, 78, "importar a base não muda o que a aluna vê");
     assert.deepEqual(before.lessons.map((l) => l.id), officialCatalogFile.lessons.map((l) => l.id));
 
     const lesson = officialCatalogFile.lessons[1];
@@ -193,9 +193,28 @@ describe("conteúdo da Gestão (D192)", () => {
     await unpublish(ids.admin, "aula", lesson.id, p.revision);
     const after = await studentCatalog();
     assert.equal(after.lessons.some((l) => l.id === lesson.id), false, "despublicada some da área");
-    assert.equal(after.lessons.length, 70);
+    assert.equal(after.lessons.length, 77);
     const progress = await db.query<{ position_sec: number }>("select position_sec from public.lesson_progress where user_id = $1 and lesson_id = $2", [ids.aluna, lesson.id]);
     assert.equal(progress.rows[0]?.position_sec, 120, "progresso da aluna nunca é apagado");
+  });
+});
+
+describe("Gestão de conteúdo: associações dos cards da Dani (D193)", () => {
+  test("tipo card: rascunho → publicar → a aluna lê; propostas da Dani continuam fora da leitura das alunas", async () => {
+    const d = await save(ids.expert, "card", "b22", { aulas: ["l-postiq-cadastro-plano-e-configuracoes"], prints: [] }, 0);
+    assert.deepEqual((await published(ids.aluna, "card")).items, [], "rascunho não aparece");
+    await publish(ids.admin, "card", "b22", d.revision);
+    const p = await published(ids.aluna, "card");
+    assert.deepEqual(p.items.map((i) => [i.id, i.data.aulas]), [["b22", ["l-postiq-cadastro-plano-e-configuracoes"]]]);
+    assert.match(await expectError(published(ids.aluna, "dani")), /invalid_payload/);
+  });
+
+  test("banco sem a migration do tipo card: recusa com 22023 (o app trata como “migration pendente” e usa a base)", async () => {
+    const old = await createTestDb((f) => f < "20261219130000");
+    const admin = await createAuthUser(old, "adm-old@exemplo.test");
+    await old.query("insert into public.user_roles (user_id, role, granted_by) values ($1, 'admin', 'teste')", [admin]);
+    const err = await expectError(asUser(old, admin, (tx) => tx.query("select public.gestao_content_list('card')")));
+    assert.match(err, /invalid_payload/);
   });
 });
 

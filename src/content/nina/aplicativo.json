@@ -367,8 +367,8 @@
       "routes": [
         "/estudio-ia"
       ],
-      "availability": "demonstracao",
-      "access": "Estar logada.",
+      "availability": "todas",
+      "access": "Estar logada com acesso ativo ao curso.",
       "steps": [
         "Escolha Criar Personagem, Animar Personagem ou Roteiro.",
         "Para vídeo sem aparecer, use Criar Personagem e depois Animar Personagem.",
@@ -382,14 +382,17 @@
         }
       ],
       "limitations": [
-        "Para a maioria das alunas o Estúdio ainda aparece como Em breve. Onde ele está liberado, os 10 roteiros da ferramenta Roteiro são escritos por IA a partir só do que a aluna informa (um para cada estilo de roteiro, e dá para pedir outra versão); os prompts de personagem e de animação continuam vindo de um modelo local, sem IA.",
+        "Os 10 roteiros da ferramenta Roteiro são escritos por IA a partir só do que a aluna informa (um para cada estilo de roteiro, e dá para pedir outra versão). Os prompts de Criar Personagem e Animar Personagem vêm de um modelo local, sem IA: o app escreve o texto, e a imagem e o vídeo são feitos no Google Flow.",
+        "Há um limite de uso da IA por aluna (por minuto e por dia) e uma geração por vez. Quando o limite chega, a tela avisa; no dia seguinte libera de novo.",
+        "Se a IA estiver indisponível, a ferramenta Roteiro usa o modelo local, sempre rotulado como modelo local (sem IA).",
+        "Roteiros salvos, fichas de personagem e rascunhos ficam só nesta sessão do app e somem ao recarregar a página.",
         "A IA não assiste nem analisa vídeo: do vídeo viral ela recebe só o texto cadastrado (título, legenda e roteiro ou transcrição autorizados)."
       ],
       "watch": [
         "src/components/estudio/studio-hub.tsx",
         "src/components/estudio/recording-tool.tsx"
       ],
-      "verifiedAt": "2026-12-12",
+      "verifiedAt": "2026-12-13",
       "status": "aprovado"
     },
     {
@@ -400,8 +403,8 @@
       "routes": [
         "/estudio-ia/personagem"
       ],
-      "availability": "demonstracao",
-      "access": "Estar logada.",
+      "availability": "todas",
+      "access": "Estar logada com acesso ativo ao curso.",
       "steps": [
         "Escolha o modo Básico ou Avançado. Surpreenda-me sugere uma combinação.",
         "Preencha as características, como idade, aparência, cabelo, roupa e ambiente.",
@@ -419,7 +422,7 @@
       "watch": [
         "src/components/estudio/character-tool.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-13",
       "status": "aprovado"
     },
     {
@@ -430,8 +433,8 @@
       "routes": [
         "/estudio-ia/animar"
       ],
-      "availability": "demonstracao",
-      "access": "Estar logada.",
+      "availability": "todas",
+      "access": "Estar logada com acesso ativo ao curso.",
       "steps": [
         "Escolha a ficha do personagem ou descreva ele.",
         "Escreva ou escolha a fala.",
@@ -448,7 +451,7 @@
       "watch": [
         "src/components/estudio/animation-tool.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-13",
       "status": "aprovado"
     },
     {
@@ -459,25 +462,35 @@
       "routes": [
         "/estudio-ia/roteiros"
       ],
-      "availability": "demonstracao",
-      "access": "Estar logada.",
+      "availability": "todas",
+      "access": "Estar logada com acesso ativo ao curso.",
       "steps": [
-        "Descreva o produto.",
-        "Gere os roteiros.",
-        "Escolha um, edite se quiser e copie.",
+        "Descreva o produto com informações reais (ou chegue pelo botão Criar conteúdo de um produto em Produtos, que já preenche o que está cadastrado).",
+        "Toque em Gerar 10 roteiros com IA.",
+        "Escolha um, edite se quiser e copie. Em cada roteiro dá para pedir Gerar outra versão (mesmo estilo).",
         "Grave com o celular."
       ],
       "faq": [
         {
           "q": "Os roteiros inventam benefícios do produto",
-          "a": "Não devem. Eles só usam o que você descreveu. Revise antes de gravar."
+          "a": "Não devem. A IA só usa o que você descreveu e o texto que inventa preço, desconto, link ou alegação é descartado. Mesmo assim, revise antes de gravar."
+        },
+        {
+          "q": "Cheguei ao limite de roteiros",
+          "a": "Existe um limite de gerações por minuto e por dia para cada aluna. Espere o tempo indicado na tela; no dia seguinte libera de novo."
+        },
+        {
+          "q": "Se a geração falhar, perco os roteiros",
+          "a": "Não. Os roteiros anteriores continuam na tela; é só tentar de novo."
         }
       ],
-      "limitations": [],
+      "limitations": [
+        "Os roteiros ficam só nesta sessão do app e somem ao recarregar a página. Copie o que quiser guardar."
+      ],
       "watch": [
         "src/components/estudio/recording-tool.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-13",
       "status": "aprovado"
     },
     {
@@ -493,7 +506,8 @@
       "steps": [
         "Use os filtros de nicho, produto e a ordem (mais recentes ou por GMV).",
         "Toque no vídeo para assistir dentro do app; dá para pausar, ligar o som, avançar e ver em tela cheia.",
-        "Toque no marcador para salvar e veja os salvos no filtro Salvos."
+        "Toque no marcador para salvar e veja os salvos no filtro Salvos.",
+        "Para criar o seu conteúdo a partir de um vídeo, toque em Modelar vídeo: o Estúdio IA abre com o texto do vídeo como referência."
       ],
       "faq": [
         {
@@ -506,12 +520,12 @@
         }
       ],
       "limitations": [
-        "O botão Modelar vídeo fica como Estúdio IA em breve até o Estúdio ser liberado para todas."
+        "Modelar vídeo leva para o Estúdio só o texto cadastrado do vídeo (título, legenda, roteiro ou transcrição autorizados), nunca o vídeo em si."
       ],
       "watch": [
         "src/components/virais/viral-library.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-13",
       "status": "aprovado"
     },
     {
@@ -545,14 +559,14 @@
         }
       ],
       "limitations": [
-        "O botão Criar conteúdo para este produto fica como Estúdio IA em breve até o Estúdio ser liberado para todas.",
+        "Nos detalhes do produto, Criar conteúdo para este produto abre o Roteiro do Estúdio IA já preenchido com o que está cadastrado (sem preço). Você revisa e completa com informações reais antes de gerar.",
         "Não há link de compra nem checkout no app."
       ],
       "watch": [
         "src/components/marketplace/marketplace-view.tsx",
         "src/components/marketplace/product-detail.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-13",
       "status": "aprovado"
     },
     {

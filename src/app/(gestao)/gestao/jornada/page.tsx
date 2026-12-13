@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentArea } from "@/components/gestao/content-area";
+import { listContent, validationContext } from "@/lib/gestao-conteudo/gestao";
+import { overlayFromRows } from "@/lib/gestao-conteudo/kinds";
+import { cardOverlayFrom } from "@/lib/gestao-conteudo/cards";
 import { GestaoHeader } from "@/components/gestao/gestao-header";
 import { NoAccess } from "@/components/gestao/no-access";
 import { Badge } from "@/components/ui/badge";
@@ -45,8 +48,11 @@ async function Content() {
   const access = await areaAccess("content:edit");
   if (access.kind === "demo") notFound();
   if (access.kind === "forbidden") return <NoAccess title="Jornada da Dani" />;
-  const links = lessonLinks();
-  const complements = lessonComplements();
+  // Catálogo e associações EFETIVOS (o mesmo que as alunas recebem): base + publicado.
+  const [ctx, cardRows] = await Promise.all([validationContext(), listContent("card")]);
+  const overlay = cardRows.ok ? cardOverlayFrom(overlayFromRows(cardRows.value)) : undefined;
+  const links = lessonLinks(ctx.catalogFile);
+  const complements = lessonComplements(ctx.catalogFile, overlay);
   const variants = cardVariantsForInspector();
   return (
     <div className="space-y-4">
@@ -209,6 +215,18 @@ async function Content() {
           ))}
         </ul>
       </S>
+
+      <section aria-labelledby="associacoes" className="space-y-3 pt-2">
+        <h2 id="associacoes" className="font-serif text-xl font-semibold text-fg">
+          Associações dos cards: aulas complementares e prints
+        </h2>
+        <p className="text-sm text-muted">
+          Um item por card (ID em minúsculas, ex.: b22). Aulas complementares aparecem depois das aulas da Dani; prints só
+          entre os prints oficiais da Dani e só em passo sem imagem. Publicar muda o card para as alunas; textos, aulas da
+          Dani, quiz e fórmulas não mudam por aqui.
+        </p>
+        <ContentArea kind="card" />
+      </section>
 
       <section aria-labelledby="propostas" className="space-y-3 pt-2">
         <h2 id="propostas" className="font-serif text-xl font-semibold text-fg">

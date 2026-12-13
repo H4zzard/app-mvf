@@ -8,7 +8,7 @@ import { buildCatalog, createCatalogApi } from "@/lib/catalog/build";
 import { officialProductsFile } from "@/lib/products";
 import { viralsFile } from "@/lib/virais";
 import { isApprovedOfficial } from "@/lib/products/display";
-import { gestaoOverview, contentQueue, validationContext, listMany } from "@/lib/gestao-conteudo/gestao";
+import { gestaoOverview, contentQueue, validationContext, listMany, studioUsageSummary } from "@/lib/gestao-conteudo/gestao";
 import { effectiveLives, effectivePresets, effectiveProducts, effectiveVirals } from "@/lib/gestao-conteudo/effective";
 import { HISTORY_LABEL, KIND_AREA, KIND_LABEL, overlayFromRows, isContentKind } from "@/lib/gestao-conteudo/kinds";
 import { splitLives } from "@/lib/gestao-conteudo/lives";
@@ -32,11 +32,12 @@ function Stat({ label, value, hint }: { label: string; value: number | string; h
  */
 export async function RealOverview({ roles }: { roles: UserRole[] }) {
   const content = can(roles, "content:edit");
-  const [ov, queue, rows, ctx] = await Promise.all([
+  const [ov, queue, rows, ctx, studio] = await Promise.all([
     gestaoOverview(),
     content ? contentQueue() : Promise.resolve(null),
     content ? listMany(["produto", "viral", "preset", "live"]) : Promise.resolve(null),
     content ? validationContext() : Promise.resolve(null),
+    studioUsageSummary(),
   ]);
   const dbMissing = !ov.ok && ov.error === "banco_desatualizado";
   const o = ov.ok ? ov.value : null;
@@ -77,6 +78,26 @@ export async function RealOverview({ roles }: { roles: UserRole[] }) {
           </p>
         </section>
       ) : null}
+
+      <section aria-labelledby="ov-estudio" className="space-y-2">
+        <h2 id="ov-estudio" className="text-sm font-semibold text-fg">
+          Estúdio IA · roteiros por IA
+        </h2>
+        {studio ? (
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <Stat label="Pedidos hoje" value={studio.hoje} hint={`${studio.hoje_ok} certos · ${studio.hoje_erro} com erro`} />
+            <Stat label="Alunas que usaram hoje" value={studio.alunas_hoje} />
+            <Stat label="Recusados por limite hoje" value={studio.hoje_recusados} hint="Por minuto, por dia, simultâneos ou duplicados" />
+            <Stat label="Pedidos em 7 dias" value={studio.ultimos_7_dias} hint={`${studio.em_andamento} em andamento agora`} />
+          </dl>
+        ) : (
+          <DbPendingNotice
+            what="O controle de consumo do Estúdio IA"
+            migration="20261219120000_estudio_ia_consumo.sql"
+            until="Até lá o Estúdio funciona para as alunas com o modelo local (sem IA); a geração por IA liga sozinha depois da migration."
+          />
+        )}
+      </section>
 
       {content && ctx && catalog ? (
         <section aria-labelledby="ov-conteudo" className="space-y-2">

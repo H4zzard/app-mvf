@@ -38,11 +38,11 @@ describe("catálogo oficial (arquivo)", () => {
   test("o arquivo atual é válido e só contém conteúdo oficial", () => {
     const r = parseCatalogFile(raw);
     assert.ok(r.ok, r.ok ? "" : r.errors.join("\n"));
-    assert.equal(r.file.modules.length, 23);
+    assert.equal(r.file.modules.length, 24);
     assert.ok(r.file.modules.every((m) => m.origin === "oficial"));
     // D183: aulas oficiais vindas do bucket R2 (docs/CATALOGO_AULAS_R2.md). Todas oficiais, com arquivo próprio e
     // sem nível/resumo/prática inventados.
-    assert.equal(r.file.lessons.length, 71);
+    assert.equal(r.file.lessons.length, 78);
     assert.ok(r.file.lessons.every((l) => l.origin === "oficial" && l.media.kind === "proprio" && l.level === null && l.summary === "" && l.practice === ""));
   });
 

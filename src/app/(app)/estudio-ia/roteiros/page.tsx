@@ -1,29 +1,29 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
-import { DemoModule } from "@/components/demo/demo-module";
+import { StudioGate } from "@/components/estudio/studio-gate";
 import { RecordingTool } from "@/components/estudio/recording-tool";
-import { readStudioAiConfig } from "@/lib/studio-ai/server";
+import { studioAiAvailable } from "@/lib/studio-ai/server";
+import { studioAccess } from "@/lib/studio-ai/access";
 import { ProductCatalogProvider } from "@/components/marketplace/product-catalog-context";
 import { officialProductsForClient } from "@/lib/gestao-conteudo/published";
 
-// Ferramenta de TEXTO do Estúdio IA (demo local e prévia autorizada). Fora disso: “Em breve”, decidido no servidor.
-// Roteiros escritos pela IA no servidor quando ela está configurada (D191); sem IA, o modelo local rotulado.
+// Roteiro do Estúdio IA (D193: liberado para toda aluna com acesso ativo). Roteiros escritos pela IA no servidor
+// quando ela está configurada E o controle de consumo do banco está ativo; senão, o modelo local rotulado.
 export const metadata: Metadata = { title: "Roteiro · Estúdio IA" };
 
 export default function Page() {
   return (
-    <DemoModule featureId="estudio-ia">
+    <StudioGate>
       <Tool />
-    </DemoModule>
+    </StudioGate>
   );
 }
 
 async function Tool() {
-  await connection();
-  // Produtos oficiais efetivos (base + publicado na Gestão, D192).
+  const access = await studioAccess();
+  // Produtos oficiais efetivos (base + publicado na Gestão, D192); aluna real: só aprovados.
   return (
-    <ProductCatalogProvider official={await officialProductsForClient()}>
-      <RecordingTool ai={readStudioAiConfig().enabled} />
+    <ProductCatalogProvider official={await officialProductsForClient()} scope={access?.scope}>
+      <RecordingTool ai={await studioAiAvailable()} />
     </ProductCatalogProvider>
   );
 }

@@ -115,6 +115,17 @@ export const DATA_INVENTORY: readonly DataItem[] = [
   { data: "Histórico de planos: data de cada montagem ou replanejamento e a versão da metodologia", purpose: "Manter o histórico do seu plano e mostrar se ele é de uma versão anterior", source: "O servidor" },
   { data: "Registro de consultas da equipe (quem consultou, quando e se viu os dados das perguntas 3 a 6)", purpose: "Segurança e prestação de contas", source: "O servidor" },
   { data: "Conversas com a Nina: mensagens, horários, pedido de atendimento humano e o registro do atendimento encerrado", purpose: "Responder dúvidas, dar continuidade, encaminhar à equipe e melhorar o atendimento", source: "Você" },
+  {
+    data:
+      "Estúdio IA: o que você escreve sobre o produto para gerar roteiros. Esse texto é enviado à IA só para escrever os roteiros e NÃO é guardado pelo app; roteiros e rascunhos ficam só na sessão aberta e somem ao recarregar",
+    purpose: "Escrever os roteiros que você pediu",
+    source: "Você",
+  },
+  {
+    data: "Registro de uso do Estúdio IA: quando você pediu roteiros, quantos, se deu certo e quanto demorou (sem o texto, o produto ou os roteiros), guardado por até 90 dias",
+    purpose: "Aplicar o limite de uso por aluna, proteger contra uso excessivo e acompanhar falhas da IA",
+    source: "O servidor",
+  },
   { data: "Registros técnicos de acesso (por exemplo, endereço IP e páginas acessadas)", purpose: "Segurança e funcionamento", source: "Hospedagem do app" },
 ];
 
@@ -144,9 +155,9 @@ export const VENDORS: readonly Vendor[] = [
   { name: "Kiwify", role: "Venda e pagamento da formação", receives: "Dados da compra (o app recebe deles o pedido; não recebe dados de cartão)" },
   {
     name: "DeepSeek",
-    role: "Inteligência artificial que gera as respostas da Nina",
+    role: "Inteligência artificial que gera as respostas da Nina e os roteiros do Estúdio IA",
     receives:
-      "O texto da conversa, um identificador anônimo (sem seu e-mail ou nome de conta) e, se você usa o plano de ação, só em que fase dele você está (nunca as respostas da triagem, renda, comissão, WhatsApp ou anotações)",
+      "Na Nina: o texto da conversa, um identificador anônimo (sem seu e-mail ou nome de conta) e, se você usa o plano de ação, só em que fase dele você está (nunca as respostas da triagem, renda, comissão, WhatsApp ou anotações). No Estúdio IA (ferramenta Roteiro): só o que você escreve sobre o produto no formulário, o texto cadastrado do vídeo viral escolhido (título, legenda e roteiro) e um identificador anônimo; nunca o seu e-mail, nome, respostas da triagem ou do plano",
   },
   {
     name: "Cloudflare (R2)",

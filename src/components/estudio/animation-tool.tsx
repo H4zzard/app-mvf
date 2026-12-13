@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { Clapperboard, Lock, RefreshCw, Scissors, Sparkles, Star, UserRound, Wand2, X } from "lucide-react";
-import { useDemo } from "@/components/demo/demo-provider";
+import { useStudioStore } from "@/components/estudio/studio-store";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -59,7 +59,7 @@ const initialDraft = (): AnimatorDraft => ({ brief: defaultAnimationBrief(), cha
 /** Menu 2 — gera TEXTO (prompts por take) para produzir o vídeo no Google Flow. */
 export function AnimationTool() {
   const STUDIO_PRODUCTS = useProductCatalog().all().filter((p) => p.availability !== "indisponivel");
-  const { state, dispatch } = useDemo();
+  const { state, dispatch } = useStudioStore();
   const [draft, setDraft] = useStudioDraft("animar", initialDraft);
   const [errors, setErrors] = useState<AnimationErrors>({});
   const [query, setQuery] = useState("");

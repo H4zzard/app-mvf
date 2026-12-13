@@ -4,6 +4,7 @@ import { useLayoutEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Bookmark, SearchX } from "lucide-react";
 import { useOptionalDemo } from "@/components/demo/demo-provider";
+import { useOptionalStudioStore } from "@/components/estudio/studio-store";
 import { Chip } from "@/components/ui/chips";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -35,7 +36,7 @@ const selectClass =
 export function ViralLibrary({ cards, studioAvailable, demo }: { cards: ViralCardData[]; studioAvailable: boolean; demo: boolean }) {
   const productCatalog = useProductCatalog();
   const router = useRouter();
-  const demoCtx = useOptionalDemo();
+  const studio = useOptionalStudioStore();
   const { saved, toggle } = useSavedVirals();
   const [query, setQuery] = useState<ViralQuery>(DEFAULT_VIRAL_QUERY);
   const [limit, setLimit] = useState(VIRAL_PAGE_SIZE);
@@ -48,17 +49,17 @@ export function ViralLibrary({ cards, studioAvailable, demo }: { cards: ViralCar
   const visible = filterViralCards([...cards], query, saved);
   const shown = visible.slice(0, limit);
   const open = cards.find((c) => c.id === openId) ?? null;
-  const canModel = studioAvailable && !!demoCtx;
+  const canModel = studioAvailable && !!studio;
   const set = <K extends keyof ViralQuery>(k: K, v: ViralQuery[K]) => {
     setQuery((q) => ({ ...q, [k]: v }));
     setLimit(VIRAL_PAGE_SIZE);
   };
 
   function model(card: ViralCardData) {
-    if (!demoCtx || !studioAvailable) return;
+    if (!studio || !studioAvailable) return;
     const linked = card.product?.marketplaceId ? productCatalog.get(card.product.marketplaceId) : undefined;
     const seed = viralStudioSeed(card, linked ? studioProductSeed(linked) : undefined);
-    demoCtx.dispatch({ type: "studio/seed", seed });
+    studio.dispatch({ type: "studio/seed", seed });
     setOpenId(null);
     router.push(studioPathFor(seed.target));
   }

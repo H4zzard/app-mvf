@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { defaultRecordingBrief, ANGLES, selectAngles } from "../studio/recording-scripts.ts";
 import type { RecordingScriptBrief } from "../studio/contracts.ts";
 import { PRESET_STRUCTURE, buildScriptMessages, overlap, parseAiScripts, parseScriptInput, rejectReason, requestedAngles, type ScriptRequest } from "./prompt.ts";
-import { resetLimits, runGeneration, takeSlot, type CompleteFn } from "./run.ts";
+import { resetLimits, runGeneration, takeSlot, type CompleteFn, type Limiter, type UsageOutcome } from "./run.ts";
+import { decideStudio, readStudioRelease } from "./gate.ts";
 
 const brief = (over: Partial<RecordingScriptBrief> = {}): RecordingScriptBrief => ({
   ...defaultRecordingBrief(),
@@ -207,16 +208,114 @@ test("JSON da IA: conserta só o fechamento esquecido da lista; resto inválido 
 test("Server Action do Estúdio: reautoriza no servidor, valida entrada e recarrega o viral pelo ID", () => {
   const src = readFileSync("src/app/(app)/estudio-ia/roteiros/actions.ts", "utf8");
   assert.match(src, /^"use server";/);
-  assert.match(src, /const viewer = await getViewer\(\);/);
-  assert.match(src, /viewer\.kind === "member" && canPreviewModules\(readConfig\(\), viewer\.email\)/);
-  assert.match(src, /else return fail\("sem_acesso"\);/);
+  // D193: mesma decisão da página (sessão + acesso ativo + MVF_ESTUDIO), nunca lista de e-mails.
+  assert.match(src, /const access = await studioAccess\(\);\n  if \(!access\) return fail\("sem_acesso"\);/);
+  assert.doesNotMatch(src, /canPreviewModules/);
   assert.match(src, /parseScriptInput\(raw, presets\.map\(\(p\) => p\.id\)\)/);
   assert.match(src, /effectivePresetsForViewer\(\)/);
   assert.match(src, /validateRecordingBrief\(input\.brief\)/);
-  assert.match(src, /viralCardsFor\(viewer\.kind\)/);
+  assert.match(src, /viralCardsFor\(access\.kind\)/);
+  assert.match(src, /input\.requestId/);
   // A resposta não carrega dado técnico (provedor, modelo, tokens) para a aluna.
   assert.doesNotMatch(src, /model|usage|deepseek|provider/i);
   const server = readFileSync("src/lib/studio-ai/server.ts", "utf8");
   assert.match(server, /^import "server-only";/);
   assert.doesNotMatch(server, /NEXT_PUBLIC_/);
+});
+
+describe("Estúdio liberado para as alunas (D193)", () => {
+  test("MVF_ESTUDIO: padrão = todas; prévia e desligado; demo sempre; sem sessão/sem acesso nunca", () => {
+    assert.equal(readStudioRelease({}), "todas");
+    assert.equal(readStudioRelease({ MVF_ESTUDIO: "previa" }), "previa");
+    assert.equal(readStudioRelease({ MVF_ESTUDIO: "desligado" }), "desligado");
+    assert.equal(readStudioRelease({ MVF_ESTUDIO: "qualquer" }), "todas");
+    const member = { kind: "member", preview: false } as const;
+    assert.deepEqual(decideStudio(member, "todas"), { scope: "publicado" }, "aluna real: só produtos oficiais aprovados");
+    assert.deepEqual(decideStudio({ kind: "member", preview: true }, "todas"), { scope: "completo" });
+    assert.equal(decideStudio(member, "previa"), null);
+    assert.deepEqual(decideStudio({ kind: "member", preview: true }, "previa"), { scope: "completo" });
+    assert.equal(decideStudio({ kind: "member", preview: true }, "desligado"), null);
+    assert.deepEqual(decideStudio({ kind: "demo" }, "desligado"), { scope: "completo" });
+    assert.equal(decideStudio({ kind: "other" }, "todas"), null);
+  });
+
+  test("telas do Estúdio usam o portão real (studioAccess), nunca DemoModule nem lista de e-mails", () => {
+    for (const f of ["page.tsx", "roteiros/page.tsx", "animar/page.tsx", "personagem/page.tsx"]) {
+      const src = readFileSync(`src/app/(app)/estudio-ia/${f}`, "utf8");
+      assert.match(src, /<StudioGate>/, f);
+      assert.doesNotMatch(src, /DemoModule|canPreviewModules|MVF_PREVIEW_MODULES/, f);
+    }
+    const gate = readFileSync("src/lib/studio-ai/access.ts", "utf8");
+    assert.match(gate, /^import "server-only";/);
+    assert.match(gate, /await getViewer\(\)/);
+    for (const f of ["src/lib/products/access.ts", "src/app/(app)/videos-virais/page.tsx"]) assert.match(readFileSync(f, "utf8"), /studioAccess\(\)/, f);
+  });
+
+  test("componentes do Estúdio usam o estado do Estúdio (memória da sessão), nunca o da demo direto", () => {
+    for (const f of readdirSync("src/components/estudio").filter((x) => x.endsWith(".tsx"))) {
+      const src = readFileSync(join("src/components/estudio", f), "utf8");
+      assert.doesNotMatch(src, /\buseDemo\(\)/, f);
+      assert.doesNotMatch(src, /\b(localStorage|sessionStorage)\./, f);
+    }
+    const store = readFileSync("src/components/estudio/studio-store.tsx", "utf8");
+    assert.match(store, /initialDemoState\(\{ posts: \[\] \}\)/, "a sessão real começa vazia (sem exemplos)");
+    assert.match(readFileSync("src/app/(app)/layout.tsx", "utf8"), /<StudioSessionProvider>/);
+  });
+
+  test("requestId: só UUID; ausente = o servidor gera", () => {
+    const base = { mode: "dez", brief: brief(), viralId: null };
+    assert.equal(parseScriptInput(base)?.requestId, null);
+    const id = "3f2b8c1e-4d5a-4b6c-8d7e-9f0a1b2c3d4e";
+    assert.equal(parseScriptInput({ ...base, requestId: id })?.requestId, id);
+    assert.equal(parseScriptInput({ ...base, requestId: "nao-e-uuid" }), null);
+    assert.equal(parseScriptInput({ ...base, requestId: 42 }), null);
+  });
+});
+
+describe("Limitador injetado (D193): reserva antes, fecha depois com o resultado (sem texto)", () => {
+  const limits = { perMinute: 4, perDay: 40 };
+  const fake = (code?: string) => {
+    const log: UsageOutcome[] = [];
+    let calls = 0;
+    const limiter: Limiter = {
+      async acquire() {
+        calls++;
+        if (code) return { ok: false, code: code as "limite_dia" };
+        return { ok: true, release: async (o) => void log.push(o) };
+      },
+    };
+    return { limiter, log, calls: () => calls };
+  };
+
+  test("recusa do banco: nenhuma chamada à IA e a mensagem certa", async () => {
+    for (const code of ["limite_dia", "duplicado", "limite_global", "pausa_provedor", "desligado"]) {
+      const f = fake(code);
+      let called = 0;
+      const r = await runGeneration("x", dez(), limits, async () => (called++, { ok: true, text: "" }), f.limiter);
+      assert.deepEqual(r, { ok: false, code });
+      assert.equal(called, 0, code);
+    }
+  });
+
+  test("sucesso e falha fecham a reserva com status, código e quantidade válida (nunca o texto)", async () => {
+    const ok = fake();
+    const angles = requestedAngles(dez());
+    assert.equal((await runGeneration("x", dez(), limits, async () => ({ ok: true, text: answer(angles) }), ok.limiter)).ok, true);
+    assert.equal(ok.log.length, 1);
+    assert.equal(ok.log[0].status, "ok");
+    assert.equal(ok.log[0].valid, angles.length);
+    assert.deepEqual(Object.keys(ok.log[0]).sort(), ["code", "ms", "status", "valid"]);
+    const bad = fake();
+    await runGeneration("x", dez(), limits, async () => ({ ok: false, error: "budget" }), bad.limiter);
+    assert.deepEqual([bad.log[0].status, bad.log[0].code], ["erro", "budget"], "erro do provedor registrado para a pausa automática");
+    const thrown = fake();
+    await assert.rejects(runGeneration("x", dez(), limits, async () => { throw new Error("rede"); }, thrown.limiter));
+    assert.equal(thrown.log[0].status, "erro", "exceção também fecha a reserva");
+  });
+
+  test("falha ao registrar o fechamento nunca derruba a resposta da aluna", async () => {
+    const limiter: Limiter = { acquire: async () => ({ ok: true, release: async () => { throw new Error("banco"); } }) };
+    const r = await runGeneration("x", dez(), limits, async () => ({ ok: true, text: answer(requestedAngles(dez())) }), limiter);
+    assert.equal(r.ok, true);
+  });
 });

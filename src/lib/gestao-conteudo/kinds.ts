@@ -5,12 +5,12 @@
  * 'publicado'), `draft` (alteração pendente, nunca chega às alunas), `revision` (revisão otimista).
  */
 
-export const CONTENT_KINDS = ["modulo", "aula", "midia", "produto", "viral", "preset", "live", "dani"] as const;
+export const CONTENT_KINDS = ["modulo", "aula", "midia", "produto", "viral", "preset", "live", "dani", "card"] as const;
 export type ContentKind = (typeof CONTENT_KINDS)[number];
 export const isContentKind = (v: unknown): v is ContentKind => typeof v === "string" && (CONTENT_KINDS as readonly string[]).includes(v);
 
 /** Tipos que as alunas podem ler (publicado). Propostas da jornada da Dani nunca. */
-export const STUDENT_KINDS: readonly ContentKind[] = ["modulo", "aula", "midia", "produto", "viral", "preset", "live"];
+export const STUDENT_KINDS: readonly ContentKind[] = ["modulo", "aula", "midia", "produto", "viral", "preset", "live", "card"];
 
 export const KIND_LABEL: Record<ContentKind, string> = {
   modulo: "Módulo",
@@ -21,6 +21,7 @@ export const KIND_LABEL: Record<ContentKind, string> = {
   preset: "Preset de roteiro",
   live: "Live",
   dani: "Proposta da jornada",
+  card: "Associações do card",
 };
 
 export const KIND_AREA: Record<ContentKind, string> = {
@@ -32,6 +33,7 @@ export const KIND_AREA: Record<ContentKind, string> = {
   preset: "/gestao/roteiros",
   live: "/gestao/lives",
   dani: "/gestao/jornada",
+  card: "/gestao/jornada",
 };
 
 export const ITEM_ID_RE = /^[a-z0-9][a-z0-9-]{0,79}$/;
