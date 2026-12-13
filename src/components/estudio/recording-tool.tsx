@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Chip, ChipGroup } from "@/components/ui/chips";
 import { CopyButton } from "@/components/ui/copy-button";
-import { productCatalog } from "@/lib/products";
+import { useProductCatalog } from "@/components/marketplace/product-catalog-context";
 import { missingForRecording, recordingFieldsFrom, studioName, studioProductSeed } from "@/lib/products/studio-bridge";
 import type { RecordingScript, RecordingScriptBrief } from "@/lib/studio/contracts";
 import type { RecordingDraft } from "@/lib/studio/drafts";
@@ -36,7 +36,6 @@ import { ChoiceSelect, Note, Section, StickyActions, TextArea, TextField, Toggle
 const initialDraft = (): RecordingDraft => ({ brief: defaultRecordingBrief(), scripts: null, warnings: [], favorites: [], resultKey: null });
 const opts = <T extends string>(labels: Record<T, string>) => (Object.keys(labels) as T[]).map((value) => ({ value, label: labels[value] }));
 /** Mesma fonte do Marketplace (oficiais + demonstrativos), sem os indisponíveis. */
-const STUDIO_PRODUCTS = productCatalog.all().filter((p) => p.availability !== "indisponivel");
 
 /**
  * Menu 3 — dez roteiros ESCRITOS para a aluna gravar com o próprio celular. Sem Flow, sem avatar.
@@ -44,6 +43,8 @@ const STUDIO_PRODUCTS = productCatalog.all().filter((p) => p.availability !== "i
  * o modelo local (rotulado) continua como antes. A geração só acontece no clique.
  */
 export function RecordingTool({ ai = false }: { ai?: boolean }) {
+  const productCatalog = useProductCatalog();
+  const STUDIO_PRODUCTS = productCatalog.all().filter((p) => p.availability !== "indisponivel");
   const { dispatch } = useDemo();
   const [draft, setDraft] = useStudioDraft("roteiros", initialDraft);
   const [errors, setErrors] = useState<RecordingErrors>({});

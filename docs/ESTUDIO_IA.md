@@ -160,7 +160,11 @@ Roteiros. O selo decorativo do cabeçalho foi removido (D129).
 | `src/lib/studio-ai/server.ts` | `server-only`: configuração (`DEEPSEEK_*` da Nina + `MVF_ESTUDIO_AI*`) e a chamada HTTP. |
 | `src/app/(app)/estudio-ia/roteiros/actions.ts` | Server Action: `getViewer` + regra de acesso da página, entrada validada, viral recarregado pelo ID. |
 
-- **Presets:** os 13 de `ANGLES` (nada novo). “Gerar 10 roteiros com IA” pede um por preset aplicável, na mesma ordem
+- **Presets (D192):** base = os 13 de `ANGLES` (`BASE_PRESETS` em `src/lib/studio-ai/presets.ts`; ID/nome/estrutura
+  nunca mudam). A equipe pode, na Gestão real (`/gestao/roteiros`), acrescentar instruções/exemplo de estilo aos
+  originais, despublicá-los ou publicar presets NOVOS (ID novo); só os PUBLICADOS chegam à IA, como dado delimitado
+  (`effectivePresetsForViewer`), e a aluna nunca altera instruções. Até 4 presets novos entram nos 10. Ver
+  `docs/GESTAO_REAL.md`. “Gerar 10 roteiros com IA” pede um por preset aplicável, na mesma ordem
   do modelo local; “Gerar outra versão” pede o mesmo preset com o texto anterior em `EVITAR`.
 - **Nada inventado:** a saída é recusada se trouxer alegação (`findClaims`) que a aluna não escreveu, preço/desconto não
   confirmado, link ou @; ou se a variação for parecida demais com a anterior. A IA nunca diz que viu o vídeo.

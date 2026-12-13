@@ -7,6 +7,7 @@
  * Em qualquer outro caso — produção, homologação, Supabase — a rota responde 404.
  */
 import type { AppConfig } from "../config/env.ts";
+import { permissionForPath } from "./gestao-nav.ts";
 
 export const ADMIN_DEMO_PREFIX = "/gestao";
 
@@ -25,15 +26,16 @@ export function gestaoRealAllowed(config: Pick<AppConfig, "gestaoReal" | "authMo
 }
 
 /** Telas que só existem na operação real (nunca com dados de exemplo). */
-export const REAL_ONLY_PATHS = ["/gestao/alunas", "/gestao/atendimentos"] as const;
+export const REAL_ONLY_PATHS = ["/gestao/alunas", "/gestao/atendimentos", "/gestao/virais", "/gestao/jornada", "/gestao/lives", "/gestao/comunidade", "/gestao/auditoria"] as const;
 export const isRealOnlyPath = (pathname: string) => REAL_ONLY_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
 /** O Proxy deve negar (404) esta requisição? (Pré-filtro; a autorização é no servidor.) */
 export function denyAdminDemoRequest(pathname: string, config: Pick<AppConfig, "adminDemo" | "authMode" | "gestaoReal">): boolean {
   if (!isAdminDemoPath(pathname)) return false;
   if (adminDemoAllowed(config)) return false;
-  // Modo real: só as telas reais e a página inicial do painel; as ferramentas demonstrativas não existem.
-  if (gestaoRealAllowed(config)) return !(pathname === ADMIN_DEMO_PREFIX || isRealOnlyPath(pathname));
+  // Modo real (D192): só as áreas do menu da Gestão real (`GESTAO_NAV`); caminho desconhecido → 404.
+  // A permissão de cada área é conferida no layout/tela e de novo no banco.
+  if (gestaoRealAllowed(config)) return permissionForPath(pathname) === null;
   return true;
 }
 

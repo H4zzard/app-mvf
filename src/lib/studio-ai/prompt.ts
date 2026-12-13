@@ -2,8 +2,9 @@
  * Estúdio IA → Roteiro: instruções e validação da geração por IA (D191). PURO (sem rede, sem env, sem React).
  * Imports relativos `.ts` (testado com `node --test`).
  *
- * Os PRESETS continuam sendo os ângulos de `src/lib/studio/recording-scripts.ts` (`ANGLES`), sem mudança de
- * nome, ordem, regra de aplicação ou estrutura. Aqui cada preset vira a ESTRUTURA METODOLÓGICA obrigatória que
+ * Os PRESETS base continuam sendo os ângulos de `src/lib/studio/recording-scripts.ts` (`ANGLES`), sem mudança de
+ * nome, ordem, regra de aplicação ou estrutura; desde D192 a Gestão publica versões editadas e presets novos
+ * (`./presets.ts`), e o servidor passa só os PUBLICADOS em `ScriptRequest.presets`. Aqui cada preset vira a ESTRUTURA METODOLÓGICA obrigatória que
  * a IA segue: título, molde do desenvolvimento, orientações de gravação, aviso e o roteiro do próprio modelo
  * local como referência de estrutura (nunca para copiar frases).
  *
@@ -12,8 +13,8 @@
 import type { RecordingScript, RecordingScriptBrief } from "../studio/contracts.ts";
 import { findClaims } from "../studio/claims.ts";
 import { RECORDING_LOCATIONS, choiceEn, clean, FREE } from "../studio/presets.ts";
+import { BASE_PRESETS, isBuiltInPreset, type AiPreset } from "./presets.ts";
 import {
-  ANGLES,
   CTA_LABEL,
   DELIVERY_LABEL,
   RECORDING_TARGET,
@@ -44,25 +45,8 @@ export const AI_OUTPUT_LIMITS = { hook: 260, body: 1100, cta: 260, direction: 22
 /** Limites do que vai para a IA (o briefing já é limitado por `validateRecordingBrief`). */
 export const AI_INPUT_LIMITS = { viralCaption: 600, viralScript: 1500, viralTitle: 120, avoid: 1400 } as const;
 
-/**
- * Molde de cada preset, descrito a partir do próprio `ANGLES[i].body` (o que o modelo local já faz).
- * Não é metodologia nova: é a mesma estrutura, escrita como instrução.
- */
-export const PRESET_STRUCTURE: Readonly<Record<string, string>> = {
-  rotina: "Mostra onde o produto entra na rotina: preparar o espaço do lugar de gravação e, em seguida, o momento de uso do produto (modo de uso informado).",
-  "passo-a-passo": "Desenvolvimento em passos numerados, no formato “Passo 1: …”, “Passo 2: …”, usando só o modo de uso informado (até 4 passos). Se houver cuidado/limitação informado, pode fechar com “Um cuidado: …”.",
-  "primeiro-uso": "Primeiro contato com o produto: o que é (descrição informada), como vai usar (modo de uso) e um trecho ENTRE COLCHETES para a aluna contar a primeira impressão real dela.",
-  "erro-comum": "Um erro fácil de evitar: o detalhe é seguir o modo de uso informado; se houver cuidado/limitação informado, inclua como “E atenção: …”. Nunca invente o erro: ele é não seguir o modo de uso.",
-  "dica-pratica": "Uma dica prática e curta: o modo de uso informado + deixar o produto à vista no lugar de gravação para lembrar de usar. Benefício só se tiver sido informado.",
-  unboxing: "Abertura do pacote: o que vem/como é (descrição informada) e como se usa (modo de uso). Sem preço, sem exagero.",
-  "duvida-frequente": "Pergunta e resposta: o gancho é a dúvida “como se usa?”, o desenvolvimento responde com o modo de uso informado e, se houver, um cuidado importante; sem cuidado informado, remete às orientações da embalagem.",
-  "comparacao-factual": "Comparação factual: o que muda na prática segundo as informações do produto (diferencial ou benefício informado) + como usar. Sem citar marcas concorrentes, sem superlativos, sugerindo que a pessoa compare com o que já usa.",
-  "historia-cotidiana": "História do dia a dia: um trecho ENTRE COLCHETES para a aluna contar um momento real em que usa o produto + como usa (modo de uso informado).",
-  diferencial: "Diferencial verificável mostrado de perto: só o diferencial informado (literal no sentido, sem ampliar), um convite para olhar de perto e o modo de uso.",
-  cuidados: "Cuidados antes de usar: primeiro as limitações/cuidados informados, depois o modo de uso “seguindo isso”. Tom responsável.",
-  "para-quem": "Para quem é: a descrição informada (para quem serve, o que é) + o uso simples. Sem prometer resultado.",
-  detalhes: "Detalhes que valem mostrar: até 3 itens no formato “Primeiro: …”, “Segundo: …”, “Terceiro: …”, tirados da descrição, dos benefícios informados e do modo de uso.",
-};
+/** Molde de cada preset original: agora em `./presets.ts` (base editável pela Gestão, D192). */
+export { PRESET_STRUCTURE } from "./presets.ts";
 
 const TONE_HINT: Record<RecordingScriptBrief["tone"], string> = {
   espontaneo: "conversa natural, como se falasse com uma amiga",
@@ -108,19 +92,21 @@ export function briefData(b: RecordingScriptBrief) {
   };
 }
 
-/** Preset → bloco de instrução (estrutura obrigatória + referência do modelo local). */
-export function presetBlock(b: RecordingScriptBrief, angleId: string) {
-  const angle = ANGLES.find((a) => a.id === angleId);
-  if (!angle) throw new Error(`Preset desconhecido: ${angleId}`);
-  const local = buildRecordingScript(b, angleId);
+/** Preset → bloco de instrução (estrutura obrigatória + referência do modelo local, quando o preset é original). */
+export function presetBlock(b: RecordingScriptBrief, angleId: string, presets: readonly AiPreset[] = BASE_PRESETS) {
+  const preset = presets.find((a) => a.id === angleId);
+  if (!preset) throw new Error(`Preset desconhecido: ${angleId}`);
+  const local = isBuiltInPreset(preset.id) ? buildRecordingScript(b, preset.id) : null;
   return {
-    preset: angle.id,
-    nome: angle.title,
-    estrutura: PRESET_STRUCTURE[angle.id],
-    primeira_pessoa: angle.firstPerson,
-    aviso_do_preset: angle.warning ?? null,
-    orientacoes_de_gravacao_do_preset: local.filmingDirections,
-    referencia_de_estrutura: { gancho: local.hook, desenvolvimento: local.body, cta: local.cta },
+    preset: preset.id,
+    nome: preset.title,
+    estrutura: preset.structure,
+    instrucoes_da_equipe: preset.instructions || null,
+    exemplo_de_estilo: preset.example ? `${preset.example} (exemplo de ritmo e tom: NÃO copie as frases e NÃO use fatos dele)` : null,
+    primeira_pessoa: preset.firstPerson,
+    aviso_do_preset: preset.warning,
+    orientacoes_de_gravacao_do_preset: local?.filmingDirections ?? null,
+    referencia_de_estrutura: local ? { gancho: local.hook, desenvolvimento: local.body, cta: local.cta } : null,
   };
 }
 
@@ -153,13 +139,26 @@ export const SYSTEM_PROMPT = [
   'Responda SOMENTE com JSON válido, sem texto fora dele, no formato: {"roteiros":[{"preset":"<id do preset>","gancho":"…","desenvolvimento":"…","cta":"…","orientacoes_de_gravacao":["…"]}]}',
 ].join("\n");
 
+/** `presets` = presets PUBLICADOS (servidor). Ausente → os 13 originais (D191). */
 export type ScriptRequest =
-  | { mode: "dez"; brief: RecordingScriptBrief; viral: ViralAiReference | null }
-  | { mode: "variacao"; brief: RecordingScriptBrief; viral: ViralAiReference | null; angle: string; avoid: string[] };
+  | { mode: "dez"; brief: RecordingScriptBrief; viral: ViralAiReference | null; presets?: readonly AiPreset[] }
+  | { mode: "variacao"; brief: RecordingScriptBrief; viral: ViralAiReference | null; angle: string; avoid: string[]; presets?: readonly AiPreset[] };
 
-/** Presets pedidos: no modo “dez”, os mesmos do modelo local (`selectAngles`, mesma ordem); na variação, um. */
+export const MAX_SCRIPTS = 10;
+/** Presets novos (criados na Gestão) que entram no pedido de 10, antes dos originais. */
+export const MAX_CUSTOM_IN_TEN = 4;
+
+/**
+ * Presets pedidos. Modo “dez”: os originais escolhidos pelo modelo local (`selectAngles`, mesma ordem) que estão
+ * publicados, precedidos de até 4 presets NOVOS publicados; no máximo 10. Variação: um.
+ */
 export function requestedAngles(r: ScriptRequest): string[] {
-  return r.mode === "dez" ? selectAngles(r.brief).map((a) => a.id) : [r.angle];
+  if (r.mode !== "dez") return [r.angle];
+  const presets = r.presets ?? BASE_PRESETS;
+  const ids = new Set(presets.map((p) => p.id));
+  const custom = presets.filter((p) => !isBuiltInPreset(p.id)).slice(0, MAX_CUSTOM_IN_TEN).map((p) => p.id);
+  const base = selectAngles(r.brief).map((a) => a.id).filter((id) => ids.has(id));
+  return [...custom, ...base].slice(0, MAX_SCRIPTS);
 }
 
 export function buildScriptMessages(r: ScriptRequest, onlyAngles?: string[]): AiTurn[] {
@@ -170,7 +169,7 @@ export function buildScriptMessages(r: ScriptRequest, onlyAngles?: string[]): Ai
         ? `Escreva ${angles.length} roteiros, exatamente um para cada preset abaixo, na mesma ordem. Cada roteiro deve ter gancho, abordagem e frases diferentes dos outros.`
         : "Escreva UMA nova versão do roteiro deste preset. Mude de verdade o gancho, a abordagem, a construção das frases e a ordem dos argumentos (dentro dos fatos informados). Não repita os textos de EVITAR.",
     DADOS_DO_PRODUTO: briefData(r.brief),
-    PRESETS: angles.map((id) => presetBlock(r.brief, id)),
+    PRESETS: angles.map((id) => presetBlock(r.brief, id, r.presets ?? BASE_PRESETS)),
     REFERENCIA_VIRAL: viralData(r.viral),
   };
   if (r.mode === "variacao") payload.EVITAR = r.avoid.map((t) => one(t, AI_INPUT_LIMITS.avoid)).filter(Boolean);
@@ -258,7 +257,7 @@ export function parseAiScripts(text: string, r: ScriptRequest, angles: string[] 
   const variant = r.mode === "variacao" ? 1 : 0;
   for (const item of list as Record<string, unknown>[]) {
     const angleId = typeof item?.preset === "string" ? item.preset : "";
-    const angle = ANGLES.find((a) => a.id === angleId);
+    const angle = (r.presets ?? BASE_PRESETS).find((a) => a.id === angleId);
     if (!angle || !angles.includes(angleId) || byAngle.has(angleId)) continue;
     const hook = asText(item.gancho, AI_OUTPUT_LIMITS.hook);
     const body = asText(item.desenvolvimento, AI_OUTPUT_LIMITS.body);
@@ -310,7 +309,7 @@ const CTAS = Object.keys(CTA_LABEL);
 const str = (v: unknown, max: number): string | null => (typeof v === "string" && v.length <= max ? v : null);
 
 /** Valida o formato e os limites (o conteúdo continua passando por `validateRecordingBrief` no servidor). */
-export function parseScriptInput(raw: unknown): ScriptInput | null {
+export function parseScriptInput(raw: unknown, presetIds: readonly string[] = BASE_PRESETS.map((p) => p.id)): ScriptInput | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
   const b = r.brief as Record<string, unknown> | undefined;
@@ -348,7 +347,7 @@ export function parseScriptInput(raw: unknown): ScriptInput | null {
   if (r.mode === "dez") return { mode: "dez", brief, viralId };
   if (r.mode !== "variacao") return null;
   const angle = str(r.angle, 40);
-  if (!angle || !ANGLES.some((a) => a.id === angle)) return null;
+  if (!angle || !presetIds.includes(angle)) return null;
   if (!Array.isArray(r.avoid) || r.avoid.length > 4 || r.avoid.some((t) => str(t, 3000) === null)) return null;
   return { mode: "variacao", brief, viralId, angle, avoid: r.avoid as string[] };
 }

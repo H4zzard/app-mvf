@@ -113,7 +113,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Três ferramentas de TEXTO: `src/lib/studio/` (puro) + `src/components/estudio/`. Regras em `docs/ESTUDIO_IA.md`.
 - O app nunca gera imagem, voz ou vídeo; tudo isso é feito no Google Flow. DeepSeek = só linguagem, só no servidor.
 - D191: os 10 roteiros do Roteiro são escritos por IA em `src/lib/studio-ai/` (puro `prompt.ts`/`run.ts` + `server.ts`),
-  mesma chave da Nina e NUNCA o prompt da Nina. Presets = os 13 `ANGLES` (nunca criar/renomear); saída validada (nada
+  mesma chave da Nina e NUNCA o prompt da Nina. Presets: base = os 13 `ANGLES` (nunca renomear/mudar ID); novos só pela
+  Gestão real com ID novo e só PUBLICADOS chegam à IA (D192, `effectivePresetsForViewer`); saída validada (nada
   inventado, sem preço/link); erro mantém o resultado anterior. `src/lib/studio` e `src/components/estudio` seguem sem rede.
   `Chip` tem `max-w-full` + quebra: nunca voltar ao `whitespace-nowrap` (causava rolagem lateral no Estúdio).
 - Nunca alterar a fala aprovada ao dividir em takes. Nunca inventar fatos, preços, depoimentos ou alegações nos roteiros.
@@ -323,6 +324,21 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   motivo, época `reset_count` — toda Action da jornada manda `daniEpoch()`); ciência do aviso (`dani_ack_privacy`) antes
   da 1ª pergunta; portão da jornada = SCALE sem A7; jornada só vira entrada sem `daniEntryBlockers` (V1 + canal).
   Migration `20261217120000_gestao_nomes_e_reinicio_dani.sql`. Grafia/pontuação: `CARD_LESSON_SPELLING` (há teste).
+
+## Gestão real de produção (D192)
+
+- Regras em `docs/GESTAO_REAL.md`. Um painel `/gestao` com `MVF_GESTAO_MODE=real`; menu = `GESTAO_NAV`
+  (`src/lib/admin/gestao-nav.ts`) filtrado pelo papel REAL; cada tela usa `areaAccess(permissão)` e cada Action reautoriza.
+  Sem perfil simulado. Áreas só reais (virais, jornada, lives, comunidade, auditoria) dão 404 na demo.
+- Conteúdo editável = `content_items`/`content_versions` (migration `20261218120000_gestao_conteudo.sql`, só por funções
+  `gestao_content_*` definer com `auth.uid()`; RLS sem política). Publicar/despublicar/importar base = só admin.
+- Aluna recebe base do repositório + PUBLICADOS do banco (`src/lib/gestao-conteudo/effective.ts` puro + `published.ts`,
+  sessão da aluna, nunca service role). Rascunho nunca aparece; função ausente = base. Nunca apagar item/progresso;
+  IDs nunca mudam; restaurar vira rascunho. Validação = os mesmos validadores dos catálogos (`validate.ts`).
+- Produtos no cliente só via `useProductCatalog()` (`ProductCatalogProvider`), nunca `productCatalog` direto em tela de aluna.
+- Jornada da Dani na Gestão = inspetor somente leitura + propostas versionadas; publicar proposta é SEMPRE recusado.
+- Mídia de aula = chave de objeto já existente no R2, conferida só com a credencial de leitura. Sem upload pelo painel.
+- Verificação: `supabase/checks/gestao_conteudo_estado_somente_leitura.sql`.
 
 ## Vídeos Virais 2.0
 

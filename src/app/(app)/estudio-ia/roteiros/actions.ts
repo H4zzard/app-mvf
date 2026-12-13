@@ -13,6 +13,7 @@ import type { RecordingScript } from "@/lib/studio/contracts";
 import { parseScriptInput, type ViralAiReference } from "@/lib/studio-ai/prompt";
 import { generateStudioScripts } from "@/lib/studio-ai/server";
 import { viralCardsFor } from "@/lib/virais/server";
+import { effectivePresetsForViewer } from "@/lib/gestao-conteudo/published";
 
 export type ScriptAiResponse = { ok: true; scripts: RecordingScript[]; warnings: string[] } | { ok: false; message: string };
 
@@ -37,7 +38,9 @@ export async function generateScriptsWithAi(raw: unknown): Promise<ScriptAiRespo
   else if (viewer.kind === "member" && canPreviewModules(readConfig(), viewer.email)) userKey = viewer.userId;
   else return fail("sem_acesso");
 
-  const input = parseScriptInput(raw);
+  // Presets PUBLICADOS (base + Gestão, D192): só eles alimentam a IA. Texto da aluna nunca vira instrução.
+  const presets = await effectivePresetsForViewer();
+  const input = parseScriptInput(raw, presets.map((p) => p.id));
   if (!input || Object.keys(validateRecordingBrief(input.brief)).length > 0) return fail("entrada");
 
   let viral: ViralAiReference | null = null;
@@ -48,7 +51,7 @@ export async function generateScriptsWithAi(raw: unknown): Promise<ScriptAiRespo
 
   const result = await generateStudioScripts(
     userKey,
-    input.mode === "dez" ? { mode: "dez", brief: input.brief, viral } : { mode: "variacao", brief: input.brief, viral, angle: input.angle, avoid: input.avoid },
+    input.mode === "dez" ? { mode: "dez", brief: input.brief, viral, presets } : { mode: "variacao", brief: input.brief, viral, angle: input.angle, avoid: input.avoid, presets },
   );
   return result.ok ? { ok: true, scripts: result.scripts, warnings: result.warnings } : fail(result.code);
 }

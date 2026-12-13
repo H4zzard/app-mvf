@@ -6,10 +6,12 @@ import { ScalePlanView } from "@/components/plano-scale/scale-plan-view";
 import { firstAccessGate } from "@/lib/triagem/access";
 import { getViewer } from "@/lib/auth/viewer";
 import { marketplaceAccess } from "@/lib/products/access";
-import { isVisibleIn, productCatalog } from "@/lib/products";
+import { isVisibleIn } from "@/lib/products";
+import { effectiveProductCatalog } from "@/lib/gestao-conteudo/published";
 import { isApprovedOfficial } from "@/lib/products/display";
 import { studioProductSeed, type StudioProductSeed } from "@/lib/products/studio-bridge";
-import { viralCatalog } from "@/lib/virais";
+import { createViralCatalog, viralCatalog } from "@/lib/virais";
+import { effectiveViralsForViewer } from "@/lib/gestao-conteudo/published";
 import type { PlanProductRef, PlanTools } from "@/lib/plano-scale/content-kit";
 
 export const metadata: Metadata = { title: "Plano MVF SCALE (teste)" };
@@ -46,7 +48,7 @@ async function planToolsFor(): Promise<{
   viralCategories: string[];
 }> {
   const [access, viewer] = await Promise.all([marketplaceAccess(), getViewer()]);
-  const visible = access ? productCatalog.all().filter((p) => isVisibleIn(p, access.scope)) : [];
+  const visible = access ? (await effectiveProductCatalog()).all().filter((p) => isVisibleIn(p, access.scope)) : [];
   const products: PlanProductRef[] = visible.map((p) => ({
     id: p.id,
     name: p.name,
@@ -58,7 +60,7 @@ async function planToolsFor(): Promise<{
   const studio = Boolean(access?.studioAvailable);
   const studioSeeds = studio ? Object.fromEntries(visible.map((p) => [p.id, studioProductSeed(p)])) : {};
   // Mesma regra de visibilidade da biblioteca, sem gerar URLs de mídia (o plano só precisa saber se há vídeos).
-  const cards = viewer.kind === "demo" || viewer.kind === "member" ? viralCatalog.visibleTo(viewer.kind) : [];
+  const cards = viewer.kind === "member" ? createViralCatalog(await effectiveViralsForViewer()).visibleTo("member") : viewer.kind === "demo" ? viralCatalog.visibleTo("demo") : [];
   const viralCategories = [...new Set(cards.map((c) => c.category).filter((c): c is string => Boolean(c)))];
   return { tools: { marketplace: Boolean(access), studio, virais: cards.length > 0 }, products, studioSeeds, viralCategories };
 }

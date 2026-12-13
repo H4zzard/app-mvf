@@ -8,7 +8,7 @@ import { Chip } from "@/components/ui/chips";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
-import { productCatalog } from "@/lib/products";
+import { useProductCatalog } from "@/components/marketplace/product-catalog-context";
 import { studioProductSeed } from "@/lib/products/studio-bridge";
 import { DEFAULT_VIRAL_QUERY, SORT_LABEL, VIRAL_PAGE_SIZE, filterViralCards, viralFilterOptions, type ViralQuery, type ViralSort } from "@/lib/virais/filters";
 import { studioPathFor, viralStudioSeed } from "@/lib/virais/studio-seed";
@@ -33,6 +33,7 @@ const selectClass =
 
 /** Biblioteca de Vídeos Virais: cards verticais com GMV, legenda, produto e “Modelar vídeo”. */
 export function ViralLibrary({ cards, studioAvailable, demo }: { cards: ViralCardData[]; studioAvailable: boolean; demo: boolean }) {
+  const productCatalog = useProductCatalog();
   const router = useRouter();
   const demoCtx = useOptionalDemo();
   const { saved, toggle } = useSavedVirals();

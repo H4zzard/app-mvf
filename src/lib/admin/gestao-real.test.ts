@@ -26,10 +26,11 @@ test("modo real: só com MVF_GESTAO_MODE=real E Supabase; nunca em demo", () => 
   assert.equal(gestaoRealAllowed({ gestaoReal: true, authMode: "demo" }), false);
 });
 
-test("Proxy: no modo real só existem a visão geral e as telas reais; ferramentas demonstrativas = 404", () => {
+test("Proxy (D192): no modo real existem as 12 áreas da Gestão real; caminho desconhecido = 404", () => {
   const real = readConfig({ NODE_ENV: "production", ...SUPA, MVF_GESTAO_MODE: "real" });
-  for (const p of ["/gestao", "/gestao/alunas", "/gestao/alunas/abc", "/gestao/atendimentos", "/gestao/atendimentos/x"]) assert.equal(denyAdminDemoRequest(p, real), false, p);
-  for (const p of ["/gestao/cursos", "/gestao/produtos", "/gestao/roteiros", "/gestao/alteracoes", "/gestao/metodologia", "/gestao/alunasx"]) assert.equal(denyAdminDemoRequest(p, real), true, p);
+  for (const p of ["/gestao", "/gestao/alunas", "/gestao/alunas/abc", "/gestao/atendimentos", "/gestao/atendimentos/x", "/gestao/cursos", "/gestao/produtos", "/gestao/virais", "/gestao/roteiros", "/gestao/jornada", "/gestao/alteracoes", "/gestao/lives", "/gestao/comunidade", "/gestao/auditoria", "/gestao/metodologia"])
+    assert.equal(denyAdminDemoRequest(p, real), false, p);
+  for (const p of ["/gestao/alunasx", "/gestao/configuracoes", "/gestao/x"]) assert.equal(denyAdminDemoRequest(p, real), true, p);
   const prod = readConfig({ NODE_ENV: "production", ...SUPA });
   assert.equal(denyAdminDemoRequest("/gestao/alunas", prod), true, "sem o modo real: 404");
 });
@@ -98,9 +99,20 @@ test("telas reais: leem com a sessão da equipe (nunca service role) e conferem 
   assert.match(server, /gestaoViewer\("students:read"\)/);
   assert.match(server, /gestaoViewer\("support:history"\)/);
   const pages = join(root, "app/(gestao)/gestao");
-  for (const dir of ["cursos", "produtos", "roteiros", "alteracoes", "metodologia"]) {
-    assert.match(readFileSync(join(pages, dir, "page.tsx"), "utf8"), /await requireDemoGestao\(\)/, `${dir} só na demo`);
+  // D192: as ferramentas existem nos dois modos; a área confere a permissão REAL (areaAccess) e nunca usa service role.
+  for (const dir of ["cursos", "produtos", "virais", "roteiros", "jornada", "alteracoes", "metodologia", "lives", "comunidade", "auditoria"]) {
+    const src = readFileSync(join(pages, dir, "page.tsx"), "utf8");
+    assert.match(src, /await areaAccess\("(content:edit|community:moderate|audit:read)"\)/, `${dir}: confere a permissão`);
+    assert.ok(!/supabase\/admin|createSupabaseAdminClient|SERVICE_ROLE/.test(src), `${dir}: sem service role`);
   }
+  for (const dir of ["virais", "jornada", "lives", "comunidade", "auditoria"]) {
+    const src = readFileSync(join(pages, dir, "page.tsx"), "utf8");
+    assert.ok(!/@\/demo\/|fixture/i.test(src), `${dir}: nada de dado de exemplo`);
+    assert.match(src, /access\.kind === "demo"\) notFound\(\)/, `${dir}: não existe na demo`);
+  }
+  const gestao = readFileSync(join(root, "lib/gestao-conteudo/gestao.ts"), "utf8");
+  assert.ok(!/supabase\/admin|createSupabaseAdminClient|SERVICE_ROLE/.test(gestao), "conteúdo: sessão da equipe, nunca service role");
+  assert.match(gestao, /gestaoViewer\(NEED\[op\]\)/);
   for (const dir of ["alunas", "atendimentos"]) {
     const src = [readFileSync(join(pages, dir, "page.tsx"), "utf8"), ...readdirSync(join(pages, dir)).filter((d) => d.startsWith("[")).map((d) => readFileSync(join(pages, dir, d, "page.tsx"), "utf8"))].join("\n");
     assert.ok(!/@\/demo\/|fixture|exemplo/i.test(src), `${dir}: nada de dado de exemplo`);

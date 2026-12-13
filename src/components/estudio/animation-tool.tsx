@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Chip, ChipGroup, SearchField } from "@/components/ui/chips";
 import { CopyButton } from "@/components/ui/copy-button";
-import { productCatalog } from "@/lib/products";
+import { useProductCatalog } from "@/components/marketplace/product-catalog-context";
 import { animationFieldsFrom, dialogueMentions, studioName, studioProductSeed } from "@/lib/products/studio-bridge";
 import { SCRIPT_CATEGORIES, fillProduct, searchLibrary } from "@/demo/studio-scripts";
 import {
@@ -55,10 +55,10 @@ const LABEL: Record<AnimationPresetKey, string> = {
 const PARTS: PartKey[] = ["hook", "body", "cta"];
 const initialDraft = (): AnimatorDraft => ({ brief: defaultAnimationBrief(), characterId: null, source: "biblioteca", libraryId: null, pasted: "", output: null, outputKey: null });
 /** Mesma fonte do Marketplace (oficiais + demonstrativos), sem os indisponíveis. */
-const STUDIO_PRODUCTS = productCatalog.all().filter((p) => p.availability !== "indisponivel");
 
 /** Menu 2 — gera TEXTO (prompts por take) para produzir o vídeo no Google Flow. */
 export function AnimationTool() {
+  const STUDIO_PRODUCTS = useProductCatalog().all().filter((p) => p.availability !== "indisponivel");
   const { state, dispatch } = useDemo();
   const [draft, setDraft] = useStudioDraft("animar", initialDraft);
   const [errors, setErrors] = useState<AnimationErrors>({});

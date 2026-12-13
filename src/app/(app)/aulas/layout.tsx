@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { FeaturePlaceholder } from "@/components/feature-placeholder";
 import { DemoAulasProvider, RealAulasProvider } from "@/components/aulas/aulas-context";
 import { getAulasView, loadLessonState } from "@/lib/aulas-r2/server";
+import { effectiveCatalogForViewer } from "@/lib/gestao-conteudo/published";
 import PageLoading from "@/app/(app)/loading";
 
 /**
@@ -24,6 +25,11 @@ async function Gate({ children }: { children: React.ReactNode }) {
   if (view === "placeholder") return <FeaturePlaceholder featureId="aulas" />;
   // Prévia local do catálogo REAL no modo demo (só development): progresso em memória.
   if (viewer.kind === "demo") return <DemoAulasProvider catalogMode="real">{children}</DemoAulasProvider>;
-  const initial = await loadLessonState();
-  return <RealAulasProvider initial={initial}>{children}</RealAulasProvider>;
+  // Catálogo EFETIVO (base + publicado na Gestão, D192) decidido aqui e repassado à tela.
+  const [initial, catalogFile] = await Promise.all([loadLessonState(), effectiveCatalogForViewer()]);
+  return (
+    <RealAulasProvider initial={initial} catalogFile={catalogFile}>
+      {children}
+    </RealAulasProvider>
+  );
 }

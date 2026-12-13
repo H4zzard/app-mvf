@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ChipGroup } from "@/components/ui/chips";
 import { catalog } from "@/lib/catalog";
-import { productCatalog } from "@/lib/products";
+import { useProductCatalog } from "./product-catalog-context";
 import { categoryLabel, commercialInfo, dataSourceNote, visibleBenefits, visibleRating } from "@/lib/products/display";
 import { missingForRecording, studioProductSeed } from "@/lib/products/studio-bridge";
 import type { Product } from "@/lib/products/types";
@@ -22,7 +22,7 @@ import { useProductActions } from "./use-product-actions";
 const STYLES = (Object.keys(STYLE_LABEL) as RecordingStyle[]).filter((s) => s !== "livre");
 
 export function ProductDetail({ productId }: { productId: string }) {
-  const product = productCatalog.get(productId);
+  const product = useProductCatalog().get(productId);
   if (!product) return null; // a página já respondeu 404
   return <Detail product={product} />;
 }

@@ -5,14 +5,14 @@
  * de aulas (MVF_AULAS_MODE) → aula existente no catálogo OFICIAL. O navegador manda só o ID da aula;
  * nunca caminho de arquivo, URL ou usuária. Falha fechado, sem detalhe técnico.
  */
-import { officialCatalog } from "@/lib/catalog";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { getAulasView, resolveLessonPlayback, type LessonPlaybackResult } from "@/lib/aulas-r2/server";
+import { effectiveOfficialCatalog, getAulasView, resolveLessonPlayback, type LessonPlaybackResult } from "@/lib/aulas-r2/server";
 import { LESSON_ID_RE } from "@/lib/aulas-r2/media";
 import { isMissingFunction, parsePositionInput } from "@/lib/aulas-r2/progress";
 
-const isOfficial = (id: string) => {
-  const l = officialCatalog.getLesson(id);
+/** Aula oficial no catálogo EFETIVO (base + publicado na Gestão, D192). */
+const isOfficialIn = (api: Awaited<ReturnType<typeof effectiveOfficialCatalog>>) => (id: string) => {
+  const l = api.getLesson(id);
   return !!l && l.id === id && l.origin === "oficial";
 };
 
@@ -43,7 +43,7 @@ function failure(error: { code?: string; message?: string }): WriteResult {
 
 export async function saveLessonPosition(lessonId: unknown, positionSec: unknown, durationSec: unknown): Promise<WriteResult> {
   try {
-    const input = parsePositionInput(lessonId, positionSec, durationSec, isOfficial);
+    const input = parsePositionInput(lessonId, positionSec, durationSec, isOfficialIn(await effectiveOfficialCatalog()));
     if (!input.ok) return { ok: false, code: "invalid" };
     const c = await memberClient();
     if (!c.ok) return c;
@@ -56,7 +56,7 @@ export async function saveLessonPosition(lessonId: unknown, positionSec: unknown
 
 export async function setLessonCompleted(lessonId: unknown, done: unknown): Promise<({ ok: true; completedAt: string | null }) | Exclude<WriteResult, { ok: true }>> {
   try {
-    if (typeof lessonId !== "string" || !LESSON_ID_RE.test(lessonId) || !isOfficial(lessonId) || typeof done !== "boolean") return { ok: false, code: "invalid" };
+    if (typeof lessonId !== "string" || !LESSON_ID_RE.test(lessonId) || !isOfficialIn(await effectiveOfficialCatalog())(lessonId) || typeof done !== "boolean") return { ok: false, code: "invalid" };
     const c = await memberClient();
     if (!c.ok) return c;
     const { data, error } = await c.supabase.rpc("lesson_set_completed", { p_lesson_id: lessonId, p_done: done });
@@ -70,7 +70,7 @@ export async function setLessonCompleted(lessonId: unknown, done: unknown): Prom
 
 export async function setLessonFavorite(lessonId: unknown, on: unknown): Promise<WriteResult> {
   try {
-    if (typeof lessonId !== "string" || !LESSON_ID_RE.test(lessonId) || !isOfficial(lessonId) || typeof on !== "boolean") return { ok: false, code: "invalid" };
+    if (typeof lessonId !== "string" || !LESSON_ID_RE.test(lessonId) || !isOfficialIn(await effectiveOfficialCatalog())(lessonId) || typeof on !== "boolean") return { ok: false, code: "invalid" };
     const c = await memberClient();
     if (!c.ok) return c;
     const { error } = await c.supabase.rpc("lesson_favorite_set", { p_lesson_id: lessonId, p_on: on });

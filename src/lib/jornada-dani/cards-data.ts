@@ -102,3 +102,24 @@ export function lessonComplements(): Record<string, { id: string; title: string;
   }
   return out;
 }
+
+/**
+ * Resumo SOMENTE LEITURA de cada card para o inspetor da Gestão (D192): primeira variação do arquivo gerado do
+ * protótipo (passos, checklist, aulas e quantos prints). Não altera nem reinterpreta o conteúdo.
+ */
+export function cardVariantsForInspector(): Record<string, { variants: number; steps: { title: string; desc: string; prints: number }[]; check: string[]; lessons: string[] }> {
+  const out: Record<string, { variants: number; steps: { title: string; desc: string; prints: number }[]; check: string[]; lessons: string[] }> = {};
+  const txt = (v: unknown) => (typeof v === "string" ? v.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "");
+  for (const id of CARD_IDS) {
+    const vs = (FILE.variants as Record<string, Record<string, unknown>>)[id];
+    if (!vs) continue;
+    const first = Object.values(vs)[0] as { steps?: { t?: unknown; d?: unknown; g?: { t?: unknown[] } }[]; check?: unknown[]; lessons?: unknown[] } | undefined;
+    out[id] = {
+      variants: Object.keys(vs).length,
+      steps: (first?.steps ?? []).map((s) => ({ title: txt(s.t), desc: txt(s.d).slice(0, 240), prints: Array.isArray(s.g?.t) ? s.g.t.length : 0 })),
+      check: (first?.check ?? []).map(txt).filter(Boolean),
+      lessons: (first?.lessons ?? []).map((l) => (Array.isArray(l) ? txt(l[0]) : txt(l))).filter(Boolean),
+    };
+  }
+  return out;
+}

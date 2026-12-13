@@ -5,6 +5,9 @@ import { getViewer, type Viewer } from "@/lib/auth/viewer";
 import { canPreviewModules, readConfig } from "@/lib/config/env";
 import { RateLimiter } from "@/lib/auth/rate-limit";
 import { officialCatalog } from "@/lib/catalog";
+import { buildCatalog, createCatalogApi } from "@/lib/catalog/build";
+import { effectiveAssets } from "@/lib/gestao-conteudo/effective";
+import { effectiveCatalogForViewer, publishedOverlay } from "@/lib/gestao-conteudo/published";
 import { readR2Config } from "./config";
 import { aulasViewFor, decideLessonPlayback, parseMediaManifest, readAulasMode, type AulasView, type AulasViewer, type LessonPlaybackDeny } from "./media";
 import { presignLessonUrl } from "./sign";
@@ -19,6 +22,16 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 const parsed = parseMediaManifest(rawManifest);
 if (!parsed.ok) throw new Error(`Manifesto de mídia das aulas inválido (src/content/aulas-midia.json):\n- ${parsed.errors.join("\n- ")}`);
 const manifest = parsed.manifest;
+
+/** IDs dos arquivos do manifesto do repositório (a chave nunca sai deste módulo). */
+export const baseMediaAssetIds = () => Object.keys(manifest.assets);
+
+/**
+ * Catálogo oficial EFETIVO (base + publicado na Gestão, D192) e manifesto efetivo (base + arquivos registrados
+ * e publicados), por requisição. Demo/sem conta → base do repositório.
+ */
+export const effectiveOfficialCatalog = cache(async () => createCatalogApi(buildCatalog(await effectiveCatalogForViewer(), null)));
+const effectiveManifest = cache(async () => ({ ...manifest, assets: effectiveAssets(manifest.assets, await publishedOverlay("midia")) }));
 
 export function toAulasViewer(viewer: Viewer): AulasViewer {
   if (viewer.kind === "member") return { kind: "member", roles: viewer.roles, preview: canPreviewModules(readConfig(), viewer.email) };
@@ -46,12 +59,13 @@ const limiter = new RateLimiter(90, 10 * 60_000);
 
 export async function resolveLessonPlayback(view: AulasView, viewer: Viewer, lessonId: unknown, now = Date.now()): Promise<LessonPlaybackResult> {
   const r2 = readR2Config(process.env);
+  const [catalogApi, effManifest] = await Promise.all([effectiveOfficialCatalog(), effectiveManifest()]);
   const decision = decideLessonPlayback({
     view,
     viewerKind: viewer.kind,
     lessonId,
-    getLesson: officialCatalog.getLesson,
-    manifest,
+    getLesson: catalogApi.getLesson,
+    manifest: effManifest,
     r2Ready: r2.ok && r2.config.bucket === manifest.bucket,
   });
   if (decision.kind === "deny") return { ok: false, code: decision.code };
@@ -74,9 +88,9 @@ export function lessonDurationSec(lessonId: string): number | null {
   return manifest.assets[l.media.assetId]?.durationSec ?? null;
 }
 
-/** Para a página da aula: existe arquivo no manifesto para esta aula oficial? */
-export function hasLessonAsset(assetId: string | undefined): boolean {
-  return !!assetId && !!manifest.assets[assetId];
+/** Para a página da aula: existe arquivo no manifesto (efetivo) para esta aula oficial? */
+export async function hasLessonAsset(assetId: string | undefined): Promise<boolean> {
+  return !!assetId && !!(await effectiveManifest()).assets[assetId];
 }
 
 /**
@@ -91,6 +105,7 @@ export async function loadLessonState(): Promise<LessonStateSnapshot> {
     if (!isMissingFunction(error)) console.error("[aulas] falha ao ler progresso", { code: error.code ?? "?" });
     return { available: false, reason: isMissingFunction(error) ? "sem_funcao" : "erro", progress: [], favorites: [] };
   }
-  const known = (id: string) => officialCatalog.getLesson(id)?.id === id;
+  const api = await effectiveOfficialCatalog();
+  const known = (id: string) => api.getLesson(id)?.id === id;
   return { available: true, ...parseLessonState(data, known) };
 }

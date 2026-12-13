@@ -37,10 +37,10 @@ export const publicImageUrl = (ref: MediaRef | null) => (ref && ref.provider ===
  * Dados do card para o navegador. Sem chave de arquivo, hash, bucket ou observação interna.
  * Produto do Marketplace: nome, imagem e preço vêm do cadastro oficial (preço só se conferido).
  */
-export function toViralCard(v: ViralVideo, urls: { thumbnail: string | null; productImage: string | null }): ViralCard {
+export function toViralCard(v: ViralVideo, urls: { thumbnail: string | null; productImage: string | null }, products: Pick<typeof productCatalog, "get"> = productCatalog): ViralCard {
   let product: ViralCard["product"] = null;
   if (v.product) {
-    const linked = v.product.marketplaceId ? productCatalog.get(v.product.marketplaceId) : undefined;
+    const linked = v.product.marketplaceId ? products.get(v.product.marketplaceId) : undefined;
     if (linked) {
       const price = commercialInfo(linked).price;
       const cover = coverOf(linked);

@@ -47,6 +47,21 @@ const AUTHENTICATED_DEFINERS = new Set([
   // D190: reinício da jornada da Dani pela Gestão (papel admin conferido via auth.uid(), uma conta, arquivo e auditoria).
   "public.dani_admin_reset_preview",
   "public.dani_admin_reset",
+  // D192: Gestão real de conteúdo (papel conferido no banco via auth.uid(); escritas auditadas) e leitura do
+  // PUBLICADO pelas alunas (acesso ativo conferido no banco).
+  "public.gestao_content_list",
+  "public.gestao_content_history",
+  "public.gestao_content_queue",
+  "public.gestao_content_save_draft",
+  "public.gestao_content_discard_draft",
+  "public.gestao_content_publish",
+  "public.gestao_content_unpublish",
+  "public.gestao_content_restore",
+  "public.gestao_content_publish_error",
+  "public.gestao_content_seed",
+  "public.content_published",
+  "public.gestao_overview",
+  "public.gestao_audit_list",
 ]);
 
 interface Fn {

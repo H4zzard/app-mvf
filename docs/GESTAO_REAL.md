@@ -1,0 +1,103 @@
+# Gestão real de produção (D192)
+
+Um único painel em `/gestao`, operado com `MVF_GESTAO_MODE=real` + Supabase. O layout visual é o do painel
+demonstrativo (sidebar no desktop, menu em folha no celular), mas **nenhum perfil é simulado**: o menu e cada tela vêm do
+papel real (`user_roles`), conferido no servidor (layout + tela + Server Action) e de novo no banco (funções definer
+auditadas). O painel demonstrativo continua existindo SÓ no desenvolvimento (`MVF_DEMO_MODE=true MVF_ADMIN_DEMO=true`);
+as áreas novas (Vídeos Virais, Jornada da Dani, Lives, Comunidade, Auditoria) não existem na demo (404).
+
+## 1. Áreas e permissões
+
+Fonte única do menu: `src/lib/admin/gestao-nav.ts` (`GESTAO_NAV`). Permissões: `src/lib/auth/permissions.ts`.
+
+| Área | Rota | Permissão | Quem |
+|---|---|---|---|
+| Visão geral | `/gestao` | `admin:access` | toda a equipe |
+| Alunas | `/gestao/alunas` | `students:read` | admin, suporte, expert (perguntas 3–6 só `students:sensitive`; reinícios só admin) |
+| Cursos e aulas | `/gestao/cursos` | `content:edit` | admin, expert |
+| Produtos NUMI | `/gestao/produtos` | `content:edit` | admin, expert |
+| Vídeos Virais | `/gestao/virais` | `content:edit` | admin, expert |
+| Roteiros e presets | `/gestao/roteiros` | `content:edit` | admin, expert |
+| Jornada da Dani | `/gestao/jornada` | `content:edit` | admin, expert (histórico SCALE em `/gestao/metodologia`) |
+| Revisar e publicar | `/gestao/alteracoes` | `content:edit` | admin, expert |
+| Lives | `/gestao/lives` | `content:edit` | admin, expert |
+| Comunidade | `/gestao/comunidade` | `community:moderate` | admin, moderação |
+| Atendimentos da Nina | `/gestao/atendimentos` | `support:history` | admin, suporte |
+| Auditoria | `/gestao/auditoria` | `audit:read` | só admin |
+
+**Publicar, despublicar e importar a base = só admin** (`content:publish`). O expert edita, salva rascunho, restaura
+versões e descarta rascunhos; a publicação fica na fila “Revisar e publicar”.
+
+## 2. Camada de conteúdo (migration `20261218120000_gestao_conteudo.sql`)
+
+- Tabelas `content_items` (um registro por item: `kind` + `item_id`, estado, versão publicada, rascunho, último erro,
+  revisão) e `content_versions` (histórico imutável: base, rascunho, descartar, publicar, despublicar, restaurar,
+  erro). RLS ligada e **nenhuma política**; tabelas revogadas de `anon`/`authenticated`. Tudo passa por funções
+  `SECURITY DEFINER` com `search_path = ''` que conferem o papel via `auth.uid()` e gravam `admin_audit_log`.
+- Tipos: `modulo`, `aula`, `midia` (aula → chave no bucket privado), `produto`, `viral`, `preset`, `live`, `dani`.
+- Estados exibidos: Rascunho · Alteração pendente · Publicado · Despublicado · Erro de publicação.
+- Concorrência: toda escrita leva a revisão conhecida; revisão velha é recusada (“outra pessoa alterou”).
+- Restaurar uma versão vira **rascunho** (nunca publica sozinho).
+- Descartar: item nunca publicado deixa de existir; item publicado só perde o rascunho. **Nada é apagado** do histórico,
+  e nenhuma operação remove aula, produto, viral, preset ou progresso.
+- “Importar base” (`gestao_content_seed`, só admin): copia o JSON do repositório para o banco com os mesmos IDs;
+  idempotente; **nunca sobrescreve** o que a equipe já editou. Importar não muda o que as alunas veem.
+
+### Como a aluna recebe o conteúdo (sobreposição)
+
+`src/lib/gestao-conteudo/effective.ts` (puro) + `published.ts` (servidor): base do repositório → itens PUBLICADOS no
+banco substituem pelo ID → item importado e despublicado some → item novo publicado entra. Rascunho nunca aparece.
+Leitura com a SESSÃO da aluna (`content_published`, exige acesso ativo; nunca service role). Função ausente (migration
+não aplicada) → só a base, como antes. Erro transitório → última sobreposição boa da instância. Catálogo inválido depois
+da sobreposição → base (o painel recusa publicar algo que invalide o catálogo).
+
+Ligações: Aulas (`effectiveOfficialCatalog`/`effectiveCatalogForViewer`; mídia por `effectiveAssets`), Produtos
+(`ProductCatalogProvider` + `effectiveProductCatalog`), Vídeos Virais (`catalogFor`), Roteiros com IA
+(`effectivePresetsForViewer`), Lives (`effectiveLivesForViewer` → `OfficialLives`).
+
+## 3. Regras por área
+
+- **Cursos e aulas**: base 71 aulas / 12 módulos com aula. IDs nunca mudam (campo bloqueado depois de criado). Capa só
+  entre as imagens oficiais existentes. Vídeo = chave de um objeto que JÁ está no bucket privado `mvf-aulas`; o botão
+  “Conferir no bucket” usa a credencial de LEITURA (GET assinado + Range), nunca envia, move ou apaga. Sem upload pelo
+  painel (as chaves `R2_UPLOAD_*` nunca entram no app).
+- **Produtos**: publicar exige os mesmos validadores do catálogo; publicar aprova a ficha (`aprovado`, origem oficial).
+  Campo comercial vazio continua “A confirmar”. Despublicar não apaga a ficha nem quebra referências.
+- **Vídeos Virais**: os 9 publicados entram pela base. Publicar exige autorização de uso, miniatura e origem/data do GMV
+  (validador do catálogo). Envio de MP4 continua pelo CLI `npm run virais -- upload` (autorizado, bucket privado).
+- **Presets**: os 13 originais mantêm ID, nome e estrutura (`BASE_PRESETS`); podem ganhar instruções da equipe e exemplo
+  de estilo, ou ser despublicados. Presets NOVOS ganham ID novo. Só presets PUBLICADOS chegam à IA, sempre como dado
+  delimitado (instrução da equipe ≠ texto da aluna; a aluna nunca altera instruções). Até 4 presets novos entre os 10.
+- **Jornada da Dani**: inspetor SOMENTE LEITURA (quiz, perfis, caminhos, fases, 39 cards, prints, aulas, pendências),
+  lido do mesmo código que monta os planos. Propostas de alteração são versionadas (`kind = dani`), mas **publicar é
+  sempre recusado**: aplicar exige nova versão validada do motor, publicada explicitamente no app, sem recalcular planos
+  nem apagar progresso.
+- **Lives**: data/hora em Brasília, link https, reprise só com autorização de uso. Sem live publicada, a aluna continua
+  vendo a tela atual (demo/“Em breve”).
+- **Comunidade**: não existe backend real de posts/denúncias; a tela diz isso, sem inventar publicações. Canal de
+  apresentação (`PRESENTATION_CHANNEL`) segue indefinido (decisão do operador).
+- **Auditoria**: `admin_audit_log` filtrado por prefixo, paginado; só admin. Não mostra payload de aluna.
+
+## 4. Ativação em produção
+
+1. Confirmar o projeto Supabase usado pela Vercel Production (ref na URL do painel).
+2. Rodar `supabase/checks/gestao_conteudo_estado_somente_leitura.sql` (antes: “ausente”).
+3. SQL Editor → colar `supabase/migrations/20261218120000_gestao_conteudo.sql` → executar (uma vez; é incremental, não
+   apaga nada). Nunca `db push`. Opcional: `supabase migration repair --status applied 20261218120000`.
+4. Rodar a verificação de novo (13 de 13 funções, RLS ligada, 0 políticas, anon “não”).
+5. Na Vercel: `MVF_GESTAO_MODE=real`, `MVF_ADMIN_DEMO` ausente, `MVF_DEMO_MODE` ausente.
+6. Entrar como admin → em cada área (Aulas, Módulos, Produtos, Virais, Presets) clicar “Importar base”. Nada muda para
+   as alunas até alguém publicar uma alteração.
+
+Sem o passo 3 o app funciona como antes: alunas veem o conteúdo do repositório e cada área da Gestão mostra “migration
+pendente” no lugar dos editores.
+
+## 5. Testes
+
+- `supabase/tests/gestao-conteudo.test.ts` (PGlite, migrations reais): rascunho/publicar/despublicar/histórico,
+  restaurar, concorrência, descartar, erro de publicação, base idempotente, permissões (suporte, moderação, aluna,
+  anônimo, tabela direta), visão geral e auditoria, ponta a ponta com as 71 aulas reais (progresso intacto) e a
+  verificação somente leitura antes/depois da migration.
+- `src/lib/gestao-conteudo/gestao-conteudo.test.ts`: sobreposição, validação, normalização, base, lives, presets.
+- `src/lib/admin/gestao-real.test.ts`: Proxy por área, `areaAccess`, menu por papel.
+- `supabase/tests/seguranca.test.ts`: as 13 funções novas na lista de definers com `auth.uid()`.

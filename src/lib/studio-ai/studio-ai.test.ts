@@ -210,7 +210,8 @@ test("Server Action do Estúdio: reautoriza no servidor, valida entrada e recarr
   assert.match(src, /const viewer = await getViewer\(\);/);
   assert.match(src, /viewer\.kind === "member" && canPreviewModules\(readConfig\(\), viewer\.email\)/);
   assert.match(src, /else return fail\("sem_acesso"\);/);
-  assert.match(src, /parseScriptInput\(raw\)/);
+  assert.match(src, /parseScriptInput\(raw, presets\.map\(\(p\) => p\.id\)\)/);
+  assert.match(src, /effectivePresetsForViewer\(\)/);
   assert.match(src, /validateRecordingBrief\(input\.brief\)/);
   assert.match(src, /viralCardsFor\(viewer\.kind\)/);
   // A resposta não carrega dado técnico (provedor, modelo, tokens) para a aluna.

@@ -6,7 +6,8 @@ import { generateFromStoredDraft, runScaleCommand, saveTriageDraft } from "@/lib
 import { bootFromState, type ScaleBoot } from "@/lib/plano-scale/boot";
 import type { ScaleRecord } from "@/lib/plano-scale/storage";
 import { marketplaceAccess } from "@/lib/products/access";
-import { isVisibleIn, productCatalog } from "@/lib/products";
+import { isVisibleIn } from "@/lib/products";
+import { effectiveProductCatalog } from "@/lib/gestao-conteudo/published";
 
 /**
  * Server Actions do MVF SCALE (Etapa 06). Cada chamada:
@@ -54,7 +55,7 @@ export async function scaleCommandAction(raw: unknown, knownRevision?: number): 
   if (knownRevision !== undefined && (!Number.isInteger(knownRevision) || knownRevision < 0)) return { ok: false, message: "Pedido inválido." };
   // Produtos que ESTA aluna pode ver (mesma regra do Marketplace), decididos aqui.
   const access = await marketplaceAccess();
-  const known = new Set(access ? productCatalog.all().filter((p) => isVisibleIn(p, access.scope)).map((p) => p.id) : []);
+  const known = new Set(access ? (await effectiveProductCatalog()).all().filter((p) => isVisibleIn(p, access.scope)).map((p) => p.id) : []);
   const r = await runScaleCommand(auth.rpc, auth.userId, cmd, new Date().toISOString(), known, knownRevision);
   if (r.ok) return r;
   return { ok: false, message: r.message, boot: "state" in r && r.state ? bootFromState(r.state) : undefined };

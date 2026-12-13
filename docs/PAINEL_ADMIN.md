@@ -1,5 +1,9 @@
 # Painel administrativo (Prompt 13A): demonstrativo e local
 
+> **D192:** a operação de produção é a **Gestão real** (`MVF_GESTAO_MODE=real`), descrita em `docs/GESTAO_REAL.md`.
+> Este documento descreve só o painel DEMONSTRATIVO local, que continua existindo para desenvolvimento e nunca é
+> liberado fora dele.
+
 > **Regra central:** o painel em `/gestao` existe **só no computador de quem desenvolve**. Ele
 > trabalha em memória, valida com as mesmas regras dos arquivos oficiais e **exporta arquivos para
 > revisão**. Não grava nada no projeto, no banco ou no navegador, e não tem login fictício.

@@ -1,7 +1,7 @@
 import "server-only";
 import { notFound } from "next/navigation";
 import { getViewer } from "@/lib/auth/viewer";
-import { can } from "@/lib/auth/permissions";
+import { can, type Permission } from "@/lib/auth/permissions";
 import { readConfig } from "@/lib/config/env";
 import type { UserRole } from "@/types";
 import { adminDemoAllowed, gestaoRealAllowed } from "./access.ts";
@@ -21,4 +21,17 @@ export async function gestaoMode(): Promise<GestaoMode | null> {
 export async function requireDemoGestao(): Promise<void> {
   const mode = await gestaoMode();
   if (mode?.kind !== "demo") notFound();
+}
+
+/**
+ * Acesso a uma área da Gestão (D192): demo local, operação real COM a permissão, ou sem permissão.
+ * Sem modo nenhum → 404. A tela usa isto; o banco confere o papel de novo em cada leitura/escrita.
+ */
+export type AreaAccess = { kind: "demo" } | { kind: "real"; roles: UserRole[] } | { kind: "forbidden" };
+
+export async function areaAccess(permission: Permission): Promise<AreaAccess> {
+  const mode = await gestaoMode();
+  if (!mode) notFound();
+  if (mode.kind === "demo") return mode;
+  return can(mode.roles, permission) ? mode : { kind: "forbidden" };
 }

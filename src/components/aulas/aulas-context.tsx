@@ -11,7 +11,8 @@
  */
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 import { catalog, officialCatalog } from "@/lib/catalog";
-import type { CatalogApi } from "@/lib/catalog/build";
+import { buildCatalog, createCatalogApi, type CatalogApi } from "@/lib/catalog/build";
+import type { CatalogFile } from "@/types/catalog";
 import { memberArea, type MemberArea } from "@/demo/member-area";
 import { useDemo } from "@/components/demo/demo-provider";
 import { saveLessonPosition, setLessonCompleted, setLessonFavorite } from "@/app/(app)/aulas/actions";
@@ -92,8 +93,14 @@ export function DemoAulasProvider({ catalogMode = "demo", children }: { catalogM
 
 const SAVE_FAILED = "Não foi possível salvar agora. Seu progresso volta a ser salvo quando a conexão normalizar.";
 
-export function RealAulasProvider({ initial, children }: { initial: LessonStateSnapshot; children: React.ReactNode }) {
+export function RealAulasProvider({ initial, catalogFile, children }: { initial: LessonStateSnapshot; catalogFile?: CatalogFile; children: React.ReactNode }) {
   const available = initial.available;
+  // Catálogo efetivo vindo do servidor (base + publicado na Gestão); sem ele, o oficial do repositório.
+  const { api, area } = useMemo(() => {
+    if (!catalogFile) return { api: officialCatalog, area: REAL_AREA };
+    const a = createCatalogApi(buildCatalog(catalogFile, null));
+    return { api: a, area: memberArea(a, { onlyWithLessons: true }) };
+  }, [catalogFile]);
   const [progress, setProgress] = useState<Record<string, LessonProgressRow>>(() => Object.fromEntries(initial.progress.map((p) => [p.lessonId, p])));
   const [favorites, setFavorites] = useState<string[]>(initial.favorites);
   const [notice, setNotice] = useState<string | null>(available ? null : initial.reason === "erro" ? "Não foi possível carregar seu progresso agora. Os vídeos funcionam normalmente." : "Seu progresso nas aulas ainda não está sendo salvo. Os vídeos funcionam normalmente.");
@@ -185,7 +192,7 @@ export function RealAulasProvider({ initial, children }: { initial: LessonStateS
     }),
     [available, progress, favorites, notice, setLessonDone, reportPosition, toggleFavorite],
   );
-  return <Ctx.Provider value={{ mode: "real", api: officialCatalog, area: REAL_AREA, state }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ mode: "real", api, area, state }}>{children}</Ctx.Provider>;
 }
 
 /* ------------------------------- Auxiliares ------------------------------- */

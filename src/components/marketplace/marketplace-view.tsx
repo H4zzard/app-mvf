@@ -10,7 +10,8 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { Segmented } from "@/components/ui/segmented";
-import { isVisibleIn, productCatalog } from "@/lib/products";
+import { isVisibleIn } from "@/lib/products";
+import { useProductCatalog } from "./product-catalog-context";
 import { AVAILABILITY_LABEL, CATEGORY_LABEL, COLLECTION_LABEL, byDisplayOrder, originLabel, sectionSourceNote } from "@/lib/products/display";
 import { DEFAULT_PRODUCT_FILTERS, activeProductFilterCount, filterProductList, type ProductFilters, type ProductList } from "@/lib/products/filters";
 import { recommendProducts } from "@/lib/products/recommend";
@@ -26,10 +27,11 @@ import { useProductActions } from "./use-product-actions";
  * Sem comissão, desconto ou promessa de ganho; preço e avaliações só com dado informado pela equipe.
  */
 export function MarketplaceView() {
+  const productCatalog = useProductCatalog();
   const { profile } = usePlan();
   const { saved, mine, toggleSave, scope, persistsNote } = useProductActions();
   const full = scope === "completo";
-  const all = useMemo(() => productCatalog.all().filter((p) => isVisibleIn(p, scope)), [scope]);
+  const all = useMemo(() => productCatalog.all().filter((p) => isVisibleIn(p, scope)), [productCatalog, scope]);
   const [tab, setTab] = useState<ProductList>("todos");
   const [f, setF] = useState<Omit<ProductFilters, "list" | "saved" | "mine">>({
     query: DEFAULT_PRODUCT_FILTERS.query,

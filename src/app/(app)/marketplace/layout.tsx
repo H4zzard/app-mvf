@@ -3,6 +3,8 @@ import PageLoading from "@/app/(app)/loading";
 import { FeaturePlaceholder } from "@/components/feature-placeholder";
 import { ProductListsProvider } from "@/components/marketplace/product-lists";
 import { marketplaceAccess } from "@/lib/products/access";
+import { ProductCatalogProvider } from "@/components/marketplace/product-catalog-context";
+import { officialProductsForClient } from "@/lib/gestao-conteudo/published";
 
 /**
  * Portão do Marketplace (lista e detalhe), decidido NO SERVIDOR.
@@ -20,9 +22,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 async function Gate({ children }: { children: React.ReactNode }) {
   const access = await marketplaceAccess();
   if (!access) return <FeaturePlaceholder featureId="marketplace" />;
+  // Oficiais efetivos (base + publicado na Gestão, D192), decididos aqui.
+  const official = await officialProductsForClient();
   return (
-    <ProductListsProvider scope={access.scope} studioAvailable={access.studioAvailable}>
-      {children}
-    </ProductListsProvider>
+    <ProductCatalogProvider official={official}>
+      <ProductListsProvider scope={access.scope} studioAvailable={access.studioAvailable}>
+        {children}
+      </ProductListsProvider>
+    </ProductCatalogProvider>
   );
 }

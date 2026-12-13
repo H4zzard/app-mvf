@@ -5,7 +5,8 @@ import { Clapperboard, FileText, Info, ListChecks, Sparkles, Trash2 } from "luci
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { DEMO_MATERIALS } from "@/demo/materials";
-import { isVisibleIn, productCatalog } from "@/lib/products";
+import { isVisibleIn } from "@/lib/products";
+import { useProductCatalog } from "./product-catalog-context";
 import { pickInOrder } from "@/lib/products/filters";
 import type { Product } from "@/lib/products/types";
 import { AvailabilityBadge, OriginBadge, ProductVisual } from "./product-ui";
@@ -15,6 +16,7 @@ export const materialsOf = (p: Product) => DEMO_MATERIALS.filter((m) => p.materi
 
 /** “Meus produtos”: lista pessoal de quem a aluna quer divulgar (demo, em memória). */
 export function MyProducts({ onExplore }: { onExplore: () => void }) {
+  const productCatalog = useProductCatalog();
   const { mine, setPromote, toRecording, toAnimator, studioAvailable, scope, persistsNote } = useProductActions();
   const items = pickInOrder(
     productCatalog.all().filter((p) => isVisibleIn(p, scope)),

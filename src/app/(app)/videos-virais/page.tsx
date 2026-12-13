@@ -6,6 +6,8 @@ import { ViralLibrary } from "@/components/virais/viral-library";
 import { getViewer } from "@/lib/auth/viewer";
 import { canPreviewModules, readConfig } from "@/lib/config/env";
 import { viralCardsFor } from "@/lib/virais/server";
+import { ProductCatalogProvider } from "@/components/marketplace/product-catalog-context";
+import { officialProductsForClient } from "@/lib/gestao-conteudo/published";
 
 export const metadata: Metadata = { title: "Vídeos Virais" };
 
@@ -29,5 +31,9 @@ async function Library() {
   if (viewer.kind === "member" && cards.length === 0) return <FeaturePlaceholder featureId="videos-virais" />;
   // O Estúdio IA só existe na demo e na prévia autorizada (mesma regra do portão de módulos de demonstração).
   const studioAvailable = viewer.kind === "demo" || canPreviewModules(readConfig(), viewer.email);
-  return <ViralLibrary cards={cards} studioAvailable={studioAvailable} demo={viewer.kind === "demo"} />;
+  return (
+    <ProductCatalogProvider official={await officialProductsForClient()}>
+      <ViralLibrary cards={cards} studioAvailable={studioAvailable} demo={viewer.kind === "demo"} />
+    </ProductCatalogProvider>
+  );
 }

@@ -1132,3 +1132,29 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     (`CARD_LESSON_COMPLEMENTS`, rotuladas “Aula complementar”, depois das da Dani). Texto dos cards intacto. Continuam sem
     aula: V1 “Como o curso funciona”, “Seu desconto exclusivo”, “Materiais para parceiras NUMI” e as 7 aulas PostIQ
     (vídeos no R2 em `Sistema MVF/`, sem módulo no catálogo: decisão do operador).
+
+- **D192 · Gestão demonstrativa vira Gestão REAL de produção (12/12/2026, autorização expressa do operador).**
+  - **Um painel só** em `/gestao` (`MVF_GESTAO_MODE=real`), com o layout do painel demonstrativo e 12 áreas
+    (`GESTAO_NAV`): Visão geral, Alunas, Cursos e aulas, Produtos NUMI, Vídeos Virais, Roteiros e presets, Jornada da
+    Dani, Revisar e publicar, Lives, Comunidade, Atendimentos da Nina, Auditoria. Menu filtrado pelo papel real do banco;
+    sem perfil simulado. Nova permissão `audit:read` (só admin). O painel demonstrativo segue só no desenvolvimento.
+  - **Camada de conteúdo** (`20261218120000_gestao_conteudo.sql`): `content_items` + `content_versions`, RLS sem
+    política, 13 funções definer (`auth.uid()`, auditadas). Estados rascunho/pendente/publicado/despublicado/erro;
+    revisão otimista; restaurar = rascunho; descartar nunca apaga publicado; base do repositório importada por admin,
+    idempotente, sem sobrescrever edição. Publicar/despublicar = só admin; expert edita.
+  - **Sobreposição** base do repositório + publicados do banco, lida com a sessão da aluna (nunca service role); sem a
+    migration o app se comporta exatamente como antes (só a base). Ligada em Aulas (inclusive mídia do R2 por chave
+    existente), Produtos, Vídeos Virais, Roteiros com IA e Lives.
+  - **Presets (substitui a regra “os 13 ANGLES, nunca criar” da D191):** os 13 originais mantêm ID/nome/estrutura;
+    a equipe pode acrescentar instruções/exemplo, despublicar ou publicar presets NOVOS (ID novo). Só publicados chegam à
+    IA, como dado delimitado; até 4 novos entre os 10.
+  - **Jornada da Dani** substitui “Metodologia SCALE” no menu (histórico SCALE continua em `/gestao/metodologia`):
+    inspetor somente leitura do código que monta os planos + propostas versionadas. Publicar proposta é sempre
+    recusado: quiz, fórmulas, cards e planos só mudam por nova versão do motor, publicada explicitamente.
+  - **Comunidade:** não há backend real de posts/denúncias; a área diz isso e não inventa conteúdo. Canal de apresentação
+    continua indefinido. **Visão geral:** números do banco (`gestao_overview`): alunas autorizadas separadas em Kiwify ×
+    acesso manual (manual nunca é venda), equipe e contas de teste fora; SCALE, Dani, Nina e conteúdo.
+  - **Sem upload pelo painel:** vídeos de aula já estão no R2 (só chave + conferência de leitura); MP4 de viral pelo CLI.
+  - Produção: migration 20261218120000 depende de 1, 6–8 e 10–13 (todas já presentes no projeto publicado, conferido
+    pela lista de funções da API) e precisa ser aplicada manualmente no SQL Editor (sem acesso SQL nesta máquina).
+    Procedimento em `docs/GESTAO_REAL.md` §4.

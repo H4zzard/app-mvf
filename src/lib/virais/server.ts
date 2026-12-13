@@ -3,7 +3,8 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { readConfig } from "@/lib/config/env";
 import { RateLimiter } from "@/lib/auth/rate-limit";
 import type { Viewer } from "@/lib/auth/viewer";
-import { publicImageUrl, toViralCard, viralCatalog } from "./index";
+import { createViralCatalog, publicImageUrl, toViralCard, viralCatalog } from "./index";
+import { effectiveProductCatalog, effectiveViralsForViewer } from "@/lib/gestao-conteudo/published";
 import { decidePlayback, type PlaybackDecision, type ViewerKind } from "./media";
 import type { ImageAsset, ViralCard } from "./types";
 
@@ -43,11 +44,17 @@ async function imageUrls(refs: (ImageAsset | null)[]): Promise<(string | null)[]
 }
 
 /** Cards que este visitante pode ver (alunas: só publicados). */
+/** Catálogo de virais desta requisição: base + publicado na Gestão (D192) para contas reais; demo = base. */
+async function catalogFor(viewer: ViewerKind) {
+  return viewer === "member" ? createViralCatalog(await effectiveViralsForViewer()) : viralCatalog;
+}
+
 export async function viralCardsFor(viewer: ViewerKind): Promise<ViralCard[]> {
-  const videos = viralCatalog.visibleTo(viewer);
+  const [catalog, products] = await Promise.all([catalogFor(viewer), effectiveProductCatalog()]);
+  const videos = catalog.visibleTo(viewer);
   const thumbs = await imageUrls(videos.map((v) => v.thumbnail));
-  const products = await imageUrls(videos.map((v) => v.product?.image ?? null));
-  return videos.map((v, i) => toViralCard(v, { thumbnail: thumbs[i], productImage: products[i] }));
+  const productImages = await imageUrls(videos.map((v) => v.product?.image ?? null));
+  return videos.map((v, i) => toViralCard(v, { thumbnail: thumbs[i], productImage: productImages[i] }, products));
 }
 
 export type PlaybackResult =
@@ -58,7 +65,8 @@ export type PlaybackResult =
 const limiter = new RateLimiter(60, 10 * 60_000);
 
 export async function resolvePlayback(viewer: Viewer, id: unknown, now = Date.now()): Promise<PlaybackResult> {
-  const decision = decidePlayback({ viewer: viewerKind(viewer), id, find: viralCatalog.get, storageReady: storageReady() });
+  const catalog = await catalogFor(viewerKind(viewer));
+  const decision = decidePlayback({ viewer: viewerKind(viewer), id, find: catalog.get, storageReady: storageReady() });
   if (decision.kind === "deny") return { ok: false, code: decision.code };
   if (decision.kind === "local") return { ok: true, url: decision.url, expiresAt: null };
 
