@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DaniIcon } from "@/components/dani/icon";
 import { PRESENTATION_CHANNEL, PRESENTATION_PENDING, VIDEO_PENDING, WELCOME_VIDEO_LESSONS } from "@/config/jornada-dani";
-import { introText, presentationReady, PRESENTATION_MAX, SLOTS, VIDS, videoTitle, WELCOME, type VideoSlot } from "@/lib/jornada-dani/boas-vindas";
+import { introText, presentationReady, PRESENTATION_MAX, slotPassed, SLOTS, TEST_MODE, VIDS, videoTitle, WELCOME, type VideoSlot } from "@/lib/jornada-dani/boas-vindas";
 import type { DaniJourneyState } from "@/lib/jornada-dani/registro";
 import { setBusy } from "@/lib/app-update/busy";
 import { requestWelcomeVideo } from "@/app/(app)/jornada/actions";
@@ -13,6 +13,8 @@ import { daniEpoch } from "@/components/jornada-dani/epoch";
  * Boas-vindas obrigatórias + apresentação (spec §5; `renderWelcome`/`player`/`composer`).
  * “Assistido” só pelo término REAL do vídeo (evento `ended` + confirmação do servidor na conta real).
  * Sem “Pular”. Vídeo sem mídia (V1) fica pendente. Sem canal definido, nada é publicado.
+ * D196: SÓ na conta com o modo de teste ligado pela equipe (`test`, decidido no servidor) aparecem
+ * “Pular vídeo — modo de teste” e “Continuar — modo de teste”; o servidor registra o pulo à parte.
  */
 export interface WelcomeProps {
   w: number;
@@ -26,13 +28,21 @@ export interface WelcomeProps {
   onToast: (m: string) => void;
   onNext: () => void;
   onBack: () => void;
+  /** D196: modo de teste da conta (servidor). */
+  test?: boolean;
+  onSkipVideo?: (slot: VideoSlot) => Promise<boolean>;
+  onSkipPresentation?: () => Promise<boolean>;
 }
 
 export function WelcomeScreen(p: WelcomeProps) {
   const { w: i, state } = p;
   const bars = [0, 1, 2, 3].map((n) => <i key={n} className={n <= i ? "on" : ""} />);
-  const seen = i < 3 && !!state.videos[SLOTS[i]]?.watchedAt;
+  const test = !!p.test;
+  const watched = i < 3 && !!state.videos[SLOTS[i]]?.watchedAt;
+  const skipped = i < 3 && !watched && test && !!state.videos[SLOTS[i]]?.testSkippedAt;
+  const seen = i < 3 && slotPassed(state.videos[SLOTS[i]], test);
   const published = !!state.presentation.publishedAt;
+  const presSkipped = !published && test && !!state.presentation.testSkippedAt;
 
   let body: React.ReactNode;
   let foot: React.ReactNode = null;
@@ -41,7 +51,13 @@ export function WelcomeScreen(p: WelcomeProps) {
       <>
         <div className="eyebrow">{WELCOME.videoEyebrow(i)}</div>
         <h1>{videoTitle(i, p.nome)}</h1>
-        <Player key={i} i={i} seen={seen} onEnded={p.onEnded} onVideoState={p.onVideoState} onToast={p.onToast} />
+        <Player key={i} i={i} seen={watched} onEnded={p.onEnded} onVideoState={p.onVideoState} onToast={p.onToast} />
+        {skipped ? (
+          <p className="small muted" role="note">
+            {TEST_MODE.skippedVideo}
+          </p>
+        ) : null}
+        {test && !seen && p.onSkipVideo ? <TestSkip label={TEST_MODE.skipVideo} run={() => p.onSkipVideo!(SLOTS[i])} /> : null}
       </>
     );
     foot = (
@@ -62,9 +78,15 @@ export function WelcomeScreen(p: WelcomeProps) {
         <h1>{WELCOME.presTitle}</h1>
         <p className="muted">{WELCOME.presLead}</p>
         <Composer nome={p.nome} objetivo={p.objetivo} presentation={state.presentation} draft={p.draft} onDraft={p.onDraft} />
+        {presSkipped ? (
+          <p className="small muted" role="note">
+            {TEST_MODE.skippedPresentation}
+          </p>
+        ) : null}
+        {test && !published && !presSkipped && p.onSkipPresentation ? <TestSkip label={TEST_MODE.skipPresentation} run={p.onSkipPresentation} /> : null}
       </>
     );
-    foot = published ? (
+    foot = published || presSkipped ? (
       <button type="button" className="btn" onClick={p.onNext}>
         {WELCOME.finalButton} <DaniIcon name="chev" size={18} />
       </button>
@@ -87,6 +109,26 @@ export function WelcomeScreen(p: WelcomeProps) {
         {body}
       </div>
       {foot ? <div className="qfoot">{foot}</div> : null}
+    </div>
+  );
+}
+
+/** D196: atalho do modo de teste (botão secundário, ocupado enquanto o servidor confirma). */
+function TestSkip({ label, run }: { label: string; run: () => Promise<boolean> }) {
+  const [busy, setBusyState] = useState(false);
+  return (
+    <div className="yn" style={{ marginTop: 12 }}>
+      <button
+        type="button"
+        disabled={busy}
+        aria-busy={busy || undefined}
+        onClick={() => {
+          setBusyState(true);
+          void run().finally(() => setBusyState(false));
+        }}
+      >
+        {busy ? "Registrando…" : label}
+      </button>
     </div>
   );
 }

@@ -67,7 +67,9 @@ function videosOf(v: unknown): VideosState {
     const x = obj(o[s]);
     const startedAt = typeof x.startedAt === "string" ? x.startedAt : undefined;
     const watchedAt = typeof x.watchedAt === "string" ? x.watchedAt : undefined;
-    if (startedAt || watchedAt) out[s] = { ...(startedAt ? { startedAt } : {}), ...(watchedAt ? { watchedAt } : {}) };
+    const testSkippedAt = typeof x.testSkippedAt === "string" ? x.testSkippedAt : undefined;
+    if (startedAt || watchedAt || testSkippedAt)
+      out[s] = { ...(startedAt ? { startedAt } : {}), ...(watchedAt ? { watchedAt } : {}), ...(testSkippedAt ? { testSkippedAt } : {}) };
   }
   return out;
 }
@@ -139,7 +141,12 @@ export function journeyFromRow(data: unknown): DaniJourneyState {
         : { status: "ociosa" },
     planInput: gen.status === "concluida" ? plan : null,
     videos: videosOf(j.videos),
-    presentation: { draft: strOrNull(pres.draft), publishedText: strOrNull(pres.publishedText), publishedAt: strOrNull(pres.publishedAt) },
+    presentation: {
+      draft: strOrNull(pres.draft),
+      publishedText: strOrNull(pres.publishedText),
+      publishedAt: strOrNull(pres.publishedAt),
+      ...(typeof pres.testSkippedAt === "string" ? { testSkippedAt: pres.testSkippedAt } : {}),
+    },
     progress: progressOf(j.progress),
     tools: parseTools(j.tools),
     revision: Number(j.revision) || 0,

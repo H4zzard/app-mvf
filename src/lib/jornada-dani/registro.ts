@@ -17,7 +17,7 @@
  * O navegador manda intenção; nunca plano, data, revisão de outra pessoa ou “assistido” direto.
  */
 import { caminho, DANI_QUIZ_VERSION, getQuestion, isComplete, parseAnswers, splitTeam, visible, type DaniAnswers } from "./quiz.ts";
-import { endAccepted, PRESENTATION_MAX, SLOTS, type VideoSlot, type VideosState } from "./boas-vindas.ts";
+import { endAccepted, PRESENTATION_MAX, slotPassed, SLOTS, type VideoSlot, type VideosState } from "./boas-vindas.ts";
 import { buildDaniPlan, CARD_IDS, DANI_MOTOR_VERSION, PHASE_QUESTION_IDS, shopOpen, WELCOME_CARD_IDS, type DaniCardId, type DaniPlanCard } from "./motor.ts";
 import { applyToolAction, EMPTY_TOOLS, parseToolAction, type DaniTools, type ToolAction, type ToolContext } from "./ferramentas.ts";
 
@@ -83,6 +83,8 @@ export interface DaniPresentation {
   draft: string | null;
   publishedText: string | null;
   publishedAt: string | null;
+  /** D196: etapa ignorada no modo de teste (nada publicado). Só vale com o modo de teste ligado. */
+  testSkippedAt?: string | null;
 }
 
 export interface DaniJourneyState {
@@ -128,18 +130,27 @@ export const EMPTY_JOURNEY: DaniJourneyState = {
   privacy: null,
 };
 
-/** Boas-vindas concluídas: os 3 vídeos assistidos (término real) e a apresentação publicada. */
-export const welcomeDone = (s: Pick<DaniJourneyState, "videos" | "presentation">) =>
-  SLOTS.every((slot) => !!s.videos[slot]?.watchedAt) && !!s.presentation.publishedAt;
+/**
+ * Boas-vindas concluídas: os 3 vídeos assistidos (término real) e a apresentação publicada. Com o modo de teste
+ * da conta LIGADO (D196), vídeo pulado e apresentação ignorada no teste também valem; desligado, voltam a faltar.
+ */
+export const welcomeDone = (s: Pick<DaniJourneyState, "videos" | "presentation">, test = false) =>
+  SLOTS.every((slot) => slotPassed(s.videos[slot], test)) && (!!s.presentation.publishedAt || (test && !!s.presentation.testSkippedAt));
 
-/** Feitos do mapa: progresso + V1–V3 (vídeo assistido) + PRES (apresentação publicada). */
-export function effectiveDone(s: Pick<DaniJourneyState, "videos" | "presentation" | "progress">): Record<string, string> {
+/**
+ * Feitos do mapa: progresso + V1–V3 (vídeo assistido) + PRES (apresentação publicada). Com o modo de teste LIGADO
+ * (D196), o que foi pulado no teste conta como vencido NO MAPA (para testar o resto do plano); no banco continua
+ * registrado só como pulado (`testSkippedAt`), nunca como assistido/publicado.
+ */
+export function effectiveDone(s: Pick<DaniJourneyState, "videos" | "presentation" | "progress">, test = false): Record<string, string> {
   const out: Record<string, string> = progressDone(s.progress);
   for (const slot of SLOTS) {
-    const at = s.videos[slot]?.watchedAt;
+    const v = s.videos[slot];
+    const at = v?.watchedAt ?? (test ? v?.testSkippedAt : undefined);
     if (at) out[slot] = at;
   }
-  if (s.presentation.publishedAt) out.PRES = s.presentation.publishedAt;
+  const pres = s.presentation.publishedAt ?? (test ? s.presentation.testSkippedAt : null);
+  if (pres) out.PRES = pres;
   return out;
 }
 
@@ -172,6 +183,9 @@ export type DaniCommand =
   | { type: "video-entregue"; slot: VideoSlot }
   | { type: "video-terminou"; slot: VideoSlot }
   | { type: "rascunho-apresentacao"; text: string }
+  /** D196: atalhos do modo de teste (só aceitos com `ApplyContext.test`). */
+  | { type: "video-pulado-teste"; slot: VideoSlot }
+  | { type: "apresentacao-pulada-teste" }
   | DaniProgressCommand
   | { type: "ferramenta"; action: ToolAction }
   | { type: "mudei-de-fase"; answers: Record<string, string> };
@@ -206,6 +220,10 @@ export function parseClientCommand(raw: unknown): DaniCommand | null {
       return isSlot(r.slot) ? { type: "video-terminou", slot: r.slot } : null;
     case "rascunho-apresentacao":
       return typeof r.text === "string" && r.text.length <= PRESENTATION_MAX ? { type: "rascunho-apresentacao", text: r.text } : null;
+    case "video-pulado-teste":
+      return isSlot(r.slot) ? { type: "video-pulado-teste", slot: r.slot } : null;
+    case "apresentacao-pulada-teste":
+      return { type: "apresentacao-pulada-teste" };
     case "concluir":
     case "fazer-depois":
       return isCardId(r.card) ? { type: r.type, card: r.card } : null;
@@ -242,7 +260,8 @@ export type DaniRejection =
   | "motor"
   | "boas-vindas-pendentes"
   | "card-fora-do-plano"
-  | "valor-desatualizado";
+  | "valor-desatualizado"
+  | "so-teste";
 
 export interface ApplyContext {
   /** Hora do servidor (ISO). */
@@ -251,6 +270,8 @@ export interface ApplyContext {
   durationSec: (slot: VideoSlot) => number | null;
   /** Passos e itens de checklist de cada card na versão da aluna (catálogo, no servidor). */
   cardLimits?: (card: string, answers: Record<string, string | string[]>, k1: boolean) => { steps: number; check: number } | null;
+  /** D196: conta com o modo de teste LIGADO pela equipe (decidido no servidor, nunca pelo navegador). */
+  test?: boolean;
 }
 
 /** JSON com chaves em ordem (o jsonb do banco reordena as chaves). */
@@ -434,7 +455,7 @@ export function applyDaniCommand(state: DaniJourneyState, cmd: DaniCommand, ctx:
     case "video-terminou": {
       if (!generated) return { ok: false, code: "sem-plano" };
       const i = SLOTS.indexOf(cmd.slot);
-      if (SLOTS.slice(0, i).some((s) => !state.videos[s]?.watchedAt)) return { ok: false, code: "video-fora-de-ordem" };
+      if (SLOTS.slice(0, i).some((s) => !slotPassed(state.videos[s], !!ctx.test))) return { ok: false, code: "video-fora-de-ordem" };
       const cur = state.videos[cmd.slot] ?? {};
       if (cur.watchedAt) return { ok: true, state };
       if (!endAccepted(cur.startedAt, ctx.now, ctx.durationSec(cmd.slot))) return { ok: false, code: "video-nao-confirmado" };
@@ -444,19 +465,37 @@ export function applyDaniCommand(state: DaniJourneyState, cmd: DaniCommand, ctx:
       if (!generated) return { ok: false, code: "sem-plano" };
       return { ok: true, state: { ...state, presentation: { ...state.presentation, draft: cmd.text } } };
     }
+    case "video-pulado-teste": {
+      // D196: só com o modo de teste da conta ligado. Registra o PULO (hora do servidor), nunca “assistido”.
+      if (!ctx.test) return { ok: false, code: "so-teste" };
+      if (!generated) return { ok: false, code: "sem-plano" };
+      const i = SLOTS.indexOf(cmd.slot);
+      if (SLOTS.slice(0, i).some((s) => !slotPassed(state.videos[s], true))) return { ok: false, code: "video-fora-de-ordem" };
+      const cur = state.videos[cmd.slot] ?? {};
+      if (cur.watchedAt || cur.testSkippedAt) return { ok: true, state };
+      return { ok: true, state: { ...state, videos: { ...state.videos, [cmd.slot]: { ...cur, testSkippedAt: ctx.now } } } };
+    }
+    case "apresentacao-pulada-teste": {
+      // D196: etapa ignorada no teste. Nada é publicado; `publishedAt` continua vazio.
+      if (!ctx.test) return { ok: false, code: "so-teste" };
+      if (!generated) return { ok: false, code: "sem-plano" };
+      if (!SLOTS.every((s) => slotPassed(state.videos[s], true))) return { ok: false, code: "video-fora-de-ordem" };
+      if (state.presentation.publishedAt || state.presentation.testSkippedAt) return { ok: true, state };
+      return { ok: true, state: { ...state, presentation: { ...state.presentation, testSkippedAt: ctx.now } } };
+    }
     case "concluir":
     case "fazer-depois":
     case "cheguei-1000": {
       if (!generated || !state.planInput) return { ok: false, code: "sem-plano" };
       // O mapa só existe depois dos 3 vídeos e da apresentação: sem atalho pelo progresso.
-      if (!welcomeDone(state)) return { ok: false, code: "boas-vindas-pendentes" };
+      if (!welcomeDone(state, !!ctx.test)) return { ok: false, code: "boas-vindas-pendentes" };
       const r = applyProgressCommand(state.progress, cmd, { answers: state.planInput.answers, now: ctx.now });
       if (!r.ok) return r;
       return { ok: true, state: r.progress === state.progress ? state : { ...state, progress: r.progress } };
     }
     case "ferramenta": {
       if (!generated || !state.planInput) return { ok: false, code: "sem-plano" };
-      if (!welcomeDone(state)) return { ok: false, code: "boas-vindas-pendentes" };
+      if (!welcomeDone(state, !!ctx.test)) return { ok: false, code: "boas-vindas-pendentes" };
       const answers = state.planInput.answers;
       const k1 = !!state.progress.k1At;
       const limits = (card: string) => (ctx.cardLimits ? ctx.cardLimits(card, answers, k1) : null);
@@ -466,7 +505,7 @@ export function applyDaniCommand(state: DaniJourneyState, cmd: DaniCommand, ctx:
     }
     case "mudei-de-fase": {
       if (!generated || !state.planInput) return { ok: false, code: "sem-plano" };
-      if (!welcomeDone(state)) return { ok: false, code: "boas-vindas-pendentes" };
+      if (!welcomeDone(state, !!ctx.test)) return { ok: false, code: "boas-vindas-pendentes" };
       const r = applyPhaseChange(state, cmd.answers, ctx.now);
       if (!r.ok) return r;
       return {
@@ -489,6 +528,7 @@ export const REJECTION_MESSAGE: Record<DaniRejection | "indisponivel" | "conflit
   "boas-vindas-pendentes": "Assista os vídeos e se apresente na tribo para abrir o seu plano.",
   "card-fora-do-plano": "Essa etapa não faz parte do seu plano.",
   "valor-desatualizado": "Este campo foi alterado em outro aparelho. Mostramos a versão mais recente.",
+  "so-teste": "Este atalho só existe no modo de teste autorizado pela equipe.",
   indisponivel: "Não conseguimos salvar agora. Nada foi perdido: tente de novo em instantes.",
   conflito: "Suas respostas foram atualizadas em outro aparelho. Mostramos a versão mais recente.",
   sessao: "Sua sessão expirou. Entre de novo.",

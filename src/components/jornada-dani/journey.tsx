@@ -3,11 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AUTO_ADVANCE_MS, HELLO, nameOf, tipFor, toggleMany, valid, visible, type DaniAnswers } from "@/lib/jornada-dani/quiz";
-import { firstWelcomeStep, type VideoSlot } from "@/lib/jornada-dani/boas-vindas";
+import { firstWelcomeStep, TEST_MODE, type VideoSlot } from "@/lib/jornada-dani/boas-vindas";
 import { hasPrivacyAck, REJECTION_MESSAGE, welcomeDone, type DaniJourneyState } from "@/lib/jornada-dani/registro";
 import type { GenStatus } from "@/lib/jornada-dani/geracao";
 import { registerBusySource, whileBusy } from "@/lib/app-update/busy";
-import { acceptDaniNotice, generatePlan, markVideoEnded, savePresentationDraft, saveQuizProgress } from "@/app/(app)/jornada/actions";
+import {
+  acceptDaniNotice,
+  generatePlan,
+  markVideoEnded,
+  savePresentationDraft,
+  saveQuizProgress,
+  skipPresentationForTest,
+  skipWelcomeVideoForTest,
+} from "@/app/(app)/jornada/actions";
 import { DANI_PRIVACY_NOTICE } from "@/config/jornada-dani";
 import { AvisoScreen } from "./aviso-screen";
 import { daniEpoch } from "@/components/jornada-dani/epoch";
@@ -39,7 +47,20 @@ function useToast() {
   return [t, show] as const;
 }
 
-export function DaniJourney({ mode, initial, previewStep, simulate }: { mode: JourneyMode; initial: DaniJourneyState; previewStep: number | null; simulate: "demora" | "erro" | null }) {
+export function DaniJourney({
+  mode,
+  initial,
+  previewStep,
+  simulate,
+  test = false,
+}: {
+  mode: JourneyMode;
+  initial: DaniJourneyState;
+  previewStep: number | null;
+  simulate: "demora" | "erro" | null;
+  /** D196: modo de teste da conta (decidido no servidor). */
+  test?: boolean;
+}) {
   const router = useRouter();
   const [state, setState] = useState(initial);
   const [ans, setAns] = useState<DaniAnswers>(initial.answers);
@@ -49,7 +70,7 @@ export function DaniJourney({ mode, initial, previewStep, simulate }: { mode: Jo
   );
   const [ackBusy, setAckBusy] = useState(false);
   const [qi, setQi] = useState(() => Math.max(0, visible(initial.answers).findIndex((q) => q.id === initial.cursor)));
-  const [w, setW] = useState(() => previewStep ?? firstWelcomeStep(initial.videos));
+  const [w, setW] = useState(() => previewStep ?? firstWelcomeStep(initial.videos, test));
   const [nonce, setNonce] = useState(0);
   const [lastPick, setLastPick] = useState<string | null>(null);
   const [focusMore, setFocusMore] = useState(0);
@@ -200,7 +221,7 @@ export function DaniJourney({ mode, initial, previewStep, simulate }: { mode: Jo
       }
       setState((s) => ({ ...s, privacy: r.state.privacy, revision: mode === "persistido" ? r.state.revision : s.revision }));
       // Plano já montado e boas-vindas concluídas: o mapa é a próxima tela (sem passar de novo pelas boas-vindas).
-      if (mode === "persistido" && r.state.generation.status === "concluida" && welcomeDone(r.state)) {
+      if (mode === "persistido" && r.state.generation.status === "concluida" && welcomeDone(r.state, test)) {
         router.replace("/jornada/plano");
         return;
       }
@@ -226,6 +247,23 @@ export function DaniJourney({ mode, initial, previewStep, simulate }: { mode: Jo
     [mode, showToast],
   );
 
+  /** D196: atalhos do modo de teste. O servidor reconfere a autorização e grava o pulo (nunca “assistido”). */
+  const onSkipVideo = useCallback(
+    async (slot: VideoSlot) => {
+      const r = await whileBusy("jornada-teste", () => skipWelcomeVideoForTest(slot, daniEpoch()));
+      if (r.ok) setState(r.state);
+      else showToast(r.message);
+      return r.ok;
+    },
+    [showToast],
+  );
+  const onSkipPresentation = useCallback(async () => {
+    const r = await whileBusy("jornada-teste", () => skipPresentationForTest(daniEpoch()));
+    if (r.ok) setState(r.state);
+    else showToast(r.message);
+    return r.ok;
+  }, [showToast]);
+
   const draftTimer = useRef<number | undefined>(undefined);
   const onDraft = useCallback(
     (text: string) => {
@@ -249,6 +287,11 @@ export function DaniJourney({ mode, initial, previewStep, simulate }: { mode: Jo
     <div className="dani fixed inset-0 z-[60] flex justify-center bg-canvas" data-mvf-unsaved={mode === "memoria" && Object.keys(ans).length ? "" : undefined}>
       <div className="relative flex h-full w-full max-w-[400px] flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
         <main ref={view} className="view overflow-x-hidden overscroll-contain" aria-label="Montar o seu plano">
+          {test ? (
+            <p role="note" className="small" style={{ margin: "8px 16px 0", fontWeight: 600, color: "var(--accent-text)" }}>
+              {TEST_MODE.banner}
+            </p>
+          ) : null}
           {screen === "aviso" ? (
             <AvisoScreen pending={DANI_PRIVACY_NOTICE.status !== "aprovado"} busy={ackBusy} savedLabel={mode === "memoria" ? DEV_LABEL : ""} onAccept={onAccept} />
           ) : screen === "quiz" ? (
@@ -272,7 +315,7 @@ export function DaniJourney({ mode, initial, previewStep, simulate }: { mode: Jo
               nome={nameOf(ans)}
               onRetry={startGen}
               onDone={() => {
-                setW(firstWelcomeStep(state.videos));
+                setW(firstWelcomeStep(state.videos, test));
                 setScreen("welcome");
                 top();
               }}
@@ -288,6 +331,9 @@ export function DaniJourney({ mode, initial, previewStep, simulate }: { mode: Jo
               onEnded={onEnded}
               onVideoState={setState}
               onToast={showToast}
+              test={test && mode === "persistido"}
+              onSkipVideo={onSkipVideo}
+              onSkipPresentation={onSkipPresentation}
               onNext={() => {
                 if (w < 3) {
                   setW(w + 1);

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import PageLoading from "@/app/(app)/loading";
 import { DaniMap } from "@/components/jornada-dani/map-screen";
+import { TestModeNote } from "@/components/jornada-dani/test-mode-note";
 import { DaniEpoch } from "@/components/jornada-dani/epoch";
 import { cardAxes, cardsFor, cardsOtherK1, contaGuides, lessonComplements, lessonLinks } from "@/lib/jornada-dani/cards-data";
 import { faseAnswersOf } from "@/lib/jornada-dani/fase";
@@ -52,8 +53,8 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/jornada/plano"
 
   if (ctx.mode === "persistido") {
     const s = ctx.state;
-    if (s.generation.status !== "concluida" || !s.planInput || !welcomeDone(s) || !hasPrivacyAck(s, DANI_PRIVACY_NOTICE.version)) redirect("/jornada");
-    const done = effectiveDone(s);
+    if (s.generation.status !== "concluida" || !s.planInput || !welcomeDone(s, ctx.test) || !hasPrivacyAck(s, DANI_PRIVACY_NOTICE.version)) redirect("/jornada");
+    const done = effectiveDone(s, ctx.test);
     const welcome = Object.fromEntries(WELCOME_CARD_IDS.filter((id) => done[id]).map((id) => [id, done[id]]));
     const a = s.planInput.answers;
     const k1 = !!s.progress.k1At;
@@ -62,6 +63,7 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/jornada/plano"
     return (
       <>
       <DaniEpoch value={s.resets} />
+      {ctx.test ? <TestModeNote /> : null}
       <DaniMap
         mode="persistido"
         nome={nameOf(a)}

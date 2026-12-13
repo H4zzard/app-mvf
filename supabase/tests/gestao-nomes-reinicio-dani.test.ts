@@ -123,10 +123,11 @@ describe("Reiniciar jornada da Dani (D190)", () => {
     assert.match(await expectError(asAnon(db, (tx) => tx.query("select * from public.dani_journey_archive"))), /permission denied/);
   });
 
-  test("sem jornada: prévia informa e o reinício recusa (nada a reiniciar)", async () => {
+  test("sem jornada: prévia informa (revisão 0); revisão diferente da prévia é recusada (D196 permite reiniciar com a revisão 0)", async () => {
     const p = toDaniResetPreview(await preview(ids.admin, ids.semnome));
     assert.equal(p?.exists, false);
-    assert.match(await expectError(reset(ids.admin, ids.semnome, 1, "motivo de teste")), /nothing_to_reset/);
+    assert.equal(p?.revision, 0);
+    assert.match(await expectError(reset(ids.admin, ids.semnome, 1, "motivo de teste")), /revision_conflict/);
   });
 
   test("motivo obrigatório (3 a 200) e revisão da prévia (clique duplo / aba velha não reiniciam duas vezes)", async () => {

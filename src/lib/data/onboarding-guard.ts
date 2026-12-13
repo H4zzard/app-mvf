@@ -12,14 +12,16 @@ import { DANI_PRIVACY_NOTICE, PRESENTATION_CHANNEL, WELCOME_VIDEO_LESSONS } from
 
 /**
  * Fato “jornada da Dani” da porta de entrada (D190). Só conta real com a jornada PERSISTIDA (portão SCALE +
- * aviso aprovado no lançamento + migration) E concluível (V1 e canal da apresentação definidos). Senão "fora".
+ * aviso aprovado no lançamento + migration) E concluível (V1 e canal da apresentação definidos), ou conta no
+ * modo de teste da jornada (D196). Senão "fora".
  */
 async function daniEntryFact(): Promise<"fora" | "pendente" | "pronta"> {
-  if (daniEntryBlockers({ v1Lesson: WELCOME_VIDEO_LESSONS.V1, presentationChannel: PRESENTATION_CHANNEL }).length > 0) return "fora";
   const ctx = await getDaniContext();
   if (!ctx || ctx.mode !== "persistido") return "fora";
+  // D196: conta em modo de teste (autorizada pela equipe) não fica presa no V1/apresentação: tem os atalhos.
+  if (!ctx.test && daniEntryBlockers({ v1Lesson: WELCOME_VIDEO_LESSONS.V1, presentationChannel: PRESENTATION_CHANNEL }).length > 0) return "fora";
   const s = ctx.state;
-  return hasPrivacyAck(s, DANI_PRIVACY_NOTICE.version) && s.generation.status === "concluida" && welcomeDone(s) ? "pronta" : "pendente";
+  return hasPrivacyAck(s, DANI_PRIVACY_NOTICE.version) && s.generation.status === "concluida" && welcomeDone(s, ctx.test) ? "pronta" : "pendente";
 }
 
 /**

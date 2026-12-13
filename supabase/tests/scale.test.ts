@@ -340,7 +340,7 @@ describe("verificação somente leitura (supabase/checks/scale_estado_somente_le
         })).map((r) => [r.item.split(" (")[0], r.valor]),
       );
     // Sem a migration SCALE e sem a que depende dela (D178, reinício de contas de teste).
-    const before = await createTestDb((f) => !f.startsWith("20261208120000") && !f.startsWith("20261210120000") && !f.startsWith("20261211120000") && !f.startsWith("20261217120000"));
+    const before = await createTestDb((f) => !f.startsWith("20261208120000") && !f.startsWith("20261210120000") && !f.startsWith("20261211120000") && !f.startsWith("20261217120000") && !f.startsWith("20261220120000"));
     const b = await run(before);
     assert.match(b["versão do esquema SCALE"], /ausente/);
     assert.equal(b["tabelas scale_*"], "nenhuma");

@@ -59,17 +59,37 @@ export interface VideoState {
   startedAt?: string;
   /** Hora do servidor em que o término foi aceito. */
   watchedAt?: string;
+  /**
+   * D196: vídeo PULADO no modo de teste (conta autorizada pela equipe). Nunca vira “assistido”: fica à parte
+   * e só vale enquanto o modo de teste da conta estiver ligado.
+   */
+  testSkippedAt?: string;
 }
 export type VideosState = Partial<Record<VideoSlot, VideoState>>;
 
-/** Tela inicial das boas-vindas ao retomar: primeiro vídeo ainda não assistido (3 = apresentação). */
-export function firstWelcomeStep(videos: VideosState): number {
-  const i = SLOTS.findIndex((s) => !videos[s]?.watchedAt);
+/**
+ * O vídeo da tela já foi vencido? Assistido de verdade; ou, SÓ com o modo de teste ligado (D196), pulado no teste.
+ * Desligado o modo de teste, o pulo deixa de valer e o vídeo volta a ser obrigatório.
+ */
+export const slotPassed = (v: VideoState | undefined, test = false) => !!v?.watchedAt || (test && !!v?.testSkippedAt);
+
+/** Tela inicial das boas-vindas ao retomar: primeiro vídeo ainda não vencido (3 = apresentação). */
+export function firstWelcomeStep(videos: VideosState, test = false): number {
+  const i = SLOTS.findIndex((s) => !slotPassed(videos[s], test));
   return i === -1 ? 3 : i;
 }
 
-/** Pode avançar a partir da tela `i`? Só com o vídeo da tela assistido de verdade. */
-export const canAdvanceFrom = (i: number, videos: VideosState) => i < 3 && !!videos[SLOTS[i]]?.watchedAt;
+/** Pode avançar a partir da tela `i`? Com o vídeo assistido de verdade (ou pulado no modo de teste). */
+export const canAdvanceFrom = (i: number, videos: VideosState, test = false) => i < 3 && slotPassed(videos[SLOTS[i]], test);
+
+/** Textos dos atalhos do modo de teste (D196). Nunca aparecem sem a autorização da conta. */
+export const TEST_MODE = {
+  skipVideo: "Pular vídeo — modo de teste",
+  skipPresentation: "Continuar — modo de teste",
+  skippedVideo: "Pulado no modo de teste (não conta como assistido)",
+  skippedPresentation: "Apresentação não publicada: etapa ignorada no modo de teste.",
+  banner: "Modo de teste ativo nesta conta. Use só respostas fictícias: nada aqui é publicado na comunidade.",
+} as const;
 
 /**
  * Término aceito pelo servidor? Exige que o servidor tenha entregue o vídeo e que tenha passado ao

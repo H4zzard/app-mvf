@@ -11,6 +11,7 @@ import { getDaniResetPreview, getDaniStudent, getResetPreview, getScaleStudent }
 import { DaniJourneyCard } from "@/components/gestao/dani-journey";
 import { ResetTriageCard } from "@/components/gestao/reset-triage";
 import { ResetDaniCard } from "@/components/gestao/reset-dani";
+import { TestAccessCard } from "@/components/gestao/test-access";
 import { ALL_FIELDS, QUESTIONS, type FieldId, type TriagemAnswers } from "@/lib/triagem/questions";
 import { answerLabel } from "@/lib/triagem/rules";
 import { ACCESS_STATE_LABEL, NAME_PENDING, NAME_SOURCE_LABEL, ROLE_LABELS, accessOrigins } from "@/lib/admin/gestao-real";
@@ -56,7 +57,7 @@ async function Content({ params, searchParams }: PageProps<"/gestao/alunas/[id]"
   const reset = await getResetPreview(id);
   // Jornada da Dani (D189): leitura própria e auditada; comerciais só com o mesmo pedido explícito.
   const dani = await getDaniStudent(id, wantTeam && canSensitive);
-  // Reinício da jornada da Dani (D190): só admin; conta real ou de teste.
+  // “Reiniciar quiz” (D190 → D196): só admin; QUALQUER conta (o tipo da conta não restringe).
   const daniReset = await getDaniResetPreview(id);
   const answers = (d.triage?.answers ?? {}) as TriagemAnswers;
   const answered = ALL_FIELDS.filter((f) => !TEAM.has(f.id) && answers[f.id as FieldId] !== undefined);
@@ -93,6 +94,18 @@ async function Content({ params, searchParams }: PageProps<"/gestao/alunas/[id]"
           </div>
         </dl>
       </Card>
+
+      {daniReset.ok ? (
+        <>
+          <ResetDaniCard id={id} name={d.name} email={d.email} preview={daniReset.preview} />
+          <TestAccessCard id={id} email={d.email} preview={daniReset.preview} />
+        </>
+      ) : daniReset.error === "banco_desatualizado" || daniReset.error === "falha" ? (
+        <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted">
+          Reiniciar quiz indisponível neste banco agora. Confira se as migrations `20261217120000_gestao_nomes_e_reinicio_dani.sql` e
+          `20261220120000_reinicio_quiz_e_teste_jornada.sql` foram aplicadas.
+        </p>
+      ) : null}
 
       <Card className="space-y-3 p-5">
         <CardHeader title="Plano MVF SCALE" description="Jornada anterior (triagem SCALE ou questionário antigo)." />
@@ -186,21 +199,13 @@ async function Content({ params, searchParams }: PageProps<"/gestao/alunas/[id]"
         ) : (
           <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted">
             Reiniciar triagem SCALE: disponível só para contas de teste (a lista é mantida pela equipe técnica com `npm run scale:test-account`).
-            Para refazer o quiz da jornada nova, use “Reiniciar jornada da Dani”.
+            Para refazer o quiz oficial da Dani, use “Reiniciar quiz” (acima).
           </p>
         )
       ) : reset.error === "falha" ? (
         // Só chega aqui quem já passou pela permissão (admin): função ausente ou banco indisponível.
         <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted">
           Reiniciar triagem SCALE indisponível neste banco agora. Confira se a migration `20261210120000_scale_reinicio_triagem.sql` foi aplicada.
-        </p>
-      ) : null}
-
-      {daniReset.ok ? (
-        <ResetDaniCard id={id} account={d.name ? `${d.name} · ${d.email}` : d.email} preview={daniReset.preview} />
-      ) : daniReset.error === "banco_desatualizado" || daniReset.error === "falha" ? (
-        <p className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-muted">
-          Reiniciar jornada da Dani indisponível neste banco agora. Confira se a migration `20261217120000_gestao_nomes_e_reinicio_dani.sql` foi aplicada.
         </p>
       ) : null}
 

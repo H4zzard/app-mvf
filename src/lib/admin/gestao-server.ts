@@ -179,7 +179,8 @@ export async function resetDaniJourney(input: { id: string; revision: number; re
   const auth = await gestaoViewer("students:reset");
   if (!auth.ok) return auth;
   const reason = input.reason.trim();
-  if (!isUuid(input.id) || !Number.isInteger(input.revision) || input.revision < 1) return { ok: false, error: "invalido" };
+  // Revisão 0 = conta sem jornada da Dani (D196: o reinício cria a jornada vazia e deixa o quiz pendente).
+  if (!isUuid(input.id) || !Number.isInteger(input.revision) || input.revision < 0) return { ok: false, error: "invalido" };
   if (reason.length < RESET_REASON_MIN || reason.length > RESET_REASON_MAX) return { ok: false, error: "invalido" };
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.rpc("dani_admin_reset", { p_student: input.id, p_expected_revision: input.revision, p_reason: reason });
@@ -192,4 +193,25 @@ export async function resetDaniJourney(input: { id: string; revision: number; re
   }
   const archiveId = Number((data as { archive_id?: unknown } | null)?.archive_id);
   return Number.isFinite(archiveId) ? { ok: true, archiveId } : { ok: false, error: "falha" };
+}
+
+export type TestAccessOutcome = { ok: true; enabled: boolean } | { ok: false; error: GestaoError | "invalido" };
+
+/**
+ * Modo de teste da jornada da Dani para UMA conta (D196). Só admin (`students:reset`, reconferido no banco por
+ * `auth.uid()`), motivo obrigatório, auditado. Função ausente (migration 20261220120000 não aplicada) → `banco_desatualizado`.
+ */
+export async function setDaniTestAccess(input: { id: string; enabled: boolean; reason: string }): Promise<TestAccessOutcome> {
+  const auth = await gestaoViewer("students:reset");
+  if (!auth.ok) return auth;
+  const reason = input.reason.trim();
+  if (!isUuid(input.id) || reason.length < RESET_REASON_MIN || reason.length > RESET_REASON_MAX) return { ok: false, error: "invalido" };
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.rpc("dani_admin_test_access_set", { p_student: input.id, p_enabled: input.enabled, p_reason: reason });
+  if (error) {
+    if (error.code === "42501") return { ok: false, error: "sem_permissao" };
+    if (error.code === "P0002") return { ok: false, error: "nao_encontrado" };
+    return { ok: false, error: isMissingFunction(error) ? "banco_desatualizado" : "falha" };
+  }
+  return { ok: true, enabled: input.enabled };
 }

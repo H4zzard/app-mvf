@@ -78,6 +78,12 @@ Ligações: Aulas (`effectiveOfficialCatalog`/`effectiveCatalogForViewer`; mídi
   reaproveitados (até 6; arquivo ∈ `DANI_PRINT_KEYS`, passo com título exato, descrição 3–120). Publicar substitui as
   complementares do card; despublicar volta à base (`CARD_LESSON_COMPLEMENTS`). Texto, passos e aulas da Dani nunca
   mudam por aqui. Os links de aula dos cards usam o catálogo EFETIVO (aula publicada pela Gestão já vale nos cards).
+- **Reiniciar quiz (D196)**: Alunas → conta → cartão “Reiniciar quiz”, para QUALQUER conta, só admin. Mostra nome, e-mail,
+  jornada da Dani e fluxo anterior; pede motivo e confirmação; arquiva (com cópia do questionário/plano anteriores) e deixa o
+  quiz oficial pendente para o próximo acesso em que a jornada estiver liberada para a conta.
+- **Teste completo da jornada (D196)**: cartão logo abaixo; liga/desliga por conta (motivo; ligar exige confirmar conta
+  dedicada de teste com respostas fictícias). Ligado: a conta abre `/jornada` no app publicado e vê “Pular vídeo — modo de
+  teste” e “Continuar — modo de teste”. Desligar restaura a regra obrigatória da Dani.
 - **Lives**: data/hora em Brasília, link https, reprise só com autorização de uso. Sem live publicada, a aluna continua
   vendo a tela atual (demo/“Em breve”).
 - **Comunidade**: não existe backend real de posts/denúncias; a tela diz isso, sem inventar publicações. Canal de
@@ -95,6 +101,9 @@ Ligações: Aulas (`effectiveOfficialCatalog`/`effectiveCatalogForViewer`; mídi
 6. Aplicar também, na ordem, `20261219120000_estudio_ia_consumo.sql` (consumo do Estúdio; checagem
    `supabase/checks/estudio_ia_estado_somente_leitura.sql`) e `20261219130000_gestao_conteudo_cards.sql` (tipo `card`;
    depende da 20261218120000).
+6b. (D196) Aplicar `20261220120000_reinicio_quiz_e_teste_jornada.sql` (depende da 20261217120000): “Reiniciar quiz” para
+   qualquer conta e modo de teste da jornada por conta. Conferir com `supabase/checks/jornada_dani_estado_somente_leitura.sql`
+   (item 13: “presente · RLS ligada · aluna lê a autorização? não”).
 7. Entrar como admin → em cada área (Aulas, Módulos, Produtos, Virais, Presets, Associações dos cards) clicar “Importar base”. Nada muda para
    as alunas até alguém publicar uma alteração.
 

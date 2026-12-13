@@ -316,6 +316,8 @@ export const RESET_REASON_MAX = 200;
 /* ---------------- Reinício da jornada da Dani (D190) ---------------- */
 
 export interface DaniResetPreview {
+  /** 2 = banco com a D196 (reinício para qualquer conta + modo de teste); 1 = só D190 (exige jornada existente). */
+  schema: 1 | 2;
   exists: boolean;
   revision: number;
   resets: number;
@@ -327,13 +329,27 @@ export interface DaniResetPreview {
   team: boolean;
   archives: number;
   updatedAt: string | null;
+  /** Fluxo antigo: questionário concluído e plano anterior ativo (só leitura; uma CÓPIA vai para o arquivo). */
+  legacy: { onboarding: boolean; plan: boolean };
+  /** Modo de teste da jornada desta conta (D196). */
+  testAccess: { enabled: boolean; updatedAt: string | null };
 }
+
+/** Pode reiniciar? Com a D196, sempre (qualquer conta). No banco antigo, só se a jornada da Dani já existe. */
+export const canResetQuiz = (p: Pick<DaniResetPreview, "schema" | "exists">) => p.schema >= 2 || p.exists;
 
 export function toDaniResetPreview(raw: unknown): DaniResetPreview | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const r = raw as Record<string, unknown>;
-  if (r.exists !== true) return { exists: false, revision: 0, resets: 0, answers: 0, plan: false, videos: 0, presentation: false, done: 0, team: false, archives: 0, updatedAt: null };
+  const schema: 1 | 2 = r.schema === 2 ? 2 : 1;
+  const lg = r.legacy && typeof r.legacy === "object" ? (r.legacy as Record<string, unknown>) : {};
+  const ta = r.test_access && typeof r.test_access === "object" ? (r.test_access as Record<string, unknown>) : {};
+  const legacy = { onboarding: lg.onboarding === true, plan: lg.plan === true };
+  const testAccess = { enabled: ta.enabled === true, updatedAt: typeof ta.updated_at === "string" ? ta.updated_at : null };
+  if (r.exists !== true)
+    return { schema, exists: false, revision: 0, resets: 0, answers: 0, plan: false, videos: 0, presentation: false, done: 0, team: false, archives: num(r.archives), updatedAt: null, legacy, testAccess };
   return {
+    schema,
     exists: true,
     revision: num(r.revision),
     resets: num(r.resets),
@@ -345,19 +361,23 @@ export function toDaniResetPreview(raw: unknown): DaniResetPreview | null {
     team: r.team === true,
     archives: num(r.archives),
     updatedAt: typeof r.updated_at === "string" ? r.updated_at : null,
+    legacy,
+    testAccess,
   };
 }
 
 export const DANI_RESET_RESTARTS = [
-  "Respostas do quiz da jornada (inclusive as respostas para a equipe)",
-  "Plano montado, “Mudei de fase” e próximo passo",
-  "Vídeos de boas-vindas e apresentação",
+  "Respostas do quiz da jornada (inclusive as respostas para a equipe) e a pergunta em que ela parou",
+  "Plano montado, “Mudei de fase”, próximo passo e estado da montagem do plano",
+  "Vídeos de boas-vindas e apresentação (inclusive pulos do modo de teste)",
   "Progresso do mapa (“Já fiz”, “Fazer depois”, “Cheguei a 1.000”) e ferramentas dos cards",
+  "No próximo acesso em que a jornada estiver liberada para a conta, ela começa pelo quiz oficial (o plano anterior deixa de ser a porta de entrada)",
 ] as const;
 
 export const DANI_RESET_PRESERVES = [
   "Tudo o que foi reiniciado fica arquivado (com data, responsável e motivo)",
   "Acesso, compra e papéis da conta",
-  "Triagem e plano MVF SCALE, plano anterior e progresso das aulas",
-  "Conversas com a Nina e histórico de auditoria",
+  "Questionário e plano anteriores: uma cópia vai para o arquivo e os originais não são apagados (enquanto a jornada nova não estiver liberada para a conta, ela continua usando o plano anterior)",
+  "Triagem e plano MVF SCALE, progresso das aulas, aulas concluídas e favoritos",
+  "Conversas com a Nina, roteiros, jornadas arquivadas e histórico de auditoria",
 ] as const;

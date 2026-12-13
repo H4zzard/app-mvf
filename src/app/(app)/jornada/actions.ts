@@ -46,7 +46,7 @@ async function run(raw: unknown, epoch: unknown): Promise<DaniActionResult> {
       const r = applyDaniCommand(EMPTY_JOURNEY, cmd, applyContext());
       return r.ok ? { ok: true, state: r.state } : { ok: false, message: REJECTION_MESSAGE[r.code] };
     }
-    const r = await runDaniCommand(ctx.rpc, ctx.userId, cmd, applyContext, parseEpoch(epoch));
+    const r = await runDaniCommand(ctx.rpc, ctx.userId, cmd, () => applyContext(ctx.test), parseEpoch(epoch));
     return r.ok ? { ok: true, state: r.state } : { ok: false, message: REJECTION_MESSAGE[r.code] };
   } catch {
     console.error("[jornada] falha ao gravar");
@@ -99,7 +99,7 @@ export async function updateTools(action: unknown, epoch?: unknown): Promise<Dan
     const ctx = await getDaniContext();
     if (!ctx || ctx.mode !== "persistido") return UNAVAILABLE;
     if (noticePending(ctx)) return NEEDS_NOTICE;
-    const r = await runDaniCommand(ctx.rpc, ctx.userId, cmd, applyContext, parseEpoch(epoch));
+    const r = await runDaniCommand(ctx.rpc, ctx.userId, cmd, () => applyContext(ctx.test), parseEpoch(epoch));
     if (r.ok) return { ok: true, state: r.state };
     if (r.code === "reiniciada") return { ok: false, message: REJECTION_MESSAGE.reiniciada };
     return { ok: false, message: REJECTION_MESSAGE[r.code], state: await loadDaniState(ctx.rpc, ctx.userId) };
@@ -143,7 +143,7 @@ export async function changePhase(changes: unknown, preview?: unknown, epoch?: u
       const a = r.planInput.answers;
       return { ok: true, state: null, answers: a, full: r.answers, cards: cardsFor(a, k1), cardsOther: cardsOtherK1(a, k1) };
     }
-    const r = await runDaniCommand(ctx.rpc, ctx.userId, cmd, applyContext, parseEpoch(epoch));
+    const r = await runDaniCommand(ctx.rpc, ctx.userId, cmd, () => applyContext(ctx.test), parseEpoch(epoch));
     if (!r.ok) return { ok: false, message: REJECTION_MESSAGE[r.code] };
     const a = r.state.planInput?.answers ?? {};
     const k1 = !!r.state.progress.k1At;
@@ -153,6 +153,23 @@ export async function changePhase(changes: unknown, preview?: unknown, epoch?: u
     console.error("[jornada] falha ao recalcular o plano");
     return FAILED;
   }
+}
+
+/**
+ * D196 · Atalhos do MODO DE TESTE (só conta autorizada pela equipe; o servidor confere a autorização em
+ * `getDaniContext` a cada chamada). Registram o PULO com a hora do servidor — nunca “assistido”, nunca
+ * “publicado” — e deixam de valer quando o modo de teste é desligado.
+ */
+export async function skipWelcomeVideoForTest(slot: unknown, epoch?: unknown): Promise<DaniActionResult> {
+  const ctx = await getDaniContext().catch(() => null);
+  if (!ctx || ctx.mode !== "persistido" || !ctx.test) return { ok: false, message: REJECTION_MESSAGE["so-teste"] };
+  return run({ type: "video-pulado-teste", slot }, epoch);
+}
+
+export async function skipPresentationForTest(epoch?: unknown): Promise<DaniActionResult> {
+  const ctx = await getDaniContext().catch(() => null);
+  if (!ctx || ctx.mode !== "persistido" || !ctx.test) return { ok: false, message: REJECTION_MESSAGE["so-teste"] };
+  return run({ type: "apresentacao-pulada-teste" }, epoch);
 }
 
 export async function savePresentationDraft(text: unknown, epoch?: unknown): Promise<DaniActionResult> {
@@ -178,7 +195,7 @@ export async function requestWelcomeVideo(slot: unknown, epoch?: unknown): Promi
     if (!playback.ok) return fail;
     if (ctx.mode === "memoria") return { ok: true, url: playback.url, state: null };
     // Registra a entrega (hora do servidor): o término só é aceito depois de tempo suficiente.
-    const r = await runDaniCommand(ctx.rpc, ctx.userId, { type: "video-entregue", slot: slot as VideoSlot }, applyContext, parseEpoch(epoch));
+    const r = await runDaniCommand(ctx.rpc, ctx.userId, { type: "video-entregue", slot: slot as VideoSlot }, () => applyContext(ctx.test), parseEpoch(epoch));
     if (!r.ok && r.code === "reiniciada") return { ok: false, code: "indisponivel", message: REJECTION_MESSAGE.reiniciada };
     return r.ok ? { ok: true, url: playback.url, state: r.state } : fail;
   } catch {

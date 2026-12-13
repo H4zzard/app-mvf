@@ -55,6 +55,13 @@ checks(ord, item, valor) as (
          else 'presente · arquivo RLS ' || (select case when relrowsecurity then 'ligada' else 'DESLIGADA' end from pg_class where oid = to_regclass('public.dani_journey_archive'))
               || ' · anon executa reinício? ' || case when has_function_privilege('anon', 'public.dani_admin_reset(uuid,integer,text)', 'execute') then 'SIM (revisar)' else 'não' end end
   union all
+  select 13, 'D196 reiniciar quiz de qualquer conta + modo de teste (20261220120000)',
+    case when to_regprocedure('public.dani_admin_test_access_set(uuid,boolean,text)') is null or to_regclass('public.dani_test_access') is null
+         then 'ausente (migration 20261220120000 não aplicada)'
+         else 'presente · modo de teste RLS ' || (select case when relrowsecurity then 'ligada' else 'DESLIGADA' end from pg_class where oid = to_regclass('public.dani_test_access'))
+              || ' · contas com teste ligado: ' || (xpath('/row/v/text()', query_to_xml('select count(*)::text as v from public.dani_test_access where enabled', false, true, '')))[1]::text
+              || ' · aluna lê a autorização? ' || case when has_function_privilege('authenticated', 'public.dani_test_access_enabled(uuid)', 'execute') then 'SIM (revisar)' else 'não' end end
+  union all
   select 11, 'contagem agregada (jornadas · com plano gerado · respostas comerciais)',
     case when to_regclass('public.dani_journeys') is null then '—'
          else (xpath('/row/v/text()', query_to_xml('select (select count(*) from public.dani_journeys)::text || '' · '' || (select count(*) from public.dani_journeys where generation ->> ''status'' = ''concluida'')::text || '' · '' || (select count(*) from public.dani_team_answers)::text as v', false, true, '')))[1]::text end

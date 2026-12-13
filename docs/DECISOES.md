@@ -1218,3 +1218,24 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - Sem migration, sem mudança de banco. Validação e tabela completa: `docs/VALIDACAO_PRINTS_JORNADA_DANI.md`.
   - A jornada continua fechada em produção até a decisão do operador (V1, canal de apresentação, aviso de privacidade):
     as alunas reais NÃO veem estes prints enquanto isso.
+
+- **D196 · “Reiniciar quiz” de qualquer conta e modo de teste da jornada por conta (13/12/2026, pedido do operador).**
+  - **Causa do botão ausente:** as funções da D190 estavam no banco de produção, mas `dani_admin_reset` só reiniciava conta
+    que JÁ tinha jornada da Dani; como a jornada está fechada em produção, `dani_journeys` tinha 0 linhas e o cartão mostrava
+    “não há o que reiniciar”, sem botão, para todas as contas.
+  - **Reiniciar quiz** (Gestão → Alunas → conta, logo abaixo de “Acesso”): qualquer conta (real, Kiwify, manual, antiga, nova,
+    equipe, admin, teste). Quem restringe é o PAPEL de quem executa (admin, no servidor e no banco). Mostra nome e e-mail, o que
+    reinicia e o que fica, pede motivo e confirmação. Migration `20261220120000_reinicio_quiz_e_teste_jornada.sql`: conta sem
+    jornada → cria a jornada vazia com `reset_count = 1` (revisão da prévia = 0); com jornada → arquiva e limpa (como D190).
+    Sempre guarda no arquivo uma CÓPIA do questionário antigo e do plano anterior ativo. As tabelas antigas NÃO são alteradas:
+    enquanto a jornada nova não estiver liberada para a conta, ela segue no plano anterior; liberada, o quiz oficial vira a
+    porta de entrada (regra D190). Aba antiga recusada pela época (`reset_count`). Nunca em massa; nenhuma conta foi reiniciada
+    na implantação.
+  - **Modo de teste por conta** (`dani_test_access`, só admin, motivo, auditado; lido pelo app com service role e o `userId`
+    da sessão): a conta abre a jornada no app publicado, independente de `MVF_SCALE_MODE`, do modo demo e da antiga
+    `MVF_PREVIEW_MODULES`, e vê “Pular vídeo — modo de teste” (V1–V3, na ordem, mesmo sem vídeo) e “Continuar — modo de teste”
+    (apresentação). O servidor grava `testSkippedAt` à parte: nunca `watchedAt`, nunca `publishedAt`, nada publicado na
+    comunidade. Os pulos só valem com o modo LIGADO; desligado, vídeos e apresentação voltam a ser obrigatórios (nada apagado).
+    Faixa fixa “Modo de teste ativo… use só respostas fictícias”. Ligar exige confirmar que é conta dedicada de teste: o aviso
+    de dados da jornada (`DANI_PRIVACY_NOTICE`) continua PENDENTE e não foi aprovado. V1 sem vídeo continua pendente (nenhum
+    vídeo provisório foi colocado no lugar).

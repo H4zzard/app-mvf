@@ -3,59 +3,71 @@
 import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
-import { DANI_RESET_PRESERVES, DANI_RESET_RESTARTS, RESET_REASON_MAX, type DaniResetPreview } from "@/lib/admin/gestao-real";
+import { canResetQuiz, DANI_RESET_PRESERVES, DANI_RESET_RESTARTS, RESET_REASON_MAX, type DaniResetPreview } from "@/lib/admin/gestao-real";
 import { resetDaniAction, type ResetState } from "@/app/(gestao)/gestao/alunas/[id]/actions";
 import { fmtDateTime } from "@/components/gestao/fmt";
 
 /**
- * “Reiniciar jornada da Dani” (D190) — DIFERENTE do “Reiniciar triagem SCALE” (D178). Vale para conta real
- * ou de teste, uma por vez: mostra a conta e a situação, o que reinicia e o que fica, e pede motivo +
- * confirmação explícita. Regra, arquivo, auditoria e proteção contra repetição ficam no servidor e no banco.
+ * “Reiniciar quiz” (D190 → D196): QUALQUER conta (aluna real, compradora, acesso manual, antiga, nova, equipe,
+ * admin, teste), uma por vez. Quem pode é o PAPEL de quem executa (admin, conferido no servidor e no banco). Mostra
+ * a conta, o que reinicia e o que fica, e pede motivo + confirmação. Arquivo, auditoria e proteção contra aba antiga
+ * (época `reset_count`) ficam no banco. Conta sem jornada da Dani: o quiz oficial fica pendente para o próximo acesso.
  */
-export function ResetDaniCard({ id, account, preview }: { id: string; account: string; preview: DaniResetPreview }) {
+export function ResetDaniCard({ id, name, email, preview }: { id: string; name: string | null; email: string; preview: DaniResetPreview }) {
   const [state, action, pending] = useActionState<ResetState, FormData>(resetDaniAction, { status: "idle" });
   const [confirmed, setConfirmed] = useState(false);
   const [reason, setReason] = useState("");
+  const allowed = canResetQuiz(preview);
+  const legacy = [preview.legacy.onboarding ? "questionário antigo respondido" : null, preview.legacy.plan ? "plano anterior ativo" : null].filter(Boolean);
 
   return (
-    <Card className="space-y-4 p-5">
+    <Card className="space-y-4 p-5" id="reiniciar-quiz">
       <CardHeader
-        title="Reiniciar jornada da Dani"
-        description="Quiz, plano, vídeos, apresentação e progresso da jornada nova voltam ao início. Não mexe na triagem SCALE nem no plano anterior. A jornada atual é arquivada antes."
+        title="Reiniciar quiz"
+        description="A conta volta à primeira pergunta do quiz oficial da Dani no próximo acesso em que a jornada estiver liberada para ela. Tudo o que existia antes é arquivado."
       />
       <dl className="grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
         <div>
-          <dt className="text-muted">Conta selecionada</dt>
-          <dd className="break-words text-fg">{account}</dd>
+          <dt className="text-muted">Nome</dt>
+          <dd className="break-words text-fg">{name ?? "Nome ainda não informado"}</dd>
         </div>
         <div>
-          <dt className="text-muted">Jornada atual</dt>
+          <dt className="text-muted">E-mail</dt>
+          <dd className="break-words text-fg">{email}</dd>
+        </div>
+        <div>
+          <dt className="text-muted">Jornada da Dani</dt>
           <dd className="text-fg">
             {preview.exists
               ? `${preview.answers} resposta(s) · ${preview.plan ? "plano montado" : "sem plano"} · ${preview.videos} vídeo(s) assistido(s) · ${preview.done} etapa(s) feita(s)`
               : "não iniciada"}
           </dd>
         </div>
+        <div>
+          <dt className="text-muted">Fluxo anterior</dt>
+          <dd className="text-fg">{legacy.length ? legacy.join(" · ") : "nenhum"}</dd>
+        </div>
         {preview.exists ? (
-          <>
-            <div>
-              <dt className="text-muted">Última atualização</dt>
-              <dd className="text-fg">{preview.updatedAt ? fmtDateTime(preview.updatedAt) : "—"}</dd>
-            </div>
-            <div>
-              <dt className="text-muted">Reinícios anteriores</dt>
-              <dd className="text-fg">{preview.resets === 0 ? "nenhum" : `${preview.resets} (arquivados: ${preview.archives})`}</dd>
-            </div>
-          </>
+          <div>
+            <dt className="text-muted">Última atualização</dt>
+            <dd className="text-fg">{preview.updatedAt ? fmtDateTime(preview.updatedAt) : "—"}</dd>
+          </div>
         ) : null}
+        <div>
+          <dt className="text-muted">Reinícios anteriores</dt>
+          <dd className="text-fg">{preview.resets === 0 && preview.archives === 0 ? "nenhum" : `${preview.resets} (arquivados: ${preview.archives})`}</dd>
+        </div>
       </dl>
 
-      {!preview.exists ? (
-        <p className="text-sm text-muted">Esta conta ainda não começou a jornada da Dani: não há o que reiniciar.</p>
+      {!allowed ? (
+        <p className="text-sm text-muted">
+          Esta conta ainda não começou a jornada da Dani e o banco ainda não tem a migration `20261220120000_reinicio_quiz_e_teste_jornada.sql`. Com ela aplicada, o
+          reinício vale para qualquer conta.
+        </p>
       ) : state.status === "ok" ? (
         <p role="status" className="rounded-xl border border-line bg-surface px-4 py-3 text-sm text-fg">
-          Jornada reiniciada. A versão anterior foi arquivada (registro {state.archiveId}). Abas e aparelhos abertos antes do reinício
-          não conseguem mais gravar: no próximo acesso, a conta começa pelo quiz.
+          Quiz reiniciado. O que existia foi arquivado (registro {state.archiveId}). Abas e aparelhos abertos antes do reinício não conseguem mais gravar. No próximo
+          acesso em que a jornada estiver liberada para esta conta, ela começa pela primeira pergunta.
         </p>
       ) : (
         <>
@@ -95,7 +107,7 @@ export function ResetDaniCard({ id, account, preview }: { id: string; account: s
             </label>
             <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-fg">
               <input type="checkbox" name="confirmo" value="sim" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="size-5 shrink-0 accent-brand" />
-              Confirmo que quero reiniciar a jornada da Dani desta conta.
+              Confirmo que quero reiniciar o quiz desta conta ({email}).
             </label>
             {state.status === "erro" ? (
               <p role="alert" className="text-sm font-semibold text-accent">
@@ -103,7 +115,7 @@ export function ResetDaniCard({ id, account, preview }: { id: string; account: s
               </p>
             ) : null}
             <Button type="submit" variant="secondary" disabled={!confirmed || reason.trim().length < 3 || pending}>
-              {pending ? "Reiniciando…" : "Reiniciar jornada da Dani"}
+              {pending ? "Reiniciando…" : "Reiniciar quiz"}
             </Button>
           </form>
         </>

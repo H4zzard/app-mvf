@@ -335,6 +335,12 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   da 1ª pergunta; portão da jornada = SCALE sem A7; jornada só vira entrada sem `daniEntryBlockers` (V1 + canal).
   Migration `20261217120000_gestao_nomes_e_reinicio_dani.sql`. Grafia/pontuação: `CARD_LESSON_SPELLING` (há teste).
 
+- D196: “Reiniciar quiz” vale para QUALQUER conta (restrição = papel admin de quem executa); conta sem jornada → jornada
+  vazia com `reset_count = 1`; cópia do fluxo antigo no arquivo, tabelas antigas intactas. Modo de teste POR CONTA
+  (`dani_test_access`, Gestão, só admin): abre a jornada no app publicado e mostra os atalhos “… — modo de teste”, que gravam
+  `testSkippedAt` (nunca assistido/publicado) e só valem com o modo ligado (`welcomeDone(s, test)`). Migration
+  `20261220120000_reinicio_quiz_e_teste_jornada.sql`. Nunca mostrar atalho sem `ctx.test` decidido no servidor.
+
 ## Gestão real de produção (D192)
 
 - Regras em `docs/GESTAO_REAL.md`. Um painel `/gestao` com `MVF_GESTAO_MODE=real`; menu = `GESTAO_NAV`

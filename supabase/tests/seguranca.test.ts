@@ -47,6 +47,9 @@ const AUTHENTICATED_DEFINERS = new Set([
   // D190: reinício da jornada da Dani pela Gestão (papel admin conferido via auth.uid(), uma conta, arquivo e auditoria).
   "public.dani_admin_reset_preview",
   "public.dani_admin_reset",
+  // D196: “Reiniciar quiz” de qualquer conta usa as mesmas funções; modo de teste da jornada por conta (só admin via
+  // auth.uid(), motivo obrigatório, auditado). A leitura do app (`dani_test_access_enabled`) é só service_role.
+  "public.dani_admin_test_access_set",
   // D192: Gestão real de conteúdo (papel conferido no banco via auth.uid(); escritas auditadas) e leitura do
   // PUBLICADO pelas alunas (acesso ativo conferido no banco).
   "public.gestao_content_list",
