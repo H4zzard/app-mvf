@@ -66,6 +66,7 @@ export interface DaniMapProps {
   guides: ContaGuides;
   /** Título da aula (spec §12.1) → ID da aula oficial (só títulos idênticos). */
   lessonLinks: Record<string, string>;
+  lessonComplements?: Record<string, { id: string; title: string; minutes: number | null }[]>;
   /** Apresentação (PRES) e objetivo (Q6) para o card PRES. */
   presentation: DaniJourneyState["presentation"];
   objetivo: string;
@@ -384,6 +385,7 @@ export function DaniMap(props: DaniMapProps) {
         rules={rules}
         pending={pending}
         lessonLinks={props.lessonLinks}
+        lessonComplements={props.lessonComplements}
         presentation={props.presentation}
         objetivo={props.objetivo}
         onUi={(u) => setUi((x) => ({ ...x, [view.id]: u }))}
@@ -570,6 +572,7 @@ interface CardViewProps {
   rules: boolean;
   pending: boolean;
   lessonLinks: Record<string, string>;
+  lessonComplements?: Record<string, { id: string; title: string; minutes: number | null }[]>;
   presentation: DaniJourneyState["presentation"];
   objetivo: string;
   onUi: (u: CardUi) => void;
@@ -613,6 +616,8 @@ function CardView(p: CardViewProps) {
     tools: { tools, view: ui.view, answers: p.answers, k1: p.k1, guides: p.guides },
     app: {
       lessonHref: (title) => (p.lessonLinks[title] ? `/aulas/${p.lessonLinks[title]}?voltar=${encodeURIComponent(`/jornada/plano#${view.id}`)}` : null),
+      complements: (cardId) =>
+        (p.lessonComplements?.[cardId] ?? []).map((c) => ({ title: c.title, minutes: c.minutes, href: `/aulas/${c.id}?voltar=${encodeURIComponent(`/jornada/plano#${view.id}`)}` })),
       supportHref: SUPORTE_CHAT_HREF,
       postiqUrl: POSTIQ.url,
     },

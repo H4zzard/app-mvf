@@ -64,7 +64,9 @@ export function Chip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3.5 text-sm font-medium transition-colors",
+        // max-w-full + quebra: rótulo curto fica numa linha; nome longo (ex.: produto do Marketplace) quebra dentro
+        // do chip em vez de alargar a página (D191 — era a causa da rolagem horizontal no Estúdio/Animar).
+        "inline-flex min-h-10 max-w-full shrink-0 items-center gap-1.5 rounded-lg border px-3.5 text-left text-sm font-medium [overflow-wrap:anywhere] transition-colors",
         active ? "border-brand bg-brand text-on-wine" : "border-line bg-card text-fg hover:border-line-strong hover:bg-blush",
         className,
       )}

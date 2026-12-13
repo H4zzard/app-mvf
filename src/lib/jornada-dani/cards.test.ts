@@ -15,7 +15,7 @@ import { join } from "node:path";
 import raw from "../../content/dani-cards.json" with { type: "json" };
 import rawCatalog from "../../content/catalogo-oficial.json" with { type: "json" };
 import rawManifest from "../../content/aulas-midia.json" with { type: "json" };
-import { CARD_LESSON_IDS, CARD_LESSON_SPELLING, B18_LINK_LESSON } from "../../config/jornada-dani.ts";
+import { CARD_LESSON_COMPLEMENTS, CARD_LESSON_IDS, CARD_LESSON_SEMANTIC, CARD_LESSON_SPELLING, CARD_PRINT_ADDITIONS, B18_LINK_LESSON } from "../../config/jornada-dani.ts";
 import { POSTIQ } from "../../config/postiq.ts";
 import { buildDaniCards } from "./cards-build.ts";
 import { backLabel, cardPosition, imageUrl, linkTarget, prepareHtml, resolveCard, TOOL_ACTS, variantKey, type DaniCardsFile } from "./cards.ts";
@@ -275,6 +275,61 @@ test("aulas com diferença SÓ de grafia/pontuação (D190): mesmas palavras, au
   // O servidor só usa o vínculo se o título do catálogo for EXATAMENTE o declarado.
   assert.match(readFileSync(new URL("./cards-data.ts", import.meta.url), "utf8"), /if \(l && l\.title === m\.catalogTitle\) out\[title\] = l\.id;/);
   assert.ok(!("Critérios para escolher seu produto" in CARD_LESSON_SPELLING), "diferença de palavra não vincula");
+});
+
+test("aulas ligadas pelo conteúdo e complementares (D191): aula oficial disponível com mídia; texto do card intacto", () => {
+  const lessons = (rawCatalog as { lessons: { id: string; title: string; availability: string; media: { assetId?: string } }[] }).lessons;
+  const assets = (rawManifest as { assets: Record<string, unknown> }).assets;
+  const titles = new Set<string>();
+  for (const v of Object.values(FILE.variants)) for (const m of Object.values(v)) for (const l of m.lessons) titles.add(l[0]);
+  const ok = (id: string) => {
+    const l = lessons.find((x) => x.id === id);
+    assert.ok(l, id);
+    assert.equal(l.availability, "disponivel", id);
+    assert.ok(l.media.assetId && assets[l.media.assetId], `${id}: mídia no R2`);
+    return l;
+  };
+  assert.equal(Object.keys(CARD_LESSON_SEMANTIC).length, 9);
+  for (const [title, m] of Object.entries(CARD_LESSON_SEMANTIC)) {
+    assert.ok(titles.has(title), `“${title}” é aula de algum card (texto da Dani)`);
+    assert.ok(!(title in CARD_LESSON_IDS) && !(title in CARD_LESSON_SPELLING), title);
+    assert.equal(ok(m.id).title, m.catalogTitle);
+    assert.ok(m.evidence.length > 10, `${title}: evidência registrada`);
+  }
+  assert.match(readFileSync(new URL("./cards-data.ts", import.meta.url), "utf8"), /for \(const \[title, m\] of Object\.entries\(CARD_LESSON_SEMANTIC\)\)/);
+  // O que continua sem aula (pendência real): V1, NUMI (materiais/desconto) e PostIQ.
+  const linked = new Set([...Object.keys(CARD_LESSON_IDS), ...Object.keys(CARD_LESSON_SPELLING), ...Object.keys(CARD_LESSON_SEMANTIC)]);
+  const pending = [...titles].filter((t) => !linked.has(t)).sort();
+  assert.ok(pending.includes("Como o curso funciona") && pending.includes("Seu desconto exclusivo") && pending.includes("Materiais para parceiras NUMI"));
+  assert.ok(pending.filter((t) => !t.startsWith("PostIQ")).length === 3, pending.join(" | "));
+  for (const [card, list] of Object.entries(CARD_LESSON_COMPLEMENTS)) {
+    assert.ok((CARD_IDS as readonly string[]).includes(card), card);
+    for (const c of list) {
+      ok(c.id);
+      assert.ok(c.why.length > 5, `${card}/${c.id}: motivo`);
+    }
+  }
+});
+
+test("prints reaproveitados (D191): cópia literal de quadro/print da Dani, só em passo sem imagem", () => {
+  const json = JSON.stringify(FILE);
+  for (const add of CARD_PRINT_ADDITIONS) {
+    const variants = Object.values(FILE.variants[add.card] ?? {});
+    assert.ok(variants.length, add.card);
+    for (const m of variants) {
+      const st = m.steps.find((x) => x.t === add.step);
+      assert.ok(st, `${add.card}: passo “${add.step}”`);
+      assert.ok(!st.g && !/<img/.test(`${st.h ?? ""}${st.exp ?? ""}`), `${add.card}: passo já tinha print`);
+    }
+    if ("guide" in add) {
+      for (const f of add.guide) {
+        assert.ok(json.includes(JSON.stringify(f)), `${add.card}: quadro copiado literalmente do protótipo`);
+        assert.ok(existsSync(join(ROOT, "public", "jornada-dani", `${f[0]}.jpg`)) && FILE.images.includes(f[0]));
+      }
+    } else {
+      assert.ok(json.includes(JSON.stringify(add.html).slice(1, -1)), `${add.card}: print copiado literalmente do protótipo`);
+    }
+  }
 });
 
 /* ---------------- navegação entre cards (A.12) ---------------- */

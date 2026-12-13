@@ -111,9 +111,13 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 ## Estúdio IA (Prompt 09B)
 
 - Três ferramentas de TEXTO: `src/lib/studio/` (puro) + `src/components/estudio/`. Regras em `docs/ESTUDIO_IA.md`.
-- O app nunca gera imagem, voz ou vídeo; tudo isso é feito no Google Flow. DeepSeek = só linguagem, só no servidor, ainda não conectado.
+- O app nunca gera imagem, voz ou vídeo; tudo isso é feito no Google Flow. DeepSeek = só linguagem, só no servidor.
+- D191: os 10 roteiros do Roteiro são escritos por IA em `src/lib/studio-ai/` (puro `prompt.ts`/`run.ts` + `server.ts`),
+  mesma chave da Nina e NUNCA o prompt da Nina. Presets = os 13 `ANGLES` (nunca criar/renomear); saída validada (nada
+  inventado, sem preço/link); erro mantém o resultado anterior. `src/lib/studio` e `src/components/estudio` seguem sem rede.
+  `Chip` tem `max-w-full` + quebra: nunca voltar ao `whitespace-nowrap` (causava rolagem lateral no Estúdio).
 - Nunca alterar a fala aprovada ao dividir em takes. Nunca inventar fatos, preços, depoimentos ou alegações nos roteiros.
-- Resultado local sempre rotulado “modelo local (sem IA)”. Sem `fetch`, chave ou `NEXT_PUBLIC_*` no Estúdio (há teste).
+- Resultado local sempre rotulado “modelo local (sem IA)”. Sem `fetch`, chave ou `NEXT_PUBLIC_*` em `src/lib/studio` e nos componentes (há teste).
 
 ## Marketplace (Prompt 11)
 
@@ -301,7 +305,7 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   Migration `20261214120000_jornada_dani_progresso.sql` é PROPOSTA local.
 - Cards (etapa 04, D187): `src/content/dani-cards.json` é GERADO do protótipo (`npm run dani-cards`; nunca editar à mão).
   Molde `card-render.ts` = `renderCard` original (teste compara o HTML). Catálogo inteiro só no servidor (`cards-data.ts`).
-  Prints em `public/jornada-dani/` = bytes de `assets/`. Aula só por título idêntico (`CARD_LESSON_IDS`). PostIQ sem link
+  Prints em `public/jornada-dani/` = bytes de `assets/`. Aula: título idêntico (`CARD_LESSON_IDS`), grafia (`CARD_LESSON_SPELLING`), conteúdo com evidência (`CARD_LESSON_SEMANTIC`) e complementares (`CARD_LESSON_COMPLEMENTS`), D191. Print a mais só copiando quadro da Dani (`CARD_PRINT_ADDITIONS`, há teste). PostIQ sem link
   aprovado nunca vira link. Prévia `?card=ID`.
 - Ferramentas (etapa 05, D188): `src/lib/jornada-dani/ferramentas.ts` (redutor + HTML = handlers/`renderCard` do protótipo,
   teste dispara os ouvintes ORIGINAIS) e `fase.ts` (“Mudei de fase”). Estado em `tools` (chaves do `state.chk`, só da

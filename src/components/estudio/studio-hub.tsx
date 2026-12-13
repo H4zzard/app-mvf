@@ -38,7 +38,7 @@ const TOOLS = [
 ] as const;
 
 /** Entrada do Estúdio IA: exatamente três ferramentas independentes, todas de TEXTO. */
-export function StudioHub() {
+export function StudioHub({ ai = false }: { ai?: boolean }) {
   const { state, dispatch } = useDemo();
   const router = useRouter();
   const sheets = state.studioCharacters;
@@ -112,7 +112,10 @@ export function StudioHub() {
           </li>
         </ol>
         <p className="text-xs text-muted">
-          O Estúdio só escreve texto. Imagens e vídeos são feitos fora do app, no Google Flow, e o resultado depende de lá. Nesta demonstração os textos vêm de um modelo local, sem IA.
+          O Estúdio só escreve texto. Imagens e vídeos são feitos fora do app, no Google Flow, e o resultado depende de lá.{" "}
+          {ai
+            ? "Os 10 roteiros são escritos por IA a partir do que você informa; os prompts de personagem e de animação vêm de um modelo local, sem IA."
+            : "Nesta demonstração os textos vêm de um modelo local, sem IA."}
         </p>
       </Card>
 

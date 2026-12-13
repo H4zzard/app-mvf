@@ -86,6 +86,8 @@ export interface CardContext {
   /** Adaptações do app real (ver topo). Sem isto = HTML idêntico ao do protótipo. */
   app?: {
     lessonHref: (title: string) => string | null;
+    /** Aulas complementares do card (D191): título do catálogo + link já com retorno ao card. */
+    complements?: (cardId: string) => { title: string; href: string; minutes: number | null }[];
     supportHref: string;
     postiqUrl: string | null;
   };
@@ -196,9 +198,17 @@ export function renderCardHtml(model: DaniCardModel, ctx: CardContext): CardHtml
     ${card.steps.length ? `<div class="block"><h3>${card.cab || "Faça este passo a passo"}</h3>${""}<div class="todo">${steps}</div></div>` : ""}
     `;
   const extra = card.extra !== undefined ? `<div class="block">${card.extraTitle ? `<h3>${card.extraTitle}</h3>` : ""}${app(card.extra, ctx)}</div>` : "";
-  const lessons = card.lessons.length
-    ? `<div class="block"><h3>${lessonsTitle(card.id)}</h3>${card.lessons.map((l) => lessonCard(card, l, ctx)).join("")}</div>`
-    : "";
+  const comps = ctx.app?.complements?.(card.id) ?? [];
+  const compHtml = comps
+    .map(
+      (c) =>
+        `<a class="helpcard" href="${esc(c.href)}" data-act="lesson-link" data-complement="1"><span class="ic">${ic("play", 24)}</span><span class="t"><b>${esc(c.title)}</b><span>Aula complementar${c.minutes ? ` · ${c.minutes} min` : ""}</span></span></a>`,
+    )
+    .join("");
+  const lessons =
+    card.lessons.length || compHtml
+      ? `<div class="block"><h3>${lessonsTitle(card.id)}</h3>${card.lessons.map((l) => lessonCard(card, l, ctx)).join("")}${compHtml}</div>`
+      : "";
   const support = ctx.app
     ? `<a class="helpcard" href="${esc(ctx.app.supportHref)}" data-act="support-link"><span class="ic">${ic("spark", 24)}</span><span class="t"><b>Falar com o suporte</b><span>Tire sua dúvida no chat do app</span></span></a>`
     : `<button class="helpcard" data-act="support"><span class="ic">${ic("spark", 24)}</span><span class="t"><b>Falar com o suporte</b><span>Tire sua dúvida no chat do app</span></span></button>`;

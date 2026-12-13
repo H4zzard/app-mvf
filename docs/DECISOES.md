@@ -1100,3 +1100,35 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     atual continua (funcional). Sem laços (teste com todos os estados).
   - **Aulas**: 2 vínculos de card com diferença só de grafia/pontuação (`CARD_LESSON_SPELLING`: B29 “…por quê”, B16
     “…gratuita”); diferenças de palavra continuam pendentes. V1 continua ausente no R2 (inventário 12/12: 79 vídeos).
+
+- **D191 · Estúdio IA sem rolagem lateral, roteiros escritos por IA, prints conferidos e aulas ligadas pelo conteúdo
+  (12/12/2026, autorização expressa do operador).**
+  - **Responsividade (causa real):** o `Chip` compartilhado (`src/components/ui/chips.tsx`) tinha `whitespace-nowrap` +
+    `shrink-0`. No Animador (`/estudio-ia/animar`, destino de “Enviar ao Animador” e dos virais de formato avatar), os
+    chips de produto com nome longo (até 394 px) alargavam a página para 427 px num celular de 320 px: o navegador
+    encolhia a tela inteira (barra inferior desproporcional) e liberava rolagem lateral. Correção na origem: o chip
+    tem `max-w-full` e quebra o texto (`overflow-wrap:anywhere`); rótulo curto continua numa linha. Sem
+    `overflow-x: hidden`. Validado em 320/360/375/390/414/430/768/1440 px (176 checagens + geração por IA).
+  - **Roteiros por IA:** os 13 presets do Roteiro (`ANGLES` de `recording-scripts.ts`) continuam iguais (nome, ordem,
+    regras de aplicação, estrutura). Cada preset vira a estrutura obrigatória da IA (`src/lib/studio-ai/prompt.ts`:
+    molde, orientações de gravação, aviso e o roteiro do modelo local como referência de estrutura, nunca para copiar).
+    “Gerar 10 roteiros com IA” = um por preset aplicável (mesma lista do modelo local); “Gerar outra versão” = mesmo
+    preset e produto, evitando o texto anterior. A DeepSeek é a MESMA conta/chave/modelo da Nina (`DEEPSEEK_*`), mas
+    com instruções próprias (nada de prompt, persona, base ou histórico da Nina). Só no servidor (Server Action com
+    `getViewer` + mesma regra de acesso da página; viral recarregado pelo ID). Saída validada: nada de alegação, preço,
+    desconto ou link que a aluna não informou; preset/campos/limites conferidos; variação parecida demais é recusada;
+    uma nova tentativa só para o que foi recusado. Erro = mensagem + “Tentar de novo”, resultado anterior intacto.
+    Limites: 1 geração por vez por aluna, 4/min e 40/dia por aluna (memória da instância), 8 simultâneas, timeout 60 s,
+    `max_tokens`. Desligar: `MVF_ESTUDIO_AI=desligado`. Sem a chave, o modelo local rotulado continua.
+    Personagem e Animador continuam com o modelo local (sem IA). O acesso ao Estúdio NÃO mudou (demo + prévia
+    `MVF_PREVIEW_MODULES`); abrir para todas as alunas é outra decisão.
+  - **Prints (conferência visual das 88 imagens):** todas as associações do protótipo conferem (imagem, círculo e
+    ordem). Reaproveitados 3 prints da Dani, copiados literalmente, em passos que pediam exatamente aquilo e estavam
+    sem imagem (`CARD_PRINT_ADDITIONS`): B19 e B40 passo 1 (a lupa, quadro do B07) e B39 passo 6 (vendas no painel,
+    print do B31). Dúvidas visuais registradas em `docs/REDESIGN_DANI_PENDENCIAS_FINAIS.md` (§D191), sem mexer nos
+    originais (100/100 SHA256).
+  - **Aulas:** além do título idêntico (D187) e da grafia (D190), 9 referências da Dani ligadas pelo CONTEÚDO
+    (`CARD_LESSON_SEMANTIC`, evidência por transcrição/inventário) e aulas complementares do catálogo oficial por card
+    (`CARD_LESSON_COMPLEMENTS`, rotuladas “Aula complementar”, depois das da Dani). Texto dos cards intacto. Continuam sem
+    aula: V1 “Como o curso funciona”, “Seu desconto exclusivo”, “Materiais para parceiras NUMI” e as 7 aulas PostIQ
+    (vídeos no R2 em `Sistema MVF/`, sem módulo no catálogo: decisão do operador).

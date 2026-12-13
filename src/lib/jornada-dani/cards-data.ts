@@ -1,9 +1,9 @@
 import "server-only";
 import raw from "@/content/dani-cards.json";
-import { CARD_LESSON_IDS, CARD_LESSON_SPELLING } from "@/config/jornada-dani";
+import { CARD_LESSON_COMPLEMENTS, CARD_LESSON_IDS, CARD_LESSON_SEMANTIC, CARD_LESSON_SPELLING, CARD_PRINT_ADDITIONS } from "@/config/jornada-dani";
 import { officialCatalog } from "@/lib/catalog";
 import { CARD_IDS } from "./motor";
-import { resolveCard, variantKey, type DaniCardModel, type DaniCardsFile } from "./cards";
+import { resolveCard, variantKey, type DaniCardModel, type DaniCardsFile, type DaniGuideFrame } from "./cards";
 import type { DaniAnswers } from "./quiz";
 
 /**
@@ -14,12 +14,27 @@ const FILE = raw as unknown as DaniCardsFile;
 
 export type DaniCardSet = Record<string, DaniCardModel>;
 
+/**
+ * Prints da Dani reaproveitados em passos sem imagem (D191, `CARD_PRINT_ADDITIONS`). Só acrescenta: o passo
+ * precisa existir com o título exato e não ter nenhum print; textos do card nunca mudam.
+ */
+export function withPrintAdditions(card: DaniCardModel): DaniCardModel {
+  const adds = CARD_PRINT_ADDITIONS.filter((x) => x.card === card.id);
+  if (!adds.length) return card;
+  const steps = card.steps.map((st) => {
+    const add = adds.find((x) => x.step === st.t);
+    if (!add || st.g || /<img/.test(`${st.h ?? ""}${st.exp ?? ""}`)) return st;
+    return "guide" in add ? { ...st, g: { t: add.guide.map((f) => [...f] as DaniGuideFrame), cel: true as const } } : { ...st, h: `${st.h ?? ""}${add.html}` };
+  });
+  return { ...card, steps };
+}
+
 /** Os 39 cards na versão da aluna. Card sem versão possível fica de fora (a tela não o abre). */
 export function cardsFor(a: DaniAnswers, k1: boolean): DaniCardSet {
   const out: DaniCardSet = {};
   for (const id of CARD_IDS) {
     const r = resolveCard(FILE, id, a, k1);
-    if (r) out[id] = r.card;
+    if (r) out[id] = withPrintAdditions(r.card);
   }
   return out;
 }
@@ -34,7 +49,7 @@ export function cardsOtherK1(a: DaniAnswers, k1: boolean): DaniCardSet {
     const axes = FILE.axes[id] ?? [];
     if (variantKey(axes, a, false) === variantKey(axes, a, true)) continue;
     const r = resolveCard(FILE, id, a, !k1);
-    if (r) out[id] = r.card;
+    if (r) out[id] = withPrintAdditions(r.card);
   }
   return out;
 }
@@ -66,6 +81,24 @@ export function lessonLinks(): Record<string, string> {
   for (const [title, m] of Object.entries(CARD_LESSON_SPELLING)) {
     const l = officialCatalog.getLesson(m.id);
     if (l && l.title === m.catalogTitle) out[title] = l.id;
+  }
+  // Mesma aula com outro título (D191): vale apenas se o título do catálogo for EXATAMENTE o declarado.
+  for (const [title, m] of Object.entries(CARD_LESSON_SEMANTIC)) {
+    const l = officialCatalog.getLesson(m.id);
+    if (l && l.title === m.catalogTitle) out[title] = l.id;
+  }
+  return out;
+}
+
+/** Aulas complementares por card (D191): só as que existem no catálogo oficial, com o título do catálogo. */
+export function lessonComplements(): Record<string, { id: string; title: string; minutes: number | null }[]> {
+  const out: Record<string, { id: string; title: string; minutes: number | null }[]> = {};
+  for (const [card, list] of Object.entries(CARD_LESSON_COMPLEMENTS)) {
+    const ok = list.flatMap(({ id }) => {
+      const l = officialCatalog.getLesson(id);
+      return l ? [{ id: l.id, title: l.title, minutes: l.durationMinutes ?? null }] : [];
+    });
+    if (ok.length) out[card] = ok;
   }
   return out;
 }

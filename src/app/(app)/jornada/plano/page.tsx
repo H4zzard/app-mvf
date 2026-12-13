@@ -5,7 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import PageLoading from "@/app/(app)/loading";
 import { DaniMap } from "@/components/jornada-dani/map-screen";
 import { DaniEpoch } from "@/components/jornada-dani/epoch";
-import { cardAxes, cardsFor, cardsOtherK1, contaGuides, lessonLinks } from "@/lib/jornada-dani/cards-data";
+import { cardAxes, cardsFor, cardsOtherK1, contaGuides, lessonComplements, lessonLinks } from "@/lib/jornada-dani/cards-data";
 import { faseAnswersOf } from "@/lib/jornada-dani/fase";
 import { EMPTY_TOOLS } from "@/lib/jornada-dani/ferramentas";
 import { variantKey } from "@/lib/jornada-dani/cards";
@@ -71,6 +71,7 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/jornada/plano"
         faseAnswers={faseAnswersOf(s.answers)}
         guides={contaGuides()}
         lessonLinks={lessonLinks()}
+        lessonComplements={lessonComplements()}
         presentation={s.presentation}
         objetivo={objetivoOf(s.answers)}
       />
@@ -114,6 +115,7 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/jornada/plano"
       previewAnswers={answers}
       guides={contaGuides()}
       lessonLinks={lessonLinks()}
+      lessonComplements={lessonComplements()}
       presentation={EMPTY_JOURNEY.presentation}
       objetivo=""
       initialCard={card && (CARD_IDS as readonly string[]).includes(card) ? card : undefined}

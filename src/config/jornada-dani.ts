@@ -88,6 +88,117 @@ export const CARD_LESSON_SPELLING: Readonly<Record<string, { id: string; catalog
   },
 };
 
+/**
+ * Aulas dos cards ligadas pelo CONTEÚDO (D191, autorizado pelo operador): o título da Dani difere do catálogo por
+ * palavra, complemento ou prefixo, mas a transcrição/descrição confirma que é a MESMA aula (evidência em
+ * `docs/REDESIGN_DANI_PENDENCIAS_FINAIS.md` §D191). O card continua mostrando o título da Dani; o link abre a aula
+ * oficial. Só vale se o título do catálogo for EXATAMENTE `catalogTitle` (há teste). Aula de outro assunto nunca entra.
+ */
+export const CARD_LESSON_SEMANTIC: Readonly<Record<string, { id: string; catalogTitle: string; evidence: string }>> = {
+  "Como acessar a comunidade de avisos MVF": {
+    id: "l-acesso-a-comunidade-de-avisos-mvf",
+    catalogTitle: "Acesso à comunidade de avisos MVF",
+    evidence: "transcrição 011 tem o título da Dani; inventário R2 já pareava os dois",
+  },
+  "A técnica do aquecimento": {
+    id: "l-a-tecnica-do-aquecimento-o-plano-de-48h",
+    catalogTitle: "A técnica do aquecimento: o plano de 48h",
+    evidence: "mesmo título sem o complemento; transcrição 033",
+  },
+  "Critérios para escolher seu produto": {
+    id: "l-criterios-para-escolher-um-produto",
+    catalogTitle: "Critérios para escolher um produto",
+    evidence: "transcrição 019 tem o título da Dani; inventário R2 já pareava os dois",
+  },
+  "Quais métricas importam · Como ver suas métricas na prática": {
+    id: "l-quais-metricas-importar-e-por-que",
+    catalogTitle: "Quais métricas importam e por quê?",
+    evidence: "rótulo do B36 junta as duas aulas de métricas que o B29 cita (a 2ª entra como complementar)",
+  },
+  "Como planejar uma semana de conteúdo em um dia": {
+    id: "l-como-planejar-uma-semana-de-conteudo-em-um-dia-na-pratica",
+    catalogTitle: "Como planejar uma semana de conteúdo em um dia na prática",
+    evidence: "mesmo título sem o complemento “na prática”; transcrição 043",
+  },
+  "Edição de vídeo no TikTok": {
+    id: "l-como-editar-video-direto-no-tiktok",
+    catalogTitle: "Como editar vídeo direto no TikTok",
+    evidence: "única aula de edição no TikTok (transcrição 038)",
+  },
+  "Edição de vídeo no CapCut": {
+    id: "l-como-editar-no-capcut",
+    catalogTitle: "Como editar no CapCut",
+    evidence: "única aula de edição no CapCut (transcrição 039)",
+  },
+  "Google Flow: criando uma imagem e vídeo POV": {
+    id: "l-criando-uma-imagem-e-video-pov",
+    catalogTitle: "Criando uma imagem e vídeo POV",
+    evidence: "mesmo título sem o prefixo “Google Flow:”, módulo Laboratório de avatares, 11 min",
+  },
+  "Google Flow: criando vídeo POV": {
+    id: "l-criando-video-pov",
+    catalogTitle: "Criando vídeo POV",
+    evidence: "mesmo título sem o prefixo “Google Flow:”, módulo Laboratório de avatares, 8 min",
+  },
+};
+
+/**
+ * Aulas COMPLEMENTARES por card (D191): aulas oficiais que ensinam um passo do card e que a Dani não citou.
+ * Aparecem DEPOIS das aulas da Dani, com o título do catálogo e o rótulo “Aula complementar”, sem mudar nenhum
+ * texto do card. Assistir nunca conclui tarefa. Só entra aula do catálogo oficial disponível (há teste).
+ */
+export const CARD_LESSON_COMPLEMENTS: Readonly<Record<string, readonly { id: string; why: string }[]>> = {
+  B07: [{ id: "l-plano-de-execucao-metodo-30-30-30", why: "passo 1: “Siga a sua rotina 30-30-30”" }],
+  B15: [
+    { id: "l-como-buscar-produtos-campeoes", why: "B15 repete os passos de pesquisa do B13" },
+    { id: "l-criterios-para-escolher-um-produto", why: "passos de afinidade, valor agregado e loja" },
+  ],
+  B18: [{ id: "l-regras-para-ser-parceira-numi", why: "card da parceria NUMI" }],
+  B19: [{ id: "l-a-estrutura-de-todo-video-que-vende", why: "passos Gancho, Conteúdo e Chamada para ação" }],
+  B28: [{ id: "l-o-que-nao-falar-nos-videos", why: "passos 2–3: o que não prometer e não falar" }],
+  B29: [{ id: "l-onde-esta-o-erro", why: "card “Descubra onde está o erro” (visualizações, cliques, vendas)" }],
+  B31: [
+    { id: "l-painel-do-creator-como-navegar", why: "passos 1–5: painel de creator" },
+    { id: "l-como-sacar-dinheiro-prazos", why: "passo 6: “Veja o saque”" },
+  ],
+  B36: [{ id: "l-como-ver-suas-metricas-na-pratica", why: "2ª aula do rótulo da Dani (“· Como ver suas métricas na prática”)" }],
+  B40: [{ id: "l-a-estrutura-de-todo-video-que-vende", why: "gancho na tela nos primeiros segundos" }],
+  B41: [
+    { id: "l-a-estrutura-de-todo-video-que-vende", why: "ganchos com fala + ação nos primeiros 3 segundos" },
+    { id: "l-quantos-videos-postar-por-dia", why: "passo 6: quantos vídeos postar por dia" },
+  ],
+};
+
+/**
+ * Prints que a Dani já fez e que faltavam em passos SEM imagem (D191, conferência visual dos 88 prints). Cada
+ * entrada COPIA um quadro/print existente do protótipo (mesma imagem, mesma legenda e o mesmo círculo), só
+ * reaproveitado no passo que pede exatamente aquilo. Nada é desenhado, recortado ou legendado de novo.
+ * `step` = título EXATO do passo; só entra se o passo não tiver nenhum print (há teste).
+ */
+export const CARD_PRINT_ADDITIONS: readonly (
+  | { card: string; step: string; from: string; guide: [string, string, number[], null][] }
+  | { card: string; step: string; from: string; html: string }
+)[] = [
+  {
+    card: "B19",
+    step: "Gancho",
+    from: "B07 passo 2, quadro 1 (s1: a lupa do Para você)",
+    guide: [["s1", "Clique na lupa.", [89.5, 19, 8, 34], null]],
+  },
+  {
+    card: "B40",
+    step: "Gancho na tela",
+    from: "B07 passo 2, quadro 1 (s1: a lupa do Para você)",
+    guide: [["s1", "Clique na lupa.", [89.5, 19, 8, 34], null]],
+  },
+  {
+    card: "B39",
+    step: "Acompanhe os resultados",
+    from: "B31 passo 4 (v9: GMV, itens vendidos e comissão estimada)",
+    html: '<div class="print" style="margin-top:8px"><img src="/jornada-dani/v9.jpg" alt="Vendas no painel"><em class="anel" style="left:2%;top:38%;width:96%;height:60%"></em></div>',
+  },
+];
+
 /** Aula do botão “Ver como pegar meu link de parceira” (B18, `data-act="lesson"`): a 1ª aula do próprio card. */
 export const B18_LINK_LESSON = "Como pegar seu link de parceira NUMI";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { BookmarkPlus, Check, Lightbulb, PencilLine, RefreshCw, Shuffle, Sparkles, Star, Video, Wand2, X } from "lucide-react";
+import { AlertTriangle, BookmarkPlus, Check, Lightbulb, Loader2, PencilLine, RefreshCw, Shuffle, Sparkles, Star, Video, Wand2, X } from "lucide-react";
 import { useDemo } from "@/components/demo/demo-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,7 @@ import {
 import type { StudioSeed } from "@/lib/demo/store";
 import { cn } from "@/lib/cn";
 import { ViralReference } from "./viral-reference";
+import { generateScriptsWithAi } from "@/app/(app)/estudio-ia/roteiros/actions";
 import { ChoiceSelect, Note, Section, StickyActions, TextArea, TextField, Toggle, ToolHeader, focusFirstError, scrollToResult, useStudioDraft, useStudioSeed } from "./studio-ui";
 
 const initialDraft = (): RecordingDraft => ({ brief: defaultRecordingBrief(), scripts: null, warnings: [], favorites: [], resultKey: null });
@@ -37,13 +38,21 @@ const opts = <T extends string>(labels: Record<T, string>) => (Object.keys(label
 /** Mesma fonte do Marketplace (oficiais + demonstrativos), sem os indisponíveis. */
 const STUDIO_PRODUCTS = productCatalog.all().filter((p) => p.availability !== "indisponivel");
 
-/** Menu 3 — dez roteiros ESCRITOS para a aluna gravar com o próprio celular. Sem Flow, sem avatar. */
-export function RecordingTool() {
+/**
+ * Menu 3 — dez roteiros ESCRITOS para a aluna gravar com o próprio celular. Sem Flow, sem avatar.
+ * `ai` (decidido no servidor, D191): os roteiros são escritos pela IA no servidor, um por preset; sem IA,
+ * o modelo local (rotulado) continua como antes. A geração só acontece no clique.
+ */
+export function RecordingTool({ ai = false }: { ai?: boolean }) {
   const { dispatch } = useDemo();
   const [draft, setDraft] = useStudioDraft("roteiros", initialDraft);
   const [errors, setErrors] = useState<RecordingErrors>({});
   const [inspiration, setInspiration] = useState<StudioSeed | null>(null);
   const [onlyFavs, setOnlyFavs] = useState(false);
+  /** Geração em andamento: "dez" (todos) ou o id do roteiro que está ganhando outra versão. */
+  const [pending, setPending] = useState<string | null>(null);
+  const [aiError, setAiError] = useState<{ scope: string; message: string } | null>(null);
+  const busy = useRef(false);
   const formRef = useRef<HTMLDivElement>(null);
   const outRef = useRef<HTMLDivElement>(null);
   const { brief, scripts } = draft;
@@ -61,6 +70,7 @@ export function RecordingTool() {
       setDraft((d) => ({ ...d, brief: { ...d.brief, ...fields, ...(seed.style ? { style: seed.style } : {}) } }));
       setErrors({});
     } else if (seed.productName) setDraft((d) => ({ ...d, brief: { ...d.brief, productName: seed.productName ?? "", category: seed.productCategory ?? d.brief.category } }));
+    setDraft((d) => ({ ...d, viralId: seed.viral?.id ?? null }));
     setInspiration(seed);
   });
 
@@ -79,11 +89,57 @@ export function RecordingTool() {
       focusFirstError(formRef.current);
       return;
     }
-    const out = await localDemoTextGenerator.generateTenRecordingScripts(brief);
-    setDraft((d) => ({ ...d, scripts: out.scripts, warnings: out.warnings, favorites: [], resultKey: JSON.stringify(d.brief) }));
-    setOnlyFavs(false);
-    dispatch({ type: "prompt/generated" });
-    scrollToResult(outRef.current);
+    if (!ai) {
+      const out = await localDemoTextGenerator.generateTenRecordingScripts(brief);
+      setDraft((d) => ({ ...d, scripts: out.scripts, warnings: out.warnings, favorites: [], resultKey: JSON.stringify(d.brief), source: "local" }));
+      setOnlyFavs(false);
+      dispatch({ type: "prompt/generated" });
+      scrollToResult(outRef.current);
+      return;
+    }
+    if (busy.current) return;
+    busy.current = true;
+    setPending("dez");
+    setAiError(null);
+    const sent = brief;
+    try {
+      const res = await generateScriptsWithAi({ mode: "dez", brief: sent, viralId: draft.viralId ?? null });
+      if (!res.ok) {
+        // Falhou: o resultado anterior (se houver) continua intacto.
+        setAiError({ scope: "dez", message: res.message });
+        return;
+      }
+      setDraft((d) => ({ ...d, scripts: res.scripts, warnings: res.warnings, favorites: [], resultKey: JSON.stringify(sent), source: "ia" }));
+      setOnlyFavs(false);
+      dispatch({ type: "prompt/generated" });
+      scrollToResult(outRef.current);
+    } catch {
+      setAiError({ scope: "dez", message: "Não foi possível falar com o servidor. Confira a internet e tente de novo." });
+    } finally {
+      busy.current = false;
+      setPending(null);
+    }
+  }
+
+  /** “Gerar outra versão” com IA: mesmo preset e mesmo produto; o roteiro atual só é trocado se vier um novo válido. */
+  async function varyWithAi(s: RecordingScript) {
+    if (busy.current) return;
+    busy.current = true;
+    setPending(s.id);
+    setAiError(null);
+    try {
+      const res = await generateScriptsWithAi({ mode: "variacao", brief, viralId: draft.viralId ?? null, angle: s.angle, avoid: [s.fullSpeech] });
+      if (!res.ok || !res.scripts[0]) {
+        setAiError({ scope: s.id, message: res.ok ? "A IA não devolveu uma versão nova. Tente de novo." : res.message });
+        return;
+      }
+      replace({ ...res.scripts[0], id: s.id, variant: s.variant + 1 });
+    } catch {
+      setAiError({ scope: s.id, message: "Não foi possível falar com o servidor. Confira a internet e tente de novo." });
+    } finally {
+      busy.current = false;
+      setPending(null);
+    }
   }
 
   const replace = (s: RecordingScript) => setDraft((d) => ({ ...d, scripts: d.scripts?.map((x) => (x.id === s.id ? s : x)) ?? null }));
@@ -195,11 +251,27 @@ export function RecordingTool() {
           </Section>
 
           <StickyActions>
-            <Button size="lg" onClick={generate}>
-              <Wand2 aria-hidden className="size-4" />
-              {scripts ? "Gerar de novo" : "Gerar 10 roteiros"}
+            <Button size="lg" onClick={generate} disabled={pending !== null} aria-busy={pending === "dez"} className="whitespace-normal! text-center leading-snug">
+              {pending === "dez" ? <Loader2 aria-hidden className="size-4 shrink-0 animate-spin" /> : <Wand2 aria-hidden className="size-4 shrink-0" />}
+              {pending === "dez" ? "Gerando roteiros com IA…" : ai ? (scripts ? "Gerar de novo com IA" : "Gerar 10 roteiros com IA") : scripts ? "Gerar de novo" : "Gerar 10 roteiros"}
             </Button>
           </StickyActions>
+          {aiError?.scope === "dez" ? (
+            <p role="alert" className="flex gap-2 rounded-xl border border-line bg-blush/60 p-3 text-sm text-fg">
+              <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
+              <span className="min-w-0 flex-1">
+                {aiError.message}{" "}
+                <button type="button" onClick={generate} className="font-semibold text-accent underline underline-offset-2">
+                  Tentar de novo
+                </button>
+              </span>
+            </p>
+          ) : null}
+          {pending === "dez" ? (
+            <p role="status" className="text-sm text-muted">
+              A IA está escrevendo um roteiro para cada preset. Isso leva alguns segundos{scripts ? "; os roteiros atuais continuam aqui até chegar o novo resultado" : ""}.
+            </p>
+          ) : null}
         </div>
 
         <div ref={outRef} tabIndex={-1} className="min-w-0 scroll-mt-20 space-y-3 outline-none">
@@ -207,7 +279,7 @@ export function RecordingTool() {
             <>
               <Card className="space-y-3 p-4 sm:p-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone="brand">10 roteiros · modelo local</Badge>
+                  <Badge tone="brand">{draft.source === "ia" ? `${scripts.length} roteiros · escritos por IA` : "10 roteiros · modelo local"}</Badge>
                   {stale ? (
                     <Badge tone="warning">
                       <RefreshCw aria-hidden className="size-3" />
@@ -216,7 +288,9 @@ export function RecordingTool() {
                   ) : null}
                 </div>
                 <p className="text-sm text-muted">
-                  Demonstração: estes textos foram montados por um modelo local a partir do que você escreveu. Nenhuma IA foi consultada. Revise e adapte antes de gravar.
+                  {draft.source === "ia"
+                    ? "Escritos por IA a partir só do que você informou, um para cada preset. A IA pode errar: confira cada frase com as informações oficiais do produto antes de gravar."
+                    : "Demonstração: estes textos foram montados por um modelo local a partir do que você escreveu. Nenhuma IA foi consultada. Revise e adapte antes de gravar."}
                 </p>
                 {draft.warnings.map((w) => (
                   <Note key={w} tone="warning">
@@ -246,7 +320,11 @@ export function RecordingTool() {
                       favorite={draft.favorites.includes(s.id)}
                       onFavorite={() => toggleFav(s.id)}
                       onChange={replace}
-                      onVary={() => replace(varyRecordingScript(brief, s))}
+                      onVary={() => (draft.source === "ia" && ai ? varyWithAi(s) : replace(varyRecordingScript(brief, s)))}
+                      aiVary={draft.source === "ia" && ai}
+                      varying={pending === s.id}
+                      disabled={pending !== null}
+                      error={aiError?.scope === s.id ? aiError.message : null}
                     />
                   </li>
                 ))}
@@ -277,6 +355,10 @@ function ScriptCard({
   onFavorite,
   onChange,
   onVary,
+  aiVary = false,
+  varying = false,
+  disabled = false,
+  error = null,
 }: {
   script: RecordingScript;
   index: number;
@@ -285,6 +367,10 @@ function ScriptCard({
   onFavorite: () => void;
   onChange: (s: RecordingScript) => void;
   onVary: () => void;
+  aiVary?: boolean;
+  varying?: boolean;
+  disabled?: boolean;
+  error?: string | null;
 }) {
   const { dispatch } = useDemo();
   const [editing, setEditing] = useState(false);
@@ -303,9 +389,9 @@ function ScriptCard({
       <div className="flex items-start gap-3">
         <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-sm font-semibold text-paper">{index}</span>
         <div className="min-w-0 flex-1">
-          <h3 className="font-serif text-lg font-semibold leading-snug text-fg">{s.title}</h3>
+          <h3 className="font-serif text-lg font-semibold leading-snug break-words text-fg">{s.title}</h3>
           <p className="text-xs text-muted">
-            ≈ {s.estimatedSeconds} s de fala{s.variant > 0 ? ` · variação ${s.variant} (modelo local)` : ""}
+            ≈ {s.estimatedSeconds} s de fala{s.variant > 0 ? ` · versão ${s.variant + 1}${aiVary ? " (IA)" : " (modelo local)"}` : ""}
           </p>
         </div>
         <button
@@ -335,22 +421,22 @@ function ScriptCard({
         <dl className="space-y-2 text-sm">
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wider text-subtle">Gancho</dt>
-            <dd className="font-medium text-fg">{s.hook}</dd>
+            <dd className="font-medium break-words text-fg">{s.hook}</dd>
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wider text-subtle">Desenvolvimento</dt>
-            <dd className="text-fg/90">{s.body}</dd>
+            <dd className="break-words text-fg/90">{s.body}</dd>
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wider text-subtle">CTA</dt>
-            <dd className="text-fg/90">{s.cta}</dd>
+            <dd className="break-words text-fg/90">{s.cta}</dd>
           </div>
         </dl>
       )}
 
       <details className="rounded-xl bg-canvas p-3">
         <summary className="min-h-10 cursor-pointer content-center text-xs font-semibold text-fg">Fala completa (teleprompter) e como gravar</summary>
-        <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-fg">{s.fullSpeech}</p>
+        <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-fg">{s.fullSpeech}</p>
         <ul className="mt-3 space-y-1 text-xs text-muted">
           {s.filmingDirections.filter((d) => d.trim()).map((d, i) => (
             <li key={`${i}-${d}`}>• {d}</li>
@@ -376,11 +462,22 @@ function ScriptCard({
           {saved ? <Check aria-hidden className="size-4 text-success" /> : <BookmarkPlus aria-hidden className="size-4" />}
           {saved ? "Salvo" : "Salvar"}
         </Button>
-        <Button variant="ghost" className="col-span-2 whitespace-normal! py-2 text-center leading-snug" onClick={onVary}>
-          <Shuffle aria-hidden className="size-4" />
-          Criar variação (modelo local)
+        <Button variant="ghost" className="col-span-2 whitespace-normal! py-2 text-center leading-snug" onClick={onVary} disabled={disabled} aria-busy={varying}>
+          {varying ? <Loader2 aria-hidden className="size-4 shrink-0 animate-spin" /> : <Shuffle aria-hidden className="size-4 shrink-0" />}
+          {varying ? "Gerando outra versão com IA…" : aiVary ? "Gerar outra versão (mesmo preset, com IA)" : "Criar variação (modelo local)"}
         </Button>
       </div>
+      {error ? (
+        <p role="alert" className="flex gap-2 text-xs text-warning">
+          <AlertTriangle aria-hidden className="mt-0.5 size-3.5 shrink-0" />
+          <span className="min-w-0">
+            {error}{" "}
+            <button type="button" onClick={onVary} className="font-semibold underline underline-offset-2">
+              Tentar de novo
+            </button>
+          </span>
+        </p>
+      ) : null}
     </Card>
   );
 }

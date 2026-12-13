@@ -30,6 +30,10 @@ export interface RecordingDraft {
   warnings: string[];
   favorites: string[];
   resultKey: string | null;
+  /** Quem escreveu o resultado atual: IA (servidor, D191) ou o modelo local (sem IA). */
+  source?: "ia" | "local";
+  /** Vídeo viral de referência (só o ID; o servidor recarrega o texto cadastrado). */
+  viralId?: string | null;
 }
 
 export interface StudioDrafts {

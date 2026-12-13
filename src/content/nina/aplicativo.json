@@ -382,12 +382,14 @@
         }
       ],
       "limitations": [
-        "Hoje as alunas veem o Estúdio como Em breve. Na demonstração, os textos vêm de um modelo local, sem IA."
+        "Para a maioria das alunas o Estúdio ainda aparece como Em breve. Onde ele está liberado, os 10 roteiros da ferramenta Roteiro são escritos por IA a partir só do que a aluna informa (um para cada estilo de roteiro, e dá para pedir outra versão); os prompts de personagem e de animação continuam vindo de um modelo local, sem IA.",
+        "A IA não assiste nem analisa vídeo: do vídeo viral ela recebe só o texto cadastrado (título, legenda e roteiro ou transcrição autorizados)."
       ],
       "watch": [
-        "src/components/estudio/studio-hub.tsx"
+        "src/components/estudio/studio-hub.tsx",
+        "src/components/estudio/recording-tool.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-12",
       "status": "aprovado"
     },
     {

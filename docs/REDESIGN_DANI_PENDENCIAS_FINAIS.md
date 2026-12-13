@@ -8,6 +8,19 @@
 > apresentação (`PRESENTATION_CHANNEL`); migration `20261217120000_gestao_nomes_e_reinicio_dani.sql` aplicada no banco.
 > Enquanto V1 ou o canal faltarem, a jornada não vira porta de entrada (`daniEntryBlockers`) e a entrada atual continua.
 
+> **Atualização D191 (12/12/2026).** Conferência VISUAL das 88 imagens (cada uma aberta e comparada com legenda,
+> círculo, passo e ordem em todos os cards e versões): nenhuma associação errada. Reaproveitados 3 prints da Dani em
+> passos sem imagem (B19 e B40 passo 1; B39 passo 6). Aulas: +9 referências ligadas pelo conteúdo e aulas complementares
+> por card (ver §D191 no fim). Dúvidas para a Dani (nada foi alterado nos originais):
+> - v7 (B31 passo 6, quadro 2): o círculo cobre só “Saldo disponível”; a legenda também cita o histórico de ganhos.
+> - v9 (B33 passo 2, quadro 4): a legenda pede “Toque em Últimos 7 dias”, que fica fora do círculo.
+> - r4 (B09 passo 3, quadro 3): a tela ainda mostra a identidade não verificada (em inglês); é o passo anterior ao r5.
+> - proton / wind (B01 passo 2): prints de VPN de computador (o passo fala do celular); o Windscribe está desfocado e
+>   não mostra o Brasil escolhido.
+> - s2 (B07 passo 2): mostra rostos e nomes de terceiros sem desfoque (regra 10 do projeto): avaliar troca/desfoque.
+> - k1 (B13/B15): mostra o ícone do Kalodata já instalado, não a loja; lv3i: a legenda cita a legenda do vídeo, que não
+>   aparece no print (o círculo em “Adicionar link” está certo).
+
 Documento único das pendências depois das seis etapas. **Nada aqui foi decidido em nome da Dani ou da equipe.**
 Colunas: **Lançamento geral** = impede abrir a jornada nova para as alunas; **Só afeta** = funcionalidade que fica
 limitada (o resto funciona). “Já implementado” = o que existe e está testado localmente (não em produção).
@@ -104,3 +117,25 @@ não foi tocado.
 | D3 | **Aulas do R2 em produção** | Reprodução, retomada, favoritos e conclusão com conta real | Não (aulas já têm portão próprio) | Assinatura e reprodução testadas localmente com credencial de leitura |
 | D4 | **Kiwify e acesso** | Regressão com compra real/reembolso em produção | Não (nada foi alterado) | Testes automatizados de acesso/webhook passando; código inalterado |
 | D5 | **Nina** | Ativação real (`ATIVACAO_NINA.md`) | Não | Inalterada nesta reformulação |
+
+
+## §D191 — Aulas dos cards ligadas pelo conteúdo (12/12/2026)
+
+| Card(s) | Referência da Dani | Aula oficial ligada | Evidência |
+|---|---|---|---|
+| PRES | Como acessar a comunidade de avisos MVF | Acesso à comunidade de avisos MVF | transcrição 011 com o título da Dani |
+| B07 | A técnica do aquecimento | A técnica do aquecimento: o plano de 48h | mesmo título sem complemento (transcrição 033) |
+| B13, B14 | Critérios para escolher seu produto | Critérios para escolher um produto | transcrição 019 com o título da Dani |
+| B36 | Quais métricas importam · Como ver suas métricas na prática | Quais métricas importam e por quê? (+ complementar “Como ver suas métricas na prática”) | as duas aulas citadas no B29 |
+| B41 | Como planejar uma semana de conteúdo em um dia | …em um dia na prática | mesmo título sem complemento (transcrição 043) |
+| B38 | Edição de vídeo no TikTok / no CapCut | Como editar vídeo direto no TikTok / Como editar no CapCut | únicas aulas de cada ferramenta |
+| B22 | Google Flow: criando uma imagem e vídeo POV / criando vídeo POV | Criando uma imagem e vídeo POV / Criando vídeo POV | mesmo título sem o prefixo, mesmo módulo e duração |
+
+Complementares (`CARD_LESSON_COMPLEMENTS`): B07 30-30-30; B15 produtos campeões + critérios; B18 regras da parceria;
+B19/B40/B41 estrutura do vídeo que vende; B28 o que não falar; B29 onde está o erro; B31 painel do creator + saque; B36
+métricas na prática; B41 quantos vídeos por dia.
+
+**Sem aula no catálogo (pendência real):** V1 “Como o curso funciona” (transcrição 004 existe, vídeo não); B18 “Seu
+desconto exclusivo” e “Materiais para parceiras NUMI” (sem conteúdo no Notion nem no bucket); B22 as 7 aulas PostIQ
+(vídeos no R2 em `Sistema MVF/`, sem módulo/capa no catálogo). Conteúdo inexistente para tarefas sem referência:
+Linkshare (B39), Kalodata (B13/B15), método de multiplicação (B41), roteiro de 30 dias (B26).

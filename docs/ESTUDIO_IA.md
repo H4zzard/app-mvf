@@ -3,11 +3,11 @@
 > **Regra central:** o App MVF só escreve **texto**. Imagens, animações, voz e vídeos são criados
 > **fora do app, no Google Flow** (ou em outra plataforma que a aluna escolher).
 >
-> O **DeepSeek** será, no futuro, apenas o **modelo de linguagem** que redige prompts e roteiros.
-> Ele não gera imagem nem vídeo e não recebe arquivos de mídia.
+> O **DeepSeek** é só o **modelo de linguagem**: não gera imagem nem vídeo e não recebe arquivos de mídia.
 >
-> **Hoje nenhuma IA está conectada:** os resultados vêm de um modelo local, determinístico, e a tela
-> sempre mostra “Demonstração · modelo local (sem IA)”.
+> **D191:** os **10 roteiros** da ferramenta Roteiro são escritos pela IA no servidor (mesma conta DeepSeek da Nina,
+> instruções próprias do Estúdio). Personagem e Animador continuam com o modelo local, rotulado “modelo local (sem IA)”.
+> Sem a chave (ou com `MVF_ESTUDIO_AI=desligado`), o Roteiro volta ao modelo local rotulado.
 
 ## As três ferramentas
 
@@ -149,3 +149,24 @@ Fazer **depois** do MVP mock aprovado:
 O rótulo “modelo local (sem IA)” fica no próprio bloco de resultado (`OutputBlock` em
 `src/components/estudio/studio-ui.tsx`), ao lado do título de cada texto gerado, e no aviso dos
 Roteiros. O selo decorativo do cabeçalho foi removido (D129).
+
+
+## Roteiros por IA (D191)
+
+| Arquivo | Papel |
+|---|---|
+| `src/lib/studio-ai/prompt.ts` | PURO: instruções do Estúdio, preset → estrutura (`PRESET_STRUCTURE` + molde do modelo local), dados da aluna como DADOS, viral só texto cadastrado, validação da saída (`parseAiScripts`, `rejectReason`) e da entrada (`parseScriptInput`). |
+| `src/lib/studio-ai/run.ts` | PURO: orquestração (nova tentativa só para o que foi recusado) e limites por aluna. |
+| `src/lib/studio-ai/server.ts` | `server-only`: configuração (`DEEPSEEK_*` da Nina + `MVF_ESTUDIO_AI*`) e a chamada HTTP. |
+| `src/app/(app)/estudio-ia/roteiros/actions.ts` | Server Action: `getViewer` + regra de acesso da página, entrada validada, viral recarregado pelo ID. |
+
+- **Presets:** os 13 de `ANGLES` (nada novo). “Gerar 10 roteiros com IA” pede um por preset aplicável, na mesma ordem
+  do modelo local; “Gerar outra versão” pede o mesmo preset com o texto anterior em `EVITAR`.
+- **Nada inventado:** a saída é recusada se trouxer alegação (`findClaims`) que a aluna não escreveu, preço/desconto não
+  confirmado, link ou @; ou se a variação for parecida demais com a anterior. A IA nunca diz que viu o vídeo.
+- **Estados na tela:** pronto → “Gerando roteiros com IA…” (botões desabilitados, sem pedido duplicado) → resultado
+  “escritos por IA” | erro com “Tentar de novo” (o resultado anterior continua). Nunca gera sozinho ao abrir a tela.
+- **Limites (variáveis opcionais):** `MVF_ESTUDIO_AI_POR_MINUTO` (4), `MVF_ESTUDIO_AI_POR_DIA` (40),
+  `MVF_ESTUDIO_AI_TIMEOUT_MS` (60000). Ficam na memória de cada instância do servidor (proteção básica); o teto de
+  custo real é o saldo da conta DeepSeek. Contador no banco = migration futura, se o uso crescer.
+- **Logs:** só métricas (`estudio.ia`: modo, pedidos, válidos, ms, código de erro); nunca briefing, texto ou e-mail.
