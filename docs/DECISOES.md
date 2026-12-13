@@ -1239,3 +1239,6 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     Faixa fixa “Modo de teste ativo… use só respostas fictícias”. Ligar exige confirmar que é conta dedicada de teste: o aviso
     de dados da jornada (`DANI_PRIVACY_NOTICE`) continua PENDENTE e não foi aprovado. V1 sem vídeo continua pendente (nenhum
     vídeo provisório foi colocado no lugar).
+  - Ajuste da validação em produção (13/12/2026): a aba aberta antes do reinício já era recusada (nada gravado), mas com a
+    mensagem do aviso de dados, porque o reinício também limpa a ciência. As Actions da jornada agora conferem a época
+    (`staleEpoch`) ANTES do aviso e respondem “Sua jornada foi reiniciada pela equipe. Recarregue a página…” (há teste).

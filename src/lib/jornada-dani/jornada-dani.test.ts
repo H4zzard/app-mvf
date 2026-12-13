@@ -285,3 +285,11 @@ test("segurança: telas não importam servidor, banco, manifesto do R2 nem guard
     assert.doesNotMatch(readFileSync(join(lib, f), "utf8"), /from "@\//, `${f}: módulo puro com imports relativos`);
   }
 });
+
+test("aba antiga (jornada reiniciada) recebe “reiniciada” ANTES da regra do aviso em toda Action (D196)", () => {
+  const src = readFileSync(new URL("../../app/(app)/jornada/actions.ts", import.meta.url), "utf8");
+  const lines = src.split("\n");
+  const notice = lines.map((l, i) => (/if \(noticePending\(ctx\)\)/.test(l) ? i : -1)).filter((i) => i >= 0);
+  assert.ok(notice.length >= 4);
+  for (const i of notice) assert.match(lines[i - 1], /if \(staleEpoch\(ctx, epoch\)\) return/, `linha ${i + 1}: falta conferir a época antes do aviso`);
+});

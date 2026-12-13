@@ -31,6 +31,13 @@ const FAILED = { ok: false as const, message: REJECTION_MESSAGE.indisponivel };
 /** Conta real sem a ciência do aviso de dados (desta versão): nada da jornada é gravado (D190). */
 const NEEDS_NOTICE = { ok: false as const, message: REJECTION_MESSAGE.aviso };
 const noticePending = (ctx: { mode: string; state: DaniJourneyState }) => ctx.mode === "persistido" && !hasPrivacyAck(ctx.state, DANI_PRIVACY_NOTICE.version);
+/**
+ * Aba aberta antes de um reinício feito pela equipe (D196): recusa com a mensagem certa ANTES de qualquer outra
+ * regra (senão a aba antiga leria “confirme o aviso”, porque o reinício também limpa a ciência). Nada é gravado em
+ * nenhum dos casos; `runDaniCommand` repete a conferência dentro da gravação.
+ */
+const RESTARTED = { ok: false as const, message: REJECTION_MESSAGE.reiniciada };
+const staleEpoch = (ctx: { mode: string; state: DaniJourneyState }, epoch: unknown) => ctx.mode === "persistido" && ctx.state.resets !== parseEpoch(epoch);
 
 /** Persistido: aplica e grava. Memória (só dev): só valida e devolve, sem gravar nada. */
 async function run(raw: unknown, epoch: unknown): Promise<DaniActionResult> {
@@ -39,6 +46,7 @@ async function run(raw: unknown, epoch: unknown): Promise<DaniActionResult> {
     if (!cmd) return { ok: false, message: REJECTION_MESSAGE.invalido };
     const ctx = await getDaniContext();
     if (!ctx) return UNAVAILABLE;
+    if (staleEpoch(ctx, epoch)) return RESTARTED;
     if (noticePending(ctx)) return NEEDS_NOTICE;
     if (ctx.mode === "memoria") {
       // Desenvolvimento: só a geração passa pelo servidor (validação + entrada do motor); nada é gravado.
@@ -98,6 +106,7 @@ export async function updateTools(action: unknown, epoch?: unknown): Promise<Dan
     if (!cmd) return { ok: false, message: REJECTION_MESSAGE.invalido };
     const ctx = await getDaniContext();
     if (!ctx || ctx.mode !== "persistido") return UNAVAILABLE;
+    if (staleEpoch(ctx, epoch)) return RESTARTED;
     if (noticePending(ctx)) return NEEDS_NOTICE;
     const r = await runDaniCommand(ctx.rpc, ctx.userId, cmd, () => applyContext(ctx.test), parseEpoch(epoch));
     if (r.ok) return { ok: true, state: r.state };
@@ -125,6 +134,7 @@ export async function changePhase(changes: unknown, preview?: unknown, epoch?: u
     if (!cmd || cmd.type !== "mudei-de-fase") return { ok: false, message: REJECTION_MESSAGE.invalido };
     const ctx = await getDaniContext();
     if (!ctx) return UNAVAILABLE;
+    if (staleEpoch(ctx, epoch)) return RESTARTED;
     if (noticePending(ctx)) return NEEDS_NOTICE;
     if (ctx.mode === "memoria") {
       const p = preview && typeof preview === "object" ? (preview as { answers?: unknown; k1?: unknown }) : null;
@@ -187,6 +197,7 @@ export async function requestWelcomeVideo(slot: unknown, epoch?: unknown): Promi
     if (typeof slot !== "string" || !(SLOTS as readonly string[]).includes(slot)) return fail;
     const ctx = await getDaniContext();
     if (!ctx) return fail;
+    if (staleEpoch(ctx, epoch)) return { ok: false, code: "indisponivel", message: REJECTION_MESSAGE.reiniciada };
     if (noticePending(ctx)) return { ok: false, code: "indisponivel", message: REJECTION_MESSAGE.aviso };
     const lesson = WELCOME_VIDEO_LESSONS[slot as VideoSlot];
     if (!lesson) return { ok: false, code: "pendente", message: "Vídeo ainda não disponível" };
