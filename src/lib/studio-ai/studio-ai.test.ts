@@ -231,9 +231,9 @@ describe("Estúdio liberado para as alunas (D193)", () => {
     assert.equal(readStudioRelease({ MVF_ESTUDIO: "qualquer" }), "todas");
     const member = { kind: "member", preview: false } as const;
     assert.deepEqual(decideStudio(member, "todas"), { scope: "publicado" }, "aluna real: só produtos oficiais aprovados");
-    assert.deepEqual(decideStudio({ kind: "member", preview: true }, "todas"), { scope: "completo" });
+    assert.deepEqual(decideStudio({ kind: "member", preview: true }, "todas"), { scope: "publicado" }, "prévia (inclusive `all`) nunca abre exemplo a conta real");
     assert.equal(decideStudio(member, "previa"), null);
-    assert.deepEqual(decideStudio({ kind: "member", preview: true }, "previa"), { scope: "completo" });
+    assert.deepEqual(decideStudio({ kind: "member", preview: true }, "previa"), { scope: "publicado" });
     assert.equal(decideStudio({ kind: "member", preview: true }, "desligado"), null);
     assert.deepEqual(decideStudio({ kind: "demo" }, "desligado"), { scope: "completo" });
     assert.equal(decideStudio({ kind: "other" }, "todas"), null);
@@ -317,5 +317,17 @@ describe("Limitador injetado (D193): reserva antes, fecha depois com o resultado
     const limiter: Limiter = { acquire: async () => ({ ok: true, release: async () => { throw new Error("banco"); } }) };
     const r = await runGeneration("x", dez(), limits, async () => ({ ok: true, text: answer(requestedAngles(dez())) }), limiter);
     assert.equal(r.ok, true);
+  });
+});
+
+describe("Estúdio IA: produto de exemplo nunca chega a conta real (validação em produção, D193)", () => {
+  test("Marketplace só envia ao Estúdio o que ele aceita; o Estúdio ignora produto fora do próprio catálogo", () => {
+    const actions = readFileSync("src/components/marketplace/use-product-actions.ts", "utf8");
+    assert.match(actions, /studioFor = useCallback\(\(p: Product\) => studioAvailable && \(!officialOnly \|\| isApprovedOfficial\(p\)\)/);
+    assert.equal((actions.match(/!studioFor\(p\)\) return;/g) ?? []).length, 2, "roteiro e animador");
+    for (const f of ["product-detail.tsx", "my-products.tsx"]) assert.match(readFileSync(join("src/components/marketplace", f), "utf8"), /studioFor\(p\)/, f);
+    assert.match(readFileSync("src/lib/products/access.ts", "utf8"), /studioOfficialOnly: true/);
+    assert.match(readFileSync("src/components/estudio/recording-tool.tsx", "utf8"), /seed\.product && productCatalog\.get\(seed\.product\.id\)/);
+    assert.match(readFileSync("src/components/estudio/animation-tool.tsx", "utf8"), /seed\.product && studioCatalog\.get\(seed\.product\.id\)/);
   });
 });

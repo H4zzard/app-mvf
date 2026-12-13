@@ -8,6 +8,8 @@ export interface MarketplaceAccess {
   scope: ProductScope;
   /** Estúdio IA liberado para esta conta (mesma decisão da página do Estúdio: `studioAccess`, D193). */
   studioAvailable: boolean;
+  /** Conta real: o Estúdio só aceita produto oficial APROVADO (mesmo com a prévia, que mostra exemplos aqui). */
+  studioOfficialOnly: boolean;
 }
 
 /**
@@ -18,9 +20,9 @@ export interface MarketplaceAccess {
  */
 export async function marketplaceAccess(): Promise<MarketplaceAccess | null> {
   const viewer = await getViewer();
-  if (viewer.kind === "demo") return { scope: "completo", studioAvailable: true };
+  if (viewer.kind === "demo") return { scope: "completo", studioAvailable: true, studioOfficialOnly: false };
   if (viewer.kind !== "member") return null;
   const preview = canPreviewModules(readConfig(), viewer.email);
   const studioAvailable = (await studioAccess()) !== null;
-  return { scope: preview ? "completo" : "publicado", studioAvailable };
+  return { scope: preview ? "completo" : "publicado", studioAvailable, studioOfficialOnly: true };
 }

@@ -28,7 +28,9 @@ export function ProductDetail({ productId }: { productId: string }) {
 }
 
 function Detail({ product: p }: { product: Product }) {
-  const { saved, mine, toggleSave, setPromote, toRecording, toAnimator, studioAvailable, persistsNote } = useProductActions();
+  const { saved, mine, toggleSave, setPromote, toRecording, toAnimator, studioAvailable: studioOn, studioFor, persistsNote } = useProductActions();
+  const studioAvailable = studioFor(p);
+  const exampleOnly = studioOn && !studioAvailable;
   const [style, setStyle] = useState<RecordingStyle>("rotina");
   const isMine = mine.includes(p.id);
   const c = commercialInfo(p);
@@ -95,7 +97,7 @@ function Detail({ product: p }: { product: Product }) {
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <Button onClick={() => toRecording(p, style)} disabled={unavailable || !studioAvailable} className="leading-tight whitespace-normal!">
                 <Sparkles aria-hidden className="size-4 shrink-0" />
-                {studioAvailable ? "Criar conteúdo para este produto" : "Estúdio IA em breve"}
+                {studioAvailable ? "Criar conteúdo para este produto" : exampleOnly ? "Só produtos oficiais" : "Estúdio IA em breve"}
               </Button>
               {studioAvailable ? (
                 <Button variant="secondary" onClick={() => toAnimator(p)} disabled={unavailable} className="leading-tight whitespace-normal!">
@@ -105,7 +107,9 @@ function Detail({ product: p }: { product: Product }) {
               ) : null}
             </div>
             <p className="text-xs text-muted">
-              {!studioAvailable
+              {exampleOnly
+                ? "Produto de exemplo: o Estúdio IA trabalha só com produtos oficiais. Escolha um produto oficial ou descreva o seu no Roteiro."
+                : !studioAvailable
                 ? "O Estúdio IA ainda vai ser liberado. Quando chegar, este botão leva o nome do produto para o roteiro."
                 : unavailable
                   ? "Produto indisponível no momento: o envio ao Estúdio fica bloqueado."

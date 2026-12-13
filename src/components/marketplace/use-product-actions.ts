@@ -7,6 +7,7 @@ import { useOptionalStudioStore } from "@/components/estudio/studio-store";
 import type { RecordingStyle } from "@/lib/studio/contracts";
 import { studioProductSeed } from "@/lib/products/studio-bridge";
 import type { Product } from "@/lib/products/types";
+import { isApprovedOfficial } from "@/lib/products/display";
 import { useProductLists } from "./product-lists";
 
 /**
@@ -24,6 +25,9 @@ export function useProductActions() {
   const saved = demo ? demo.state.favorites.products : lists.saved;
   const mine = demo ? demo.state.productsPromoting : lists.mine;
   const studioAvailable = Boolean(studio) && lists.studioAvailable;
+  const officialOnly = lists.studioOfficialOnly;
+  /** Este produto pode ir ao Estúdio? Conta real: só oficial aprovado (produto de exemplo nunca entra). */
+  const studioFor = useCallback((p: Product) => studioAvailable && (!officialOnly || isApprovedOfficial(p)), [studioAvailable, officialOnly]);
   const persistsNote = demo ? "Na demonstração, a lista some ao recarregar a página." : "Por enquanto, a lista fica só nesta sessão e some ao recarregar o app.";
 
   const listToggle = lists.toggleSave;
@@ -34,22 +38,22 @@ export function useProductActions() {
   /** Abre “Roteiro” com o briefing do produto preenchido. */
   const toRecording = useCallback(
     (p: Product, style?: RecordingStyle) => {
-      if (!studioDispatch || !studioAvailable) return;
+      if (!studioDispatch || !studioFor(p)) return;
       studioDispatch({ type: "studio/seed", seed: { from: p.name, target: "roteiros", product: studioProductSeed(p), ...(style ? { style } : {}) } });
       router.push("/estudio-ia/roteiros");
     },
-    [studioDispatch, router, studioAvailable],
+    [studioDispatch, router, studioFor],
   );
 
   /** Abre o Animador com nome e características do produto (ficha e fala ficam como estão). */
   const toAnimator = useCallback(
     (p: Product) => {
-      if (!studioDispatch || !studioAvailable) return;
+      if (!studioDispatch || !studioFor(p)) return;
       studioDispatch({ type: "studio/seed", seed: { from: p.name, target: "animar", product: studioProductSeed(p) } });
       router.push("/estudio-ia/animar");
     },
-    [studioDispatch, router, studioAvailable],
+    [studioDispatch, router, studioFor],
   );
 
-  return { saved, mine, toggleSave, setPromote, toRecording, toAnimator, studioAvailable, scope: lists.scope, persistsNote };
+  return { saved, mine, toggleSave, setPromote, toRecording, toAnimator, studioAvailable, studioFor, scope: lists.scope, persistsNote };
 }

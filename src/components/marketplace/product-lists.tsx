@@ -12,6 +12,7 @@ import type { ProductScope } from "@/lib/products";
 interface ProductListsValue {
   scope: ProductScope;
   studioAvailable: boolean;
+  studioOfficialOnly: boolean;
   saved: string[];
   mine: string[];
   toggleSave: (id: string) => void;
@@ -20,12 +21,12 @@ interface ProductListsValue {
 
 const ProductListsContext = createContext<ProductListsValue | null>(null);
 
-export function ProductListsProvider({ scope, studioAvailable, children }: { scope: ProductScope; studioAvailable: boolean; children: React.ReactNode }) {
+export function ProductListsProvider({ scope, studioAvailable, studioOfficialOnly, children }: { scope: ProductScope; studioAvailable: boolean; studioOfficialOnly: boolean; children: React.ReactNode }) {
   const [saved, setSaved] = useState<string[]>([]);
   const [mine, setMine] = useState<string[]>([]);
   const toggleSave = useCallback((id: string) => setSaved((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id])), []);
   const setPromote = useCallback((id: string, on: boolean) => setMine((l) => (on ? (l.includes(id) ? l : [...l, id]) : l.filter((x) => x !== id))), []);
-  const value = useMemo(() => ({ scope, studioAvailable, saved, mine, toggleSave, setPromote }), [scope, studioAvailable, saved, mine, toggleSave, setPromote]);
+  const value = useMemo(() => ({ scope, studioAvailable, studioOfficialOnly, saved, mine, toggleSave, setPromote }), [scope, studioAvailable, studioOfficialOnly, saved, mine, toggleSave, setPromote]);
   return <ProductListsContext.Provider value={value}>{children}</ProductListsContext.Provider>;
 }
 

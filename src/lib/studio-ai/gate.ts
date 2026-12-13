@@ -5,7 +5,8 @@
  * - vazio / "todas" (padrão) → toda aluna com acesso ATIVO usa o Estúdio (só produtos oficiais aprovados);
  * - "previa" → só as contas de `MVF_PREVIEW_MODULES` (comportamento anterior à D193);
  * - "desligado" → nenhuma conta real (mostra “Em breve”). A demo local continua.
- * A prévia (`MVF_PREVIEW_MODULES`) continua dando o catálogo completo (com demonstrativos rotulados).
+ * Conta REAL usa sempre o escopo `publicado` (só produtos oficiais aprovados), com ou sem prévia: produto de exemplo
+ * nunca chega ao Estúdio fora da demo local (validação em produção, D193 — `MVF_PREVIEW_MODULES=all` não abre fixture aqui).
  */
 export type StudioRelease = "todas" | "previa" | "desligado";
 
@@ -23,6 +24,6 @@ export type StudioScope = "completo" | "publicado";
 export function decideStudio(viewer: StudioViewer, release: StudioRelease): { scope: StudioScope } | null {
   if (viewer.kind === "demo") return { scope: "completo" };
   if (viewer.kind !== "member" || release === "desligado") return null;
-  if (viewer.preview) return { scope: "completo" };
-  return release === "todas" ? { scope: "publicado" } : null;
+  if (release === "todas" || viewer.preview) return { scope: "publicado" };
+  return null;
 }

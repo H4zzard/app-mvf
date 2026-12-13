@@ -68,7 +68,8 @@ export function RecordingTool({ ai = false }: { ai?: boolean }) {
   };
 
   useStudioSeed("roteiros", (seed) => {
-    if (seed.product) {
+    // Só produto que existe no catálogo DESTE Estúdio (aluna real: oficial aprovado); exemplo nunca entra.
+    if (seed.product && productCatalog.get(seed.product.id)) {
       // Marketplace: briefing preenchido só com o que está cadastrado (editável). Estilo opcional.
       const fields = recordingFieldsFrom(seed.product);
       setDraft((d) => ({ ...d, brief: { ...d.brief, ...fields, ...(seed.style ? { style: seed.style } : {}) } }));

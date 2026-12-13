@@ -17,7 +17,7 @@ export const materialsOf = (p: Product) => DEMO_MATERIALS.filter((m) => p.materi
 /** “Meus produtos”: lista pessoal de quem a aluna quer divulgar (demo, em memória). */
 export function MyProducts({ onExplore }: { onExplore: () => void }) {
   const productCatalog = useProductCatalog();
-  const { mine, setPromote, toRecording, toAnimator, studioAvailable, scope, persistsNote } = useProductActions();
+  const { mine, setPromote, toRecording, toAnimator, studioAvailable: studioOn, studioFor, scope, persistsNote } = useProductActions();
   const items = pickInOrder(
     productCatalog.all().filter((p) => isVisibleIn(p, scope)),
     mine,
@@ -49,6 +49,7 @@ export function MyProducts({ onExplore }: { onExplore: () => void }) {
           {items.map((p) => {
             const mats = materialsOf(p);
             const unavailable = p.availability === "indisponivel";
+            const studioAvailable = studioFor(p);
             return (
               <li key={p.id} className="rounded-2xl border border-line bg-card p-3 shadow-card sm:p-4">
                 <div className="flex min-w-0 gap-3">
@@ -90,7 +91,7 @@ export function MyProducts({ onExplore }: { onExplore: () => void }) {
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                   <Button size="sm" onClick={() => toRecording(p)} disabled={unavailable || !studioAvailable} className="px-3 leading-tight whitespace-normal!">
                     <Sparkles aria-hidden className="size-4 shrink-0" />
-                    {studioAvailable ? "Criar roteiro" : "Estúdio IA em breve"}
+                    {studioAvailable ? "Criar roteiro" : studioOn ? "Só produtos oficiais" : "Estúdio IA em breve"}
                   </Button>
                   {studioAvailable ? (
                     <Button size="sm" variant="secondary" onClick={() => toAnimator(p)} disabled={unavailable} className="px-3 leading-tight whitespace-normal!">

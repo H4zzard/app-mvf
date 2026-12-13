@@ -58,7 +58,8 @@ const initialDraft = (): AnimatorDraft => ({ brief: defaultAnimationBrief(), cha
 
 /** Menu 2 — gera TEXTO (prompts por take) para produzir o vídeo no Google Flow. */
 export function AnimationTool() {
-  const STUDIO_PRODUCTS = useProductCatalog().all().filter((p) => p.availability !== "indisponivel");
+  const studioCatalog = useProductCatalog();
+  const STUDIO_PRODUCTS = studioCatalog.all().filter((p) => p.availability !== "indisponivel");
   const { state, dispatch } = useStudioStore();
   const [draft, setDraft] = useStudioDraft("animar", initialDraft);
   const [errors, setErrors] = useState<AnimationErrors>({});
@@ -87,7 +88,8 @@ export function AnimationTool() {
       setDraft((d) => ({ ...d, characterId: s.id, brief: { ...d.brief, readyImage: false, characterAppearance: s.appearance, characterName: s.name } }));
     }
     // Produto do Marketplace: só nome e características. A ficha e a fala ficam como estão.
-    if (seed.product) {
+    // Só produto que existe no catálogo DESTE Estúdio (aluna real: oficial aprovado); exemplo nunca entra.
+    if (seed.product && studioCatalog.get(seed.product.id)) {
       const fields = animationFieldsFrom(seed.product);
       setDraft((d) => ({ ...d, brief: { ...d.brief, ...fields } }));
     } else if (seed.productName) setDraft((d) => ({ ...d, brief: { ...d.brief, productName: seed.productName ?? "" } }));

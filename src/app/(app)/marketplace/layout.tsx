@@ -26,7 +26,7 @@ async function Gate({ children }: { children: React.ReactNode }) {
   const official = await officialProductsForClient();
   return (
     <ProductCatalogProvider official={official}>
-      <ProductListsProvider scope={access.scope} studioAvailable={access.studioAvailable}>
+      <ProductListsProvider scope={access.scope} studioAvailable={access.studioAvailable} studioOfficialOnly={access.studioOfficialOnly}>
         {children}
       </ProductListsProvider>
     </ProductCatalogProvider>
