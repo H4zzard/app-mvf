@@ -1202,3 +1202,19 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     efeito: a área real não pode voltar a “Em breve” porque a prévia saiu. Estúdio: `MVF_ESTUDIO=previa` vira `equipe`
     (papéis de equipe). Produtos: conta real sempre escopo `publicado`. Menu: Aulas, Estúdio IA e Suporte “disponíveis”
     (o servidor continua decidindo cada tela). Preflight: variáveis antigas viram aviso “sem efeito”.
+
+- **D195 · Prints da Dani dentro de cada atividade (13/12/2026, correção obrigatória pedida pelo operador).**
+  - **Causa real:** (1) em produção a jornada da Dani continua fechada (portão SCALE/Dani desligado: `/jornada` = 404);
+    as alunas reais usam o plano anterior (`/onboarding` → Meu Plano), cujo `jornada-prints.json` não tem prints. (2) Na
+    jornada da Dani, os 77 quadros dos passos e os 8 dos guias do B03 só apareciam depois de tocar “Quero o passo a
+    passo” (fechado por padrão, como no protótipo). (3) Aberto, o guia era um carrossel lateral: só o 1º quadro aparecia
+    e o 2º/3º ficavam escondidos à direita. (4) As associações da Gestão (D193) NÃO removem prints (só acrescentam em
+    passo sem imagem), mas o inspetor da Gestão não listava os prints de cada passo.
+  - **Correção:** `src/lib/jornada-dani/prints-visiveis.ts` (puro): passo com quadro nasce ABERTO (`effectiveHow`), o
+    mesmo para os guias do B03 (`effectiveQhow`); a aluna ainda pode fechar; passo marcado como feito recolhe (como no
+    protótipo). CSS em `globals.css` empilha os quadros (sem carrossel; aviso “Arraste para o lado” oculto). O molde
+    `card-render.ts`, o HTML do protótipo, os textos, legendas, anéis e as 88 imagens (bytes) não mudaram. Inspetor da
+    Gestão passa a listar, por passo, os prints efetivos (originais + D191 + associação publicada).
+  - Sem migration, sem mudança de banco. Validação e tabela completa: `docs/VALIDACAO_PRINTS_JORNADA_DANI.md`.
+  - A jornada continua fechada em produção até a decisão do operador (V1, canal de apresentação, aviso de privacidade):
+    as alunas reais NÃO veem estes prints enquanto isso.

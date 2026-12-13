@@ -315,6 +315,9 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   Molde `card-render.ts` = `renderCard` original (teste compara o HTML). Catálogo inteiro só no servidor (`cards-data.ts`).
   Prints em `public/jornada-dani/` = bytes de `assets/`. Aula: título idêntico (`CARD_LESSON_IDS`), grafia (`CARD_LESSON_SPELLING`), conteúdo com evidência (`CARD_LESSON_SEMANTIC`) e complementares (`CARD_LESSON_COMPLEMENTS`), D191. Print a mais só copiando quadro da Dani (`CARD_PRINT_ADDITIONS`, há teste). PostIQ sem link
   aprovado nunca vira link. Prévia `?card=ID`.
+- Prints visíveis (D195): passo com quadro e guias do B03 nascem ABERTOS (`prints-visiveis.ts`, só no estado da tela;
+  o molde continua idêntico ao protótipo) e os quadros ficam empilhados (CSS em `globals.css`, nunca carrossel).
+  Validação: `docs/VALIDACAO_PRINTS_JORNADA_DANI.md`. Nunca voltar a esconder print atrás de “Quero o passo a passo”.
 - Ferramentas (etapa 05, D188): `src/lib/jornada-dani/ferramentas.ts` (redutor + HTML = handlers/`renderCard` do protótipo,
   teste dispara os ouvintes ORIGINAIS) e `fase.ts` (“Mudei de fase”). Estado em `tools` (chaves do `state.chk`, só da
   lista; índices pelo card da aluna); texto = compare-and-set. B03 conclui B04–B06 só em `progress.auto` (nunca apaga

@@ -131,22 +131,32 @@ export function lessonComplements(catalog: CatalogFile = officialCatalogFile, ov
   return out;
 }
 
+/** Arquivos de print (chaves de `public/jornada-dani/`) que um passo EXIBE: quadros do passo a passo + imagens no texto. */
+export function stepPrintFiles(st: DaniCardModel["steps"][number]): string[] {
+  const frames = st.g ? st.g.t.map((f) => f[0]).filter((k): k is string => typeof k === "string") : [];
+  const inline = [...`${st.h ?? ""}`.matchAll(/\/jornada-dani\/([\w-]+)\.jpg/g)].map((m) => m[1]);
+  return [...frames, ...inline];
+}
+
 /**
- * Resumo SOMENTE LEITURA de cada card para o inspetor da Gestão (D192): primeira variação do arquivo gerado do
- * protótipo (passos, checklist, aulas e quantos prints). Não altera nem reinterpreta o conteúdo.
+ * Resumo SOMENTE LEITURA de cada card para o inspetor da Gestão (D192/D195): primeira variação do arquivo gerado do
+ * protótipo, COM os prints efetivamente exibidos (quadros + imagens no texto + acréscimos D191 + associações
+ * publicadas na Gestão). Não altera nem reinterpreta o conteúdo.
  */
-export function cardVariantsForInspector(): Record<string, { variants: number; steps: { title: string; desc: string; prints: number }[]; check: string[]; lessons: string[] }> {
-  const out: Record<string, { variants: number; steps: { title: string; desc: string; prints: number }[]; check: string[]; lessons: string[] }> = {};
-  const txt = (v: unknown) => (typeof v === "string" ? v.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "");
+export function cardVariantsForInspector(overlay: CardOverlay = EMPTY_CARD_OVERLAY): Record<string, { variants: number; steps: { title: string; desc: string; prints: string[] }[]; extraPrints: string[]; check: string[]; lessons: string[] }> {
+  const out: Record<string, { variants: number; steps: { title: string; desc: string; prints: string[] }[]; extraPrints: string[]; check: string[]; lessons: string[] }> = {};
   for (const id of CARD_IDS) {
-    const vs = (FILE.variants as Record<string, Record<string, unknown>>)[id];
+    const vs = (FILE.variants as Record<string, Record<string, DaniCardModel>>)[id];
     if (!vs) continue;
-    const first = Object.values(vs)[0] as { steps?: { t?: unknown; d?: unknown; g?: { t?: unknown[] } }[]; check?: unknown[]; lessons?: unknown[] } | undefined;
+    const first = Object.values(vs)[0];
+    if (!first) continue;
+    const card = withPrintAdditions(first, overlay);
     out[id] = {
       variants: Object.keys(vs).length,
-      steps: (first?.steps ?? []).map((s) => ({ title: txt(s.t), desc: txt(s.d).slice(0, 240), prints: Array.isArray(s.g?.t) ? s.g.t.length : 0 })),
-      check: (first?.check ?? []).map(txt).filter(Boolean),
-      lessons: (first?.lessons ?? []).map((l) => (Array.isArray(l) ? txt(l[0]) : txt(l))).filter(Boolean),
+      steps: card.steps.map((s) => ({ title: plain(s.t), desc: plain(s.d).slice(0, 240), prints: stepPrintFiles(s) })),
+      extraPrints: [...`${card.extra ?? ""}`.matchAll(/\/jornada-dani\/([\w-]+)\.jpg/g)].map((m) => m[1]).filter((k) => k !== "dani"),
+      check: (card.check ?? []).map(plain).filter(Boolean),
+      lessons: (card.lessons ?? []).map((l) => (Array.isArray(l) ? plain(l[0]) : plain(l))).filter(Boolean),
     };
   }
   return out;

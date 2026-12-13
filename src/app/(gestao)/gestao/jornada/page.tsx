@@ -53,7 +53,7 @@ async function Content() {
   const overlay = cardRows.ok ? cardOverlayFrom(overlayFromRows(cardRows.value)) : undefined;
   const links = lessonLinks(ctx.catalogFile);
   const complements = lessonComplements(ctx.catalogFile, overlay);
-  const variants = cardVariantsForInspector();
+  const variants = cardVariantsForInspector(overlay);
   return (
     <div className="space-y-4">
       <GestaoHeader
@@ -167,11 +167,12 @@ async function Content() {
                           <li key={i} className="[overflow-wrap:anywhere]">
                             <span className="font-medium text-fg">{s.title}</span>
                             {s.desc ? <span className="text-muted"> — {s.desc}</span> : null}
-                            {s.prints ? <span className="text-subtle"> · {s.prints} print(s)</span> : null}
+                            {s.prints.length ? <span className="text-subtle"> · {s.prints.length} print(s): {s.prints.join(", ")}</span> : null}
                           </li>
                         ))}
                       </ol>
                     ) : null}
+                    {v.extraPrints.length ? <p className="text-subtle [overflow-wrap:anywhere]">Prints no bloco do card: {v.extraPrints.join(", ")}</p> : null}
                     {v.check.length ? <p className="text-muted [overflow-wrap:anywhere]">Checklist: {v.check.join(" · ")}</p> : null}
                     {v.lessons.length ? (
                       <p className="text-muted [overflow-wrap:anywhere]">

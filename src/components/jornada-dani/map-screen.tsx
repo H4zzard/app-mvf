@@ -7,6 +7,7 @@ import { B18_LINK_LESSON, ESTUDIO_IA_HREF, SUPORTE_CHAT_HREF } from "@/config/jo
 import { POSTIQ } from "@/config/postiq";
 import { whileBusy } from "@/lib/app-update/busy";
 import { EMPTY_MARKS, renderCardHtml, type CardMarks } from "@/lib/jornada-dani/card-render";
+import { effectiveHow, effectiveQhow } from "@/lib/jornada-dani/prints-visiveis";
 import { backLabel, cardPosition, imageUrl, linkTarget, type DaniCardModel } from "@/lib/jornada-dani/cards";
 import { buildDaniPlan, CARD_IDS, CARD_META, nextStep, phaseViews, progressPct, rowSub, shopOpen, STAGES, WELCOME_CARD_IDS, type DaniPlanCard } from "@/lib/jornada-dani/motor";
 import {
@@ -597,9 +598,13 @@ function CardView(p: CardViewProps) {
   const isDone = !!done[view.id];
   // Passos e checklist: gravados por aluna (A.1). V1–V3/PRES: o checklist não substitui o término real do
   // vídeo nem a publicação (nunca autodeclarado); marcas só desta tela.
+  // D195: prints visíveis na atividade — passo com prints e não feito começa aberto (só o estado inicial muda).
+  const taskMarks = isWelcome ? (ui.marks ?? EMPTY_MARKS).task : tasksOf(tools, view.id);
+  const how = effectiveHow(card?.steps ?? [], ui.how, taskMarks);
   const marks: CardMarks = isWelcome
-    ? { ...(ui.marks ?? EMPTY_MARKS), how: ui.how, ...(isDone ? {} : { chk: [] }) }
-    : { task: tasksOf(tools, view.id), how: ui.how, chk: checksOf(tools, view.id) };
+    ? { ...(ui.marks ?? EMPTY_MARKS), how, ...(isDone ? {} : { chk: [] }) }
+    : { task: taskMarks, how, chk: checksOf(tools, view.id) };
+  const toolView = { ...ui.view, qhow: effectiveQhow(ui.view.qhow) };
   if (!card) return null;
   const html = renderCardHtml(card, {
     st: view.st,
@@ -613,7 +618,7 @@ function CardView(p: CardViewProps) {
     rules: p.rules,
     nextTitle: pos.next?.t ?? null,
     img: imageUrl,
-    tools: { tools, view: ui.view, answers: p.answers, k1: p.k1, guides: p.guides },
+    tools: { tools, view: toolView, answers: p.answers, k1: p.k1, guides: p.guides },
     app: {
       lessonHref: (title) => (p.lessonLinks[title] ? `/aulas/${p.lessonLinks[title]}?voltar=${encodeURIComponent(`/jornada/plano#${view.id}`)}` : null),
       complements: (cardId) =>
@@ -660,17 +665,13 @@ function CardView(p: CardViewProps) {
           return;
         }
         const on = !marks.task[a.i];
-        // Protótipo: marcar o passo fecha o passo a passo dele.
-        if (on && ui.how[a.i]) {
-          const how = { ...ui.how };
-          delete how[a.i];
-          p.onUi({ ...ui, how });
-        }
+        // Protótipo: marcar o passo fecha o passo a passo dele (D195: fechado explícito, já que o padrão é aberto).
+        if (on && how[a.i]) p.onUi({ ...ui, how: { ...ui.how, [a.i]: false } });
         p.onTool({ a: "task", card: id, i: a.i, on });
         return;
       }
       case "how":
-        p.onUi({ ...ui, how: { ...ui.how, [a.i]: !ui.how[a.i] } });
+        p.onUi({ ...ui, how: { ...ui.how, [a.i]: !how[a.i] } });
         return;
       case "chk": {
         if (isWelcome) {
@@ -692,7 +693,7 @@ function CardView(p: CardViewProps) {
         p.onTool({ a: "sn", i: a.i, v: a.v });
         return;
       case "qhow":
-        setView({ qhow: { ...ui.view.qhow, [a.i]: !ui.view.qhow[a.i] } });
+        setView({ qhow: { ...ui.view.qhow, [a.i]: !toolView.qhow[a.i] } });
         return;
       case "yn":
         p.onTool({ a: "yn", k: a.k, v: a.v });

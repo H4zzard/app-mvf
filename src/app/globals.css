@@ -218,3 +218,36 @@ dialog::backdrop {
   70% { transform: scale(1.08); opacity: 1; }
   100% { transform: scale(1); }
 }
+
+/*
+ * D195 — Prints da Dani VISÍVEIS na atividade: o passo a passo de cada passo aparece em sequência vertical, logo abaixo
+ * da instrução (no carrossel lateral só o 1º quadro aparecia e o resto ficava escondido à direita). Só layout: arquivos,
+ * proporções, legendas numeradas e círculos vermelhos (`.anel`) ficam idênticos. A dica “Arraste para o lado…” do
+ * carrossel deixa de valer e é escondida. `dani.css` continua gerado (nunca editado à mão).
+ */
+.dani .guide {
+  flex-direction: column;
+  overflow-x: visible;
+  scroll-snap-type: none;
+  gap: 18px;
+}
+.dani .guide figure,
+.dani .guide.cel figure {
+  flex: 0 0 auto;
+  width: 100%;
+}
+.dani .guide + .shot-note {
+  display: none;
+}
+/*
+ * D195 (validação em 320 px): duas rolagens laterais que já existiam e não têm print — o prompt do Gemini no B04
+ * (“[castanhos/loiros/ruivos/crespos/ondulados]” sem espaço) e a fórmula “Gancho + desenvolvimento = 1 vídeo” do B41.
+ * Só quebra de linha; o texto da Dani não muda.
+ */
+.dani .copybox p {
+  overflow-wrap: anywhere;
+}
+.dani .mm > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
