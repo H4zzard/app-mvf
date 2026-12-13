@@ -1186,3 +1186,9 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     Corrigido o campo de lista do editor (quebra de linha).
   - **Privacidade:** `legal.ts` descreve o texto do Estúdio enviado à DeepSeek (não armazenado) e o registro de consumo
     (90 dias). Isso é inventário, NÃO aprovação: `privacyNotice`, `LEGAL_STATUS` e `DANI_PRIVACY_NOTICE` seguem pendentes.
+  - **Validação em produção (13/12/2026, migrations 20261219120000/130000 aplicadas pelo operador):** conta de teste
+    dedicada (acesso manual, sem papel) e conta admin de teste (papel concedido e revogado pelo CLI, auditado). Falha
+    encontrada e corrigida: com `MVF_PREVIEW_MODULES=all` em produção, a aluna comum via produtos de EXEMPLO no Roteiro.
+    Agora toda conta real usa o escopo `publicado` no Estúdio (com ou sem prévia), o Estúdio ignora produto fora do
+    próprio catálogo e o Marketplace só oferece o envio para produto que o Estúdio aceita (“Só produtos oficiais”).
+    `/privacidade` passou a citar o Estúdio IA na frase de tratamento fora do Brasil (descrição, não aprovação).

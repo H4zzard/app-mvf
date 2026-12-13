@@ -54,7 +54,7 @@ export default function PrivacyPage() {
         </dl>
         <p>
           Alguns desses fornecedores podem tratar dados fora do Brasil, como o provedor de inteligência artificial que gera as
-          respostas da Nina.
+          respostas da Nina e os roteiros do Estúdio IA.
         </p>
       </LegalSection>
 
