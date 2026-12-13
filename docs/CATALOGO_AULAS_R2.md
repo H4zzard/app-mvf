@@ -242,7 +242,7 @@ Para confirmar uma proposta: preencher `catalogLessonId` em `src/lib/plano-scale
 
 1. A página da aula pede ao servidor **só o ID** (`requestLessonPlayback(lessonId)`).
 2. O servidor reconfere: sessão (`getClaims`) → acesso ativo (`my_access`: compra Kiwify ativa, **liberação manual**
-   ou papel de equipe) → portão `MVF_AULAS_MODE` → aula oficial disponível no catálogo → arquivo no manifesto.
+   ou papel de equipe) → portão `MVF_AULAS` (D194, padrão liberado) → aula oficial disponível no catálogo → arquivo no manifesto.
 3. Assina um `GET` temporário (S3 presign, credencial de **leitura**) válido por 2× a duração + 10 min (15 min–2 h).
 4. O `<video>` baixa direto do R2 com HTTP Range. Vencendo, o player pede outra URL (servidor reconfere tudo) e segue do
    mesmo ponto. Revogou o acesso? A próxima renovação é recusada.
@@ -282,7 +282,7 @@ recomendados pelo perfil, “Assistidas recentemente”, “Aulas salvas”, pro
 | `R2_BUCKET_NAME` | `mvf-aulas` |
 | `R2_READ_ACCESS_KEY_ID` | credencial de **leitura** |
 | `R2_READ_SECRET_ACCESS_KEY` | credencial de **leitura** |
-| `MVF_AULAS_MODE` | `equipe` no piloto → `liberado` no lançamento (sem a variável = desligado) |
+| `MVF_AULAS` (D194) | vazio = liberado (padrão) · `equipe` · `desligado`. A antiga `MVF_AULAS_MODE` não tem efeito |
 
 Nunca na Vercel: `R2_UPLOAD_*` (escrita), `MVF_AULAS_DEMO_REAIS`, qualquer `NEXT_PUBLIC_R2*`. `R2_ENDPOINT` só se a conta
 usar jurisdição (não é o caso hoje). Conferir com `npm run preflight -- --target producao`.
@@ -303,13 +303,13 @@ Sem a 2, as aulas tocam normalmente e a tela diz que o progresso ainda não est�
 
 **Checklist de publicação**
 1. Autorizar e aplicar as migrations acima; rodar a verificação somente leitura.
-2. Configurar as variáveis na Vercel com `MVF_AULAS_MODE=equipe`; deploy (com autorização).
+2. Configurar as variáveis na Vercel com `MVF_AULAS=equipe` (histórico do piloto; antes `MVF_AULAS_MODE`); deploy (com autorização).
 3. Testar com a conta admin e a expert: lista, uma aula até o fim, retomar em outro aparelho, salvar, concluir.
 4. Testar no iPhone (Safari e app instalado) e no Android; trocar de rede no meio; deixar a URL vencer (15 min pausado).
 5. Testar com conta revogada/sem acesso: “Em breve”/acesso indisponível, sem vídeo.
 6. Equipe confirma: ordem das aulas, títulos, “Sistema MVF”, arquivo sem nome, propostas do SCALE e da Nina.
 7. Aprovar o texto do aviso de dados com o fornecedor Cloudflare e o progresso das aulas (pendência jurídica existente).
-8. Trocar para `MVF_AULAS_MODE=liberado` (decisão registrada).
+8. Liberado por padrão desde a D194 (antes `MVF_AULAS_MODE=liberado`) (decisão registrada).
 
 ## 9. Comandos
 

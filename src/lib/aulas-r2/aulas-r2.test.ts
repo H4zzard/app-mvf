@@ -176,12 +176,15 @@ describe("R2: catálogo oficial e manifesto", () => {
 });
 
 describe("R2: portão da área de aulas", () => {
-  const member = (roles: string[] = [], preview = false) => ({ kind: "member" as const, roles, preview });
-  test("padrão desligado: alunas reais veem “Em breve”; prévia e equipe conforme o modo", () => {
-    assert.equal(readAulasMode({}), "desligado");
-    assert.equal(readAulasMode({ MVF_AULAS_MODE: "qualquer" }), "desligado");
+  const member = (roles: string[] = []) => ({ kind: "member" as const, roles });
+  test("padrão LIBERADO (D194): aula pronta não depende de prévia nem da variável antiga; equipe/desligado explícitos", () => {
+    assert.equal(readAulasMode({}), "liberado");
+    assert.equal(readAulasMode({ MVF_AULAS_MODE: "desligado" }), "liberado", "variável antiga não desliga");
+    assert.equal(readAulasMode({ MVF_PREVIEW_MODULES: "" }), "liberado");
+    assert.equal(readAulasMode({ MVF_AULAS: "desligado" }), "desligado");
+    assert.equal(readAulasMode({ MVF_AULAS: "equipe" }), "equipe");
+    assert.equal(readAulasMode({ MVF_AULAS: "qualquer" }), "liberado");
     assert.equal(aulasViewFor(member(), "desligado"), "placeholder");
-    assert.equal(aulasViewFor(member([], true), "desligado"), "real");
     assert.equal(aulasViewFor(member(["expert"]), "equipe"), "real");
     assert.equal(aulasViewFor(member(["admin"]), "equipe"), "real");
     assert.equal(aulasViewFor(member(["student"]), "equipe"), "placeholder");

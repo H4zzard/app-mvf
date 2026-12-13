@@ -83,9 +83,11 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 
 ## Demonstração mobile (Prompt 05)
 
-- Módulos interativos (Aulas, Virais, Estúdio IA, Comunidade, Marketplace, Conquistas, Lives,
-  Suporte, Perfil) só aparecem no modo demo, via `DemoModule` (decisão no servidor). Alunas reais
-  veem “Em breve” até existir dado real. Nunca renderizar fixture fora da demo.
+- D194: SEM prévia para conta real (`MVF_PREVIEW_MODULES` removida; `canPreviewModules` não existe). Telas com dado de
+  exemplo (Comunidade, Conquistas, Desafios, Ranking, Recompensas, Materiais, Regras, Central do Suporte, Lives sem
+  agenda publicada) só no modo demo LOCAL via `DemoModule`; conta real vê “Em breve”. Funcionalidades reais (Aulas,
+  Estúdio, Produtos, Virais, Perfil, Nina) decidem no servidor sem prévia. Conta real nunca recebe `DemoProvider`
+  nem XP/pontos. Nunca renderizar fixture fora da demo.
 - Estado da demo: `DemoProvider` + redutor puro `src/lib/demo/store.ts` (memória). Plano continua
   só no `PlanProvider`. Dados de exemplo em `src/demo/` sempre rotulados (“exemplo”, “demonstrativo”).
 - Navegação (D190): 7 abas — Início, Plano, Aulas, Estúdio IA, Produtos, Vídeos Virais, Perfil (`src/lib/navigation/destinations.ts`),
@@ -362,7 +364,7 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   privado `mvf-aulas`: nunca procurar local, enviar, baixar inteiro, recomprimir, renomear, mover ou apagar objetos.
 - Puro: `src/lib/aulas-r2/` (imports `.ts`); servidor: `server.ts` (server-only, único que importa
   `src/content/aulas-midia.json` = ID → chave no bucket; há teste). Actions em `src/app/(app)/aulas/actions.ts`.
-- Navegador manda só o ID da aula; servidor reconfere sessão, `my_access`, `MVF_AULAS_MODE` e o catálogo OFICIAL e
+- Navegador manda só o ID da aula; servidor reconfere sessão, `my_access`, `MVF_AULAS` (D194, padrão liberado) e o catálogo OFICIAL e
   assina GET temporário com a credencial de LEITURA. Escrita (`R2_UPLOAD_*`) nunca no app nem na Vercel (há teste).
 - Área real usa `officialCatalog` (sem aulas de exemplo); a demo continua com `catalog` (exemplos). Contexto único:
   `useAulas()` (`src/components/aulas/aulas-context.tsx`). Nível/resumo/prática ausentes são omitidos, nunca inventados.

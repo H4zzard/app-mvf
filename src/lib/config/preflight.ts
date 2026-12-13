@@ -166,18 +166,8 @@ export function checkEnv(
     add("warn", "MVF_SUPPORT_CONTACT_URL", "Diferente do canal oficial em src/config/legal.ts (COMPANY.supportChannel): use o mesmo.");
   }
 
-  // --- Prévia de módulos (dados de exemplo para contas reais) ---
-  const preview = val(env, "MVF_PREVIEW_MODULES");
-  if (preview) {
-    const all = preview.toLowerCase() === "all";
-    const count = preview.split(",").filter((e) => e.includes("@")).length;
-    add(
-      // Dados de exemplo para TODAS as alunas reais em produção mascarariam módulos incompletos: erro.
-      target === "producao" && all ? "error" : "ok",
-      "MVF_PREVIEW_MODULES",
-      all ? "Prévia ligada para TODAS as alunas (telas com dados de exemplo rotulados)." : `Prévia ligada para ${count} conta(s) (e-mails não exibidos).`,
-    );
-  }
+  // --- Variáveis antigas de prévia (D194): não têm mais efeito; conta real nunca vê exemplo ---
+  if (val(env, "MVF_PREVIEW_MODULES")) add("warn", "MVF_PREVIEW_MODULES", "Sem efeito desde a D194 (conta real nunca vê dados de exemplo): pode remover.");
 
   // --- Kiwify ---
   const creds = ["KIWIFY_ACCOUNT_ID", "KIWIFY_CLIENT_ID", "KIWIFY_CLIENT_SECRET"].map((k) => [k, val(env, k)] as const);
@@ -252,12 +242,17 @@ export function checkEnv(
   else if (rollout === "todas") add(scaleMode === "lancamento" ? "warn" : "ok", "MVF_SCALE_ROLLOUT", scaleMode === "lancamento" ? "Abre o MVF SCALE para TODAS as alunas com acesso: confirme a autorização." : "Sem efeito fora do modo lancamento.");
 
   // --- Aulas oficiais no Cloudflare R2 (D183) ---
-  const aulasRaw = val(env, "MVF_AULAS_MODE");
-  const aulasMode = aulasRaw === "equipe" || aulasRaw === "liberado" ? aulasRaw : aulasRaw ? null : "desligado";
-  if (aulasMode === null) add("error", "MVF_AULAS_MODE", "Valor desconhecido (use desligado, equipe ou liberado). O app trata como desligado.");
+  // D194: `MVF_AULAS` (padrão liberado). A antiga `MVF_AULAS_MODE` não tem mais efeito.
+  if (val(env, "MVF_AULAS_MODE")) add("warn", "MVF_AULAS_MODE", "Sem efeito desde a D194: use MVF_AULAS (vazio = liberado; equipe; desligado). Pode remover.");
+  const aulasRaw = (val(env, "MVF_AULAS") ?? "").toLowerCase();
+  const aulasMode = aulasRaw === "" || aulasRaw === "liberado" ? "liberado" : aulasRaw === "equipe" ? "equipe" : aulasRaw === "desligado" ? "desligado" : null;
+  if (aulasMode === null) add("error", "MVF_AULAS", "Valor desconhecido (use liberado, equipe ou desligado). O app trata como liberado.");
   const r2 = readR2Config(env);
   if (r2.ok) add("ok", "R2_READ_ACCESS_KEY_ID", "Credencial de LEITURA do R2 presente, endpoint privado (valores não exibidos).");
-  else if (aulasMode === "equipe" || aulasMode === "liberado") {
+  else if (aulasRaw === "" && r2.missing.length === 4 && !r2.invalid.length) {
+    // Padrão (liberado) sem nenhum R2 no ambiente: só avisa em produção (fora dela, sem aulas reais é esperado).
+    if (target === "producao") add("warn", "R2_READ_ACCESS_KEY_ID", "Aulas liberadas (padrão) sem o R2 de leitura: os vídeos ficam indisponíveis. Configure as variáveis R2_* (só nomes).");
+  } else if (aulasMode === "equipe" || aulasMode === "liberado") {
     add("error", "R2_READ_ACCESS_KEY_ID", `Aulas ligadas sem o R2 configurado: os vídeos ficam indisponíveis. Faltando: ${[...r2.missing, ...r2.invalid].join(", ")} (só nomes).`);
   } else if (r2.missing.length < 4 || r2.invalid.length) {
     add("warn", "R2_READ_ACCESS_KEY_ID", `R2 incompleto: ${[...r2.missing, ...r2.invalid].join(", ")} (só nomes).`);
@@ -265,9 +260,9 @@ export function checkEnv(
   for (const k of ["R2_UPLOAD_ACCESS_KEY_ID", "R2_UPLOAD_SECRET_ACCESS_KEY"]) {
     if (val(env, k)) add(remote ? "error" : "warn", k, remote ? "Credencial de ESCRITA do R2 não deve ir para a hospedagem: remova." : "Credencial de escrita só nesta máquina (o app não lê).");
   }
-  if (aulasMode === "liberado") add("ok", "MVF_AULAS_MODE", "Liberado: toda conta com acesso ativo vê as aulas oficiais (confirme a autorização).");
-  else if (aulasMode === "equipe") add("ok", "MVF_AULAS_MODE", "Equipe: só admin, expert, suporte e moderação veem as aulas oficiais.");
-  else if (aulasMode === "desligado") add("ok", "MVF_AULAS_MODE", "Desligado: alunas veem “Em breve” na área de aulas (como antes).");
+  if (aulasMode === "liberado") add("ok", "MVF_AULAS", "Liberado (padrão): toda conta com acesso ativo vê as aulas oficiais.");
+  else if (aulasMode === "equipe") add("ok", "MVF_AULAS", "Equipe: só admin, expert, suporte e moderação veem as aulas oficiais.");
+  else if (aulasMode === "desligado") add("warn", "MVF_AULAS", "Desligado: alunas veem “Em breve” na área de aulas.");
   if (val(env, "MVF_AULAS_DEMO_REAIS") === "true" && remote) add("warn", "MVF_AULAS_DEMO_REAIS", "Só tem efeito no modo demo local; remova da hospedagem.");
 
   // --- Gestão real (/gestao com dados reais) ---

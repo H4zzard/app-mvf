@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import rawManifest from "@/content/aulas-midia.json";
 import { getViewer, type Viewer } from "@/lib/auth/viewer";
-import { canPreviewModules, readConfig } from "@/lib/config/env";
+import { readConfig } from "@/lib/config/env";
 import { RateLimiter } from "@/lib/auth/rate-limit";
 import { officialCatalog } from "@/lib/catalog";
 import { buildCatalog, createCatalogApi } from "@/lib/catalog/build";
@@ -34,7 +34,7 @@ export const effectiveOfficialCatalog = cache(async () => createCatalogApi(build
 const effectiveManifest = cache(async () => ({ ...manifest, assets: effectiveAssets(manifest.assets, await publishedOverlay("midia")) }));
 
 export function toAulasViewer(viewer: Viewer): AulasViewer {
-  if (viewer.kind === "member") return { kind: "member", roles: viewer.roles, preview: canPreviewModules(readConfig(), viewer.email) };
+  if (viewer.kind === "member") return { kind: "member", roles: viewer.roles };
   // Modo demo só existe com NODE_ENV=development (readConfig); a prévia real exige ainda a variável explícita.
   if (viewer.kind === "demo") return { kind: "demo", realPreview: readConfig().authMode === "demo" && process.env.MVF_AULAS_DEMO_REAIS === "true" };
   return { kind: viewer.kind };

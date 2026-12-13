@@ -1,29 +1,21 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { canPreviewModules, readConfig } from "./env.ts";
+import { readFileSync } from "node:fs";
+import { readConfig } from "./env.ts";
 
-describe("prévia de módulos para contas reais (MVF_PREVIEW_MODULES)", () => {
-  test("vazio = ninguém (padrão)", () => {
-    const c = readConfig({ NODE_ENV: "production" });
-    assert.equal(canPreviewModules(c, "alguem@exemplo.com"), false);
-  });
-
-  test("lista de e-mails: só quem está na lista, sem diferenciar maiúsculas", () => {
-    const c = readConfig({ NODE_ENV: "production", MVF_PREVIEW_MODULES: " Teste.Um@Exemplo.com , teste.dois@exemplo.com,invalido " });
-    assert.deepEqual(c.modulesPreview, { all: false, emails: ["teste.um@exemplo.com", "teste.dois@exemplo.com"] });
-    assert.equal(canPreviewModules(c, "TESTE.UM@exemplo.com"), true);
-    assert.equal(canPreviewModules(c, "outra@exemplo.com"), false);
-    assert.equal(canPreviewModules(c, ""), false);
-    assert.equal(canPreviewModules(c, null), false);
-  });
-
-  test("“all” libera para todas as contas com acesso", () => {
-    const c = readConfig({ NODE_ENV: "production", MVF_PREVIEW_MODULES: "ALL" });
-    assert.equal(canPreviewModules(c, "qualquer@exemplo.com"), true);
-  });
-
-  test("a prévia não muda o modo de autenticação nem abre o app sem Supabase", () => {
+describe("sem prévia de módulos para contas reais (D194)", () => {
+  test("MVF_PREVIEW_MODULES não existe mais na configuração nem muda o modo de autenticação", () => {
     const c = readConfig({ NODE_ENV: "production", MVF_PREVIEW_MODULES: "all", MVF_DEMO_MODE: "true" });
     assert.equal(c.authMode, "unconfigured");
+    assert.equal("modulesPreview" in c, false);
+  });
+
+  test("nenhum código do app lê a prévia; tela de exemplo só no modo demo local", () => {
+    for (const f of ["src/components/demo/demo-module.tsx", "src/app/(app)/layout.tsx", "src/lib/products/access.ts", "src/lib/studio-ai/access.ts", "src/lib/aulas-r2/server.ts"]) {
+      const src = readFileSync(f, "utf8");
+      assert.doesNotMatch(src, /canPreviewModules|MVF_PREVIEW_MODULES|modulesPreview/, f);
+    }
+    assert.match(readFileSync("src/components/demo/demo-module.tsx", "utf8"), /if \(viewer\.kind === "demo"\) return <>\{children\}<\/>;\n  return <FeaturePlaceholder/);
+    assert.doesNotMatch(readFileSync("src/app/(app)/layout.tsx", "utf8").split("const state = await loadStudentState")[1], /<DemoProvider>/, "conta real nunca recebe DemoProvider");
   });
 });

@@ -33,7 +33,7 @@ Informados manualmente pela equipe MVF. **Não são sincronizados com o TikTok S
 
 | Acesso | Vê | Estúdio IA |
 |---|---|---|
-| Demo local / prévia (`MVF_PREVIEW_MODULES`) | Tudo: selecionados, rascunho NUMI e demonstrativos (rotulados) | Sim |
+| Demo local (a prévia `MVF_PREVIEW_MODULES` não existe mais, D194) | Tudo: selecionados, rascunho NUMI e demonstrativos (rotulados) | Sim |
 | Aluna com acesso ativo | Só oficiais **aprovados** (os selecionados). Demonstrativo ou rascunho por URL = 404 | “Estúdio IA em breve” (botão desabilitado) |
 | Sem acesso | “Em breve” | — |
 

@@ -1,14 +1,11 @@
 import { Suspense } from "react";
 import { getViewer } from "@/lib/auth/viewer";
-import { canPreviewModules, readConfig } from "@/lib/config/env";
 import { FeaturePlaceholder } from "@/components/feature-placeholder";
 import PageLoading from "@/app/(app)/loading";
 
 /**
- * Mostra o módulo de DEMONSTRAÇÃO no modo demo local ou, para contas reais,
- * só com prévia autorizada em MVF_PREVIEW_MODULES (decidido NO SERVIDOR).
- * Para alunas reais, o módulo ainda não tem dados: aparece o “Em breve” honesto.
- * Assim nenhum dado mock é renderizado nem enviado em produção.
+ * Mostra o módulo de DEMONSTRAÇÃO só no modo demo LOCAL (decidido NO SERVIDOR). Conta real (aluna ou equipe)
+ * vê sempre o “Em breve” honesto: nenhum dado de exemplo é renderizado nem enviado em produção (D194, sem prévia).
  */
 export function DemoModule({ featureId, children }: { featureId: string; children: React.ReactNode }) {
   return (
@@ -21,7 +18,5 @@ export function DemoModule({ featureId, children }: { featureId: string; childre
 async function Gate({ featureId, children }: { featureId: string; children: React.ReactNode }) {
   const viewer = await getViewer();
   if (viewer.kind === "demo") return <>{children}</>;
-  // Prévia autorizada no servidor (MVF_PREVIEW_MODULES) para contas reais com acesso ativo.
-  if (viewer.kind === "member" && canPreviewModules(readConfig(), viewer.email)) return <>{children}</>;
   return <FeaturePlaceholder featureId={featureId} />;
 }

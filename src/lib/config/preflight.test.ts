@@ -119,10 +119,10 @@ describe("preflight: MVF SCALE e Gestão real (Etapa 06)", () => {
   });
 });
 
-test("produção: prévia de módulos para todas é erro; canal oficial vem de legal.ts (D172)", () => {
+test("produção: prévia de módulos não tem mais efeito (D194, aviso); canal oficial vem de legal.ts (D172)", () => {
   const prod = { NODE_ENV: "production", NEXT_PUBLIC_SUPABASE_URL: "https://exemplo.supabase.co", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_x", SUPABASE_SERVICE_ROLE_KEY: "x", APP_BASE_URL: "https://app.exemplo.com" };
   const r = checkEnv({ ...prod, MVF_PREVIEW_MODULES: "all" }, "producao");
-  assert.ok(r.some((c) => c.key === "MVF_PREVIEW_MODULES" && c.level === "error"));
+  assert.ok(r.some((c) => c.key === "MVF_PREVIEW_MODULES" && c.level === "warn"));
   assert.equal(checkEnv(prod, "producao").find((c) => c.key === "legal.ts › supportChannel"), undefined, "canal oficial definido (D175)");
   const same = checkEnv({ ...prod, MVF_SUPPORT_CONTACT_URL: "https://wa.me/5548998138056" }, "producao").filter((c) => c.key === "MVF_SUPPORT_CONTACT_URL");
   assert.deepEqual(same, [], "URL de produção igual ao canal oficial: sem aviso");
@@ -151,12 +151,14 @@ test("preflight com a configuração final de produção (A7 = manter, D175)", (
 test("aulas no R2 (D183): modo, credencial de leitura e escrita fora da hospedagem — sem exibir valores", () => {
   const base = { NEXT_PUBLIC_SUPABASE_URL: "https://exemplo.supabase.co", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_x" };
   const r2 = { R2_ACCOUNT_ID: "0123456789abcdef0123456789abcdef", R2_BUCKET_NAME: "mvf-aulas", R2_READ_ACCESS_KEY_ID: "id-leitura", R2_READ_SECRET_ACCESS_KEY: "segredo-leitura" };
-  const on = checkEnv({ ...base, MVF_AULAS_MODE: "liberado" }, "producao");
+  assert.ok(checkEnv(base, "producao").some((f) => f.level === "warn" && f.key === "R2_READ_ACCESS_KEY_ID"), "padrão liberado sem R2: aviso");
+  const on = checkEnv({ ...base, MVF_AULAS: "liberado" }, "producao");
   assert.ok(on.some((f) => f.level === "error" && f.key === "R2_READ_ACCESS_KEY_ID"));
-  const ok = checkEnv({ ...base, ...r2, MVF_AULAS_MODE: "equipe" }, "producao");
+  const ok = checkEnv({ ...base, ...r2, MVF_AULAS: "equipe" }, "producao");
   assert.ok(ok.some((f) => f.level === "ok" && f.key === "R2_READ_ACCESS_KEY_ID"));
   assert.ok(!JSON.stringify(ok).includes("segredo-leitura") && !JSON.stringify(ok).includes("id-leitura"));
   const write = checkEnv({ ...base, ...r2, R2_UPLOAD_SECRET_ACCESS_KEY: "escrita" }, "producao");
   assert.ok(write.some((f) => f.level === "error" && f.key === "R2_UPLOAD_SECRET_ACCESS_KEY"));
-  assert.ok(checkEnv({ ...base, MVF_AULAS_MODE: "todas" }, "producao").some((f) => f.level === "error" && f.key === "MVF_AULAS_MODE"));
+  assert.ok(checkEnv({ ...base, MVF_AULAS: "todas" }, "producao").some((f) => f.level === "error" && f.key === "MVF_AULAS"));
+  assert.ok(checkEnv({ ...base, ...r2, MVF_AULAS_MODE: "desligado" }, "producao").some((f) => f.level === "warn" && f.key === "MVF_AULAS_MODE"), "variável antiga: sem efeito");
 });

@@ -9,7 +9,6 @@ import { requirePrivateAccess } from "@/lib/auth/viewer";
 import { loadStudentState } from "@/lib/data/student-repo";
 import { primaryRole } from "@/lib/auth/permissions";
 import { greetingName } from "@/lib/greeting";
-import { canPreviewModules, readConfig } from "@/lib/config/env";
 import { StudioSessionProvider } from "@/components/estudio/studio-store";
 import { scaleShellState } from "@/lib/plano-scale/server";
 import { ScaleBootOffer } from "@/components/plano-scale/scale-boot-offer";
@@ -62,30 +61,19 @@ async function PrivateApp({ children }: { children: React.ReactNode }) {
     initials: initialsOf(name),
     role: primaryRole(viewer.roles),
     roles: viewer.roles,
-    modulesPreview: canPreviewModules(readConfig(), viewer.email),
     aulas: aulasViewFor(toAulasViewer(viewer), readAulasMode(process.env)) === "real",
   };
 
   return (
     <SessionProvider viewer={clientViewer}>
       <PlanProvider persistence={{ kind: "server", initial: state }}>
-        {clientViewer.modulesPreview ? (
-          // Prévia: estado de exemplo dos módulos em memória; plano e progresso seguem no servidor.
-          <DemoProvider>
-            <AppShell scalePlan={scalePlan}>
-              {scaleOffer}
-              {children}
-            </AppShell>
-          </DemoProvider>
-        ) : (
-          // Estúdio IA (D193): rascunhos e envios do Marketplace/Virais em memória da sessão (nada de exemplo).
-          <StudioSessionProvider>
-            <AppShell scalePlan={scalePlan}>
-              {scaleOffer}
-              {children}
-            </AppShell>
-          </StudioSessionProvider>
-        )}
+        {/* Conta real: nunca DemoProvider (D194). Estúdio IA: rascunhos e envios em memória da sessão (D193). */}
+        <StudioSessionProvider>
+          <AppShell scalePlan={scalePlan}>
+            {scaleOffer}
+            {children}
+          </AppShell>
+        </StudioSessionProvider>
       </PlanProvider>
     </SessionProvider>
   );

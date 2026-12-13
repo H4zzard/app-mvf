@@ -44,7 +44,7 @@ const HELP_ICONS: LucideIcon[] = [LifeBuoy, BookOpen, ShieldCheck, KeyRound];
 /**
  * Perfil — central de conta, evolução e ajuda (substitui o antigo menu “Mais”).
  * Disponível para todas as contas; partes de demonstração só aparecem quando a
- * demo (ou a prévia autorizada no servidor) está ativa. Não inventa avatar,
+ * demo LOCAL está ativa (conta real nunca vê XP, ranking ou exemplo, D194). Não inventa avatar,
  * e-mail, plano, prazo ou benefício: só mostra o que a sessão confirma.
  */
 export function ProfileView() {
@@ -93,7 +93,8 @@ export function ProfileView() {
 
       {/* Minha evolução */}
       <Section id="perfil-evolucao" title="Minha evolução">
-        <PointsRow />
+        {/* XP/nível: regras de pontos ainda não definidas → só na demo local (D194); conta real não vê pontos. */}
+        {demo ? <PointsRow /> : null}
         {EVOLUTION_LINKS.map((l) => (
           <LinkRow key={l.href} link={l} icon={EVOLUTION_ICONS[l.navId]} soon={isItemSoon(getNavItem(l.navId), modulesPreview)} />
         ))}

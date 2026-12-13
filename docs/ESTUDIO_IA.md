@@ -178,8 +178,8 @@ Roteiros. O selo decorativo do cabeçalho foi removido (D129).
 
 ## Liberação oficial e consumo persistente (D193)
 
-- **Quem vê:** `MVF_ESTUDIO` = `todas` (padrão: toda aluna com acesso ativo) | `previa` (só equipe com
-  `MVF_PREVIEW_MODULES`) | `desligado`. Decisão pura `decideStudio` (`src/lib/studio-ai/gate.ts`) + `studioAccess()`
+- **Quem vê:** `MVF_ESTUDIO` = `todas` (padrão: toda aluna com acesso ativo) | `equipe` (antigo `previa`: só papéis de
+  equipe, D194) | `desligado`. Decisão pura `decideStudio` (`src/lib/studio-ai/gate.ts`) + `studioAccess()`
   (`access.ts`, server-only: `getViewer` + `my_access`). Páginas atrás de `<StudioGate>`; Server Action reconfere.
   Aluna real: escopo `publicado` (só produtos oficiais aprovados, nunca fixture). Demo local continua com tudo.
 - **Estado:** `StudioSessionProvider` (`src/components/estudio/studio-store.tsx`), em memória; componentes usam

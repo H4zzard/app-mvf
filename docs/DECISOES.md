@@ -1192,3 +1192,13 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     Agora toda conta real usa o escopo `publicado` no Estúdio (com ou sem prévia), o Estúdio ignora produto fora do
     próprio catálogo e o Marketplace só oferece o envio para produto que o Estúdio aceita (“Só produtos oficiais”).
     `/privacidade` passou a citar o Estúdio IA na frase de tratamento fora do Brasil (descrição, não aprovação).
+
+- **D194 · Produção sem dependência demonstrativa (13/12/2026, autorização expressa do operador).**
+  - `MVF_PREVIEW_MODULES` deixou de existir no código (`canPreviewModules` removida). Em produção ela estava `all`, o que
+    entregava telas de exemplo (Comunidade, Lives, XP/ranking, Central do Suporte) a todas as alunas reais.
+  - Conta real nunca recebe `DemoProvider`; `DemoModule` mostra exemplo só no modo demo LOCAL; Perfil não mostra XP/nível
+    a conta real (regras de pontos não definidas). Telas sem dado real: “Em breve” honesto.
+  - Aulas: nova `MVF_AULAS` (vazio = liberado | equipe | desligado). A antiga `MVF_AULAS_MODE` (padrão desligado) não tem
+    efeito: a área real não pode voltar a “Em breve” porque a prévia saiu. Estúdio: `MVF_ESTUDIO=previa` vira `equipe`
+    (papéis de equipe). Produtos: conta real sempre escopo `publicado`. Menu: Aulas, Estúdio IA e Suporte “disponíveis”
+    (o servidor continua decidindo cada tela). Preflight: variáveis antigas viram aviso “sem efeito”.

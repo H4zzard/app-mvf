@@ -226,15 +226,15 @@ test("Server Action do Estúdio: reautoriza no servidor, valida entrada e recarr
 describe("Estúdio liberado para as alunas (D193)", () => {
   test("MVF_ESTUDIO: padrão = todas; prévia e desligado; demo sempre; sem sessão/sem acesso nunca", () => {
     assert.equal(readStudioRelease({}), "todas");
-    assert.equal(readStudioRelease({ MVF_ESTUDIO: "previa" }), "previa");
+    assert.equal(readStudioRelease({ MVF_ESTUDIO: "equipe" }), "equipe");
     assert.equal(readStudioRelease({ MVF_ESTUDIO: "desligado" }), "desligado");
     assert.equal(readStudioRelease({ MVF_ESTUDIO: "qualquer" }), "todas");
-    const member = { kind: "member", preview: false } as const;
+    const member = { kind: "member", staff: false } as const;
     assert.deepEqual(decideStudio(member, "todas"), { scope: "publicado" }, "aluna real: só produtos oficiais aprovados");
-    assert.deepEqual(decideStudio({ kind: "member", preview: true }, "todas"), { scope: "publicado" }, "prévia (inclusive `all`) nunca abre exemplo a conta real");
-    assert.equal(decideStudio(member, "previa"), null);
-    assert.deepEqual(decideStudio({ kind: "member", preview: true }, "previa"), { scope: "publicado" });
-    assert.equal(decideStudio({ kind: "member", preview: true }, "desligado"), null);
+    assert.deepEqual(decideStudio({ kind: "member", staff: true }, "todas"), { scope: "publicado" }, "equipe também só vê oficiais aprovados");
+    assert.equal(decideStudio(member, "equipe"), null);
+    assert.deepEqual(decideStudio({ kind: "member", staff: true }, "equipe"), { scope: "publicado" });
+    assert.equal(decideStudio({ kind: "member", staff: true }, "desligado"), null);
     assert.deepEqual(decideStudio({ kind: "demo" }, "desligado"), { scope: "completo" });
     assert.equal(decideStudio({ kind: "other" }, "todas"), null);
   });

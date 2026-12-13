@@ -3,7 +3,8 @@
 Situação em 09/12/2026. Estes módulos existem só na demonstração local (`MVF_DEMO_MODE=true`, estado em memória,
 `src/lib/demo/store.ts`). Para alunas reais aparecem como “Em breve” (`DemoModule`, decidido no servidor).
 
-**Regra:** não usar `MVF_PREVIEW_MODULES=all` para “abrir” módulo incompleto. O preflight acusa ERRO em produção (D172).
+**Regra (D194):** não existe mais prévia para contas reais (`MVF_PREVIEW_MODULES` removida do código). Aulas, Estúdio IA,
+Produtos, Vídeos Virais, Perfil e Nina já são reais e não dependem de nenhuma variável de demonstração.
 Nenhum dado fictício chega a aluna real.
 
 Legenda das colunas: **Banco** = tabelas/funções/RLS que faltam; **Conteúdo** = o que a equipe precisa fornecer;

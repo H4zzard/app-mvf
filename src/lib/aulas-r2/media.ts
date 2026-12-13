@@ -67,17 +67,19 @@ export function isSafeObjectKey(key: string): boolean {
 /* ------------------------------ Portão ------------------------------ */
 
 /**
- * `MVF_AULAS_MODE` (servidor):
- *  - desligado (padrão): alunas reais veem “Em breve” (como antes);
+ * `MVF_AULAS` (servidor, D194):
+ *  - liberado (PADRÃO, vazio): toda conta com acesso ativo (compra Kiwify, liberação manual ou equipe);
  *  - equipe: só papéis de equipe (admin, expert, suporte, moderação) veem as aulas reais;
- *  - liberado: toda conta com acesso ativo (compra Kiwify, liberação manual ou equipe).
- * Contas da prévia (`MVF_PREVIEW_MODULES`) também veem as aulas reais.
+ *  - desligado: ninguém (alunas veem “Em breve”) — interruptor explícito.
+ * A variável antiga `MVF_AULAS_MODE` (padrão desligado) e a prévia `MVF_PREVIEW_MODULES` não têm mais efeito:
+ * aula pronta nunca volta a “Em breve” por causa de configuração antiga.
  */
 export type AulasMode = "desligado" | "equipe" | "liberado";
 
 export function readAulasMode(env: Record<string, string | undefined>): AulasMode {
-  const v = (env.MVF_AULAS_MODE ?? "").trim().toLowerCase();
-  return v === "equipe" || v === "liberado" ? v : "desligado";
+  const v = (env.MVF_AULAS ?? "").trim().toLowerCase();
+  if (["desligado", "off", "false", "0", "nao", "não"].includes(v)) return "desligado";
+  return v === "equipe" ? "equipe" : "liberado";
 }
 
 const STAFF = new Set(["admin", "expert", "support", "moderator"]);
@@ -87,14 +89,14 @@ export type AulasView = "demo" | "real" | "placeholder";
 export type AulasViewer =
   /** `realPreview`: só no desenvolvimento local (modo demo + MVF_AULAS_DEMO_REAIS=true), para testar o player real. */
   | { kind: "demo"; realPreview?: boolean }
-  | { kind: "member"; roles: readonly string[]; preview: boolean }
+  | { kind: "member"; roles: readonly string[] }
   | { kind: "anonymous" | "denied" | "unconfigured" };
 
 /** Qual área de aulas esta pessoa vê. Decidido no servidor; sem acesso ativo, nunca “real”. */
 export function aulasViewFor(viewer: AulasViewer, mode: AulasMode): AulasView {
   if (viewer.kind === "demo") return viewer.realPreview ? "real" : "demo";
   if (viewer.kind !== "member") return "placeholder";
-  if (mode === "liberado" || viewer.preview) return "real";
+  if (mode === "liberado") return "real";
   if (mode === "equipe" && viewer.roles.some((r) => STAFF.has(r))) return "real";
   return "placeholder";
 }

@@ -76,7 +76,7 @@ export const NAV_ITEMS: NavigationItem[] = [
     href: "/aulas",
     icon: CirclePlay,
     group: "aprender",
-    status: "soon",
+    status: "available",
     description:
       "Biblioteca completa de aulas do método, sempre disponível independentemente do seu plano.",
   },
@@ -99,7 +99,7 @@ export const NAV_ITEMS: NavigationItem[] = [
     href: "/estudio-ia",
     icon: Sparkles,
     group: "criar",
-    status: "soon",
+    status: "available",
     description:
       "Prompts, roteiros, personagens e cenas para usar no Google Flow, em português e inglês.",
   },
@@ -215,7 +215,7 @@ export const NAV_ITEMS: NavigationItem[] = [
     href: "/suporte",
     icon: LifeBuoy,
     group: "conta",
-    status: "soon",
+    status: "available",
     description: "Atendimento individual com a equipe.",
   },
   {
