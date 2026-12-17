@@ -288,7 +288,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Atualização só pela política pura `src/lib/app-update/policy.ts`. Trabalho importante registra-se em
   `src/lib/app-update/busy.ts` (`whileBusy`/`registerBusySource`/`setBusy`) ou marca `data-mvf-unsaved` na tela.
 - Mudou armazenamento no aparelho? Atualize `DEVICE_STORAGE` em `legal.ts` (há teste). Aviso de dados agora v5 (D180).
-- PWA (D181): manifesto em `src/config/pwa.ts`; nunca trocar `id`/`scope`; ícones só da logo oficial (`public/pwa/`).
+- PWA (D181/D197): manifesto em `src/config/pwa.ts`; nunca trocar `id`/`scope`. Ícones = monograma do app (quadrado inteiro
+  vinho `--brand`, “MVF” branco, `any` + `maskable`, em `public/pwa/mvf-*`), NUNCA a logo da NUMI (há teste).
   Na Vercel NÃO definir `deploymentId` no config (a Skew Protection define; valor diferente aborta o build).
 
 ## Jornada da Dani — quiz, montando o plano, boas-vindas (etapa 02, D185)

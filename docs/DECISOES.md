@@ -1242,3 +1242,12 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - Ajuste da validação em produção (13/12/2026): a aba aberta antes do reinício já era recusada (nada gravado), mas com a
     mensagem do aviso de dados, porque o reinício também limpa a ciência. As Actions da jornada agora conferem a época
     (`staleEpoch`) ANTES do aviso e respondem “Sua jornada foi reiniciada pela equipe. Recarregue a página…” (há teste).
+- **D197 · Ícone do app instalado = monograma MVF, não a logo da NUMI (17/12/2026, pedido do operador).**
+  - Substitui a parte de D181 que fazia os ícones a partir de `logo-numi.jpg`. O app é da MVF: ao instalar e ao abrir, nada
+    de logo da NUMI.
+  - Desenho: o mesmo monograma das telas de entrada (`PublicShell`): quadrado inteiro no vinho `--brand` (`#b3173b`),
+    opaco, sem borda ou transparência, e “MVF” em branco, Plus Jakarta Sans 800 (a fonte do app), centralizado e dentro da
+    área segura (≈ 59% da largura). Gerado no Chrome com a fonte do build; 192, 512, Apple 180 e favicon 16/32/48.
+  - Manifesto com `purpose: "maskable"` além de `any`: o Android recorta no formato do aparelho em vez de encolher o ícone
+    sobre fundo branco (eram as “rebarbas brancas”). Nomes de arquivo novos (`mvf-*`) para não reaproveitar cache.
+  - `BRAND.logoSrc` (logo da NUMI) continua só onde é conteúdo da NUMI (área de membros); `id`/`scope` não mudaram.

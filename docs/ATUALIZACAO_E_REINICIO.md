@@ -195,11 +195,16 @@ Variáveis do deploy que a expert vai abrir (Vercel → Settings → Environment
   - nome “App MVF”, nome curto “MVF”;
   - `id` e `scope` `/`, fixos: trocar o id faria o celular ver outro app;
   - abre em `/inicio`, em modo `standalone`;
-  - tema `#800020` e fundo `#FAF9F6`.
-- **Ícones:** a logo oficial `public/area-membros/logo-numi.jpg` apenas redimensionada, sem logo nova:
-  - `public/pwa/icon-192.png` (192×192);
-  - `public/pwa/icon-512.png` (512×512);
-  - `public/pwa/apple-touch-icon.png` (180×180).
+  - tema e fundo `#150a0e` (fundo escuro da Dani, D184).
+- **Ícones (D197):** monograma do app, NUNCA a logo da NUMI. Quadrado inteiro no vinho `#b3173b` (`--brand`), opaco e sem
+  borda, com “MVF” em branco (Plus Jakarta Sans 800) no centro, dentro da área segura; declarados `any` e `maskable`:
+  - `public/pwa/mvf-icon-192.png` (192×192);
+  - `public/pwa/mvf-icon-512.png` (512×512);
+  - `public/pwa/mvf-apple-touch-icon.png` (180×180);
+  - `src/app/favicon.ico` (16, 32 e 48 px, mesmo desenho).
+- **Quem já instalou:** o Android troca o ícone e a tela de abertura sozinho quando o Chrome confere o manifesto de novo
+  (pode levar até cerca de um dia). No iPhone o ícone da tela inicial não se atualiza: é preciso remover o atalho e
+  adicionar de novo pelo Safari (Compartilhar → Adicionar à Tela de Início).
 - **iPhone:**
   - o app abre em tela cheia;
   - a barra de status fica em `default`: o conteúdo começa abaixo dela e o layout não muda;

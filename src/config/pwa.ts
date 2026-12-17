@@ -1,6 +1,7 @@
 /**
- * Instalação do app (PWA, D181). Fonte única do manifesto e dos ícones. Os ícones são a logo
- * oficial (`BRAND.logoSrc`) apenas redimensionada — nunca uma logo nova. Puro (usado por teste).
+ * Instalação do app (PWA, D181 → D197). Fonte única do manifesto e dos ícones. Desde D197 o ícone é a
+ * marca do APP (não a da NUMI): quadrado inteiro no vinho `--brand` com “MVF” em branco, o mesmo
+ * monograma das telas de entrada. Puro (usado por teste).
  */
 import { BRAND } from "./brand.ts";
 
@@ -8,12 +9,20 @@ import { BRAND } from "./brand.ts";
 export const PWA_THEME_COLOR = "#150a0e";
 export const PWA_BACKGROUND_COLOR = "#150a0e";
 
+/** Vinho da marca (`--brand` em globals.css): fundo do ícone, de ponta a ponta (sem borda branca). */
+export const PWA_ICON_COLOR = "#b3173b";
+
 export const PWA_ICONS = {
-  /** Gerados de `public/area-membros/logo-numi.jpg` (1080×1080) por redimensionamento simples. */
-  source: "/area-membros/logo-numi.jpg",
-  icon192: "/pwa/icon-192.png",
-  icon512: "/pwa/icon-512.png",
-  apple: "/pwa/apple-touch-icon.png",
+  /**
+   * Monograma do app (D197): fundo `PWA_ICON_COLOR` preenchendo o quadrado inteiro, opaco, e “MVF” em
+   * branco (Plus Jakarta Sans 800, a fonte do app) no centro, dentro da área segura do Android (o texto
+   * ocupa ~59% da largura), então serve também como `maskable`. Nomes novos para o celular não reaproveitar
+   * em cache o ícone antigo da NUMI.
+   */
+  source: "monograma MVF",
+  icon192: "/pwa/mvf-icon-192.png",
+  icon512: "/pwa/mvf-icon-512.png",
+  apple: "/pwa/mvf-apple-touch-icon.png",
 } as const;
 
 export interface PwaManifest {
@@ -28,7 +37,7 @@ export interface PwaManifest {
   display: "standalone";
   theme_color: string;
   background_color: string;
-  icons: { src: string; sizes: string; type: string; purpose: "any" }[];
+  icons: { src: string; sizes: string; type: string; purpose: "any" | "maskable" }[];
 }
 
 /**
@@ -48,9 +57,12 @@ export function pwaManifest(): PwaManifest {
     display: "standalone",
     theme_color: PWA_THEME_COLOR,
     background_color: PWA_BACKGROUND_COLOR,
+    // `maskable`: o Android recorta no formato do aparelho sem encolher o ícone sobre fundo branco.
     icons: [
       { src: PWA_ICONS.icon192, sizes: "192x192", type: "image/png", purpose: "any" },
       { src: PWA_ICONS.icon512, sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: PWA_ICONS.icon192, sizes: "192x192", type: "image/png", purpose: "maskable" },
+      { src: PWA_ICONS.icon512, sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }
