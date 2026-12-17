@@ -17,9 +17,22 @@ const EXPECTED = [
   { id: "bola-spinner-voadora-led", file: "Bola Spinner Voadora", price: "R$ 25,50", cents: 2550, rating: 4.8, count: 196, img: "/produtos/bola-spinner-voadora-led.webp" },
   { id: "pos-sol-timmi-beauty-gel", file: "Pós-sol TIMMI BEAUTY", price: "R$ 56,99", cents: 5699, rating: 4.8, count: 312, img: "/produtos/pos-sol-timmi-beauty-gel.webp" },
   { id: "arara-guarda-roupa-dobravel", file: "Arara Guarda Roupa", price: "R$ 104,48", cents: 10448, rating: 4.9, count: 419, img: "/produtos/arara-guarda-roupa-dobravel.webp" },
+  // 17/12/2026: nº de avaliações informado ARREDONDADO (“8,7 mil”) → exibido assim, nunca como número exato.
+  { id: "balanca-digital-cozinha-10kg", file: "Balança Digital de Cozinha", price: "R$ 16,99", cents: 1699, rating: 4.9, count: 8700, label: "4,9 · 8,7 mil avaliações", img: "/produtos/balanca-digital-cozinha-10kg.webp" },
+  { id: "fita-selante-pvc-prova-dagua", file: "Fita Selante De Pvc", price: "R$ 10,49", cents: 1049, rating: 4.7, count: 82100, label: "4,7 · 82,1 mil avaliações", img: "/produtos/fita-selante-pvc-prova-dagua.webp" },
+  { id: "suporte-porta-shampoo-canto", file: "Suporte Porta Shampoo", price: "R$ 16,90", cents: 1690, rating: 4.8, count: 17600, label: "4,8 · 17,6 mil avaliações", img: "/produtos/suporte-porta-shampoo-canto.webp" },
+  { id: "torneira-gourmet-parede-inox", file: "Torneira Gourmet de Parede", price: "R$ 22,99", cents: 2299, rating: 4.8, count: 22900, label: "4,8 · 22,9 mil avaliações", img: "/produtos/torneira-gourmet-parede-inox.webp" },
+  { id: "tela-protetor-ralos-anti-inseto", file: "KIT 5-20 Pçs Tela Protetor", price: "R$ 17,59", cents: 1759, rating: 4.6, count: 32300, label: "4,6 · 32,3 mil avaliações", img: "/produtos/tela-protetor-ralos-anti-inseto.webp" },
+  { id: "formas-silicone-air-fryer-18cm", file: "1/2/3 Formas de Silicone", price: "R$ 10,00", cents: 1000, rating: 4.8, count: 168600, label: "4,8 · 168,6 mil avaliações", img: "/produtos/formas-silicone-air-fryer-18cm.webp" },
+  // Sem nota em estrelas informada: sem avaliação (nunca inventar a nota).
+  { id: "kit-15-potes-bowl-tampa", file: "Kit 15 Potes Bowl", price: "R$ 34,90", cents: 3490, rating: undefined, count: undefined, img: "/produtos/kit-15-potes-bowl-tampa.webp" },
+  { id: "jogo-talheres-25-pecas-inox", file: "Jogo De Talheres 25 Peças", price: "R$ 27,50", cents: 2750, rating: 4.9, count: 28800, label: "4,9 · 28,8 mil avaliações", img: "/produtos/jogo-talheres-25-pecas-inox.webp" },
+  // Faixa de preço informada (“entre R$ 29,99 e 54,99”).
+  { id: "mangueira-magica-flexivel", file: "Mangueira Mágica", price: "R$ 29,99 a R$ 54,99", cents: 2999, rating: 4.7, count: 30800, label: "4,7 · 30,8 mil avaliações", img: "/produtos/mangueira-magica-flexivel.webp" },
+  { id: "manta-sofa-luxo-210x120", file: "Manta Para Sofá Luxo", price: "R$ 29,98", cents: 2998, rating: 4.6, count: 111900, label: "4,6 · 111,9 mil avaliações", img: "/produtos/manta-sofa-luxo-210x120.webp" },
 ];
 
-test("seção Produtos selecionados: exatamente os 5 produtos, na ordem informada", () => {
+test("seção Produtos selecionados: exatamente os 15 produtos, na ordem informada", () => {
   const sel = productCatalog.collection("selecionados");
   assert.deepEqual(
     sel.map((p) => p.id),
@@ -36,6 +49,8 @@ test("preços, notas e avaliações exatos (sem arredondar; avaliações ≠ ven
     assert.equal(commercialInfo(p).price.label, e.price, e.id);
     assert.equal(p.rating?.value, e.rating, e.id);
     assert.equal(p.rating?.count, e.count, e.id);
+    if ("label" in e && e.label) assert.equal(ratingLabel(p.rating!), e.label, e.id);
+    if (e.rating === undefined) assert.equal(visibleRating(p), null, `${e.id}: sem nota informada, sem avaliação na tela`);
     assert.ok(p.dataSource && /manualmente/.test(p.dataSource), "origem das informações registrada");
     assert.match(dataSourceNote(p)!, /Não é atualizado em tempo real com o TikTok Shop/);
   }
@@ -57,7 +72,7 @@ test("imagens: arquivo real em public/, nome do arquivo original corresponde ao 
   }
 });
 
-test("nenhuma comissão, desconto, link ou promessa nos 5 produtos", () => {
+test("nenhuma comissão, desconto, link ou promessa nos produtos selecionados", () => {
   for (const e of EXPECTED) {
     const p = productCatalog.get(e.id)!;
     assert.equal(p.commission, null);
@@ -89,6 +104,18 @@ test("escopo: aluna real vê só oficiais aprovados; demo/prévia veem tudo", ()
   const published = productCatalog.published().map((p) => p.id);
   assert.deepEqual(published, EXPECTED.map((e) => e.id));
   assert.equal(visibleRating(demo), null);
+});
+
+test("faixa de preço e nº de avaliações aproximado: validação e exibição", () => {
+  const base = productCatalog.get("mangueira-magica-flexivel")!;
+  assert.equal(base.price?.maxAmountCents, 5499);
+  const bad = parseProduct({ ...base, price: { amountCents: 2999, maxAmountCents: 2999, currency: "BRL", verifiedAt: "2026-12-17" } });
+  assert.ok(bad.errors.some((e) => /maxAmountCents/.test(e)), "faixa precisa ter máximo MAIOR que o mínimo");
+  const badApprox = parseProduct({ ...base, rating: { value: 4.7, count: 30800, verifiedAt: "2026-12-17", approximate: "sim" } });
+  assert.ok(badApprox.errors.some((e) => /approximate/.test(e)));
+  assert.equal(ratingLabel({ value: 4.9, count: 15622 }), "4,9 · 15.622 avaliações", "exata continua exata");
+  assert.equal(ratingLabel({ value: 4.9, count: 1200, approximate: true }), "4,9 · 1,2 mil avaliações");
+  assert.equal(ratingLabel({ value: 4.9, count: 2000, approximate: true }), "4,9 · 2 mil avaliações");
 });
 
 test("formatação brasileira exata", () => {

@@ -164,6 +164,7 @@ function ProductEditor({ id, onClose }: { id: string | null; onClose: () => void
   const [form, setForm] = useState<Product>(initial);
   const [com, setCom] = useState({
     price: fmt(initial.price ? initial.price.amountCents / 100 : undefined),
+    priceMax: fmt(initial.price?.maxAmountCents ? initial.price.maxAmountCents / 100 : undefined),
     priceDate: initial.price?.verifiedAt ?? "",
     value: fmt(initial.commission?.value),
     type: (initial.commission?.type ?? "percentual") as CommissionType,
@@ -187,7 +188,15 @@ function ProductEditor({ id, onClose }: { id: string | null; onClose: () => void
     ...form,
     id: pid,
     images,
-    price: com.price.trim() || com.priceDate ? ({ amountCents: toCents(num(com.price)) ?? Number.NaN, currency: "BRL", verifiedAt: com.priceDate } as Product["price"]) : null,
+    price:
+      com.price.trim() || com.priceDate
+        ? ({
+            amountCents: toCents(num(com.price)) ?? Number.NaN,
+            ...(com.priceMax.trim() ? { maxAmountCents: toCents(num(com.priceMax)) ?? Number.NaN } : {}),
+            currency: "BRL",
+            verifiedAt: com.priceDate,
+          } as Product["price"])
+        : null,
     commission: com.value.trim() || com.source || com.date ? ({ value: num(com.value), type: com.type, source: com.source, verifiedAt: com.date } as Product["commission"]) : null,
   };
   const status = state.products[pid]?.status ?? (ctx.productsBase.some((p) => p.id === pid) ? statusFromApproval(ctx.productsBase.find((p) => p.id === pid)!.approval) : "rascunho");
@@ -265,6 +274,7 @@ function ProductEditor({ id, onClose }: { id: string | null; onClose: () => void
 
         <FormSection title="Comercial (só aparece com produto aprovado)">
           <TextInput label="Preço (R$)" value={com.price} onChange={(t) => setC({ price: t })} placeholder="89,90" />
+          <TextInput label="Preço máximo (só se for faixa)" value={com.priceMax} onChange={(t) => setC({ priceMax: t })} placeholder="54,99" hint="Preencha quando o preço varia (ex.: por tamanho): aparece “R$ 29,99 a R$ 54,99”." />
           <TextInput label="Preço conferido em" type="date" value={com.priceDate} onChange={(t) => setC({ priceDate: t })} />
           <TextInput label="Comissão" value={com.value} onChange={(t) => setC({ value: t })} placeholder="15" />
           <SelectInput label="Tipo de comissão" value={com.type} onChange={(t) => setC({ type: t })} options={[{ value: "percentual", label: "Percentual (%)" }, { value: "valor_fixo", label: "Valor fixo (R$)" }]} />

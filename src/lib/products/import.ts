@@ -31,9 +31,11 @@ export const PRODUCT_CSV_COLUMNS = [
   "restricoes",
   "preco",
   "preco_verificado_em",
+  "preco_maximo",
   "nota",
   "avaliacoes",
   "avaliacoes_verificadas_em",
+  "avaliacoes_aproximadas",
   "comissao_valor",
   "comissao_tipo",
   "comissao_fonte",
@@ -93,9 +95,21 @@ export function productsFromCsv(text: string): { rows: Row[]; errors: string[] }
     if (has("beneficios_aprovados")) r.approvedBenefits = listOf(get("beneficios_aprovados"));
     if (has("restricoes")) r.restrictions = listOf(get("restricoes"));
     // “142,50” → 14250 centavos (valor com mais de 2 casas é recusado pela validação, nunca arredondado).
-    if (has("preco")) r.price = { amountCents: toCents(num(get("preco"))) ?? Number.NaN, currency: "BRL", verifiedAt: get("preco_verificado_em") };
+    if (has("preco"))
+      r.price = {
+        amountCents: toCents(num(get("preco"))) ?? Number.NaN,
+        // Faixa de preço (“entre R$ 29,99 e R$ 54,99”): o menor em `preco`, o maior em `preco_maximo`.
+        ...(has("preco_maximo") ? { maxAmountCents: toCents(num(get("preco_maximo"))) ?? Number.NaN } : {}),
+        currency: "BRL",
+        verifiedAt: get("preco_verificado_em"),
+      };
     if (has("nota") || has("avaliacoes"))
-      r.rating = { value: num(get("nota")), count: Number(get("avaliacoes").replace(/\./g, "")), verifiedAt: get("avaliacoes_verificadas_em") || get("preco_verificado_em") };
+      r.rating = {
+        value: num(get("nota")),
+        count: Number(get("avaliacoes").replace(/\./g, "")),
+        verifiedAt: get("avaliacoes_verificadas_em") || get("preco_verificado_em"),
+        ...(/^(sim|true|1)$/i.test(get("avaliacoes_aproximadas")) ? { approximate: true } : {}),
+      };
     if (has("comissao_valor"))
       r.commission = { value: num(get("comissao_valor")), type: get("comissao_tipo"), source: get("comissao_fonte"), verifiedAt: get("comissao_verificada_em") };
     if (has("afiliacao_status") || has("afiliacao_condicoes") || has("link_afiliacao")) {

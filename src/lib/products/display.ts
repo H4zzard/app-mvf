@@ -52,8 +52,18 @@ export function formatCents(cents: number): string {
 export const formatRating = (v: number) => v.toFixed(1).replace(".", ",");
 /** 15622 → “15.622”. */
 export const formatCount = (n: number) => thousands(String(Math.trunc(n)));
-/** “4,9 · 254 avaliações” (avaliações, nunca vendas). */
-export const ratingLabel = (r: { value: number; count: number }) => `${formatRating(r.value)} · ${formatCount(r.count)} ${r.count === 1 ? "avaliação" : "avaliações"}`;
+/** 8700 → “8,7 mil”; 168600 → “168,6 mil” (quantidade informada arredondada, como no TikTok Shop). */
+export const formatCountApprox = (n: number) => {
+  if (n < 1000) return formatCount(n);
+  if (n < 1_000_000) return `${(Math.round(n / 100) / 10).toFixed(1).replace(".", ",").replace(",0", "")} mil`;
+  return `${(Math.round(n / 100_000) / 10).toFixed(1).replace(".", ",").replace(",0", "")} mi`;
+};
+/** “4,9 · 254 avaliações” (avaliações, nunca vendas); aproximada: “4,9 · 8,7 mil avaliações”. */
+export const ratingLabel = (r: { value: number; count: number; approximate?: boolean }) =>
+  `${formatRating(r.value)} · ${r.approximate ? formatCountApprox(r.count) : formatCount(r.count)} ${r.count === 1 ? "avaliação" : "avaliações"}`;
+/** “R$ 16,99” ou, com faixa, “R$ 29,99 a R$ 54,99”. */
+export const priceLabel = (p: { amountCents: number; maxAmountCents?: number }) =>
+  p.maxAmountCents && p.maxAmountCents > p.amountCents ? `${formatCents(p.amountCents)} a ${formatCents(p.maxAmountCents)}` : formatCents(p.amountCents);
 
 export const COLLECTION_LABEL: Record<ProductCollection, { title: string; description: string }> = {
   selecionados: { title: "Produtos selecionados", description: "Escolhidos pela equipe MVF para as suas próximas estratégias de conteúdo." },
@@ -98,7 +108,7 @@ export function commercialInfo(p: Product): CommercialInfo {
   }
   const c = p.commission;
   return {
-    price: p.price ? { label: formatCents(p.price.amountCents), confirmed: true, detail: `Conferido em ${date(p.price.verifiedAt)}` } : { label: TO_CONFIRM, confirmed: false },
+    price: p.price ? { label: priceLabel(p.price), confirmed: true, detail: `Conferido em ${date(p.price.verifiedAt)}` } : { label: TO_CONFIRM, confirmed: false },
     commission: c
       ? { label: c.type === "percentual" ? `${String(c.value).replace(".", ",")}%` : brl(c.value), confirmed: true, detail: `Conferida em ${date(c.verifiedAt)} · Fonte: ${c.source}` }
       : { label: TO_CONFIRM, confirmed: false },

@@ -108,6 +108,11 @@ function price(v: unknown, path: string, errors: string[]): Price | null {
   const cents = v.amountCents !== undefined ? (Number.isInteger(v.amountCents) ? (v.amountCents as number) : null) : typeof v.amount === "number" ? toCents(v.amount) : null;
   const ok = cents !== null && cents > 0 && v.currency === "BRL" && typeof v.verifiedAt === "string" && DATE.test(v.verifiedAt);
   if (!ok) return (errors.push(`${path}: preço exige amountCents (inteiro > 0, em centavos), currency "BRL" e verifiedAt (AAAA-MM-DD).`), null);
+  if (v.maxAmountCents !== undefined && v.maxAmountCents !== null) {
+    const max = v.maxAmountCents;
+    if (!Number.isInteger(max) || (max as number) <= cents) return (errors.push(`${path}: maxAmountCents (faixa de preço) precisa ser inteiro em centavos MAIOR que amountCents.`), null);
+    return { amountCents: cents, maxAmountCents: max as number, currency: "BRL", verifiedAt: v.verifiedAt as string };
+  }
   return { amountCents: cents, currency: "BRL", verifiedAt: v.verifiedAt as string };
 }
 
@@ -122,7 +127,11 @@ function rating(v: unknown, path: string, errors: string[]): Rating | null {
     errors.push(`${path}: avaliação exige value (0 a 5, 1 casa decimal), count (nº inteiro de avaliações) e verifiedAt (AAAA-MM-DD).`);
     return null;
   }
-  return { value: value as number, count: v.count as number, verifiedAt: v.verifiedAt as string };
+  if (v.approximate !== undefined && typeof v.approximate !== "boolean") {
+    errors.push(`${path}: approximate precisa ser true/false.`);
+    return null;
+  }
+  return { value: value as number, count: v.count as number, verifiedAt: v.verifiedAt as string, ...(v.approximate === true ? { approximate: true } : {}) };
 }
 
 function commission(v: unknown, path: string, errors: string[]): Commission | null {

@@ -108,7 +108,7 @@ export const FIELDS: Record<ContentKind, FieldSpec[]> = {
     { key: "approvedBenefits", label: "Benefícios aprovados (uma por linha)", type: "list", help: "Só alegações aprovadas pela marca. Nunca inventar." },
     { key: "restrictions", label: "Restrições e cuidados", type: "list" },
     { key: "images", label: "Imagens", type: "json", help: '[{"src":"/caminho/em/public.png","alt":"descrição","kind":"foto"}] — kind: foto ou capa-oficial.' },
-    { key: "price", label: "Preço conferido", type: "json", help: '{"amountCents":4990,"currency":"BRL","verifiedAt":"AAAA-MM-DD"} ou null (aparece “A confirmar”).' },
+    { key: "price", label: "Preço conferido", type: "json", help: '{"amountCents":4990,"currency":"BRL","verifiedAt":"AAAA-MM-DD"} ou null (aparece “A confirmar”). Faixa de preço: acrescente "maxAmountCents":5499 (maior valor).' },
     { key: "commission", label: "Comissão conferida (não aparece para as alunas)", type: "json", help: '{"value":10,"type":"percentual","source":"…","verifiedAt":"AAAA-MM-DD"} ou null.' },
     { key: "affiliation", label: "Afiliação", type: "json", help: '{"status":"a_confirmar","conditions":"","affiliateUrl":null}' },
     { key: "productUrl", label: "Link do produto (https)", type: "json", help: '"https://…" ou null.' },

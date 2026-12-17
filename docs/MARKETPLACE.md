@@ -109,8 +109,8 @@ aparece um convite para respondê-lo.
 | `images[]` | Caminho local em `/public`, com `alt` obrigatório. `kind`: `foto` ou `capa-oficial`. |
 | `shortDescription`, `description`, `howToUse` | Até 600 caracteres, o mesmo limite do Estúdio. |
 | `characteristics[]`, `approvedBenefits[]`, `restrictions[]` | Até 12 itens de 200 caracteres. |
-| `price` | `{ amountCents, currency: "BRL", verifiedAt }`. Centavos inteiros (R$ 142,50 = 14250). O antigo `amount` em reais é aceito e convertido; mais de 2 casas é recusado, nunca arredondado. |
-| `rating` | `{ value (0–5, 1 casa), count (nº de AVALIAÇÕES, não de vendas), verifiedAt }`. Só exibido em produto oficial aprovado. |
+| `price` | `{ amountCents, currency: "BRL", verifiedAt }`. Centavos inteiros (R$ 142,50 = 14250). O antigo `amount` em reais é aceito e convertido; mais de 2 casas é recusado, nunca arredondado. Faixa informada (“entre R$ 29,99 e R$ 54,99”): `maxAmountCents` (maior que `amountCents`), exibida “R$ 29,99 a R$ 54,99”; CSV `preco_maximo`. |
+| `rating` | `{ value (0–5, 1 casa), count (nº de AVALIAÇÕES, não de vendas), verifiedAt, approximate? }`. Só exibido em produto oficial aprovado. `approximate: true` quando a equipe informou a quantidade arredondada (“8,7 mil”): aparece “8,7 mil avaliações”, nunca um número exato que ninguém informou (CSV `avaliacoes_aproximadas` = sim). Sem nota informada = sem `rating` (nunca inventar a nota). |
 | `collections[]` | Seções do Explorar (hoje: `selecionados`). Demonstrativo não entra. |
 | `order` | Ordem de exibição (menor primeiro). |
 | `dataSource`, `infoUpdatedAt` | Origem das informações e data, mostradas à aluna junto do preço. |

@@ -1,11 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-17",
   "review": [
     "Nenhuma ficha oficial de produto foi entregue pela equipe até esta data.",
     "O único produto registrado foi identificado pela capa OFICIAL do módulo “NUMI: o produto exclusivo” (public/area-membros/numi-produto-exclusivo.png), cuja embalagem mostra “NUMI creme Multifuncional 3 em 1”.",
     "Tudo o que não aparece na capa ficou em branco: descrição, modo de uso, características, benefícios, restrições, preço, comissão, afiliação e links. Preencha com a equipe NUMI (modelo: docs/catalogo/modelo-produtos.csv) e valide com: npm run products -- check.",
-    "04/12/2026: 5 produtos da seção “Produtos selecionados” cadastrados com nome, imagem, preço, nota e nº de avaliações informados manualmente pela equipe MVF. Sem comissão, descrição, link ou categoria (não informados). As imagens originais estão na pasta produtos/ (fora do Git); cópias com nome estável em public/produtos/."
+    "04/12/2026: 5 produtos da seção “Produtos selecionados” cadastrados com nome, imagem, preço, nota e nº de avaliações informados manualmente pela equipe MVF. Sem comissão, descrição, link ou categoria (não informados). As imagens originais estão na pasta produtos/ (fora do Git); cópias com nome estável em public/produtos/.",
+    "17/12/2026: mais 10 produtos em “Produtos selecionados” (ordem 6 a 15) com nome, imagem, preço, nota e nº de avaliações informados manualmente pela equipe MVF. Nº de avaliações informado arredondado (“8,7 mil”): `approximate: true`, exibido assim. Mangueira Mágica com faixa de preço (R$ 29,99 a R$ 54,99, `maxAmountCents`). Kit 15 Potes sem nota em estrelas informada: sem avaliação até a equipe informar. Imagens originais em produtos/ (fora do Git); cópias com nome estável em public/produtos/."
   ],
   "products": [
     {
@@ -300,6 +301,512 @@
       "order": 5,
       "dataSource": "Informado manualmente pela equipe MVF",
       "infoUpdatedAt": "2026-12-04"
+    },
+    {
+      "id": "balanca-digital-cozinha-10kg",
+      "brand": "",
+      "name": "Balança Digital de Cozinha de 1g a 10Kg Alta Precisão",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/balanca-digital-cozinha-10kg.webp",
+          "alt": "Balança digital de cozinha branca com display azul e uma romã aberta sobre o prato",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 1699,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-17"
+      },
+      "rating": {
+        "value": 4.9,
+        "count": 8700,
+        "verifiedAt": "2026-12-17",
+        "approximate": true
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 6,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-17"
+    },
+    {
+      "id": "fita-selante-pvc-prova-dagua",
+      "brand": "",
+      "name": "Fita Selante De Pvc À Prova D 'Água Para Cozinha / Banheiro / Banheira",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/fita-selante-pvc-prova-dagua.webp",
+          "alt": "Mãos aplicando a fita selante branca na junção entre a banheira e o piso",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 1049,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-17"
+      },
+      "rating": {
+        "value": 4.7,
+        "count": 82100,
+        "verifiedAt": "2026-12-17",
+        "approximate": true
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 7,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-17"
+    },
+    {
+      "id": "suporte-porta-shampoo-canto",
+      "brand": "",
+      "name": "Suporte Porta Shampoo E Sabonete - De Canto Parede Banheiro - BNVT",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/suporte-porta-shampoo-canto.webp",
+          "alt": "Duas prateleiras pretas de canto presas na parede do banheiro, uma delas com frascos de cosméticos",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 1690,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-17"
+      },
+      "rating": {
+        "value": 4.8,
+        "count": 17600,
+        "verifiedAt": "2026-12-17",
+        "approximate": true
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 8,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-17"
+    },
+    {
+      "id": "torneira-gourmet-parede-inox",
+      "brand": "",
+      "name": "Torneira Gourmet de Parede Inox Cozinha",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/torneira-gourmet-parede-inox.webp",
+          "alt": "Torneira gourmet cromada de parede com bico flexível e medidas de 24 cm, 15 cm e 5 cm",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 2299,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-17"
+      },
+      "rating": {
+        "value": 4.8,
+        "count": 22900,
+        "verifiedAt": "2026-12-17",
+        "approximate": true
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 9,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-17"
+    },
+    {
+      "id": "tela-protetor-ralos-anti-inseto",
+      "brand": "",
+      "name": "KIT 5-20 Pçs Tela Protetor Ralos Adesivos Anti Inseto Descartáveis",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/tela-protetor-ralos-anti-inseto.webp",
+          "alt": "Mão aplicando uma tela adesiva sobre um ralo de inox",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 1759,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-17"
+      },
+      "rating": {
+        "value": 4.6,
+        "count": 32300,
+        "verifiedAt": "2026-12-17",
+        "approximate": true
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 10,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-17"
+    },
+    {
+      "id": "formas-silicone-air-fryer-18cm",
+      "brand": "",
+      "name": "1/2/3 Formas de Silicone Quadrada 18x18cm Assadeira Air Fryer e Forno Forma para Fritadeira Elétrica com Alça",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/formas-silicone-air-fryer-18cm.webp",
+          "alt": "Formas quadradas de silicone vermelha e cinza com alças, ao lado de cestos de air fryer com frango e batata",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 1000,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-17"
+      },
+      "rating": {
+        "value": 4.8,
+        "count": 168600,
+        "verifiedAt": "2026-12-17",
+        "approximate": true
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 11,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-17"
+    },
+    {
+      "id": "kit-15-potes-bowl-tampa",
+      "brand": "",
+      "name": "Kit 15 Potes Bowl Plástico com Tampa – Marmita Cozinha, Freezer, Micro-ondas e Lava-Louças.",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/kit-15-potes-bowl-tampa.webp",
+          "alt": "Quinze potes plásticos vermelhos com tampa, empilhados sobre a bancada da cozinha",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 3490,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-17"
+      },
+      "rating": null,
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 12,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-17"
+    },
+    {
+      "id": "jogo-talheres-25-pecas-inox",
+      "brand": "",
+      "name": "Jogo De Talheres 25 Peças Inox Conjunto Faqueiro Com Porta Garfos Colheres E Facas",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/jogo-talheres-25-pecas-inox.webp",
+          "alt": "Porta-talheres preto com garfos, colheres e facas de cabo preto",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 2750,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-17"
+      },
+      "rating": {
+        "value": 4.9,
+        "count": 28800,
+        "verifiedAt": "2026-12-17",
+        "approximate": true
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 13,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-17"
+    },
+    {
+      "id": "mangueira-magica-flexivel",
+      "brand": "",
+      "name": "Mangueira Mágica 15M 30M 60M Flexível 7 funções Jato Irrigação para Jardim Lavagem de Carro",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/mangueira-magica-flexivel.webp",
+          "alt": "Mangueira azul expansível enrolada com pistola de jato de várias funções",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 2999,
+        "maxAmountCents": 5499,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-17"
+      },
+      "rating": {
+        "value": 4.7,
+        "count": 30800,
+        "verifiedAt": "2026-12-17",
+        "approximate": true
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 14,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-17"
+    },
+    {
+      "id": "manta-sofa-luxo-210x120",
+      "brand": "",
+      "name": "Manta Para Sofá Luxo Gigante 210x120cm Tipo Capa Protetora De Sofá Algodão Macio Promocao",
+      "category": null,
+      "origin": "oficial",
+      "approval": "aprovado",
+      "availability": "a_confirmar",
+      "isNew": false,
+      "images": [
+        {
+          "src": "/produtos/manta-sofa-luxo-210x120.webp",
+          "alt": "Manta bege com franjas estendida sobre um sofá claro na sala",
+          "kind": "foto"
+        }
+      ],
+      "shortDescription": "",
+      "description": "",
+      "howToUse": "",
+      "characteristics": [],
+      "approvedBenefits": [],
+      "restrictions": [],
+      "price": {
+        "amountCents": 2998,
+        "currency": "BRL",
+        "verifiedAt": "2026-12-17"
+      },
+      "rating": {
+        "value": 4.6,
+        "count": 111900,
+        "verifiedAt": "2026-12-17",
+        "approximate": true
+      },
+      "commission": null,
+      "affiliation": {
+        "status": "a_confirmar",
+        "conditions": "",
+        "affiliateUrl": null
+      },
+      "productUrl": null,
+      "materialIds": [],
+      "lessonIds": [],
+      "contentTags": [],
+      "formats": [],
+      "collections": [
+        "selecionados"
+      ],
+      "order": 15,
+      "dataSource": "Informado manualmente pela equipe MVF",
+      "infoUpdatedAt": "2026-12-17"
     }
   ]
 }

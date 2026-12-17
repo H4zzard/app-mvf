@@ -34,6 +34,11 @@ export interface ProductImage {
 export interface Price {
   /** Valor em CENTAVOS (inteiro): R$ 142,50 = 14250. Nunca arredondar o valor informado. */
   amountCents: number;
+  /**
+   * Faixa de preço informada (ex.: “entre R$ 29,99 e R$ 54,99” quando o valor muda com o tamanho/variação):
+   * `amountCents` é o MENOR e `maxAmountCents` o MAIOR. Ausente = preço único.
+   */
+  maxAmountCents?: number;
   currency: "BRL";
   /** AAAA-MM-DD. */
   verifiedAt: string;
@@ -45,6 +50,11 @@ export interface Rating {
   value: number;
   /** Quantidade de avaliações (inteiro). */
   count: number;
+  /**
+   * A quantidade foi informada arredondada (ex.: “8,7 mil”, como o TikTok Shop mostra): exibida como “8,7 mil”,
+   * nunca como um número exato que ninguém informou. Ausente = quantidade exata.
+   */
+  approximate?: boolean;
   /** AAAA-MM-DD. */
   verifiedAt: string;
 }
