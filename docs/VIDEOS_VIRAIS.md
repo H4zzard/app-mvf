@@ -5,7 +5,10 @@ Esta página mostra vídeos reais em cards verticais. Cada card traz:
 - o GMV;
 - a legenda;
 - o produto;
-- o botão **Modelar vídeo**, que leva ao Estúdio IA.
+- o botão **Modelar vídeo**, que abre o pop-up de assinatura da PostIQ (D198).
+
+No fim da lista, **Ver mais vídeos** também abre o pop-up da PostIQ. Planos, preços e textos: só em
+`src/config/postiq-oferta.ts` (iguais ao site postiq.com.br; há teste).
 
 O vídeo toca dentro do app, num player HTML5. O arquivo vem do Storage privado, por uma URL temporária.
 
@@ -32,11 +35,9 @@ O vídeo toca dentro do app, num player HTML5. O arquivo vem do Storage privado,
   2. pega o caminho do catálogo;
   3. gera a URL temporária com a chave de serviço (que nunca vai ao navegador).
 - **Nenhum byte de vídeo passa pela Vercel.** O navegador baixa direto do Storage, por requisições parciais (`Range`).
-- **"Modelar vídeo" só leva o que está cadastrado:** vídeo, produto, legenda e roteiro autorizado.
-  - O app **não analisa** o vídeo.
-  - A legenda e o roteiro aparecem como referência e nunca viram fala sozinhos.
-  - O preço nunca vai para o Estúdio.
-  - Enquanto o Estúdio estiver "Em breve" para alunas, o botão fica desabilitado com esse aviso.
+- **"Modelar vídeo" abre o pop-up da PostIQ (D198), nunca o Estúdio.** A PostIQ é um aplicativo à parte, com assinatura
+  mensal. Os botões “Assinar” abrem `postiq.com.br/cadastro` em nova aba; nenhum dado da aluna é enviado.
+  - Planos e preços só os do site (Essencial, Avançado, Escala; só mensal), sem garantia nem desconto inventados.
 - **Os salvos ficam na memória da sessão** e não há persistência real. A tela diz isso.
 
 ## Arquitetura

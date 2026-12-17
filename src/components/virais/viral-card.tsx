@@ -23,20 +23,18 @@ export function ViralCard({
   onPlay,
   onToggleSave,
   onModel,
-  studioAvailable,
   showStatus,
 }: {
   card: ViralCardData;
   saved: boolean;
   onPlay: () => void;
   onToggleSave: () => void;
+  /** Abre o pop-up da PostIQ (D198): modelar vídeo é feito na PostIQ, não no app. */
   onModel: () => void;
-  studioAvailable: boolean;
   showStatus: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
   const captionId = useId();
-  const soonId = useId();
 
   return (
     <li className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-card shadow-card" data-viral-card={card.id}>
@@ -139,18 +137,12 @@ export function ViralCard({
           <button
             type="button"
             onClick={onModel}
-            disabled={!studioAvailable}
-            aria-describedby={studioAvailable ? undefined : soonId}
+            aria-haspopup="dialog"
             className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-brand px-2 text-sm font-semibold text-on-wine transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-55"
           >
             <WandSparkles aria-hidden className="size-4 shrink-0 max-[359px]:hidden" />
             Modelar vídeo
           </button>
-          {studioAvailable ? null : (
-            <p id={soonId} className="mt-1 text-center text-[0.7rem] text-muted">
-              Estúdio IA em breve
-            </p>
-          )}
         </div>
       </div>
     </li>

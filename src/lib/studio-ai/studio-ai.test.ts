@@ -248,7 +248,9 @@ describe("Estúdio liberado para as alunas (D193)", () => {
     const gate = readFileSync("src/lib/studio-ai/access.ts", "utf8");
     assert.match(gate, /^import "server-only";/);
     assert.match(gate, /await getViewer\(\)/);
-    for (const f of ["src/lib/products/access.ts", "src/app/(app)/videos-virais/page.tsx"]) assert.match(readFileSync(f, "utf8"), /studioAccess\(\)/, f);
+    assert.match(readFileSync("src/lib/products/access.ts", "utf8"), /studioAccess\(\)/);
+    // D198: Vídeos Virais não leva ao Estúdio (“Modelar vídeo” abre o pop-up da PostIQ).
+    assert.doesNotMatch(readFileSync("src/app/(app)/videos-virais/page.tsx", "utf8"), /studioAccess/);
   });
 
   test("componentes do Estúdio usam o estado do Estúdio (memória da sessão), nunca o da demo direto", () => {

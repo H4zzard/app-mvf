@@ -363,6 +363,9 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 
 - Regras e passo a passo em `docs/VIDEOS_VIRAIS.md`. Catálogo oficial `src/content/virais-oficiais.json` (só metadados e
   chaves; nunca MP4 nem URL), API em `src/lib/virais` (puro) + `server.ts` (server-only). CLI: `npm run virais -- inspect|prepare|check|import|upload`.
+- D198: “Modelar vídeo”, “Ver mais vídeos” e “Ver mais produtos” abrem o pop-up da PostIQ (`PostIqOfferDialog`), nunca o
+  Estúdio. Planos/preços/benefícios SÓ em `src/config/postiq-oferta.ts`, iguais ao site (há teste); só mensal, sem garantia.
+  Links em nova aba, nada da aluna enviado. Essa oferta é separada de `src/config/postiq.ts` (B22, ainda sem link).
 - Nunca inventar GMV, legenda, preço, visualização ou ranking; GMV é faturamento bruto (não lucro/comissão); publicar exige
   autorização de uso, miniatura e origem/data do GMV. Nada de nome/arroba/perfil do criador (o validador recusa).
 - Reprodução só pelo ID (`requestViralPlayback`), reautorizada no servidor; bucket `videos-virais` PRIVADO e sem policy;

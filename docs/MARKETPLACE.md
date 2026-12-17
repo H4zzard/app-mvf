@@ -59,6 +59,9 @@ Para ver as pendências por produto, rode `npm run products -- check`.
 
 Nova seção do Explorar: novo valor em `ProductCollection` (`types.ts`) + rótulo em `COLLECTION_LABEL` (`display.ts`).
 
+No fim de **Produtos selecionados**, **Ver mais produtos** abre o pop-up de assinatura da PostIQ (D198,
+`src/config/postiq-oferta.ts`). A página do produto continua levando ao Estúdio (“Criar conteúdo”), sem pop-up.
+
 **Salvos** (coração) e **Meus produtos** (“Quero divulgar”) são listas separadas, em memória.
 “Meus produtos” traz Criar roteiro, Animar, Ver detalhes, os materiais e Remover da lista. A interface
 diz que **a lista não faz a afiliação no TikTok Shop**.

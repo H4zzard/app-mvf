@@ -426,7 +426,7 @@ describe("interface (estático)", () => {
     assert.match(player, /retried\.current/);
     assert.match(player, /Tentar de novo/);
     assert.match(player, /expired\(\)/);
-    assert.match(library, /useLayoutEffect\(\(\) => \(\) => setOpenId\(null\)/, "tela escondida por <Activity> fecha o player");
+    assert.match(library, /useLayoutEffect\(\s*\(\) => \(\) => \{\s*setOpenId\(null\);\s*setOffer\(null\);/, "tela escondida por <Activity> fecha o player");
   });
   test("cliente nunca recebe chave de arquivo, service role ou o catálogo bruto", () => {
     for (const f of ["viral-card.tsx", "viral-player.tsx", "viral-library.tsx"]) {
@@ -445,10 +445,13 @@ describe("interface (estático)", () => {
     assert.match(card, /Modelar vídeo/);
     assert.match(player, /Não é lucro nem comissão/);
   });
-  test("Modelar vídeo tem destino real ou fica desabilitado com “em breve”", () => {
-    assert.match(library, /router\.push\(studioPathFor\(seed\.target\)\)/);
-    assert.match(card, /disabled=\{!studioAvailable\}/);
-    assert.match(card, /Estúdio IA em breve/);
+  test("Modelar vídeo e Ver mais vídeos abrem o pop-up da PostIQ (D198), nunca o Estúdio", () => {
+    assert.match(library, /setOffer\("modelar"\)/);
+    assert.match(library, /setOffer\("mais-videos"\)/);
+    assert.match(library, /<PostIqOfferDialog trigger=\{offer\}/);
+    assert.doesNotMatch(library, /studioPathFor|router\.push|studio\/seed/, "Modelar vídeo não leva ao Estúdio");
+    assert.doesNotMatch(card + player, /disabled=\{!studioAvailable\}|em breve/i, "botão sempre com destino real");
+    assert.match(library, /setOffer\(null\)/, "tela escondida por <Activity> fecha o pop-up");
   });
   test("página decide no servidor: alunas só publicados; sem publicados, “Em breve”", () => {
     const page = read("src/app/(app)/videos-virais/page.tsx");

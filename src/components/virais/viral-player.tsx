@@ -25,15 +25,14 @@ export function ViralPlayer({
   saved,
   onToggleSave,
   onModel,
-  studioAvailable,
   showStatus,
   onClose,
 }: {
   card: ViralCard;
   saved: boolean;
   onToggleSave: () => void;
+  /** Abre o pop-up da PostIQ (D198). */
   onModel: () => void;
-  studioAvailable: boolean;
   showStatus: boolean;
   onClose: () => void;
 }) {
@@ -296,14 +295,13 @@ export function ViralPlayer({
               <button
                 type="button"
                 onClick={onModel}
-                disabled={!studioAvailable}
+                aria-haspopup="dialog"
                 className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-on-wine hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-55"
               >
                 <WandSparkles aria-hidden className="size-4" />
                 Modelar vídeo
               </button>
             </div>
-            {studioAvailable ? null : <p className="text-center text-xs text-muted">O Estúdio IA ainda não está liberado: em breve.</p>}
             <p className="text-xs text-muted">Os salvos ficam só nesta sessão.</p>
           </div>
         </div>

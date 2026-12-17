@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, Info, Lightbulb, SearchX, SlidersHorizontal, Wallet } from "lucide-react";
+import { ChevronRight, Info, Lightbulb, SearchX, SlidersHorizontal, Sparkles, Wallet } from "lucide-react";
+import { PostIqOfferDialog } from "@/components/postiq/postiq-offer-dialog";
 import { usePlan } from "@/components/plan/plan-provider";
 import { ChipGroup, SearchField } from "@/components/ui/chips";
 import { Badge, DemoBadge } from "@/components/ui/badge";
@@ -40,6 +41,9 @@ export function MarketplaceView() {
     availability: "todas",
   });
   const [showFilters, setShowFilters] = useState(false);
+  // “Ver mais produtos” → pop-up da PostIQ (D198). Tela escondida por <Activity>: fecha ao sair.
+  const [offer, setOffer] = useState(false);
+  useLayoutEffect(() => () => setOffer(false), []);
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }));
   const filters: ProductFilters = { ...f, list: tab, saved, mine };
   const activeCount = activeProductFilterCount(filters);
@@ -171,6 +175,13 @@ export function MarketplaceView() {
                     {sourceNote ? <p className="text-xs text-muted">{sourceNote}</p> : null}
                   </div>
                   {grid(selected, 4)}
+                  <div className="flex flex-col items-center gap-1.5 pt-2 text-center">
+                    <Button onClick={() => setOffer(true)} aria-haspopup="dialog">
+                      <Sparkles aria-hidden className="size-4" />
+                      Ver mais produtos
+                    </Button>
+                    <p className="text-xs text-muted">Mais produtos para divulgar na PostIQ, a nossa IA de vídeos.</p>
+                  </div>
                 </section>
               ) : (
                 <EmptyState icon={Info} title="Catálogo em preparação" description="Os produtos aparecem aqui assim que a equipe cadastrar." />
@@ -239,6 +250,7 @@ export function MarketplaceView() {
           )}
         </>
       )}
+      {offer ? <PostIqOfferDialog trigger="mais-produtos" onClose={() => setOffer(false)} /> : null}
     </div>
   );
 }

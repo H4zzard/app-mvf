@@ -1251,3 +1251,14 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - Manifesto com `purpose: "maskable"` além de `any`: o Android recorta no formato do aparelho em vez de encolher o ícone
     sobre fundo branco (eram as “rebarbas brancas”). Nomes de arquivo novos (`mvf-*`) para não reaproveitar cache.
   - `BRAND.logoSrc` (logo da NUMI) continua só onde é conteúdo da NUMI (área de membros); `id`/`scope` não mudaram.
+- **D198 · Pop-up de assinatura da PostIQ em Vídeos Virais e Produtos (17/12/2026, pedido do operador).**
+  - “Modelar vídeo” (card e player) e “Ver mais vídeos” (fim da lista de Vídeos Virais) e “Ver mais produtos” (fim de
+    Produtos selecionados) abrem o pop-up da PostIQ, a IA de vídeos com avatar da MVF, que é um aplicativo à parte com
+    assinatura. “Modelar vídeo” deixa de levar ao Estúdio. A página do produto continua com “Criar conteúdo” → Estúdio.
+  - Janela centralizada (`<dialog>` nativo, nunca tela cheia): no celular os planos ficam um abaixo do outro e o conteúdo
+    rola por dentro; do tablet em diante, lado a lado. Fecha no `useLayoutEffect` de limpeza (telas em `<Activity>`).
+  - Planos = os do site postiq.com.br conferidos em 17/12/2026: Essencial R$ 69,99, Avançado R$ 129,90 (recomendado),
+    Escala R$ 249,90, só mensal; valor vira saldo consumido por segundo de vídeo. Sem anual/trimestral, sem desconto e
+    sem garantia de 7 dias (o site não oferece); rodapé “cancele quando quiser, sem multa”. Benefícios “mais vídeos
+    virais” e “mais produtos” confirmados pelo operador. Fonte única `src/config/postiq-oferta.ts` (há teste).
+  - Os botões são só links (`/cadastro`, `/login`) em nova aba: nenhum dado da aluna vai para a PostIQ.

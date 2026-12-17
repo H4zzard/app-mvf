@@ -507,7 +507,8 @@
         "Use os filtros de nicho, produto e a ordem (mais recentes ou por GMV).",
         "Toque no vídeo para assistir dentro do app; dá para pausar, ligar o som, avançar e ver em tela cheia.",
         "Toque no marcador para salvar e veja os salvos no filtro Salvos.",
-        "Para criar o seu conteúdo a partir de um vídeo, toque em Modelar vídeo: o Estúdio IA abre com o texto do vídeo como referência."
+        "Para modelar um vídeo, toque em Modelar vídeo: abrem os planos da PostIQ, a nossa IA que cria vídeos com avatar de IA a partir da foto do produto e do seu roteiro. A assinatura é feita no site da PostIQ.",
+        "No fim da lista, Ver mais vídeos também mostra os planos da PostIQ, onde há mais vídeos virais."
       ],
       "faq": [
         {
@@ -517,10 +518,14 @@
         {
           "q": "Os vídeos salvos ficam guardados",
           "a": "Por enquanto, os salvos ficam só nesta sessão e somem ao recarregar o app."
+        },
+        {
+          "q": "Quanto custa a PostIQ",
+          "a": "A PostIQ tem planos mensais (Essencial, Avançado e Escala). Os valores aparecem ao tocar em Modelar vídeo ou Ver mais vídeos, e a assinatura é feita no site da PostIQ. Dá para cancelar pelo painel da PostIQ, sem multa."
         }
       ],
       "limitations": [
-        "Modelar vídeo leva para o Estúdio só o texto cadastrado do vídeo (título, legenda, roteiro ou transcrição autorizados), nunca o vídeo em si."
+        "Modelar vídeo não abre o Estúdio IA: o vídeo é modelado na PostIQ, um aplicativo à parte com assinatura. O app não envia nenhum dado seu para a PostIQ."
       ],
       "watch": [
         "src/components/virais/viral-library.tsx"
@@ -542,7 +547,8 @@
         "Use as abas Explorar, Salvos e Meus produtos.",
         "Em Explorar, veja a seção Produtos selecionados.",
         "Toque em Ver produto para abrir os detalhes.",
-        "Nos detalhes, toque em Quero divulgar para colocar o produto em Meus produtos."
+        "Nos detalhes, toque em Quero divulgar para colocar o produto em Meus produtos.",
+        "No fim dos Produtos selecionados, Ver mais produtos mostra os planos da PostIQ, a nossa IA de vídeos, onde há mais produtos para divulgar."
       ],
       "faq": [
         {
@@ -1244,7 +1250,7 @@
         },
         {
           "q": "Onde está a PostIQ",
-          "a": "O acesso à PostIQ ainda está em preparação e aparece como em breve."
+          "a": "Os planos da PostIQ aparecem em Vídeos Virais (Modelar vídeo e Ver mais vídeos) e em Produtos (Ver mais produtos). A assinatura é feita no site da PostIQ."
         }
       ],
       "limitations": [],

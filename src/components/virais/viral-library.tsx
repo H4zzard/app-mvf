@@ -1,18 +1,15 @@
 "use client";
 
 import { useLayoutEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Bookmark, SearchX } from "lucide-react";
+import { Bookmark, SearchX, Sparkles } from "lucide-react";
 import { useOptionalDemo } from "@/components/demo/demo-provider";
-import { useOptionalStudioStore } from "@/components/estudio/studio-store";
+import { PostIqOfferDialog } from "@/components/postiq/postiq-offer-dialog";
 import { Chip } from "@/components/ui/chips";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
-import { useProductCatalog } from "@/components/marketplace/product-catalog-context";
-import { studioProductSeed } from "@/lib/products/studio-bridge";
+import type { PostIqTrigger } from "@/config/postiq-oferta";
 import { DEFAULT_VIRAL_QUERY, SORT_LABEL, VIRAL_PAGE_SIZE, filterViralCards, viralFilterOptions, type ViralQuery, type ViralSort } from "@/lib/virais/filters";
-import { studioPathFor, viralStudioSeed } from "@/lib/virais/studio-seed";
 import type { ViralCard as ViralCardData } from "@/lib/virais/types";
 import { cn } from "@/lib/cn";
 import { ViralCard } from "./viral-card";
@@ -32,36 +29,39 @@ function useSavedVirals() {
 const selectClass =
   "min-h-10 max-w-full shrink-0 rounded-lg border border-line bg-card py-0 pl-3 pr-8 text-sm font-medium text-fg hover:border-line-strong focus-visible:outline-2 focus-visible:outline-brand";
 
-/** Biblioteca de Vídeos Virais: cards verticais com GMV, legenda, produto e “Modelar vídeo”. */
-export function ViralLibrary({ cards, studioAvailable, demo }: { cards: ViralCardData[]; studioAvailable: boolean; demo: boolean }) {
-  const productCatalog = useProductCatalog();
-  const router = useRouter();
-  const studio = useOptionalStudioStore();
+/**
+ * Biblioteca de Vídeos Virais: cards verticais com GMV, legenda, produto e “Modelar vídeo”.
+ * D198: “Modelar vídeo” e “Ver mais vídeos” (fim da lista) abrem o pop-up de assinatura da PostIQ; não vão ao Estúdio.
+ */
+export function ViralLibrary({ cards, demo }: { cards: ViralCardData[]; demo: boolean }) {
   const { saved, toggle } = useSavedVirals();
   const [query, setQuery] = useState<ViralQuery>(DEFAULT_VIRAL_QUERY);
   const [limit, setLimit] = useState(VIRAL_PAGE_SIZE);
   const [openId, setOpenId] = useState<string | null>(null);
-  // Tela escondida por <Activity>: fecha o player (e para o vídeo) ao sair.
-  useLayoutEffect(() => () => setOpenId(null), []);
+  const [offer, setOffer] = useState<PostIqTrigger | null>(null);
+  // Tela escondida por <Activity>: fecha o player (e para o vídeo) e o pop-up ao sair.
+  useLayoutEffect(
+    () => () => {
+      setOpenId(null);
+      setOffer(null);
+    },
+    [],
+  );
 
   const options = useMemo(() => viralFilterOptions(cards), [cards]);
   const savedHere = saved.filter((id) => cards.some((c) => c.id === id));
   const visible = filterViralCards([...cards], query, saved);
   const shown = visible.slice(0, limit);
   const open = cards.find((c) => c.id === openId) ?? null;
-  const canModel = studioAvailable && !!studio;
   const set = <K extends keyof ViralQuery>(k: K, v: ViralQuery[K]) => {
     setQuery((q) => ({ ...q, [k]: v }));
     setLimit(VIRAL_PAGE_SIZE);
   };
 
-  function model(card: ViralCardData) {
-    if (!studio || !studioAvailable) return;
-    const linked = card.product?.marketplaceId ? productCatalog.get(card.product.marketplaceId) : undefined;
-    const seed = viralStudioSeed(card, linked ? studioProductSeed(linked) : undefined);
-    studio.dispatch({ type: "studio/seed", seed });
+  /** Modelar = PostIQ: fecha o player (se aberto) e abre o pop-up de assinatura. */
+  function model() {
     setOpenId(null);
-    router.push(studioPathFor(seed.target));
+    setOffer("modelar");
   }
 
   return (
@@ -144,8 +144,7 @@ export function ViralLibrary({ cards, studioAvailable, demo }: { cards: ViralCar
               saved={saved.includes(c.id)}
               onPlay={() => setOpenId(c.id)}
               onToggleSave={() => toggle(c.id)}
-              onModel={() => model(c)}
-              studioAvailable={canModel}
+              onModel={model}
               showStatus={demo}
             />
           ))}
@@ -158,6 +157,14 @@ export function ViralLibrary({ cards, studioAvailable, demo }: { cards: ViralCar
             Mostrar mais vídeos
           </Button>
         </div>
+      ) : visible.length && !query.onlySaved ? (
+        <div className="flex flex-col items-center gap-1.5 pt-1 text-center">
+          <Button onClick={() => setOffer("mais-videos")} aria-haspopup="dialog">
+            <Sparkles aria-hidden className="size-4" />
+            Ver mais vídeos
+          </Button>
+          <p className="text-xs text-muted">Mais vídeos virais na PostIQ, a nossa IA de vídeos.</p>
+        </div>
       ) : null}
 
       {open ? (
@@ -166,12 +173,13 @@ export function ViralLibrary({ cards, studioAvailable, demo }: { cards: ViralCar
           card={open}
           saved={saved.includes(open.id)}
           onToggleSave={() => toggle(open.id)}
-          onModel={() => model(open)}
-          studioAvailable={canModel}
+          onModel={model}
           showStatus={demo}
           onClose={() => setOpenId(null)}
         />
       ) : null}
+
+      {offer ? <PostIqOfferDialog trigger={offer} onClose={() => setOffer(null)} /> : null}
     </div>
   );
 }
