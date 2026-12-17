@@ -263,8 +263,12 @@ Status: Encerrado
 ## 12. Encaminhamento humano
 
 - **Quando:** reembolso, cobrança, erro de pagamento, matrícula não reconhecida, acesso que persiste,
-  alteração sensível de conta e reclamação.
-- **Na conversa:** aparece o cartão "Falar com a equipe".
+  alteração sensível de conta, reclamação e **pedido de atendimento humano** (assunto `humano`: “quero atendimento
+  humano”, “chama um humano”, “me passa pra um atendente”, “falar com alguém da equipe”, “WhatsApp do suporte”…;
+  “você é humana?” não conta).
+- **Na conversa:** aparece o cartão "Falar com a equipe". Também aparece SEMPRE que a resposta da Nina mandar tocar
+  em "Falar com a equipe" (`replyPointsToTeam`), mesmo se a frase da aluna não foi reconhecida: a Nina nunca cita um
+  botão que não está na tela (17/12/2026).
 - **Ao tocar:** registra o pedido no atendimento (`handoff_requested_at`) e:
   - se `MVF_SUPPORT_CONTACT_URL` estiver configurado (canal oficial verificado), mostra o link;
   - senão, diz que os canais oficiais ainda serão divulgados e que **nenhum atendente foi acionado**.

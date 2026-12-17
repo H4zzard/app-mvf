@@ -11,7 +11,7 @@ import { createMemoryStore, type Limits } from "./store.ts";
 import { anonymousUserId, createDeepSeekProvider, mapHttpError } from "./deepseek.ts";
 import { createLocalProvider } from "./local-provider.ts";
 import { cleanReply, generateReply, type EngineDeps } from "./engine.ts";
-import { detectHandoff } from "./escalation.ts";
+import { detectHandoff, replyPointsToTeam } from "./escalation.ts";
 import { SUMMARY_PROMPT, SYSTEM_PROMPT } from "./system-prompt.ts";
 import { allRepoKnowledge, lessonHref, repoGuides } from "./base.ts";
 import type { KnowledgeDocument, SupportConversation, SupportMessage, SupportProvider } from "./types.ts";
@@ -433,6 +433,17 @@ describe("orquestração da resposta", () => {
     assert.ok(!r2.ok && r2.error === "closed");
   });
 
+  test("pedido de humano: a resposta que cita “Falar com a equipe” vem com o cartão do botão (WhatsApp da equipe)", async () => {
+    for (const ask of ["quero atendimento humano", "me arruma alguém pra conversar comigo sobre isso"]) {
+      const store = createMemoryStore();
+      const model: SupportProvider = { label: "x", kind: "local", complete: async () => ({ ok: true, text: "Claro! Toque em “Falar com a equipe” aqui no chat para falar com o nosso time." }) };
+      const id = (await store.start("ana", "Ana", "Oi!")).conversation.id;
+      await store.appendStudent("ana", id, ask, LIMITS);
+      const r = await generateReply(deps({ store, provider: model }), "ana", id);
+      assert.ok(r.ok && r.handoff === "humano", ask);
+    }
+  });
+
   test("limpa marcadores internos ecoados pelo modelo", () => {
     assert.equal(cleanReply("<base_mvf>## Título\nTexto</base_mvf>"), "Título\nTexto");
   });
@@ -447,6 +458,31 @@ describe("encaminhamento humano", () => {
     assert.equal(detectHandoff("já tentei de tudo e continuo sem acesso"), "acesso_persistente");
     assert.equal(detectHandoff("quero trocar meu e-mail"), "conta_sensivel");
     assert.equal(detectHandoff("como faço um vídeo sem aparecer?"), null);
+  });
+  test("pedido de pessoa/atendimento humano em qualquer forma comum abre o cartão com o botão da equipe", () => {
+    for (const t of [
+      "quero atendimento humano",
+      "preciso de atendimento humano por favor",
+      "quero falar com um humano",
+      "chama um humano",
+      "me passa pra um atendente",
+      "posso falar com alguém da equipe?",
+      "quero falar com o suporte",
+      "quero falar com uma pessoa de verdade",
+      "queria falar com alguém",
+      "cadê o atendente?",
+      "qual o whatsapp do suporte?",
+      "Falar com a equipe",
+    ]) assert.equal(detectHandoff(t), "humano", t);
+    assert.equal(detectHandoff("quero falar com uma pessoa de verdade, isso é um absurdo"), "reclamacao");
+    for (const t of ["você é humana?", "como falar com alguém na live?", "como responder a gente nos comentários?", "como converso com a cliente no direct?"]) {
+      assert.equal(detectHandoff(t), null, t);
+    }
+  });
+  test("resposta que manda tocar em “Falar com a equipe” sempre traz o cartão (nunca botão ausente)", () => {
+    assert.equal(replyPointsToTeam("Claro! Toque em “Falar com a equipe” aqui no chat que eu te passo o contato."), true);
+    assert.equal(replyPointsToTeam("Toque em Falar com a Equipe, tá?"), true);
+    assert.equal(replyPointsToTeam("Assista a aula de edição e me conta como foi."), false);
   });
 });
 

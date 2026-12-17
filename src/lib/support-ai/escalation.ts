@@ -5,7 +5,7 @@
  */
 import { normalize } from "../support/search.ts";
 
-export type HandoffTopic = "reembolso" | "cobranca" | "pagamento" | "acesso_persistente" | "matricula" | "conta_sensivel" | "reclamacao";
+export type HandoffTopic = "reembolso" | "cobranca" | "pagamento" | "acesso_persistente" | "matricula" | "conta_sensivel" | "reclamacao" | "humano";
 
 export const HANDOFF_LABEL: Record<HandoffTopic, string> = {
   reembolso: "Reembolso",
@@ -15,6 +15,7 @@ export const HANDOFF_LABEL: Record<HandoffTopic, string> = {
   matricula: "Matrícula não reconhecida",
   conta_sensivel: "Alteração na conta",
   reclamacao: "Reclamação",
+  humano: "Atendimento humano",
 };
 
 const RULES: [HandoffTopic, RegExp][] = [
@@ -24,8 +25,31 @@ const RULES: [HandoffTopic, RegExp][] = [
   ["matricula", /\b(matricula|compra) (nao (foi )?(reconhecida|encontrada|aparece|liberada)|sumiu)|nao (encontra|acha|reconhece) (minha )?(compra|matricula)\b/],
   ["acesso_persistente", /\b(continuo|continua|ainda|de novo|faz dias|ja tentei)\b.{0,40}\b(sem acesso|nao (consigo|da para|da pra) (entrar|acessar|logar)|acesso (bloqueado|negado|indisponivel))\b/],
   ["conta_sensivel", /\b(trocar|mudar|alterar) (o |meu )?(e-?mail|cpf|titular)|excluir (minha )?conta|apagar (meus )?dados\b/],
-  ["reclamacao", /\b(reclama[cç][aã]o|procon|reclame aqui|absurdo|quero falar com (alguem|uma pessoa|humano|atendente))\b/],
+  ["reclamacao", /\b(reclama[cç][aã]o|procon|reclame aqui|absurdo)\b/],
+  // Pedido de pessoa/equipe (qualquer forma comum). Pergunta “você é humana?” NÃO entra: exige verbo de pedido.
+  [
+    "humano",
+    new RegExp(
+      [
+        "\\b(atendimento|suporte|atendente) (humano|humana|real|de verdade|pessoal)\\b",
+        "\\batendimento com (uma |um )?(pessoa|humano|humana|atendente)\\b",
+        "\\b(falar|conversar|ser atendid[oa]|atendimento) (com|por) (um |uma |o |a |alguem d[ao] |algum[a]? )?(humano|humana|pessoa|atendente|equipe|suporte|funcionari[oa])\\b",
+        "\\b(quero|queria|preciso|gostaria de) (falar|conversar) com alguem\\b",
+        "\\b(chama|chamar|chame|chamem|quero|queria|preciso( de)?|cade|cad[eê]|me (passa|passe|transfere|transfira|encaminha|encaminhe|coloca|coloque))( pra| para| com)? (um |uma |o |a |algum[a]? )?(humano|humana|atendente|pessoa)\\b",
+        "\\bpessoa (real|de verdade)\\b",
+        "\\b(whats ?app|whats|zap|contato|telefone|numero|link) (do|da|de) (suporte|equipe|atendimento|atendente)\\b",
+      ].join("|"),
+    ),
+  ],
 ];
+
+/**
+ * A resposta manda a aluna tocar em “Falar com a equipe”? Então o cartão com o botão TEM de aparecer
+ * (a Nina nunca cita um botão que não está na tela).
+ */
+export function replyPointsToTeam(reply: string): boolean {
+  return /falar com a equipe/.test(normalize(reply));
+}
 
 /** Primeiro assunto sensível encontrado no texto (ou null). */
 export function detectHandoff(text: string): HandoffTopic | null {

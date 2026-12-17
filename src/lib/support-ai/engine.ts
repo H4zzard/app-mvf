@@ -8,7 +8,7 @@
  */
 import { buildTurns, needsSummary, retrievalQuery, sourcesOf } from "./context.ts";
 import { buildLessonActions, dropButtonClaims, extractLessonMarkers, type LessonInfo } from "./decisions.ts";
-import { detectHandoff, type HandoffTopic } from "./escalation.ts";
+import { detectHandoff, replyPointsToTeam, type HandoffTopic } from "./escalation.ts";
 import type { Retriever } from "./retrieval.ts";
 import type { SupportStore } from "./store.ts";
 import type { ProviderErrorCode, SupportMessage, SupportProvider } from "./types.ts";
@@ -139,7 +139,9 @@ export async function generateReply(deps: EngineDeps, ownerId: string, conversat
     return { ok: false, error: "invalid" };
   }
   // Assunto da equipe: a resposta é de encaminhamento, não da base — sem fontes para não sugerir o contrário.
-  const handoff = detectHandoff(lastStudent.content);
+  // Se a resposta manda tocar em “Falar com a equipe”, o cartão com o botão aparece mesmo que o pedido não
+  // tenha sido reconhecido pelas regras (ex.: outra forma de pedir uma pessoa): nunca citar botão ausente.
+  const handoff = detectHandoff(lastStudent.content) ?? (replyPointsToTeam(draftText) ? "humano" : null);
   // Botões: o servidor valida cada id (existe, disponível, permitido). Assunto da equipe não leva botão de aula.
   const actions = handoff ? [] : buildLessonActions({ modelLessonIds: lessonIds, retrieved, studentText: lastStudent.content, resolve: deps.resolveLesson });
   // Sem botão validado, a resposta não pode dizer que deixou um botão.
