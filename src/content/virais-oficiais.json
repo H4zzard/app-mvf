@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-17",
   "videos": [
     {
       "id": "viral-001",
@@ -414,6 +414,282 @@
         "authorized": true,
         "credit": null,
         "note": "Vídeos públicos; uso autorizado pelo operador em 04/12/2026."
+      }
+    },
+    {
+      "id": "viral-010",
+      "title": "Viral 10",
+      "status": "publicado",
+      "order": 10,
+      "addedAt": "2026-12-17",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-010.mp4",
+        "bytes": 8125410,
+        "sha256": "b7db29e30de01126c7c3210d53cf66d3fa386db671406559082389f4331fe9e0",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 33.167
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-010.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 49200000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": "2026-12-17",
+        "source": "GMV informado pela equipe MVF"
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Varal De Chão 3 Andares Roupa Calcinha Dobrável Grade Reforçado com 4 Rodas Portátil e Compacto",
+        "image": null,
+        "priceCents": 5499,
+        "priceVerifiedAt": "2026-12-17",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": true,
+        "credit": null,
+        "note": "Vídeos públicos; uso autorizado pelo operador em 17/12/2026 (enviados ao bucket para completar a biblioteca)."
+      }
+    },
+    {
+      "id": "viral-011",
+      "title": "Viral 11",
+      "status": "publicado",
+      "order": 11,
+      "addedAt": "2026-12-17",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-011.mp4",
+        "bytes": 10851914,
+        "sha256": "3e3510a77d848bab8998a25c5a6b5ff15b9106a9205b9a9195479a8a9b3360cc",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 30.6
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-011.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 24300000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": "2026-12-17",
+        "source": "GMV informado pela equipe MVF"
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Kit 48 Carrinhos de Fricção Jogo de Cidade, Pista de Carros com Mapa Interativo, Brinquedo Educativo Divertido para Crianças",
+        "image": null,
+        "priceCents": 4750,
+        "priceVerifiedAt": "2026-12-17",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": true,
+        "credit": null,
+        "note": "Vídeos públicos; uso autorizado pelo operador em 17/12/2026 (enviados ao bucket para completar a biblioteca)."
+      }
+    },
+    {
+      "id": "viral-012",
+      "title": "Viral 12",
+      "status": "publicado",
+      "order": 12,
+      "addedAt": "2026-12-17",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-012.mp4",
+        "bytes": 10617143,
+        "sha256": "6d49adbd73b12ac0f7c73458a326066d32618dae29279febf6f789617e8160fa",
+        "width": 576,
+        "height": 1126,
+        "durationSec": 42.634
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-012.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 27400000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": "2026-12-17",
+        "source": "GMV informado pela equipe MVF"
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Aspirador 3 em 1 De Pó Usb Portátil Completo Premium Carro E Casa 2000mAh",
+        "image": null,
+        "priceCents": 2599,
+        "priceVerifiedAt": "2026-12-17",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": true,
+        "credit": null,
+        "note": "Vídeos públicos; uso autorizado pelo operador em 17/12/2026 (enviados ao bucket para completar a biblioteca)."
+      }
+    },
+    {
+      "id": "viral-013",
+      "title": "Viral 13",
+      "status": "publicado",
+      "order": 13,
+      "addedAt": "2026-12-17",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-013.mp4",
+        "bytes": 8700566,
+        "sha256": "9643b8b693de7f5aa9ec285378fb4a32b5d501ce00d82adbb8076a7eccb06e19",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 45.812
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-013.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 24700000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": "2026-12-17",
+        "source": "GMV informado pela equipe MVF"
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Calça Tática IX9 Masculina Cargo Militar com 8 Bolsos, Resistente à Água e Desgaste, Trabalho e Caminhada",
+        "image": null,
+        "priceCents": 5999,
+        "priceVerifiedAt": "2026-12-17",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": true,
+        "credit": null,
+        "note": "Vídeos públicos; uso autorizado pelo operador em 17/12/2026 (enviados ao bucket para completar a biblioteca)."
+      }
+    },
+    {
+      "id": "viral-014",
+      "title": "Viral 14",
+      "status": "publicado",
+      "order": 14,
+      "addedAt": "2026-12-17",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-014.mp4",
+        "bytes": 10810586,
+        "sha256": "6083d6f888065f6dbbdee767e3b3011f63146c402468aa309f9ee8f0ccdbebf6",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 77.507
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-014.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 34400000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": "2026-12-17",
+        "source": "GMV informado pela equipe MVF"
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Iluminador de Virilhas e Axilas - LAVID Porcelana Dérmica 100g",
+        "image": null,
+        "priceCents": 1590,
+        "priceVerifiedAt": "2026-12-17",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": true,
+        "credit": null,
+        "note": "Vídeos públicos; uso autorizado pelo operador em 17/12/2026 (enviados ao bucket para completar a biblioteca)."
+      }
+    },
+    {
+      "id": "viral-015",
+      "title": "Viral 15",
+      "status": "publicado",
+      "order": 15,
+      "addedAt": "2026-12-17",
+      "video": {
+        "provider": "supabase",
+        "bucket": "videos-virais",
+        "key": "videos/viral-015.mp4",
+        "bytes": 5584489,
+        "sha256": "b4e1a4e6c9ee3c02b6e1707f7b70edbd03fe61c3f9aefabc1b7e2d9466f70288",
+        "width": 576,
+        "height": 1024,
+        "durationSec": 26.216
+      },
+      "thumbnail": {
+        "provider": "local",
+        "bucket": null,
+        "key": "virais/thumbs/viral-015.webp",
+        "origin": "fornecida"
+      },
+      "gmv": {
+        "amountCents": 24400000,
+        "currency": "BRL",
+        "approximate": true,
+        "referenceDate": "2026-12-17",
+        "source": "GMV informado pela equipe MVF"
+      },
+      "caption": null,
+      "category": null,
+      "product": {
+        "name": "Rede de Sombreamento 90% Proteção Solar Preta Impermeável para Garagem Varanda e Pátio Instalação Rápida Resistente UV Alta Resistência e Durável",
+        "image": null,
+        "priceCents": 1430,
+        "priceVerifiedAt": "2026-12-17",
+        "marketplaceId": null
+      },
+      "script": null,
+      "format": null,
+      "rights": {
+        "authorized": true,
+        "credit": null,
+        "note": "Vídeos públicos; uso autorizado pelo operador em 17/12/2026 (enviados ao bucket para completar a biblioteca)."
       }
     }
   ]

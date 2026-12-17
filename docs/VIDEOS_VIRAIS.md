@@ -149,7 +149,7 @@ Antes de enviar, o CLI confere se o hash de cada arquivo bate com o catálogo. E
 
 ### 7. Como cadastrar GMV, legenda e produto
 
-1. Preencha `docs/virais/modelo-importacao.csv`, já com os 9 vídeos. Regras das células:
+1. Preencha `docs/virais/modelo-importacao.csv`, já com os 15 vídeos. Regras das células:
    - célula vazia mantém o valor atual;
    - `-` apaga o valor;
    - GMV aceita `R$ 228 mil`, `228000` e `1,2 mi`.
@@ -222,17 +222,17 @@ Cards, catálogo e player não mudam. O R2 não cobra tráfego de saída, o que 
 
 ## Consumo estimado (só para a equipe)
 
-Os 9 vídeos somam **66,9 MB** (63,8 MiB), cerca de 6,5% de 1 GB de armazenamento. As miniaturas somam 0,33 MB e são servidas pela Vercel.
+Os 15 vídeos (desde 17/12/2026) somam **121,6 MB** (116,0 MiB), cerca de 12% de 1 GB de armazenamento. As miniaturas somam 0,62 MB e são servidas pela Vercel.
 
-Tráfego no cenário em que **cada aluna assiste aos 9 vídeos inteiros uma vez por mês**:
+Tráfego no cenário em que **cada aluna assiste aos 15 vídeos inteiros uma vez por mês**:
 
 | Alunas | Tráfego/mês |
 |---|---|
-| 100 | ≈ 6,7 GB |
-| 500 | ≈ 33 GB |
-| 1.000 | ≈ 67 GB |
+| 100 | ≈ 12 GB |
+| 500 | ≈ 61 GB |
+| 1.000 | ≈ 122 GB |
 
-- **Cota do Free:** o tráfego incluído é de poucos GB por mês (confira o valor atual em Usage no painel). Ele cobre cerca de 70 alunas nesse cenário.
+- **Cota do Free:** o tráfego incluído é de poucos GB por mês (confira o valor atual em Usage no painel). Com 15 vídeos, ele cobre cerca de 40 alunas nesse cenário.
 - **Revisões:** rever um vídeo baixa de novo, porque a URL muda a cada abertura.
 - **Planos:** acima disso, pense no plano Pro (tráfego incluído maior) ou no R2.
 

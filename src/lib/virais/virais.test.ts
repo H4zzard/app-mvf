@@ -266,7 +266,7 @@ describe("filtros, ordenação e salvos", () => {
     assert.deepEqual(viralFilterOptions([cards[1]]).sorts, ["recentes"], "sem GMV suficiente: sem ordenação por GMV");
     const official = viralFilterOptions(viralCatalog.all().map(card));
     assert.deepEqual(official.categories, [], "categorias ainda não informadas: sem filtro de nicho");
-    assert.equal(official.products.length, 9);
+    assert.equal(official.products.length, 15);
   });
   test("favoritos da demo: alternar não duplica", async () => {
     const { demoReducer, initialDemoState } = await import("../demo/store.ts");
@@ -462,4 +462,13 @@ describe("interface (estático)", () => {
     const routes = readdirSync("src/app", { recursive: true }).map(String).filter((f) => /route\.ts$/.test(f));
     for (const r of routes) assert.doesNotMatch(read(join("src/app", r)), /videos-virais|\.mp4/, r);
   });
+});
+
+test("nome do produto aceita o título completo do TikTok Shop (até PRODUCT_NAME_MAX) e recusa acima disso", async () => {
+  const { PRODUCT_NAME_MAX } = await import("./schema.ts");
+  const base = parseViral(video({ id: "viral-099" }));
+  assert.equal(base.errors.length, 0);
+  const withName = (name: string) => parseViral({ ...video({ id: "viral-099" }), product: { name, image: null, priceCents: null, priceVerifiedAt: null, marketplaceId: null } }).errors;
+  assert.deepEqual(withName("x".repeat(145)), []);
+  assert.ok(withName("x".repeat(PRODUCT_NAME_MAX + 1)).some((e) => /nome obrigatório/.test(e)));
 });

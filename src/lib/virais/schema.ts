@@ -12,6 +12,8 @@ import { VIRALS_SCHEMA_VERSION, type ImageAsset, type ViralVideo, type ViralsFil
 
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
+/** Nome do produto de referência: aceita o título completo do TikTok Shop (o card corta em 2 linhas). */
+export const PRODUCT_NAME_MAX = 160;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 export const isIsoDate = (v: unknown): v is string => typeof v === "string" && DATE_RE.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);
 
@@ -119,8 +121,9 @@ export function parseViral(raw: unknown, where = "vídeo"): { video: ViralVideo 
     if (!isObj(p)) errs.push(`${at}.product: precisa ser objeto ou null`);
     else {
       unknownKeys(p, KEYS.product, `${at}.product`, errs);
-      const name = text(p.name, 120);
-      if (!name) errs.push(`${at}.product: nome obrigatório (até 120 caracteres)`);
+      // Títulos do TikTok Shop costumam ser longos; o card corta em 2 linhas e o Estúdio usa só os 60 primeiros.
+      const name = text(p.name, PRODUCT_NAME_MAX);
+      if (!name) errs.push(`${at}.product: nome obrigatório (até ${PRODUCT_NAME_MAX} caracteres)`);
       const image = parseImage(p.image, `${at}.product.image`, errs);
       if (p.priceCents !== null && (!Number.isSafeInteger(p.priceCents) || (p.priceCents as number) <= 0)) errs.push(`${at}.product: priceCents precisa ser inteiro > 0 ou null`);
       if (p.priceVerifiedAt !== null && !isIsoDate(p.priceVerifiedAt)) errs.push(`${at}.product: priceVerifiedAt precisa ser AAAA-MM-DD ou null`);

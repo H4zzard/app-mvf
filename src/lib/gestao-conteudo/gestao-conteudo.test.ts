@@ -83,8 +83,8 @@ test("produtos e virais efetivos: publicado = aprovado/publicado; inválido é i
   assert.equal(out.find((x) => x.id === p.id)?.approval, "aprovado");
   const broken = effectiveProducts(officialProductsFile.products, { items: [{ id: p.id, data: { id: p.id, name: 1 }, version: 3 }], hidden: [] });
   assert.equal(broken.some((x) => x.id === p.id), false, "dado inválido do banco não aparece");
-  assert.equal(effectiveVirals(viralsFile.videos, null).length, 9);
-  assert.equal(viralsFile.videos.filter((v) => v.status === "publicado").length, 9, "os 9 virais publicados continuam");
+  assert.equal(effectiveVirals(viralsFile.videos, null).length, 15);
+  assert.equal(viralsFile.videos.filter((v) => v.status === "publicado").length, 15, "os 15 virais publicados continuam (9 de 04/12 + 6 de 17/12/2026)");
 });
 
 test("presets: os 13 originais são a base, intactos; publicados (editados/novos) chegam à IA; despublicado sai", () => {
@@ -140,7 +140,7 @@ test("base inicial: mesmos IDs do repositório; publicado = o que as alunas já 
   assert.equal(seedItems("aula").length, 78);
   assert.ok(seedItems("aula").every((s) => s.published));
   assert.deepEqual(seedItems("aula").map((s) => s.id), officialCatalogFile.lessons.map((l) => l.id));
-  assert.equal(seedItems("viral").filter((s) => s.published).length, 9);
+  assert.equal(seedItems("viral").filter((s) => s.published).length, 15);
   assert.equal(seedItems("preset").length, 13);
   for (const s of seedItems("produto")) assert.equal(s.published, (s.data as { approval: string }).approval === "aprovado");
 });
