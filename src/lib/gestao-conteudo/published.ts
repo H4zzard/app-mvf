@@ -17,6 +17,8 @@ import { viralsFile } from "@/lib/virais";
 import { toOverlay, type ContentKind, type PublishedOverlay } from "./kinds.ts";
 import { effectiveCatalogFile, effectiveLives, effectivePresets, effectiveProducts, effectiveVirals } from "./effective.ts";
 import { cardOverlayFrom } from "./cards";
+import { communityMe } from "@/lib/comunidade/server";
+import { catalogForViewer, seesScale } from "@/lib/turmas/acesso";
 
 const lastGood = new Map<ContentKind, PublishedOverlay>();
 const isMissingFunction = (e: { code?: string; message?: string }) => e.code === "PGRST202" || e.code === "42883" || /Could not find the function/i.test(e.message ?? "");
@@ -38,12 +40,15 @@ export const publishedOverlay = cache(async (kind: ContentKind): Promise<Publish
   return overlay;
 });
 
-/** Catálogo oficial de aulas efetivo (alunas reais). */
+/**
+ * Catálogo oficial de aulas efetivo (alunas reais), JÁ filtrado pela turma (D203): quem não é da turma SCALE nem da
+ * equipe não recebe módulos/aulas do SCALE. Turma lida no banco com a sessão da pessoa; falha = não vê SCALE.
+ */
 export const effectiveCatalogForViewer = cache(async () => {
-  const [modules, lessons] = await Promise.all([publishedOverlay("modulo"), publishedOverlay("aula")]);
+  const [modules, lessons, me] = await Promise.all([publishedOverlay("modulo"), publishedOverlay("aula"), communityMe().catch(() => null)]);
   const r = effectiveCatalogFile(officialCatalogFile, modules, lessons);
   if (r.fallback) console.error("[conteudo] catálogo publicado inválido; usando a base do repositório");
-  return r.file;
+  return catalogForViewer(r.file, seesScale(me?.ok ? me.me : null));
 });
 
 /** Produtos oficiais efetivos (os demonstrativos continuam vindo de `src/demo`, só na demo/prévia). */

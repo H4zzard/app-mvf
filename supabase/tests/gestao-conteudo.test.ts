@@ -177,10 +177,10 @@ describe("conteúdo da Gestão (D192)", () => {
     };
     const seed = (kind: "modulo" | "aula") => call<{ inserted: number }>(ids.admin, "public.gestao_content_seed($1, $2::jsonb)", [kind, JSON.stringify(seedItems(kind))]);
     assert.equal((await seed("modulo")).inserted, officialCatalogFile.modules.length);
-    // A base já tinha 2 itens de teste em "aula"; os 78 reais entram sem sobrescrever nada.
-    assert.equal((await seed("aula")).inserted, 78);
+    // A base já tinha 2 itens de teste em "aula"; os 82 reais entram sem sobrescrever nada.
+    assert.equal((await seed("aula")).inserted, 82);
     const before = await studentCatalog();
-    assert.equal(before.lessons.length, 78, "importar a base não muda o que a aluna vê");
+    assert.equal(before.lessons.length, 82, "importar a base não muda o que a aluna vê");
     assert.deepEqual(before.lessons.map((l) => l.id), officialCatalogFile.lessons.map((l) => l.id));
 
     const lesson = officialCatalogFile.lessons[1];
@@ -193,7 +193,7 @@ describe("conteúdo da Gestão (D192)", () => {
     await unpublish(ids.admin, "aula", lesson.id, p.revision);
     const after = await studentCatalog();
     assert.equal(after.lessons.some((l) => l.id === lesson.id), false, "despublicada some da área");
-    assert.equal(after.lessons.length, 77);
+    assert.equal(after.lessons.length, 81);
     const progress = await db.query<{ position_sec: number }>("select position_sec from public.lesson_progress where user_id = $1 and lesson_id = $2", [ids.aluna, lesson.id]);
     assert.equal(progress.rows[0]?.position_sec, 120, "progresso da aluna nunca é apagado");
   });

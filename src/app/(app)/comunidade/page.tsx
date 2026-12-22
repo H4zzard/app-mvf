@@ -9,6 +9,8 @@ import { communityFeed, communityMe } from "@/lib/comunidade/server";
 import { pickTab } from "@/lib/comunidade/rules";
 import { canEnterLives, livesForViewer } from "@/lib/lives/rules";
 import { publishedLivesConfig, thumbBaseUrl } from "@/lib/lives/server";
+import { rsvpMany } from "@/lib/lives/rsvp-server";
+import { rsvpOpen } from "@/lib/lives/rsvp";
 import { COMPANY } from "@/config/legal";
 import PageLoading from "@/app/(app)/loading";
 
@@ -16,7 +18,8 @@ export const metadata: Metadata = { title: "Tribo" };
 
 /**
  * Tribo (D201/D202). Conta real: Lives + avisos da turma, decididos NO SERVIDOR (`community_me` confere acesso,
- * turma e papel no banco). Link de live só sai daqui para a turma SCALE e a equipe (`livesForViewer`).
+ * turma e papel no banco). Link de live só sai daqui para a turma SCALE e a equipe (`livesForViewer`). Votação de
+ * presença (D203): só a turma SCALE vota; todas veem quem confirmou.
  * Sem a migration 20261222120000 → “Em breve” honesto. Demo local: a tela de exemplo antiga.
  */
 export default function Page(props: PageProps<"/comunidade">) {
@@ -42,12 +45,14 @@ async function Content({ searchParams }: PageProps<"/comunidade">) {
   const base = thumbBaseUrl();
   const cards = config && base ? livesForViewer(config, canEnterLives(me.me)) : null;
   const offer = { url: config?.offer.url ?? null, note: config?.offer.note ?? "", supportUrl: COMPANY.supportChannel };
+  // Votação de presença (D203): só das lives agendadas; o banco decide quem vota e quem vê os nomes de “Não vou”.
+  const rsvp = cards ? await rsvpMany(cards.filter((c) => rsvpOpen(c.status)).map((c) => c.id)) : null;
   return (
     <CommunityChat
       me={me.me}
       initialTab={tab}
       initial={feed?.ok ? { messages: feed.messages, hasMore: feed.hasMore } : null}
-      lives={<LivesBoard cards={cards} thumbBase={base ?? ""} offer={offer} />}
+      lives={<LivesBoard cards={cards} thumbBase={base ?? ""} offer={offer} rsvp={rsvp} />}
     />
   );
 }

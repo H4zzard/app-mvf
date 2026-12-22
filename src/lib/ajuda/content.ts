@@ -64,6 +64,8 @@ const QUESTION_CONTEXT: Record<string, string> = {
   "Não vejo a aba de avisos": "Não vejo a aba de avisos da Tribo. E agora?",
   "Onde foi parar o chat geral": "Onde foi parar o chat geral da Tribo?",
   "Por que não consigo entrar na live": "Por que não consigo entrar na live?",
+  "Por que não consigo votar na presença": "Por que não consigo votar na presença da live?",
+  "Não vejo as aulas do SCALE": "Não vejo as aulas do SCALE. Por quê?",
 };
 
 const question = (q: string) => (/[?]$/.test(q.trim()) ? q.trim() : `${q.trim()}?`);

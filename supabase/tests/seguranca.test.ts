@@ -60,6 +60,8 @@ const AUTHENTICATED_DEFINERS = new Set([
   "public.community_hide",
   "public.community_set_name",
   "public.gestao_turmas",
+  "public.live_rsvp_list",
+  "public.live_rsvp_set",
   "public.gestao_content_history",
   "public.gestao_content_queue",
   "public.gestao_content_save_draft",

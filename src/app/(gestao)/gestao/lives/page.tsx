@@ -7,6 +7,7 @@ import { LivesEditor } from "@/components/lives/lives-editor";
 import { areaAccess } from "@/lib/admin/gestao-mode";
 import { can } from "@/lib/auth/permissions";
 import { readLivesConfig, thumbBaseUrl } from "@/lib/lives/server";
+import { rsvpMany } from "@/lib/lives/rsvp-server";
 
 export const metadata: Metadata = { title: "Lives" };
 
@@ -28,6 +29,8 @@ async function Content() {
   if (access.kind === "forbidden") return <NoAccess title="Lives" />;
   const base = thumbBaseUrl();
   const current = await readLivesConfig();
+  // Votação de presença (D203): a equipe vê tudo (quem vai e quem não vai), com a própria sessão.
+  const rsvp = current.ok ? await rsvpMany(current.config.lives.map((l) => l.id)) : null;
   return (
     <div>
       <GestaoHeader
@@ -39,7 +42,7 @@ async function Content() {
           Não conseguimos ler as lives agora (armazenamento indisponível). Nada foi alterado; recarregue em instantes.
         </p>
       ) : (
-        <LivesEditor initial={current.config} thumbBase={base} canEditOffer={can(access.roles, "content:publish")} />
+        <LivesEditor initial={current.config} thumbBase={base} canEditOffer={can(access.roles, "content:publish")} rsvp={rsvp} />
       )}
     </div>
   );

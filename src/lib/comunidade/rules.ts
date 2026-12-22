@@ -3,8 +3,8 @@
  *
  * Regras (o banco confere de novo em `community_*`; isto só decide a tela e valida antes de enviar):
  * - O chat geral saiu da tela (D202). O canal continua no banco (histórico), mas o app não lê nem escreve nele.
- * - “Avisos MVF” / “Avisos MVF SCALE”: cada aluna vê SÓ o da sua turma; quem é das duas vê o SCALE. Só a equipe
- *   (admin e especialista) publica avisos. A equipe vê os dois.
+ * - “Avisos MVF” / “Avisos MVF SCALE” (D203): a turma MVF vê só o MVF; a turma SCALE vê OS DOIS (tudo do SCALE e do
+ *   MVF); a equipe vê os dois. Só quem tem a tag da equipe (admin, especialista, suporte, moderação) publica aviso.
  * - Aba “Lives” para todas (quem entra é decidido no servidor, `src/lib/lives`).
  * - Tag “Equipe MVF” ao lado do nome de quem é da equipe (e “SCALE” para a turma SCALE).
  * - Mensagem com senha, código, CPF ou cartão é recusada antes de sair do aparelho (mesma regra dos tickets).
@@ -33,16 +33,16 @@ export const isChannelId = (v: unknown): v is ChannelId => CHANNELS.some((c) => 
 
 export interface CommunityMe {
   turma: TurmaId | null;
-  /** Equipe (admin, especialista, suporte, moderação): vê os dois canais de avisos. */
+  /** Equipe (admin, especialista, suporte, moderação): vê os dois canais de avisos e publica avisos (D203). */
   staff: boolean;
   canAnnounce: boolean;
   canModerate: boolean;
   name: string | null;
 }
 
-/** Canais de avisos que a pessoa enxerga (a equipe vê os dois). */
+/** Canais de avisos que a pessoa enxerga: MVF → só MVF; SCALE e equipe → os dois (D203). Sem turma → nenhum. */
 export function visibleChannels(me: Pick<CommunityMe, "turma" | "staff">): Channel[] {
-  return CHANNELS.filter((c) => c.turma === null || me.staff || c.turma === me.turma);
+  return CHANNELS.filter((c) => me.staff || me.turma === "scale" || (c.turma === "mvf" && me.turma === "mvf"));
 }
 
 export function canPost(channel: Channel, me: Pick<CommunityMe, "canAnnounce">): boolean {

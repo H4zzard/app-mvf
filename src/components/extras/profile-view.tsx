@@ -42,11 +42,11 @@ const HELP_ICONS: LucideIcon[] = [LifeBuoy, BookOpen, ShieldCheck, KeyRound];
 
 /**
  * Perfil — central de conta, evolução e ajuda (substitui o antigo menu “Mais”).
- * Disponível para todas as contas; partes de demonstração só aparecem quando a
+ * Disponível para todas as contas (mostra o e-mail da conta conectada, D203); partes de demonstração só aparecem quando a
  * demo LOCAL está ativa (conta real nunca vê XP, ranking ou exemplo, D194). Não inventa avatar,
  * e-mail, plano, prazo ou benefício: só mostra o que a sessão confirma.
  */
-export function ProfileView() {
+export function ProfileView({ email = null }: { email?: string | null } = {}) {
   const { profile } = usePlan();
   const { user, mode, modulesPreview } = useSession();
   const modules = useOptionalDemo() !== null;
@@ -66,6 +66,8 @@ export function ProfileView() {
         </span>
         <div className="min-w-0 flex-1">
           <p className="break-words text-lg font-semibold leading-snug text-on-wine">{display}</p>
+          {/* E-mail da conta conectada (D203), lido da sessão no servidor. A demo não tem e-mail. */}
+          {email ? <p className="break-all text-sm text-on-wine">{email}</p> : null}
           <p className="text-sm text-on-wine-muted">
             {ROLE_LABEL[user.role] ?? "Aluna"}
             {demo ? " · dados fictícios" : ""}

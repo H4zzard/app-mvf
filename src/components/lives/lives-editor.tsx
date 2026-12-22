@@ -30,6 +30,7 @@ import {
   type LivesActionResult,
 } from "@/app/(gestao)/gestao/lives/actions";
 import { fmtDateTime } from "@/components/gestao/fmt";
+import type { RsvpView, Voter } from "@/lib/lives/rsvp";
 import { cn } from "@/lib/cn";
 
 const inputClass =
@@ -60,7 +61,18 @@ function StatusLine({ status }: { status: Status }) {
  * Lives da Tribo (D202). Cada live salva sozinha; a revisão é única (outra aba salvou → aviso de conflito).
  * A miniatura vai direto ao Storage por URL assinada e o servidor confere tipo, tamanho e medidas antes de usar.
  */
-export function LivesEditor({ initial, thumbBase, canEditOffer }: { initial: LivesConfig; thumbBase: string; canEditOffer: boolean }) {
+export function LivesEditor({
+  initial,
+  thumbBase,
+  canEditOffer,
+  rsvp = null,
+}: {
+  initial: LivesConfig;
+  thumbBase: string;
+  canEditOffer: boolean;
+  /** Votação de presença (D203): resultados completos para a equipe; `null` = votação ainda não ativada no banco. */
+  rsvp?: Record<string, RsvpView> | null;
+}) {
   const [config, setConfig] = useState(initial);
   const [topStatus, setTopStatus] = useState<Status>(null);
   const [creating, setCreating] = useState(false);
@@ -90,6 +102,7 @@ export function LivesEditor({ initial, thumbBase, canEditOffer }: { initial: Liv
           <li>As lives ficam na Tribo, aba Lives. Todas as alunas veem; só a turma MVF SCALE (e a equipe) consegue entrar.</li>
           <li>Quem não é do SCALE, ao tocar na live, vê o convite para o SCALE com desconto de aluna (link abaixo).</li>
           <li>Marque “Ao vivo agora” quando começar: a thumb ganha o selo AO VIVO piscando e o Início mostra o aviso. Ao terminar, marque “Encerrada” e, se quiser, coloque o link da gravação.</li>
+          <li>Enquanto a live está “Agendada”, a turma MVF SCALE vota se vai comparecer. Todas as alunas veem quem confirmou; os resultados completos ficam em cada live abaixo.</li>
           <li>As alterações chegam ao app em até 30 segundos.</li>
         </ul>
       </section>
@@ -107,7 +120,7 @@ export function LivesEditor({ initial, thumbBase, canEditOffer }: { initial: Liv
       {config.lives.length === 0 ? <p className="text-sm text-muted">Nenhuma live cadastrada ainda.</p> : null}
       <div className="grid gap-5 xl:grid-cols-2">
         {config.lives.map((l) => (
-          <LiveCardEditor key={l.id} live={l} revision={config.revision} thumbBase={thumbBase} onSaved={setConfig} />
+          <LiveCardEditor key={l.id} live={l} revision={config.revision} thumbBase={thumbBase} onSaved={setConfig} rsvp={rsvp === null ? undefined : (rsvp[l.id] ?? null)} />
         ))}
       </div>
     </div>
@@ -179,7 +192,20 @@ const formOf = (l: LiveEntry): FormState => ({
   replayUrl: l.replayUrl ?? "",
 });
 
-function LiveCardEditor({ live, revision, thumbBase, onSaved }: { live: LiveEntry; revision: number; thumbBase: string; onSaved: (c: LivesConfig) => void }) {
+function LiveCardEditor({
+  live,
+  revision,
+  thumbBase,
+  onSaved,
+  rsvp,
+}: {
+  live: LiveEntry;
+  revision: number;
+  thumbBase: string;
+  onSaved: (c: LivesConfig) => void;
+  /** `undefined` = votação não ativada no banco; `null` = sem leitura para esta live. */
+  rsvp?: RsvpView | null;
+}) {
   const id = useId();
   const [saved, setSaved] = useState<FormState>(() => formOf(live));
   const [form, setForm] = useState<FormState>(saved);
@@ -281,6 +307,8 @@ function LiveCardEditor({ live, revision, thumbBase, onSaved }: { live: LiveEntr
         <input id={`${id}-replay`} value={form.replayUrl} maxLength={URL_MAX} inputMode="url" onChange={(e) => set("replayUrl", e.target.value)} placeholder="https://…" className={inputClass} />
       </label>
 
+      <RsvpResults rsvp={rsvp} />
+
       <StatusLine status={status} />
 
       <div className="flex flex-wrap gap-2">
@@ -372,5 +400,43 @@ function ThumbSlot({
         </p>
       ) : null}
     </div>
+  );
+}
+
+function Names({ voters }: { voters: Voter[] }) {
+  if (!voters.length) return <p className="text-sm text-muted">Ninguém.</p>;
+  return (
+    <ul className="mt-1 flex flex-wrap gap-1.5">
+      {voters.map((v, i) => (
+        <li key={`${v.name}-${i}`} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-card px-2 py-1 text-sm text-fg">
+          {v.name}
+          {v.tag ? <span className="rounded bg-brand px-1 text-[10px] font-bold uppercase text-paper">{v.tag === "scale" ? "SCALE" : "Equipe"}</span> : null}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Resultado da votação de presença para a equipe (D203): quem vai e quem não vai, com nomes. */
+function RsvpResults({ rsvp }: { rsvp: RsvpView | null | undefined }) {
+  if (rsvp === undefined)
+    return <p className="rounded-xl border border-line bg-surface px-3 py-2 text-xs text-muted">Votação de presença aguardando a migration 20261223120000 no banco.</p>;
+  if (rsvp === null) return null;
+  return (
+    <details className="rounded-xl border border-line bg-surface px-3 py-2">
+      <summary className="min-h-10 cursor-pointer content-center text-sm font-semibold text-fg">
+        Presença: {rsvp.goingCount} {rsvp.goingCount === 1 ? "vai" : "vão"} · {rsvp.notGoingCount} não {rsvp.notGoingCount === 1 ? "vai" : "vão"}
+      </summary>
+      <div className="space-y-3 pb-2 pt-1">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Vão comparecer</p>
+          <Names voters={rsvp.going} />
+        </div>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Não vão</p>
+          <Names voters={rsvp.notGoing ?? []} />
+        </div>
+      </div>
+    </details>
   );
 }

@@ -373,7 +373,9 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 
 - Regras em `docs/COMUNIDADE_E_TURMAS.md`. Turma (MVF/SCALE) = produto da compra ativa; fonte `src/config/turmas.ts` =
   `turma_products` da migration `20261222120000` (há teste). Nunca decidir turma por outro dado.
-- Abas da Tribo (D202): Lives (todas) + Avisos MVF / Avisos SCALE (só a turma; equipe vê os dois; só admin/expert publicam).
+- Abas da Tribo (D202/D203): Lives (todas) + Avisos MVF (turmas MVF e SCALE) / Avisos SCALE (só SCALE); equipe vê os dois;
+  só quem tem a tag da equipe publica. Regra de turma (D203): MVF nunca vê nada do SCALE; SCALE vê tudo do SCALE e do MVF
+  (`src/lib/turmas/acesso.ts`; aulas filtradas em `effectiveCatalogForViewer`; módulos do SCALE em `SCALE_ONLY_MODULE_IDS`).
   Chat geral REMOVIDO da tela (canal fica no banco; nunca religar sem nova decisão).
   Tudo por funções `community_*` com a sessão da pessoa (nunca service role); sem a migration = “Em breve”. Demo = tela antiga.
 - Conta manual: Gestão → Alunas (só admin, `students:manage`), mesmo pedido sintético do `scripts/access.ts`; convite
@@ -387,6 +389,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Todas veem; link de live/gravação só sai do servidor para turma SCALE ou equipe (`livesForViewer` + `canEnterLives`).
   Nunca mandar `config.lives` ao navegador. Sem acesso → convite do SCALE (link/texto só da Gestão; nunca inventar preço).
 - “Ao vivo” é MANUAL (Gestão), nunca pelo relógio; selo piscando respeita “reduzir movimento”. `/lives` só redireciona.
+- Votação de presença (D203, migration `20261223120000`): só turma SCALE vota e só com a live “Agendada” (Action confere
+  no Storage); todas veem quem confirmou (nome + tag); nomes de “Não vou” só para a equipe. Funções `live_rsvp_*`.
 
 ## Banners do topo (D199)
 
@@ -422,7 +426,7 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   `useAulas()` (`src/components/aulas/aulas-context.tsx`). Nível/resumo/prática ausentes são omitidos, nunca inventados.
 - Progresso das aulas só pelas funções `lesson_*` (migration `20261212120000_aulas_progresso.sql` é PROPOSTA local);
   verificação: `supabase/checks/aulas_estado_somente_leitura.sql`. Assistir nunca conclui tarefa do plano.
-- Sistema MVF (D193): 7 aulas PostIQ do B22 (`m-sistema-mvf`, chaves NFD exatas). 78 aulas / 13 módulos com aula.
+- Sistema MVF (D193): 7 aulas PostIQ do B22 (`m-sistema-mvf`, chaves NFD exatas). 82 aulas / 14 módulos com aula (Live Shop: 4 aulas, 22/12/2026).
 - SCALE: `LESSON_REFS` liga só título idêntico; mudar ligação = decisão + teste `integracoes.test.ts`.
 - CLI: `npm run aulas-r2 -- check|inventario [--sondar]|piloto [l-id]` (somente leitura; nunca imprime chave ou URL).
 

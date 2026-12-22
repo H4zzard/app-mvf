@@ -18,8 +18,11 @@
 | Aba | Quem vê | Quem escreve / entra |
 |---|---|---|
 | Lives (D202) | todas com acesso ativo + equipe | entram: turma MVF SCALE + equipe |
-| Avisos MVF | turma MVF + equipe | admin, especialista |
-| Avisos SCALE | turma MVF SCALE + equipe | admin, especialista |
+| Avisos MVF | turmas MVF e MVF SCALE + equipe | equipe (admin, especialista, suporte, moderação) |
+| Avisos SCALE | turma MVF SCALE + equipe | equipe (admin, especialista, suporte, moderação) |
+
+- D203: a turma MVF não vê nada do SCALE (avisos e aulas); a turma SCALE vê tudo do SCALE e do MVF. Módulos do SCALE:
+  `SCALE_ONLY_MODULE_IDS` em `src/lib/turmas/acesso.ts`. Perfil mostra o e-mail da conta conectada.
 
 - O **chat geral saiu** (D202). O canal `geral` continua no banco (histórico), mas o app não lê nem escreve nele.
 - Tag **Equipe MVF** ao lado do nome de quem é da equipe (papel no banco).
@@ -33,6 +36,9 @@
 - Todas veem as lives. O link só sai do servidor para a turma SCALE e a equipe (`livesForViewer`). As demais, ao tocar,
   veem o convite do SCALE com desconto de aluna: link de compra e texto da condição cadastrados por um admin na mesma
   tela. Sem link, o convite leva ao WhatsApp oficial (`COMPANY.supportChannel`). Nada de preço inventado.
+- Votação de presença (D203): enquanto “Agendada”, a turma SCALE vota Vou / Não vou (pode mudar). Todas veem quem
+  confirmou, com a tag SCALE; nomes de “Não vou” só para a equipe; resultados completos em Gestão → Lives. Banco:
+  `live_rsvps` + `live_rsvp_list`/`live_rsvp_set` (migration `20261223120000_turmas_e_votacao_lives.sql`).
 - Armazenamento sem tabela nova (como os banners): `app-config/lives.json` (privado) + thumbs em `app-banners/lives/`.
 - `/lives` redireciona para `/comunidade?canal=lives`. As lives antigas do tipo de conteúdo `live` (D192) não são mais
   mostradas às alunas (havia só uma, despublicada).

@@ -326,6 +326,10 @@
         {
           "q": "O que é o banner no topo",
           "a": "São destaques e avisos da equipe MVF, que passam sozinhos (dá para deslizar com o dedo ou pausar). Alguns abrem uma página do app ou um site quando você toca; os outros são só informativos."
+        },
+        {
+          "q": "Não vejo as aulas do SCALE",
+          "a": "As aulas do MVF SCALE aparecem só para a turma MVF SCALE. Quem é da turma SCALE vê também todas as aulas do MVF."
         }
       ],
       "limitations": [],
@@ -644,7 +648,7 @@
         "/comunidade"
       ],
       "availability": "todas",
-      "access": "Estar logada com acesso ativo. A aba de avisos mostrada depende da sua turma: quem é da turma MVF vê Avisos MVF e quem é da turma MVF SCALE vê Avisos SCALE.",
+      "access": "Estar logada com acesso ativo. Quem é da turma MVF vê a aba Avisos MVF. Quem é da turma MVF SCALE vê Avisos SCALE e também Avisos MVF.",
       "steps": [
         "Toque em Tribo no menu de baixo.",
         "Na aba Lives ficam as lives ao vivo, as próximas e as anteriores.",
@@ -653,7 +657,7 @@
       "faq": [
         {
           "q": "Por que não consigo escrever nos avisos",
-          "a": "A aba de avisos é só para os avisos oficiais da equipe MVF."
+          "a": "Os avisos são só da equipe MVF. As alunas leem, mas não escrevem."
         },
         {
           "q": "Não vejo a aba de avisos",
@@ -771,6 +775,8 @@
       "steps": [
         "Toque em Tribo no menu de baixo e abra a aba Lives.",
         "Quando uma live está acontecendo, a capa mostra o selo AO VIVO piscando, e o Início também avisa.",
+        "Enquanto a live está agendada, quem é da turma MVF SCALE toca em Vou ou Não vou para avisar se vai comparecer. Dá para mudar a resposta depois.",
+        "Toque em ver quem vai para ver quem confirmou presença, com a tag SCALE ao lado do nome.",
         "Se você é da turma MVF SCALE, toque na live para entrar. Quando a live termina e a gravação é liberada, aparece Assistir à gravação.",
         "Se você não é da turma SCALE, ao tocar na live aparece o convite para entrar no MVF SCALE com desconto de aluna."
       ],
@@ -782,6 +788,10 @@
         {
           "q": "Quando é a próxima live",
           "a": "As próximas lives aparecem na Tribo, na aba Lives, com data e horário de Brasília, quando a equipe divulgar."
+        },
+        {
+          "q": "Por que não consigo votar na presença",
+          "a": "A votação de presença é só da turma MVF SCALE. Quem é da turma MVF consegue ver quem confirmou, mas não vota."
         }
       ],
       "limitations": [
@@ -875,6 +885,7 @@
       "availability": "todas",
       "access": "Estar logada.",
       "steps": [
+        "No topo aparecem o seu nome e o e-mail da conta em que você está conectada.",
         "Em Aulas ficam os módulos e as aulas da formação.",
         "Em Minha evolução ficam nível, XP, Desafios, Ranking, Conquistas e Recompensas.",
         "Em Ajuda e informações ficam a Central de ajuda, as Perguntas frequentes, as Regras e as Orientações de acesso.",

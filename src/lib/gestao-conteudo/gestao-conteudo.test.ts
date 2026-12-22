@@ -45,13 +45,13 @@ test("mescla base + publicado: UMA lista; rascunho nunca aparece; base tirada do
 
 test("catálogo de aulas efetivo: base intacta sem banco; aula editada aparece; módulo fora do ar leva as aulas junto", () => {
   const same = effectiveCatalogFile(officialCatalogFile, null, null);
-  assert.equal(same.file.lessons.length, 78);
-  assert.equal(same.file.modules.filter((m) => same.file.lessons.some((l) => l.moduleId === m.id)).length, 13);
+  assert.equal(same.file.lessons.length, 82);
+  assert.equal(same.file.modules.filter((m) => same.file.lessons.some((l) => l.moduleId === m.id)).length, 14);
   const first = officialCatalogFile.lessons[0];
   const edited = effectiveCatalogFile(officialCatalogFile, null, { items: [{ id: first.id, data: { ...first, title: "Título revisado" }, version: 2 }], hidden: [] });
   assert.equal(edited.fallback, false);
   assert.equal(edited.file.lessons.find((l) => l.id === first.id)?.title, "Título revisado");
-  assert.equal(edited.file.lessons.length, 78, "IDs e demais aulas preservados");
+  assert.equal(edited.file.lessons.length, 82, "IDs e demais aulas preservados");
   const mod = first.moduleId;
   const hidden = effectiveCatalogFile(officialCatalogFile, { items: [], hidden: [mod] }, null);
   assert.ok(!hidden.file.lessons.some((l) => l.moduleId === mod));
@@ -137,7 +137,7 @@ test("lives oficiais: validação, fases (cancelada), links só quando cabem, or
 
 test("base inicial: mesmos IDs do repositório; publicado = o que as alunas já veem hoje", () => {
   assert.deepEqual([...SEEDABLE_KINDS], ["modulo", "aula", "produto", "viral", "preset", "card"]);
-  assert.equal(seedItems("aula").length, 78);
+  assert.equal(seedItems("aula").length, 82);
   assert.ok(seedItems("aula").every((s) => s.published));
   assert.deepEqual(seedItems("aula").map((s) => s.id), officialCatalogFile.lessons.map((l) => l.id));
   assert.equal(seedItems("viral").filter((s) => s.published).length, 15);

@@ -3,10 +3,11 @@
   "review": [
     "Títulos e capas dos módulos: oficiais (texto impresso nos pôsteres de imagens-area-membros/).",
     "A CONFIRMAR pela equipe: nome do curso, trilhos (agrupamento), ordem dos módulos e perfis recomendados.",
-    "Aulas oficiais (D183, D193): 78 vídeos do bucket R2 mvf-aulas, um por aula. Módulo = pasta do bucket; título = nome do arquivo sem o sufixo “ - Formação MVF” e a extensão (“_” no fim vira “?” e “_ ” vira “: ”), com grafia e maiúsculas padronizadas (IDs e arquivos inalterados). Detalhes e pendências em docs/CATALOGO_AULAS_R2.md.",
+    "Aulas oficiais (D183, D193): 82 vídeos do bucket R2 mvf-aulas, um por aula. Módulo = pasta do bucket; título = nome do arquivo sem o sufixo “ - Formação MVF” e a extensão (“_” no fim vira “?” e “_ ” vira “: ”), com grafia e maiúsculas padronizadas (IDs e arquivos inalterados). Detalhes e pendências em docs/CATALOGO_AULAS_R2.md.",
     "A CONFIRMAR: ordem das aulas dentro de cada módulo. Os arquivos não têm numeração; a ordem segue a numeração das transcrições do curso (base da Nina) quando a aula tem transcrição, e as demais vêm depois em ordem alfabética.",
     "Nível, resumo e atividade prática das aulas oficiais: não informados (a interface omite; nada inventado).",
-    "Sistema MVF (D193): os 7 vídeos da pasta “Sistema MVF” são as 7 aulas “PostIQ: …” do card B22 da Dani (títulos e durações do protótipo conferem com os arquivos). Títulos e ordem = card B22; módulo = pasta do bucket; trilho “Avatar de IA” (o B22 é o formato avatar de IA). Sem capa oficial: usa o banner oficial da área de membros. Pendente: 1 arquivo sem nome em “Primeiros Passos” (nome = código)."
+    "Sistema MVF (D193): os 7 vídeos da pasta “Sistema MVF” são as 7 aulas “PostIQ: …” do card B22 da Dani (títulos e durações do protótipo conferem com os arquivos). Títulos e ordem = card B22; módulo = pasta do bucket; trilho “Avatar de IA” (o B22 é o formato avatar de IA). Sem capa oficial: usa o banner oficial da área de membros. Pendente: 1 arquivo sem nome em “Primeiros Passos” (nome = código).",
+    "Live Shop (22/12/2026): 4 vídeos da pasta “Live Shop” enviados pela equipe. Os arquivos são numerados (1 a 4): a ordem e os títulos seguem o nome do arquivo, sem o número e sem “ - Formação MVF”. Duração medida no próprio vídeo."
   ],
   "course": {
     "id": "mvf",
@@ -1859,6 +1860,82 @@
       "media": {
         "kind": "proprio",
         "assetId": "r2-historico-e-download-de-videos-antigos"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-do-zero-ao-ar",
+      "moduleId": "m-live-shop",
+      "title": "Do Zero ao ar",
+      "order": 1,
+      "durationMinutes": 36,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-do-zero-ao-ar"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-produtos-e-vitrines-na-live",
+      "moduleId": "m-live-shop",
+      "title": "Produtos e vitrines na live",
+      "order": 2,
+      "durationMinutes": 45,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-produtos-e-vitrines-na-live"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-cupom-e-conversao",
+      "moduleId": "m-live-shop",
+      "title": "Cupom e conversão",
+      "order": 3,
+      "durationMinutes": 17,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-cupom-e-conversao"
+      },
+      "materialIds": [],
+      "origin": "oficial",
+      "availability": "disponivel"
+    },
+    {
+      "id": "l-roteiro-que-vende",
+      "moduleId": "m-live-shop",
+      "title": "Roteiro que vende",
+      "order": 4,
+      "durationMinutes": 38,
+      "level": null,
+      "tags": [],
+      "prerequisites": [],
+      "summary": "",
+      "practice": "",
+      "media": {
+        "kind": "proprio",
+        "assetId": "r2-roteiro-que-vende"
       },
       "materialIds": [],
       "origin": "oficial",

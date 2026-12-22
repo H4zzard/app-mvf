@@ -35,7 +35,7 @@ A pasta corresponde ao módulo **pelo nome**. Capas, títulos, trilhos e ordem d
 | Venda no Tiktok Usando a sua Imagem | `m-venda-sua-imagem` | 7 |
 | Venda no Tiktok Sem Aparecer | `m-venda-sem-aparecer` | 5 |
 | Sua Vitrine Viral do Zero | `m-vitrine-viral` | 7 |
-| Live Shop | `m-live-shop` | 0 (pasta vazia) |
+| Live Shop | `m-live-shop` | 4 (enviadas em 22/12/2026: Do Zero ao ar, Produtos e vitrines na live, Cupom e conversão, Roteiro que vende) |
 | NUMI: O produto exclusivo | `m-numi-produto` | 4 |
 | Laboratório de Avatares | `m-laboratorio-avatares` | 2 |
 | Ajuste de Rota e Escala | `m-ajuste-de-rota` | 3 |

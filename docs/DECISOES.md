@@ -1318,3 +1318,19 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     convite do SCALE com desconto de aluna (link e texto cadastrados por um admin; sem link → WhatsApp oficial).
   - Armazenamento como os banners (D199): `app-config/lives.json` + `app-banners/lives/`, auditado. O tipo de conteúdo
     `live` da D192 deixa de ser mostrado às alunas (só havia uma live, despublicada). Detalhes: `docs/COMUNIDADE_E_TURMAS.md`.
+- **D203 · O que cada turma vê, avisos só da equipe, e-mail no Perfil e votação de presença nas lives (22/12/2026, pedido do operador).**
+  - Turma **MVF** não vê nada do SCALE (nem Avisos SCALE, nem módulos/aulas do SCALE). Turma **MVF SCALE** vê TUDO do
+    SCALE e do MVF (os dois canais de avisos e todas as aulas). Equipe vê tudo. Sem turma = como MVF.
+    Aulas: `effectiveCatalogForViewer` já sai filtrado (`src/lib/turmas/acesso.ts`, módulos em `SCALE_ONLY_MODULE_IDS`,
+    hoje `m-acompanhamento-scale`); a reprodução usa o mesmo catálogo, então aula do SCALE não toca para a MVF.
+  - Avisos: só quem tem a tag da equipe (admin, especialista, suporte, moderação) publica; aluna nunca escreve. O chat
+    geral fica fechado no banco (só a equipe lê o histórico; ninguém escreve).
+  - Perfil mostra o e-mail da conta conectada embaixo do nome (lido da sessão no servidor).
+  - Votação de presença nas lives agendadas: só a turma SCALE vota (Vou / Não vou, pode mudar); todas veem quem confirmou
+    com a tag SCALE ao lado do nome; nomes de “Não vou” só para a equipe; a equipe vê tudo na Tribo e em Gestão → Lives.
+    Votação fecha quando a live sai de “Agendada” (a Action confere no Storage).
+  - Migration `20261223120000_turmas_e_votacao_lives.sql` (tabela `live_rsvps` com RLS sem política; funções definer com
+    `auth.uid()`). Precisa ser aplicada pelo operador; sem ela os avisos seguem a regra antiga e a votação não aparece.
+  - Live Shop (mesmo dia): 4 vídeos da pasta “Live Shop” do bucket viram as aulas do módulo `m-live-shop` (já existente,
+    trilho Formação, conteúdo do MVF → visível às duas turmas). Títulos e ordem = nome numerado do arquivo; duração medida
+    no vídeo (sondagem somente leitura). Catálogo passa a 82 aulas / 14 módulos com aula.

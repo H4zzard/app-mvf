@@ -31,11 +31,13 @@ test("canais: cada turma vê só os seus avisos; equipe vê todos; só quem anun
   const ids = (me: Parameters<typeof visibleChannels>[0]) => visibleChannels(me).map((c) => c.id);
   // D202: sem chat geral; a Tribo abre em Lives.
   assert.deepEqual(ids({ turma: "mvf", staff: false }), ["avisos-mvf"]);
-  assert.deepEqual(ids({ turma: "scale", staff: false }), ["avisos-scale"]);
+  // D203: a turma SCALE vê tudo do SCALE e do MVF.
+  assert.deepEqual(ids({ turma: "scale", staff: false }), ["avisos-mvf", "avisos-scale"]);
   assert.deepEqual(ids({ turma: null, staff: false }), []);
   assert.deepEqual(ids({ turma: null, staff: true }), ["avisos-mvf", "avisos-scale"]);
   assert.equal(pickTab("avisos-scale", { turma: "mvf", staff: false }), "lives");
   assert.equal(pickTab("avisos-scale", { turma: "scale", staff: false }), "avisos-scale");
+  assert.equal(pickTab("avisos-mvf", { turma: "scale", staff: false }), "avisos-mvf");
   assert.equal(pickTab("geral", { turma: "scale", staff: true }), "lives");
   assert.equal(pickTab(null, { turma: "mvf", staff: false }), "lives");
   const avisos = CHANNELS.find((c) => c.id === "avisos-mvf")!;

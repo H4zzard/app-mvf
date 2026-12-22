@@ -42,7 +42,7 @@ describe("catálogo oficial (arquivo)", () => {
     assert.ok(r.file.modules.every((m) => m.origin === "oficial"));
     // D183: aulas oficiais vindas do bucket R2 (docs/CATALOGO_AULAS_R2.md). Todas oficiais, com arquivo próprio e
     // sem nível/resumo/prática inventados.
-    assert.equal(r.file.lessons.length, 78);
+    assert.equal(r.file.lessons.length, 82); // + 4 aulas do Live Shop (22/12/2026)
     assert.ok(r.file.lessons.every((l) => l.origin === "oficial" && l.media.kind === "proprio" && l.level === null && l.summary === "" && l.practice === ""));
   });
 

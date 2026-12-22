@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { getViewer } from "@/lib/auth/viewer";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isChannelId, parseFeed, parseMe, type ChannelId, type CommunityMe, type CommunityMessage } from "./rules.ts";
@@ -28,14 +29,15 @@ async function client() {
   return createSupabaseServerClient();
 }
 
-export async function communityMe(): Promise<{ ok: true; me: CommunityMe } | { ok: false; error: CommunityError }> {
+/** Uma leitura por requisição (React `cache`): a Tribo, as aulas e o Perfil reaproveitam. */
+export const communityMe = cache(async (): Promise<{ ok: true; me: CommunityMe } | { ok: false; error: CommunityError }> => {
   const db = await client();
   if (!db) return { ok: false, error: "sem_acesso" };
   const { data, error } = await db.rpc("community_me");
   if (error) return { ok: false, error: mapError(error) };
   const me = parseMe(data);
   return me ? { ok: true, me } : { ok: false, error: "falha" };
-}
+});
 
 export const FEED_PAGE = 50;
 

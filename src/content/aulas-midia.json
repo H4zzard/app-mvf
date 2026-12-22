@@ -625,6 +625,38 @@
       "durationSec": 69.3,
       "width": 1280,
       "height": 720
+    },
+    "r2-do-zero-ao-ar": {
+      "key": "Live Shop/1- Do Zero ao ar - Formação MVF.mp4",
+      "bytes": 206660926,
+      "contentType": "video/mp4",
+      "durationSec": 2152.002,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-produtos-e-vitrines-na-live": {
+      "key": "Live Shop/2- Produtos e vitrines na live - Formação MVF.mp4",
+      "bytes": 279398078,
+      "contentType": "video/mp4",
+      "durationSec": 2689.591,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-cupom-e-conversao": {
+      "key": "Live Shop/3- Cupom e conversão - Formação MVF.mp4",
+      "bytes": 217405352,
+      "contentType": "video/mp4",
+      "durationSec": 1026.159,
+      "width": 1280,
+      "height": 720
+    },
+    "r2-roteiro-que-vende": {
+      "key": "Live Shop/4- Roteiro que vende - Formação MVF.mp4",
+      "bytes": 231465382,
+      "contentType": "video/mp4",
+      "durationSec": 2271.26,
+      "width": 1280,
+      "height": 720
     }
   }
 }
