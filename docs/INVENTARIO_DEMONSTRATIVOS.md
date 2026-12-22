@@ -22,8 +22,8 @@ Legenda das colunas: **Banco** = tabelas/funções/RLS que faltam; **Conteúdo**
 | Comunidade (Tribo) | posts/curtidas/denúncias simulados | posts, curtidas, denúncias, moderação, RLS | regras de convivência | moderação, salas Elite+/Icon | papéis de moderação em `permissions.ts` |
 | Lives | eventos demonstrativos sem data | — (agenda é arquivo) | `agenda-oficial.json` com datas, links e gravações | política de gravação | lembrete real (hoje só registro local) |
 | Materiais | lista de exemplo | — ou armazenamento privado | arquivos oficiais (fora de `public/`) | quem acessa | entrega por URL assinada |
-| FAQ (Regras/FAQ) | textos de exemplo | — | perguntas e respostas oficiais | — | conteúdo em arquivo oficial |
-| Central de Suporte | tickets simulados | tickets, anexos bloqueados, RLS | canal oficial (`COMPANY.supportChannel`) | atendimento humano, prazos | o chat da Nina já é real; a central de tickets não |
+| FAQ (Regras/FAQ) | **REAL desde D200**: guias aprovados da Nina + `legal.ts` + regras (`src/lib/ajuda/content.ts`) | — | — | — | — |
+| Central de Suporte | **REAL desde D200**: Nina + WhatsApp oficial + atalhos + FAQ (sem tickets) | tickets, anexos bloqueados, RLS (se um dia houver tickets) | — | prazos de atendimento | tickets simulados da demo não foram levados para a conta real |
 | Gestão editorial real | `/gestao` demonstrativo (só dev); textos SCALE por CLI | publicação editorial no banco (hoje: arquivo + CLI + deploy, D164) | — | quem aprova/publica (A11) | editor real com papel `content:*` e auditoria |
 
 **Já operacionais com portão real:** Marketplace (só produto oficial aprovado), Vídeos Virais (catálogo oficial,

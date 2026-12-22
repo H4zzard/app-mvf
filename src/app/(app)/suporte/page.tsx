@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { DemoModule } from "@/components/demo/demo-module";
-import { SupportView } from "@/components/extras/support-view";
+import { AnnouncementGroupCard } from "@/components/ajuda/announcement-group";
+import { HelpCenter } from "@/components/ajuda/help-center";
 import { ChatEntry } from "@/components/suporte/chat-entry";
 
-// Demo local: tela interativa com dados de exemplo. Alunas reais: “Em breve” (sem dados fictícios).
-export const metadata: Metadata = { title: "Suporte" };
+export const metadata: Metadata = { title: "Central de ajuda" };
 
+/**
+ * Central de ajuda OFICIAL para todas (D200): Nina (se o atendimento estiver disponível, decidido no servidor),
+ * convite do grupo de avisos do produto da aluna, WhatsApp oficial da equipe, atalhos e perguntas mais comuns.
+ */
 export default function Page() {
   return (
-    <>
-      {/* Assistente MVF primeiro: para a aluna real a Central ainda é “Em breve”, e o convite
-          ficava escondido no fim da página. Só aparece se o atendimento estiver disponível (servidor). */}
+    <HelpCenter>
       <Suspense fallback={null}>
         <ChatEntry />
       </Suspense>
-      <DemoModule featureId="suporte">
-        <SupportView />
-      </DemoModule>
-    </>
+      <AnnouncementGroupCard />
+    </HelpCenter>
   );
 }

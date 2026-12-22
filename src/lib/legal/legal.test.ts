@@ -15,8 +15,11 @@ const read = (f: string) => readFileSync(f, "utf8");
 const page = (href: string) => `src/app/(public)${href}/page.tsx`;
 const page_ = page;
 
-test("as quatro páginas existem e são públicas (sem login)", () => {
-  assert.deepEqual(LEGAL_PAGES.map((p) => p.href), ["/privacidade", "/termos", "/reembolso", "/cookies"]);
+test("as três páginas existem e são públicas (sem login); reembolso fica dentro dos termos (D200)", () => {
+  assert.deepEqual(LEGAL_PAGES.map((p) => p.href), ["/privacidade", "/termos", "/cookies"]);
+  assert.match(read(page("/termos")), /<LegalSection id="reembolso" title="Reembolso">[\s\S]*POLICIES\.refundWindow[\s\S]*POLICIES\.refundChannel/);
+  assert.match(read(page("/reembolso")), /permanentRedirect\("\/termos#reembolso"\)/, "endereço antigo continua funcionando");
+  assert.equal(isPrivatePath("/reembolso"), false);
   for (const p of LEGAL_PAGES) {
     assert.ok(existsSync(page(p.href)), p.href);
     assert.equal(isPrivatePath(p.href), false, `${p.href} não pode exigir login`);
@@ -184,7 +187,7 @@ test("canal oficial (D175): WhatsApp confirmado, o mesmo para atendimento e priv
   assert.deepEqual([...numbers], ["5548998138056"]);
   assert.doesNotMatch(all, /(?<![9])9813-8056|5548981388056/, "número antigo, sem o nono dígito");
   // Páginas mostram o canal como link (nada de valor fixo).
-  for (const href of ["/privacidade", "/termos", "/reembolso"]) assert.match(read(page(href)), /href=\{COMPANY\.(supportChannel|privacyChannel)\}/, href);
+  for (const href of ["/privacidade", "/termos"]) assert.match(read(page(href)), /href=\{COMPANY\.(supportChannel|privacyChannel)\}/, href);
   // Aviso de dados: o mesmo número, sem link nem prazo.
   assert.match(privacyNoticeText(), /WhatsApp \+55 \(48\) 99813-8056, o mesmo contato informado na política de privacidade/);
   assert.equal(PRIVACY_NOTICE.version, "proposta-2026-12-10-v5");

@@ -173,9 +173,10 @@ describe("guias do aplicativo (documentação para a Nina)", () => {
     for (const g of APP_GUIDES) {
       for (const r of g.routes) assert.ok(pageFor(r), `${g.id}: rota inexistente ${r}`);
       const page = pageFor(g.routes[0])!;
-      // O portão pode estar na página (DemoModule) ou no layout da rota (área de aulas, D183: “Em breve” por padrão).
+      // O portão pode estar na página (DemoModule) ou no layout da rota. Aulas (`getAulasView`) é REAL desde a D194
+      // (`MVF_AULAS` liberado por padrão), então não conta como demonstração.
       const layout = [join(dirname(page), "layout.tsx"), join(dirname(dirname(page)), "layout.tsx")].find((f) => existsSync(f) && /\/\(app\)\/[^/]+\/layout\.tsx$/.test(f));
-      const demoPage = readFileSync(page, "utf8").includes("DemoModule") || (!!layout && /DemoModule|getAulasView/.test(readFileSync(layout, "utf8")));
+      const demoPage = readFileSync(page, "utf8").includes("DemoModule") || (!!layout && /DemoModule/.test(readFileSync(layout, "utf8")));
       assert.equal(g.availability === "demonstracao", demoPage, `${g.id}: disponibilidade desatualizada (${page})`);
     }
   });

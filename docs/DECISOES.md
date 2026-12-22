@@ -1276,3 +1276,15 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     eu não tenho por aqui no momento. Mas não se preocupe! …”) e aponta “Falar com a equipe” (o botão aparece). O
     servidor troca qualquer frase sobre “minha base”/“base de conhecimento” que escapar (`humanizeUnknown`); “base” de
     maquiagem não é tocada. Sem canal oficial, não promete contato.
+- **D200 · Ajuda real para as alunas, reembolso dentro dos termos e grupo de avisos (22/12/2026, pedido do operador).**
+  - Central de ajuda, Perguntas frequentes, Regras da plataforma e Orientações de acesso deixam de ser “Em breve” e
+    passam a ter conteúdo REAL para todas (sem `DemoModule`): perguntas = guias aprovados da Nina + dados confirmados em
+    `legal.ts`; regras = 6 combinados de uso pedidos pelo operador; Central = Nina + WhatsApp oficial + atalhos. Os
+    tickets simulados da demo não foram levados para a conta real (não existe central de tickets real).
+  - Reembolso vai para DENTRO dos Termos de uso (seção `#reembolso`), sem item próprio nos menus; `/reembolso` redireciona
+    (links antigos continuam funcionando). Termos também deixam de dizer que só o plano e a Nina estão disponíveis.
+  - Guias da Nina atualizados: Central de ajuda e FAQ agora “todas”; Aulas e “continuar assistindo” corrigidos para
+    “todas” (as aulas estão liberadas desde a D194; o teste ainda tratava o portão das aulas como demonstração).
+  - Grupo de avisos por produto comprado (MVF ou SCALE) no Início e na Central: configuração em
+    `src/config/grupos-avisos.ts`, aguardando os links e os IDs dos produtos do operador (até lá, não aparece).
+    Detalhes: `docs/AJUDA_E_AVISOS.md`.

@@ -112,7 +112,7 @@ export default function PrivacyPage() {
         <p>
           Veja também os <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/termos">termos de uso</Link>, a{" "}
           <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/cookies">política de cookies</Link> e a{" "}
-          <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/reembolso">política de reembolso</Link>.
+          <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/termos#reembolso">seção de reembolso dos termos de uso</Link>.
         </p>
       </LegalSection>
     </LegalPage>

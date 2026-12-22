@@ -23,8 +23,7 @@ import { LEGAL_PAGES } from "@/config/legal";
 
 const LEGAL_DESCRIPTIONS: Record<string, string> = {
   "/privacidade": "Quais dados usamos, com quem e seus direitos",
-  "/termos": "Regras de acesso e uso do app",
-  "/reembolso": "Como pedir e o que acontece com o acesso",
+  "/termos": "Regras de acesso e uso do app, incluindo reembolso",
   "/cookies": "Cookies usados pelo app",
 };
 

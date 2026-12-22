@@ -11,7 +11,7 @@ export async function ChatEntry() {
   const status = await supportChatStatus();
   if (!status.available) return null;
   return (
-    <section aria-labelledby="chat-entry-title" className="mx-auto mb-6 max-w-[1320px] rounded-2xl bg-wine-deep p-5 text-on-wine shadow-raised sm:p-7">
+    <section aria-labelledby="chat-entry-title" className="rounded-2xl bg-wine-deep p-5 text-on-wine shadow-raised sm:p-7">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
           <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-lg bg-wine-soft text-on-wine">

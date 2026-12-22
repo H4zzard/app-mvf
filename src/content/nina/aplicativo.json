@@ -310,7 +310,7 @@
       "routes": [
         "/aulas"
       ],
-      "availability": "demonstracao",
+      "availability": "todas",
       "access": "Estar logada.",
       "steps": [
         "Role pelos trilhos e toque na capa de um módulo para ver as aulas.",
@@ -327,15 +327,13 @@
           "a": "São destaques e avisos da equipe MVF, que passam sozinhos (dá para deslizar com o dedo ou pausar). Alguns abrem uma página do app ou um site quando você toca; os outros são só informativos."
         }
       ],
-      "limitations": [
-        "As aulas oficiais ainda estão sendo cadastradas no app. Hoje as alunas veem a área como Em breve."
-      ],
+      "limitations": [],
       "watch": [
         "src/components/aulas/catalog-view.tsx",
         "src/components/aulas/catalog-parts.tsx",
         "src/components/banners/banner-carousel.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-22",
       "status": "aprovado"
     },
     {
@@ -347,7 +345,7 @@
         "/aulas",
         "/aulas/l-roteiro"
       ],
-      "availability": "demonstracao",
+      "availability": "todas",
       "access": "Estar logada.",
       "steps": [
         "Em Aulas, toque em Continuar ou no bloco Continue assistindo.",
@@ -360,13 +358,11 @@
           "a": "Só se a etapa for a própria aula. Etapas práticas continuam precisando de Concluí esta etapa."
         }
       ],
-      "limitations": [
-        "Os vídeos das aulas ainda estão sendo adicionados ao app."
-      ],
+      "limitations": [],
       "watch": [
         "src/components/aulas/lesson-detail.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-22",
       "status": "aprovado"
     },
     {
@@ -787,23 +783,24 @@
     {
       "id": "app-pedir-ajuda",
       "title": "Como pedir ajuda",
-      "description": "A Central de ajuda tem respostas rápidas, perguntas frequentes e a conversa com a Nina.",
+      "description": "A Central de ajuda reúne a conversa com a Nina, o WhatsApp oficial da equipe, as perguntas frequentes, as regras e as orientações de acesso.",
       "navigation": "Perfil > Ajuda e informações > Central de ajuda",
       "routes": [
         "/suporte",
         "/suporte/chat"
       ],
-      "availability": "demonstracao",
+      "availability": "todas",
       "access": "Estar logada.",
       "steps": [
-        "Abra Perfil e toque em Central de ajuda.",
-        "Busque a sua dúvida ou use os atalhos.",
-        "No topo da página, em Fale com a Nina, toque em Iniciar conversa."
+        "Abra o Perfil e toque em Central de ajuda.",
+        "Para tirar uma dúvida na hora, em Fale com a Nina, toque em Iniciar conversa.",
+        "Para falar com uma pessoa da equipe, toque em Falar com a equipe no WhatsApp.",
+        "Use os atalhos para abrir as Perguntas frequentes, as Orientações de acesso, as Regras da plataforma e os Termos de uso."
       ],
       "faq": [
         {
           "q": "Como falo com uma pessoa da equipe",
-          "a": "Na conversa, toque em Falar com a equipe. O app mostra o canal oficial quando ele estiver configurado."
+          "a": "Na Central de ajuda, toque em Falar com a equipe no WhatsApp. Na conversa com a Nina também aparece o botão Falar com a equipe."
         },
         {
           "q": "A Nina mostrou o botão Abrir aula",
@@ -814,38 +811,43 @@
           "a": "Quando você confirma que resolveu, por exemplo dizendo que deu certo, a Nina se despede e o atendimento é encerrado. Se ainda precisar de ajuda, é só tocar em Iniciar nova conversa."
         }
       ],
-      "limitations": [
-        "Os canais oficiais de atendimento humano ainda serão divulgados pela equipe."
-      ],
+      "limitations": [],
       "watch": [
-        "src/components/extras/support-view.tsx",
+        "src/app/(app)/suporte/page.tsx",
+        "src/components/ajuda/help-center.tsx",
         "src/components/suporte/chat-view.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-22",
       "status": "aprovado"
     },
     {
       "id": "app-regras-faq",
       "title": "Como acessar regras e perguntas frequentes",
-      "description": "Regras da comunidade e perguntas frequentes sobre plano, aulas, comunidade, pontos e conta.",
+      "description": "Perguntas frequentes sobre conta, navegação, aulas, Estúdio IA, produtos e vídeos virais, as regras da plataforma e as orientações de acesso.",
       "navigation": "Perfil > Ajuda e informações > Perguntas frequentes ou Regras da plataforma",
       "routes": [
         "/regras-faq"
       ],
-      "availability": "demonstracao",
+      "availability": "todas",
       "access": "Estar logada.",
       "steps": [
         "Abra o Perfil e toque em Perguntas frequentes, Regras da plataforma ou Orientações de acesso.",
-        "Use a busca e as seções para filtrar."
+        "Use a busca ou escolha um tema para filtrar as perguntas.",
+        "Toque na pergunta para ver a resposta."
       ],
-      "faq": [],
-      "limitations": [
-        "Os textos ainda estão em revisão pela equipe."
+      "faq": [
+        {
+          "q": "Onde está a política de reembolso",
+          "a": "Dentro dos Termos de uso, na seção Reembolso. A resposta também está nas Perguntas frequentes, em Conta e acesso."
+        }
       ],
+      "limitations": [],
       "watch": [
-        "src/components/extras/rules-faq-view.tsx"
+        "src/app/(app)/regras-faq/page.tsx",
+        "src/components/ajuda/help-pages.tsx",
+        "src/lib/ajuda/content.ts"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-22",
       "status": "aprovado"
     },
     {
@@ -870,12 +872,12 @@
         }
       ],
       "limitations": [
-        "Algumas áreas de evolução e ajuda ainda aparecem como Em breve para alunas."
+        "Desafios, Ranking, Conquistas, Recompensas e a Tribo ainda aparecem como Em breve para alunas."
       ],
       "watch": [
         "src/components/extras/profile-view.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-22",
       "status": "aprovado"
     },
     {

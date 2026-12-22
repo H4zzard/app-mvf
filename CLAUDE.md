@@ -84,7 +84,7 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 ## Demonstração mobile (Prompt 05)
 
 - D194: SEM prévia para conta real (`MVF_PREVIEW_MODULES` removida; `canPreviewModules` não existe). Telas com dado de
-  exemplo (Comunidade, Conquistas, Desafios, Ranking, Recompensas, Materiais, Regras, Central do Suporte, Lives sem
+  exemplo (Comunidade, Conquistas, Desafios, Ranking, Recompensas, Materiais, Lives sem
   agenda publicada) só no modo demo LOCAL via `DemoModule`; conta real vê “Em breve”. Funcionalidades reais (Aulas,
   Estúdio, Produtos, Virais, Perfil, Nina) decidem no servidor sem prévia. Conta real nunca recebe `DemoProvider`
   nem XP/pontos. Nunca renderizar fixture fora da demo.
@@ -360,6 +360,15 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Verificação: `supabase/checks/gestao_conteudo_estado_somente_leitura.sql`.
 - Tipo `card` (D193, migration `20261219130000`): só aulas complementares + prints OFICIAIS reaproveitados por card
   (`src/lib/gestao-conteudo/cards.ts`); texto/passos/aulas da Dani nunca. Links de aula dos cards = catálogo efetivo.
+
+## Ajuda real, reembolso nos termos e grupo de avisos (D200)
+
+- Regras em `docs/AJUDA_E_AVISOS.md`. Central (`/suporte`) e `/regras-faq` são REAIS para todas (sem `DemoModule`).
+  Conteúdo só em `src/lib/ajuda/content.ts`: FAQ = guias APROVADOS da Nina + `legal.ts`; regras = `PLATFORM_RULES`.
+  Cliente importa só `src/lib/ajuda/labels.ts` (há teste). Nunca inventar pergunta, prazo ou regra do TikTok Shop.
+- Reembolso fica DENTRO de `/termos#reembolso`; `/reembolso` só redireciona; `LEGAL_PAGES` sem reembolso.
+- Grupo de avisos: `src/config/grupos-avisos.ts` (link + IDs de produto da Kiwify); servidor lê só a compra da própria
+  aluna; produto desconhecido = nada. Sem link do operador, não aparece.
 
 ## Banners do topo (D199)
 

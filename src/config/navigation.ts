@@ -216,7 +216,7 @@ export const NAV_ITEMS: NavigationItem[] = [
     icon: LifeBuoy,
     group: "conta",
     status: "available",
-    description: "Atendimento individual com a equipe.",
+    description: "Nina, WhatsApp da equipe e respostas rápidas.",
   },
   {
     id: "regras-faq",
@@ -225,8 +225,8 @@ export const NAV_ITEMS: NavigationItem[] = [
     href: "/regras-faq",
     icon: BookOpen,
     group: "conta",
-    status: "soon",
-    description: "Regras da comunidade e perguntas frequentes.",
+    status: "available",
+    description: "Perguntas frequentes, regras da plataforma e orientações de acesso.",
   },
   // Gestão
   {

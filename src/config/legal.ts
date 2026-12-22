@@ -1,5 +1,5 @@
 /**
- * Dados das páginas legais (privacidade, termos, reembolso, cookies). Fonte única.
+ * Dados das páginas legais (privacidade, termos — com o reembolso dentro —, cookies). Fonte única.
  *
  * REGRA: nada aqui é inventado. Campo `null` = ainda não informado pela empresa e aparece na
  * tela como “A confirmar”. Preencha só com dados oficiais validados pelo jurídico.
@@ -9,7 +9,7 @@
 
 export const LEGAL_STATUS = {
   /** Data da última revisão destes textos (AAAA-MM-DD). */
-  updatedAt: "2026-12-09",
+  updatedAt: "2026-12-22",
   /** Enquanto houver campos “A confirmar”, os textos são rascunho em validação. */
   draft: true,
 } as const;
@@ -223,6 +223,5 @@ export const DEVICE_STORAGE: readonly DeviceStorageItem[] = [
 export const LEGAL_PAGES = [
   { href: "/privacidade", label: "Privacidade" },
   { href: "/termos", label: "Termos de uso" },
-  { href: "/reembolso", label: "Reembolso" },
   { href: "/cookies", label: "Cookies" },
 ] as const;

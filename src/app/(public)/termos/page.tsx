@@ -23,9 +23,10 @@ export default function TermsPage() {
 
       <LegalSection id="o-que-e" title="O que é o App MVF">
         <p>
-          É a plataforma de apoio da formação Marcas Virais Femininas (MVF): monta um plano com o seu próximo passo e oferece a
-          Nina, assistente virtual que tira dúvidas sobre o app e as aulas. Outras áreas aparecem como “Em breve” até serem
-          liberadas: elas ainda não fazem parte do serviço.
+          É a plataforma de apoio da formação Marcas Virais Femininas (MVF): monta um plano com o seu próximo passo e reúne as
+          aulas, o Estúdio IA (roteiros em texto), os produtos selecionados, os vídeos virais de referência, a central de ajuda e
+          a Nina, assistente virtual que tira dúvidas sobre o app e as aulas. Áreas que aparecem como “Em breve” ainda não fazem
+          parte do serviço.
         </p>
       </LegalSection>
 
@@ -65,6 +66,21 @@ export default function TermsPage() {
         <p>Desafios e premiações ainda não estão disponíveis. O regulamento será publicado antes de qualquer início.</p>
       </LegalSection>
 
+      <LegalSection id="reembolso" title="Reembolso">
+        <p>A compra da formação MVF é feita e paga pela Kiwify. Veja como pedir reembolso e o que acontece com o seu acesso.</p>
+        <dl>
+          <Fact label="Prazo para pedir" value={POLICIES.refundWindow} />
+          <Fact label="Canal do pedido" value={POLICIES.refundChannel} />
+          <Fact label="Atendimento MVF" value={COMPANY.supportChannel ? COMPANY.supportChannelLabel : null} href={COMPANY.supportChannel} />
+        </dl>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>Tenha em mãos o e-mail usado na compra: ele identifica o seu pedido.</li>
+          <li>Quando a Kiwify confirma o reembolso ou o estorno, o acesso ao app termina automaticamente.</li>
+          <li>Seus dados não são apagados nesse momento: ficam guardados para uma eventual reativação. Você pode pedir a exclusão (veja a política de privacidade).</li>
+          <li>Se houver uma nova aprovação depois de um reembolso, a liberação passa por revisão da equipe antes de voltar.</li>
+        </ul>
+      </LegalSection>
+
       <LegalSection id="geral" title="Outras condições">
         <dl>
           <Fact label="Lei aplicável e foro" value={POLICIES.jurisdiction} />
@@ -72,7 +88,7 @@ export default function TermsPage() {
         <p>
           Se estes termos mudarem, a data de atualização no topo da página muda junto. Veja também a{" "}
           <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/privacidade">política de privacidade</Link> e a{" "}
-          <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/reembolso">política de reembolso</Link>.
+          <Link className="font-semibold text-accent underline-offset-4 hover:underline" href="/cookies">política de cookies</Link>.
         </p>
       </LegalSection>
     </LegalPage>

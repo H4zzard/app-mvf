@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { DemoModule } from "@/components/demo/demo-module";
-import { RulesFaqView } from "@/components/extras/rules-faq-view";
+import { Suspense } from "react";
+import { HelpPages } from "@/components/ajuda/help-pages";
+import { accessGuide, officialFaq, PLATFORM_RULES, RULES_UPDATED_AT } from "@/lib/ajuda/content";
 
-// Demo local: tela interativa com dados de exemplo. Alunas reais: “Em breve” (sem dados fictícios).
-export const metadata: Metadata = { title: "Regras & FAQ" };
+export const metadata: Metadata = { title: "Perguntas frequentes e regras" };
 
+/** Perguntas frequentes, Regras da plataforma e Orientações de acesso, conteúdo OFICIAL para todas (D200). */
 export default function Page() {
   return (
-    <DemoModule featureId="regras-faq">
-      <RulesFaqView />
-    </DemoModule>
+    <Suspense fallback={null}>
+      <HelpPages faq={officialFaq()} rules={PLATFORM_RULES} rulesUpdatedAt={RULES_UPDATED_AT} access={accessGuide()} />
+    </Suspense>
   );
 }
