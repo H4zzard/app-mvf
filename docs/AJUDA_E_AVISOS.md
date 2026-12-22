@@ -1,10 +1,10 @@
-# Central de ajuda, perguntas frequentes, regras e grupo de avisos (D200)
+# Central de ajuda, perguntas frequentes, regras e avisos da turma (D200/D201)
 
 ## O que as alunas veem
 
 | Tela | Onde | Conteúdo (todo real) |
 |---|---|---|
-| Central de ajuda | Perfil → Central de ajuda (`/suporte`) | Fale com a Nina, convite do grupo de avisos (quando configurado), WhatsApp oficial da equipe, atalhos e dúvidas mais comuns |
+| Central de ajuda | Perfil → Central de ajuda (`/suporte`) | Fale com a Nina, avisos da turma (quando a Comunidade estiver ativa), WhatsApp oficial da equipe, atalhos e dúvidas mais comuns |
 | Perguntas frequentes | `/regras-faq?secao=faq` | Perguntas por tema, com busca |
 | Regras da plataforma | `/regras-faq?secao=regras` | 6 combinados de uso (`PLATFORM_RULES`) |
 | Orientações de acesso | `/regras-faq?secao=conta` | Como entrar, duração do acesso, cobrança e o que fazer se algo der errado |
@@ -20,15 +20,8 @@
 - **Regras:** `PLATFORM_RULES` em `src/lib/ajuda/content.ts` (pedido do operador, 22/12/2026). Sem regra do TikTok
   Shop, preço, comissão ou promessa de ganho (há teste). Mudou? Atualize `RULES_UPDATED_AT`.
 
-## Grupo de avisos (MVF ou MVF SCALE)
+## Avisos da turma (D201, substitui o grupo de WhatsApp)
 
-Configuração em `src/config/grupos-avisos.ts`:
-
-1. `url` de cada grupo: convite oficial do WhatsApp (`https://chat.whatsapp.com/...`). `null` = não aparece.
-2. `productIds`: IDs dos produtos da Kiwify de cada grupo (os mesmos de `KIWIFY_ALLOWED_PRODUCT_IDS`).
-3. `MANUAL_ACCESS_GROUP`: grupo das contas liberadas à mão (sem compra na Kiwify). `null` = nenhum.
-
-O servidor lê só os produtos das compras ATIVAS da própria aluna (service role, `src/lib/ajuda/grupos-server.ts`) e
-mostra o convite no topo do Início e na Central de ajuda. Quem tem os dois produtos vê o grupo do SCALE. Produto
-desconhecido = nenhum convite (nunca chuta). **Situação em 22/12/2026:** links e IDs ainda não informados, então o
-convite não aparece para ninguém.
+Os avisos oficiais ficam DENTRO da Comunidade, em abas por turma (Avisos MVF / Avisos SCALE). O Início e a Central de
+ajuda mostram o card “Avisos da turma …” com o último aviso (`src/components/comunidade-real/turma-avisos-card.tsx`).
+Regras completas: `docs/COMUNIDADE_E_TURMAS.md`.

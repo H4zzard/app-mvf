@@ -53,6 +53,13 @@ const AUTHENTICATED_DEFINERS = new Set([
   // D192: Gestão real de conteúdo (papel conferido no banco via auth.uid(); escritas auditadas) e leitura do
   // PUBLICADO pelas alunas (acesso ativo conferido no banco).
   "public.gestao_content_list",
+  // Comunidade e turmas (D201): identidade por auth.uid(); acesso, turma e papel conferidos no banco.
+  "public.community_me",
+  "public.community_feed",
+  "public.community_post",
+  "public.community_hide",
+  "public.community_set_name",
+  "public.gestao_turmas",
   "public.gestao_content_history",
   "public.gestao_content_queue",
   "public.gestao_content_save_draft",

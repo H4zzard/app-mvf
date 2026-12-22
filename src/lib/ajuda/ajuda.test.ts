@@ -4,7 +4,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { accessGuide, accountFaq, guideFaq, officialFaq, PLATFORM_RULES } from "./content.ts";
-import { ANNOUNCEMENT_GROUPS, decideAnnouncementGroup, groupsConfigured, isGroupUrl, type AnnouncementGroup } from "../../config/grupos-avisos.ts";
 import { COMPANY, POLICIES } from "../../config/legal.ts";
 
 const read = (p: string) => readFileSync(fileURLToPath(new URL(`../../../${p}`, import.meta.url)), "utf8");
@@ -18,11 +17,11 @@ test("FAQ = guias APROVADOS da Nina (para todas) + dados confirmados em legal.ts
   const guides = [
     { id: "app-estudio", availability: "todas", status: "rascunho", faq: [{ q: "a", a: "b" }] },
     { id: "app-estudio", availability: "todas", status: "aprovado", para: "scale", faq: [{ q: "a", a: "b" }] },
-    { id: "app-tribo", availability: "todas", status: "aprovado", faq: [{ q: "a", a: "b" }] },
+    { id: "app-lives", availability: "todas", status: "aprovado", faq: [{ q: "a", a: "b" }] },
     { id: "app-estudio", availability: "demonstracao", status: "aprovado", faq: [{ q: "a", a: "b" }] },
   ];
   assert.deepEqual(guideFaq(guides), []);
-  assert.ok(!faq.some((f) => /Sumiu o menu Mais|Onde fica a Tribo/.test(f.question)));
+  assert.ok(!faq.some((f) => /Sumiu o menu Mais/.test(f.question)));
 });
 
 test("conta e reembolso vêm de legal.ts (valores do operador), com atalho para a seção dos termos", () => {
@@ -69,30 +68,9 @@ test("reembolso dentro dos termos; endereço antigo leva à seção; menus sem p
   assert.doesNotMatch(read("src/app/(public)/termos/page.tsx"), /Outras áreas aparecem como “Em breve” até serem/);
 });
 
-const groups = (scaleUrl: string | null, mvfUrl: string | null): AnnouncementGroup[] => [
-  { id: "scale", label: "Grupo de avisos MVF SCALE", url: scaleUrl, productIds: ["p-scale"] },
-  { id: "mvf", label: "Grupo de avisos MVF", url: mvfUrl, productIds: ["p-mvf"] },
-];
-
-test("grupo de avisos: pelo produto comprado; SCALE vence; manual só com decisão; sem convite = nada", () => {
-  const g = groups("https://chat.whatsapp.com/AAA", "https://chat.whatsapp.com/BBB");
-  assert.equal(decideAnnouncementGroup(["p-mvf"], g, null)?.id, "mvf");
-  assert.equal(decideAnnouncementGroup(["p-scale"], g, null)?.id, "scale");
-  assert.equal(decideAnnouncementGroup(["p-mvf", "p-scale"], g, null)?.id, "scale");
-  assert.equal(decideAnnouncementGroup(["outro"], g, null), null, "produto desconhecido nunca chuta o grupo");
-  assert.equal(decideAnnouncementGroup(["manual"], g, null), null);
-  assert.equal(decideAnnouncementGroup(["manual"], g, "mvf")?.id, "mvf");
-  assert.equal(decideAnnouncementGroup(["p-scale"], groups(null, "https://chat.whatsapp.com/BBB"), null), null, "grupo sem convite não aparece");
-  for (const bad of ["http://chat.whatsapp.com/x", "https://evil.com/x", "javascript:x", "https://chat.whatsapp.com/", null]) assert.equal(isGroupUrl(bad), false, String(bad));
-  assert.equal(isGroupUrl("https://wa.me/5511999999999"), true);
-});
-
-test("grupo de avisos: hoje sem convite configurado (aguarda os links do operador) e servidor só lê a própria conta", () => {
-  assert.equal(groupsConfigured(ANNOUNCEMENT_GROUPS), false);
-  const server = read("src/lib/ajuda/grupos-server.ts");
-  assert.match(server, /^import "server-only";/);
-  assert.match(server, /\.eq\("user_id", viewer\.userId\)/);
-  assert.match(server, /viewer\.kind !== "member"/);
-  assert.match(read("src/app/(app)/inicio/page.tsx"), /<AnnouncementGroupCard/);
-  assert.match(read("src/app/(app)/suporte/page.tsx"), /<AnnouncementGroupCard/);
+test("avisos da turma (D201): dentro da Comunidade, no Início e na Central; sem convite de WhatsApp", () => {
+  for (const p of ["src/app/(app)/inicio/page.tsx", "src/app/(app)/suporte/page.tsx"]) assert.match(read(p), /<TurmaAvisosCard/, p);
+  const card = read("src/components/comunidade-real/turma-avisos-card.tsx");
+  assert.match(card, /\/comunidade\?canal=/);
+  assert.doesNotMatch(card, /whatsapp|wa\.me/i);
 });

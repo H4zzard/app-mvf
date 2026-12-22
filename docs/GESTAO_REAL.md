@@ -87,8 +87,8 @@ Ligações: Aulas (`effectiveOfficialCatalog`/`effectiveCatalogForViewer`; mídi
   teste” e “Continuar — modo de teste”. Desligar restaura a regra obrigatória da Dani.
 - **Lives**: data/hora em Brasília, link https, reprise só com autorização de uso. Sem live publicada, a aluna continua
   vendo a tela atual (demo/“Em breve”).
-- **Comunidade**: não existe backend real de posts/denúncias; a tela diz isso, sem inventar publicações. Canal de
-  apresentação (`PRESENTATION_CHANNEL`) segue indefinido (decisão do operador).
+- **Comunidade** (D201): chat geral + avisos por turma reais; moderação no próprio chat (“Ocultar”, auditado). Ver `docs/COMUNIDADE_E_TURMAS.md`.
+- **Alunas → Adicionar aluna manualmente** (D201, só admin, `students:manage`): nome, e-mail, turma e convite por link mágico.
 - **Auditoria**: `admin_audit_log` filtrado por prefixo, paginado; só admin. Não mostra payload de aluna.
 
 ## 4. Ativação em produção

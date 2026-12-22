@@ -84,7 +84,7 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 ## Demonstração mobile (Prompt 05)
 
 - D194: SEM prévia para conta real (`MVF_PREVIEW_MODULES` removida; `canPreviewModules` não existe). Telas com dado de
-  exemplo (Comunidade, Conquistas, Desafios, Ranking, Recompensas, Materiais, Lives sem
+  exemplo (Conquistas, Desafios, Ranking, Recompensas, Materiais, Lives sem
   agenda publicada) só no modo demo LOCAL via `DemoModule`; conta real vê “Em breve”. Funcionalidades reais (Aulas,
   Estúdio, Produtos, Virais, Perfil, Nina) decidem no servidor sem prévia. Conta real nunca recebe `DemoProvider`
   nem XP/pontos. Nunca renderizar fixture fora da demo.
@@ -367,8 +367,16 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   Conteúdo só em `src/lib/ajuda/content.ts`: FAQ = guias APROVADOS da Nina + `legal.ts`; regras = `PLATFORM_RULES`.
   Cliente importa só `src/lib/ajuda/labels.ts` (há teste). Nunca inventar pergunta, prazo ou regra do TikTok Shop.
 - Reembolso fica DENTRO de `/termos#reembolso`; `/reembolso` só redireciona; `LEGAL_PAGES` sem reembolso.
-- Grupo de avisos: `src/config/grupos-avisos.ts` (link + IDs de produto da Kiwify); servidor lê só a compra da própria
-  aluna; produto desconhecido = nada. Sem link do operador, não aparece.
+- Avisos da turma ficam DENTRO da Comunidade (D201), não em grupo de WhatsApp.
+
+## Comunidade real, turmas e conta manual (D201)
+
+- Regras em `docs/COMUNIDADE_E_TURMAS.md`. Turma (MVF/SCALE) = produto da compra ativa; fonte `src/config/turmas.ts` =
+  `turma_products` da migration `20261222120000` (há teste). Nunca decidir turma por outro dado.
+- Abas: Chat geral (todas), Avisos MVF / Avisos SCALE (só a turma; equipe vê os dois; só admin/expert publicam). Tag SCALE.
+  Tudo por funções `community_*` com a sessão da pessoa (nunca service role); sem a migration = “Em breve”. Demo = tela antiga.
+- Conta manual: Gestão → Alunas (só admin, `students:manage`), mesmo pedido sintético do `scripts/access.ts`; convite
+  = link mágico do login. Exceção de service role em `src/lib/contas-manuais/server.ts` (fora de `lib/admin`, que é sem rede).
 
 ## Banners do topo (D199)
 

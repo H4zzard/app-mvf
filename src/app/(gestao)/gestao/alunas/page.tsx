@@ -6,7 +6,9 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { GestaoErrorNote } from "@/components/gestao/gestao-error";
 import { fmtDateTime } from "@/components/gestao/fmt";
-import { listScaleStudents } from "@/lib/admin/gestao-server";
+import { canManageStudents, listScaleStudents, turmasFor } from "@/lib/admin/gestao-server";
+import { ManualAccountForm } from "@/components/gestao/manual-account-form";
+import { TURMA_LABEL } from "@/config/turmas";
 import { NAME_PENDING, ACCESS_STATE_LABEL, ACCOUNT_FILTERS, ROLE_LABELS, accessOrigins, parseListParams } from "@/lib/admin/gestao-real";
 
 export const metadata: Metadata = { title: "Alunas" };
@@ -27,12 +29,14 @@ export default function Page(props: PageProps<"/gestao/alunas">) {
 /** Conteúdo: lê sessão/URL atrás de <Suspense> (Cache Components). */
 async function Content({ searchParams }: PageProps<"/gestao/alunas">) {
   const { search, filter, page, offset } = parseListParams(await searchParams);
-  const r = await listScaleStudents(search, filter, offset);
+  const [r, canManage] = await Promise.all([listScaleStudents(search, filter, offset), canManageStudents()]);
+  const turmas = r.ok ? await turmasFor(r.rows.map((row) => row.userId)) : {};
   const qs = (p: number, f: string = filter) =>
     `/gestao/alunas?${new URLSearchParams({ ...(search ? { q: search } : {}), ...(f !== "todas" ? { filtro: f } : {}), pagina: String(p) })}`;
   return (
     <div className="space-y-6">
-      <PageHeader title="Alunas (MVF SCALE)" description="Contas autorizadas: compradoras, acesso manual, equipe e contas de teste, com ou sem triagem. Abrir uma conta registra a consulta." />
+      <PageHeader title="Alunas" description="Contas autorizadas: compradoras, acesso manual, equipe e contas de teste, com ou sem triagem. Abrir uma conta registra a consulta." />
+      {canManage ? <ManualAccountForm /> : null}
       <form role="search" className="flex max-w-xl gap-2" action="/gestao/alunas">
         <label htmlFor="busca" className="sr-only">
           Buscar por nome ou e-mail
@@ -78,6 +82,7 @@ async function Content({ searchParams }: PageProps<"/gestao/alunas">) {
                   <p className="truncate text-sm text-muted">{row.name ? row.email : NAME_PENDING}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                  {turmas[row.userId] ? <Badge tone="brand">Turma {TURMA_LABEL[turmas[row.userId]]}</Badge> : null}
                   {accessOrigins(row.access).map((o) => (
                     <Badge key={o}>{o}</Badge>
                   ))}

@@ -215,3 +215,21 @@ export async function setDaniTestAccess(input: { id: string; enabled: boolean; r
   }
   return { ok: true, enabled: input.enabled };
 }
+
+/**
+ * Turma (MVF / SCALE) das contas de uma página da lista (D201), pela compra ativa ou conta manual. Sessão da equipe;
+ * o banco confere o papel. Sem a migration 20261222120000, nenhuma turma aparece (nunca chuta).
+ */
+export async function turmasFor(userIds: string[]): Promise<Record<string, "mvf" | "scale">> {
+  const auth = await gestaoViewer("students:read");
+  if (!auth.ok || userIds.length === 0) return {};
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("gestao_turmas", { p_users: userIds.filter(isUuid).slice(0, 100) });
+  if (error || !data || typeof data !== "object") return {};
+  return Object.fromEntries(Object.entries(data as Record<string, unknown>).filter((e): e is [string, "mvf" | "scale"] => e[1] === "mvf" || e[1] === "scale"));
+}
+
+/** Quem está na Gestão pode criar conta manual? (botão; a Action reconfere). */
+export async function canManageStudents(): Promise<boolean> {
+  return (await gestaoViewer("students:manage")).ok;
+}

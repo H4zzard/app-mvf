@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GestaoHeader } from "@/components/gestao/gestao-header";
 import { NoAccess } from "@/components/gestao/no-access";
 import { areaAccess } from "@/lib/admin/gestao-mode";
+import { communityMe } from "@/lib/comunidade/server";
 import { PRESENTATION_CHANNEL } from "@/config/jornada-dani";
 
 export const metadata: Metadata = { title: "Comunidade" };
 
 /**
- * Comunidade (D192), depois de inspecionar o que existe: o módulo das alunas é DEMONSTRATIVO (memória do navegador,
- * só na demo local; alunas reais veem “Em breve”). Não há publicações, comentários, denúncias nem membros reais no
- * banco — portanto não há o que moderar. Nada de posts inventados. O canal oficial de apresentação não é definido aqui.
+ * Comunidade (D201): chat geral + avisos por turma, reais. A moderação acontece no próprio chat (botão “Ocultar”, só
+ * admin e moderação, auditado); avisos são publicados na aba da turma por admin ou especialista. Nada de exemplo aqui.
  */
 export default function Page() {
   return (
@@ -25,17 +26,32 @@ async function Content() {
   const access = await areaAccess("community:moderate");
   if (access.kind === "demo") notFound();
   if (access.kind === "forbidden") return <NoAccess title="Comunidade" />;
+  const me = await communityMe();
+  const active = me.ok;
   return (
     <div className="space-y-4">
       <GestaoHeader title="Comunidade" description="Situação real da comunidade no app. Esta tela não mostra exemplos." />
       <ul className="space-y-3 text-sm">
         <li className="rounded-2xl border border-line bg-card p-4 shadow-card">
-          <p className="font-semibold text-fg">Comunidade dentro do app: ainda não existe para alunas reais</p>
+          <p className="font-semibold text-fg">{active ? "Comunidade ativa para as alunas" : "Comunidade aguardando ativação no banco"}</p>
           <p className="mt-1 text-muted">
-            O módulo “Comunidade” só funciona na demonstração local (dados de exemplo em memória). Para as alunas, ele aparece como “Em breve”. Não há
-            publicações, comentários, denúncias ou membros reais gravados no banco, então não há fila de moderação. Quando houver um backend real, a moderação
-            usará a permissão “Moderar comunidade” (admin e moderação), já conferida no servidor.
+            {active
+              ? "Abas: Chat geral (todas), Avisos MVF (só turma MVF) e Avisos SCALE (só turma MVF SCALE). A equipe vê as três. Quem é da turma SCALE aparece com a tag SCALE ao lado do nome."
+              : "Aplique a migration 20261222120000_comunidade_e_turmas.sql no SQL Editor do Supabase. Até lá, as alunas veem a Comunidade como “Em breve”."}
           </p>
+          {active ? (
+            <Link href="/comunidade" className="mt-2 inline-flex min-h-11 items-center font-semibold text-accent hover:underline">
+              Abrir a Comunidade
+            </Link>
+          ) : null}
+        </li>
+        <li className="rounded-2xl border border-line bg-card p-4 shadow-card">
+          <p className="font-semibold text-fg">Quem faz o quê</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-muted">
+            <li>Publicar avisos: administradores e especialistas, na aba de avisos da turma.</li>
+            <li>Ocultar mensagem de outra pessoa: administradores e moderação, pelo botão “Ocultar” na mensagem (fica na auditoria; nada é apagado do banco).</li>
+            <li>A turma vem da compra na Kiwify (produto MVF ou Acompanhamento MVF SCALE) ou da conta manual criada em Alunas.</li>
+          </ul>
         </li>
         <li className="rounded-2xl border border-line bg-card p-4 shadow-card">
           <p className="font-semibold text-fg">Canal oficial de apresentação (Tribo)</p>

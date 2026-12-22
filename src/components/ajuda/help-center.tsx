@@ -17,7 +17,7 @@ const SHORTCUTS = [
 const TOP_IDS = ["conta-duracao", "app-entrar-o-link-nao-chegou", "app-aulas-continuar-marcar-a-aula-conclui-a-etapa-do-plano", "app-estudio-o-app-cria-a-imagem-ou-o-video", "app-videos-virais-o-gmv-e-lucro-ou-comissao"];
 
 /**
- * Central de ajuda OFICIAL (D200): Nina e grupo de avisos ficam acima (vêm da página), depois o WhatsApp oficial da
+ * Central de ajuda OFICIAL (D200): Nina e os avisos da turma (D201) ficam acima (vêm da página), depois o WhatsApp oficial da
  * equipe, os atalhos e as perguntas mais procuradas. Tudo real: nada de ticket simulado.
  */
 export function HelpCenter({ children }: { children?: React.ReactNode }) {

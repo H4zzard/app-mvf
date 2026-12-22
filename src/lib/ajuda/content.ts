@@ -38,6 +38,7 @@ const GUIDE_TOPIC: Record<string, HelpTopic> = {
   "app-produtos-salvar": "produtos",
   "app-minhas-vendas": "produtos",
   "app-videos-virais": "virais",
+  "app-tribo": "comunidade",
   "app-pedir-ajuda": "ajuda",
   "app-regras-faq": "ajuda",
 };
@@ -45,7 +46,6 @@ const GUIDE_TOPIC: Record<string, HelpTopic> = {
 /** Perguntas de guia que não fazem sentido como FAQ para a aluna (histórico de mudança de menu, área “Em breve”). */
 const SKIP_QUESTIONS = new Set([
   "Sumiu o menu Mais",
-  "Onde fica a Tribo?",
   // Já respondida por “Como falo com a equipe?” (legal.ts, com o link do WhatsApp).
   "Como falo com uma pessoa da equipe",
 ]);
@@ -59,6 +59,9 @@ const QUESTION_CONTEXT: Record<string, string> = {
   "Se a geração falhar, perco os roteiros": "Se a geração de roteiros falhar, perco os que já tinha?",
   "Por que está vazio": "Por que Minhas vendas está vazio?",
   "Não chega notificação": "Por que não chega notificação?",
+  "Por que não consigo escrever nos avisos": "Por que não consigo escrever nos avisos da Comunidade?",
+  "Não vejo a aba de avisos": "Não vejo a aba de avisos da Comunidade. E agora?",
+  "Como mudo o meu nome na comunidade": "Como mudo o meu nome na Comunidade?",
 };
 
 const question = (q: string) => (/[?]$/.test(q.trim()) ? q.trim() : `${q.trim()}?`);
@@ -104,7 +107,7 @@ export function accountFaq(): HelpFaq[] {
   return out;
 }
 
-const TOPIC_ORDER: HelpTopic[] = ["conta", "navegacao", "aulas", "estudio", "produtos", "virais", "ajuda"];
+const TOPIC_ORDER: HelpTopic[] = ["conta", "navegacao", "aulas", "estudio", "produtos", "virais", "comunidade", "ajuda"];
 
 /** FAQ completa, na ordem dos temas (conta primeiro: é a dúvida mais comum). */
 export function officialFaq(): HelpFaq[] {

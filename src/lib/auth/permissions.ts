@@ -19,6 +19,7 @@ export type Permission =
   | "students:read"
   | "students:sensitive"
   | "students:reset"
+  | "students:manage"
   | "audit:read";
 
 const MATRIX: Record<Permission, UserRole[]> = {
@@ -50,6 +51,11 @@ const MATRIX: Record<Permission, UserRole[]> = {
    * (`scale_test_accounts`, mantida por CLI), uma conta por vez, arquivada e auditada no banco.
    */
   "students:reset": ["admin"],
+  /**
+   * Criar conta MANUAL pela Gestão (D201): nome, e-mail e turma (MVF ou SCALE) + convite por link mágico. Só admin;
+   * cada criação vai para admin_audit_log. Uma conta por vez (sem importação em massa).
+   */
+  "students:manage": ["admin"],
   /** Registro de auditoria da equipe (quem fez o quê na Gestão), D192. Só admin; o banco confere de novo. */
   "audit:read": ["admin"],
 };

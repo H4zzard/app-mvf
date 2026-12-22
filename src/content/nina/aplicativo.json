@@ -636,33 +636,53 @@
     },
     {
       "id": "app-tribo",
-      "title": "Como usar a Tribo",
-      "description": "A Tribo é a comunidade das alunas, com espaços como Boas-vindas, Avisos NUMI, Mural de conquistas, Dúvidas e dicas e Bastidores.",
+      "title": "Como usar a Tribo (Comunidade)",
+      "description": "A Tribo é a comunidade das alunas no app: um chat geral com as alunas e a equipe e uma aba de avisos oficiais da sua turma (MVF ou MVF SCALE).",
       "navigation": "Perfil > Tribo",
       "routes": [
         "/comunidade"
       ],
-      "availability": "demonstracao",
-      "access": "Estar logada. Algumas salas são exclusivas de planos específicos.",
+      "availability": "todas",
+      "access": "Estar logada com acesso ativo. A aba de avisos mostrada depende da sua turma: quem é da turma MVF vê Avisos MVF e quem é da turma MVF SCALE vê Avisos SCALE.",
       "steps": [
-        "Toque em Compartilhe algo ou num modelo, como Dúvida ou Conquista.",
-        "Escreva e toque em Publicar.",
-        "Use os espaços e a busca para filtrar.",
-        "Para denunciar algo, toque em Denunciar na publicação."
+        "Abra Perfil > Tribo.",
+        "Na primeira mensagem, escolha como você quer aparecer (nome ou apelido) e toque em Salvar nome.",
+        "No Chat geral, escreva a mensagem e toque em Enviar.",
+        "Toque na aba de avisos da sua turma para ler os avisos oficiais da equipe.",
+        "Para apagar uma mensagem sua, toque em Apagar embaixo dela."
       ],
       "faq": [
         {
-          "q": "As salas Elite+ e Icon estão bloqueadas",
-          "a": "O acesso a essas salas depende do seu plano e é verificado pelo sistema."
+          "q": "Por que não consigo escrever nos avisos",
+          "a": "A aba de avisos é só para os avisos oficiais da equipe MVF. Para conversar, use o Chat geral."
+        },
+        {
+          "q": "Não vejo a aba de avisos",
+          "a": "A aba de avisos aparece conforme a sua turma (MVF ou MVF SCALE). Se ela não aparece para você, fale com a equipe pelo WhatsApp oficial na Central de ajuda."
+        },
+        {
+          "q": "O que é a tag SCALE ao lado do nome",
+          "a": "Ela mostra que a aluna é da turma MVF SCALE. A tag Equipe MVF mostra quem é da equipe."
+        },
+        {
+          "q": "Como mudo o meu nome na comunidade",
+          "a": "Embaixo da caixa de mensagem, toque em Mudar nome, escreva o novo nome e toque em Salvar nome."
+        },
+        {
+          "q": "Posso mandar meu CPF ou senha no chat",
+          "a": "Não. Nunca envie senha, código de acesso, CPF ou dados de cartão na comunidade: o app recusa a mensagem por segurança."
         }
       ],
       "limitations": [
-        "Hoje as alunas veem a Tribo como Em breve. Na demonstração, publicações ficam só na sessão."
+        "As mensagens novas aparecem sozinhas a cada poucos segundos com a tela aberta.",
+        "Por enquanto não há foto de perfil: aparecem as iniciais do nome."
       ],
       "watch": [
-        "src/components/comunidade/community-view.tsx"
+        "src/components/comunidade-real/community-chat.tsx",
+        "src/lib/comunidade/rules.ts",
+        "src/app/(app)/comunidade/page.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-22",
       "status": "aprovado"
     },
     {

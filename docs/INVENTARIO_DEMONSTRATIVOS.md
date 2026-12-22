@@ -19,7 +19,7 @@ Legenda das colunas: **Banco** = tabelas/funções/RLS que faltam; **Conteúdo**
 | Ranking | XP da demo | visão agregada sem dado pessoal | — | critério (nunca vendas), privacidade/opt-in | página só com dados reais |
 | Desafios | `challengesClaimed` | desafios, adesão com linha de base, resgates únicos | regulamento (`POLICIES.prizesRules`) | prêmios e elegibilidade | Server Actions auditadas |
 | Recompensas | `rewardsRedeemed` | saldo e resgates | catálogo de recompensas | regras de pontos | idem |
-| Comunidade (Tribo) | posts/curtidas/denúncias simulados | posts, curtidas, denúncias, moderação, RLS | regras de convivência | moderação, salas Elite+/Icon | papéis de moderação em `permissions.ts` |
+| Comunidade (Tribo) — conta real: chat geral + avisos por turma REAIS (D201); demo local: | posts/curtidas/denúncias simulados | posts, curtidas, denúncias, moderação, RLS | regras de convivência | moderação, salas Elite+/Icon | papéis de moderação em `permissions.ts` |
 | Lives | eventos demonstrativos sem data | — (agenda é arquivo) | `agenda-oficial.json` com datas, links e gravações | política de gravação | lembrete real (hoje só registro local) |
 | Materiais | lista de exemplo | — ou armazenamento privado | arquivos oficiais (fora de `public/`) | quem acessa | entrega por URL assinada |
 | FAQ (Regras/FAQ) | **REAL desde D200**: guias aprovados da Nina + `legal.ts` + regras (`src/lib/ajuda/content.ts`) | — | — | — | — |

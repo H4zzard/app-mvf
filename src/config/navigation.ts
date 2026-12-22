@@ -143,9 +143,8 @@ export const NAV_ITEMS: NavigationItem[] = [
     href: "/comunidade",
     icon: MessagesSquare,
     group: "comunidade",
-    status: "soon",
-    description:
-      "Boas-vindas, Avisos NUMI, Mural de conquistas, Dúvidas & dicas, Bastidores e salas exclusivas.",
+    status: "available",
+    description: "Chat geral com as alunas e avisos oficiais da equipe para a sua turma (MVF ou MVF SCALE).",
   },
   {
     id: "lives",

@@ -1,5 +1,5 @@
 /** Tipos, rótulos e busca da ajuda (D200) — sem conteúdo, para o navegador não carregar os guias inteiros. PURO. */
-export type HelpTopic = "conta" | "navegacao" | "aulas" | "estudio" | "produtos" | "virais" | "ajuda";
+export type HelpTopic = "conta" | "navegacao" | "aulas" | "estudio" | "produtos" | "virais" | "comunidade" | "ajuda";
 
 export const HELP_TOPIC_LABEL: Record<HelpTopic, string> = {
   conta: "Conta e acesso",
@@ -8,6 +8,7 @@ export const HELP_TOPIC_LABEL: Record<HelpTopic, string> = {
   estudio: "Estúdio IA",
   produtos: "Produtos",
   virais: "Vídeos Virais",
+  comunidade: "Comunidade",
   ajuda: "Ajuda e suporte",
 };
 

@@ -1288,3 +1288,22 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - Grupo de avisos por produto comprado (MVF ou SCALE) no Início e na Central: configuração em
     `src/config/grupos-avisos.ts`, aguardando os links e os IDs dos produtos do operador (até lá, não aparece).
     Detalhes: `docs/AJUDA_E_AVISOS.md`.
+- **D201 · Comunidade real com avisos por turma, tag SCALE e conta manual pela Gestão (22/12/2026, pedido do operador).**
+  - Turmas: **MVF** = produto Kiwify `73e13b60-f6cb-11f0-ad0a-a7eee4c88b39`; **MVF SCALE** (Acompanhamento) =
+    `3b23cf60-e512-11f0-85d7-73a1fe40d39f` (links do painel da Kiwify enviados pelo operador). Turma = produto da compra
+    ATIVA; quem tem os dois é SCALE. Fonte única `src/config/turmas.ts`; o banco tem a mesma tabela `turma_products` (há teste).
+  - Os grupos de avisos NÃO são WhatsApp (substitui a parte de grupo da D200): ficam DENTRO da Comunidade, em abas.
+    “Chat geral” para todas; “Avisos MVF” só turma MVF; “Avisos SCALE” só turma SCALE; a equipe vê as três. Só admin e
+    especialista publicam aviso. No chat, quem é da turma SCALE leva a tag **SCALE** ao lado do nome; equipe, “Equipe MVF”.
+  - Banco: migration `20261222120000_comunidade_e_turmas.sql` (tabelas com RLS e sem política; funções `community_*`
+    definer com `auth.uid()`; ocultar nunca apaga e moderação vai para a auditoria; 8 mensagens/minuto; envio idempotente).
+    Aplicada pelo operador no SQL Editor; sem ela a Comunidade continua “Em breve” (nunca um chat vazio como real).
+  - Nome na comunidade = escolhido pela própria aluna na primeira mensagem (2 a 40, sem e-mail/link). Sem foto (pendente).
+    Mensagem com senha/código/CPF/cartão é recusada. Atualização a cada 10 s com a tela aberta; nada no aparelho.
+  - Conta manual pela Gestão → Alunas (só admin, `students:manage`): nome, e-mail, turma e “Enviar convite” (o mesmo link
+    mágico do login, `shouldCreateUser: false`). Grava o MESMO pedido sintético do CLI `scripts/access.ts`, com o
+    produto da turma; repetir o e-mail atualiza nome/turma e reativa acesso revogado. Exceção consciente à regra “Gestão
+    nunca usa service role” (criar conta no Auth exige a chave de serviço): Action reconfere o papel admin do banco e
+    audita com o id da conta. Contas manuais antigas (`product_id = manual`) ficam sem turma até a equipe salvá-las de novo.
+  - Atenção: `KIWIFY_ALLOWED_PRODUCT_IDS` hoje só tem o produto MVF; para compras do SCALE darem acesso automático, o
+    operador precisa incluir o ID do SCALE na Vercel. Detalhes: `docs/COMUNIDADE_E_TURMAS.md`.
