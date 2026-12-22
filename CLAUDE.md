@@ -163,6 +163,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   TXT só para a equipe (`support_admin_export`, rota `/api/admin/suporte/<id>/transcricao`). Migration
   `20261127150000_nina_historico_privado.sql` é PROPOSTA local (não aplicada).
 - Encerramento automático só quando a mensagem INTEIRA é confirmação clara (`decideAutoClose`, D146).
+- Sem resposta nos documentos: texto acolhedor `UNKNOWN_REPLY` (persona.ts) + “Falar com a equipe”; nunca falar em “base”.
+  `humanizeUnknown` (engine.ts) troca frases robóticas que escaparem (D199, há teste).
 - Nina 2.0: persona em `persona.ts`; provedor explícito `MVF_SUPPORT_PROVIDER` (sem troca silenciosa); botão “Abrir aula”
   só com id validado pelo servidor e arquiva antes de navegar; encerramento automático só via `decideAutoClose`.
 - Ativação real: siga `docs/ATIVACAO_NINA.md` (ordem complemento → deploy → histórico privado). Verificar banco só com
@@ -358,6 +360,16 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Verificação: `supabase/checks/gestao_conteudo_estado_somente_leitura.sql`.
 - Tipo `card` (D193, migration `20261219130000`): só aulas complementares + prints OFICIAIS reaproveitados por card
   (`src/lib/gestao-conteudo/cards.ts`); texto/passos/aulas da Dani nunca. Links de aula dos cards = catálogo efetivo.
+
+## Banners do topo (D199)
+
+- Regras em `docs/BANNERS.md`. Puro `src/lib/banners/rules.ts`; servidor `server.ts` (server-only, único com service role
+  do Storage); Actions em `src/app/(gestao)/gestao/banners/actions.ts` (TODA Action reconfere admin `content:publish`).
+- Sem tabela: `app-config/banners.json` (privado) + imagens no bucket público `app-banners`. Sempre 4 posições; ligar
+  exige imagem + descrição; link só `https://` ou caminho interno (`safeBannerHref`). Medidas: 1800×600 (3:1) e celular
+  1200×600 (2:1), até 3 MB, conferidas pelos bytes no servidor. Auditoria com id da conta, nunca e-mail.
+- Alunas: só `member` (demo sem banner); cache `"use cache"` + `updateTag(BANNERS_TAG)`. Carrossel com pausa e
+  “reduzir movimento” (há teste). Editor fica em `src/components/banners/` (não em `components/gestao`, que é sem rede).
 
 ## Vídeos Virais 2.0
 

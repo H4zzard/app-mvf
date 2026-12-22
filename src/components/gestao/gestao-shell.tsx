@@ -8,6 +8,7 @@ import { useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  GalleryHorizontal,
   ArrowLeft,
   BookOpenCheck,
   ClipboardCheck,
@@ -42,6 +43,7 @@ const ICONS: Record<GestaoIcon, LucideIcon> = {
   community: MessagesSquare,
   support: LifeBuoy,
   audit: ScrollText,
+  banners: GalleryHorizontal,
 };
 
 const isActive = (path: string, href: string) => (href === "/gestao" ? path === href : path === href || path.startsWith(`${href}/`));

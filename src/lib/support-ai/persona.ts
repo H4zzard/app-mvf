@@ -26,3 +26,15 @@ export const FAREWELLS = [
   "Perfeito! Fico feliz que resolveu. Qualquer coisa, é só chamar 😊",
   "Que bom! Sempre que precisar, tô por aqui 💛",
 ];
+
+/**
+ * Quando a resposta não está nos documentos aprovados (pedido da equipe, 22/12/2026): acolhedor, sem
+ * “não está na minha base”. Com canal oficial, termina apontando “Falar com a equipe” (o botão aparece).
+ * Usado no prompt como modelo e pelo servidor para trocar frases robóticas que escaparem (`humanizeUnknown`).
+ */
+export const UNKNOWN_REPLY =
+  "Essa informação eu não tenho por aqui no momento. Mas não se preocupe! Vou te orientar a falar com a nossa equipe de suporte, que poderá te ajudar melhor com essa questão, combinado?";
+export const UNKNOWN_REPLY_TEAM_HINT = 'É só tocar em "Falar com a equipe" aqui no chat.';
+/** Sem canal oficial configurado: não promete contato (regra da D148/D173). */
+export const UNKNOWN_REPLY_NO_CHANNEL =
+  "Essa informação eu não tenho por aqui no momento. Mas não se preocupe! Os canais oficiais de atendimento da equipe vão ser divulgados em breve, combinado?";

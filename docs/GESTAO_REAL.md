@@ -4,7 +4,7 @@ Um único painel em `/gestao`, operado com `MVF_GESTAO_MODE=real` + Supabase. O 
 demonstrativo (sidebar no desktop, menu em folha no celular), mas **nenhum perfil é simulado**: o menu e cada tela vêm do
 papel real (`user_roles`), conferido no servidor (layout + tela + Server Action) e de novo no banco (funções definer
 auditadas). O painel demonstrativo continua existindo SÓ no desenvolvimento (`MVF_DEMO_MODE=true MVF_ADMIN_DEMO=true`);
-as áreas novas (Vídeos Virais, Jornada da Dani, Lives, Comunidade, Auditoria) não existem na demo (404).
+as áreas novas (Vídeos Virais, Jornada da Dani, Lives, Banners, Comunidade, Auditoria) não existem na demo (404).
 
 ## 1. Áreas e permissões
 
@@ -21,6 +21,7 @@ Fonte única do menu: `src/lib/admin/gestao-nav.ts` (`GESTAO_NAV`). Permissões:
 | Jornada da Dani | `/gestao/jornada` | `content:edit` | admin, expert (histórico SCALE em `/gestao/metodologia`) |
 | Revisar e publicar | `/gestao/alteracoes` | `content:edit` | admin, expert |
 | Lives | `/gestao/lives` | `content:edit` | admin, expert |
+| Banners (D199) | `/gestao/banners` | `content:publish` | só admin |
 | Comunidade | `/gestao/comunidade` | `community:moderate` | admin, moderação |
 | Atendimentos da Nina | `/gestao/atendimentos` | `support:history` | admin, suporte |
 | Auditoria | `/gestao/auditoria` | `audit:read` | só admin |

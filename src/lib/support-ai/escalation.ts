@@ -48,7 +48,7 @@ const RULES: [HandoffTopic, RegExp][] = [
  * (a Nina nunca cita um botão que não está na tela).
  */
 export function replyPointsToTeam(reply: string): boolean {
-  return /falar com a equipe/.test(normalize(reply));
+  return /falar com a (nossa )?equipe/.test(normalize(reply));
 }
 
 /** Primeiro assunto sensível encontrado no texto (ou null). */

@@ -132,11 +132,16 @@
         {
           "q": "Onde estão os Vídeos Virais",
           "a": "No Início, em Ferramentas para criar, e também dentro do Estúdio."
+        },
+        {
+          "q": "O que é o banner no topo",
+          "a": "São destaques e avisos da equipe MVF, que passam sozinhos (dá para deslizar com o dedo ou pausar). Alguns abrem uma página do app ou um site quando você toca; os outros são só informativos."
         }
       ],
       "limitations": [],
       "watch": [
-        "src/components/dashboard/dashboard-view.tsx"
+        "src/components/dashboard/dashboard-view.tsx",
+        "src/components/banners/banner-carousel.tsx"
       ],
       "verifiedAt": "2026-11-26",
       "status": "aprovado",
@@ -316,6 +321,10 @@
         {
           "q": "As aulas dependem do meu plano",
           "a": "Não. A biblioteca completa fica sempre disponível, independentemente do plano."
+        },
+        {
+          "q": "O que é o banner no topo",
+          "a": "São destaques e avisos da equipe MVF, que passam sozinhos (dá para deslizar com o dedo ou pausar). Alguns abrem uma página do app ou um site quando você toca; os outros são só informativos."
         }
       ],
       "limitations": [
@@ -323,7 +332,8 @@
       ],
       "watch": [
         "src/components/aulas/catalog-view.tsx",
-        "src/components/aulas/catalog-parts.tsx"
+        "src/components/aulas/catalog-parts.tsx",
+        "src/components/banners/banner-carousel.tsx"
       ],
       "verifiedAt": "2026-11-26",
       "status": "aprovado"
@@ -1358,13 +1368,18 @@
         {
           "q": "A rotina marca o dia como feito",
           "a": "Não. É a rotina sugerida: o app não marca o dia como feito."
+        },
+        {
+          "q": "O que é o banner no topo",
+          "a": "São destaques e avisos da equipe MVF, que passam sozinhos (dá para deslizar com o dedo ou pausar). Alguns abrem uma página do app ou um site quando você toca; os outros são só informativos."
         }
       ],
       "limitations": [],
       "watch": [
         "src/components/dashboard/scale-home.tsx",
         "src/lib/plano-scale/home.ts",
-        "src/components/dashboard/dashboard-view.tsx"
+        "src/components/dashboard/dashboard-view.tsx",
+        "src/components/banners/banner-carousel.tsx"
       ],
       "verifiedAt": "2026-12-09",
       "status": "rascunho"

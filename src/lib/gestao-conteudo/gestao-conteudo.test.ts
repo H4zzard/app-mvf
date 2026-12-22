@@ -146,7 +146,9 @@ test("base inicial: mesmos IDs do repositório; publicado = o que as alunas já 
 });
 
 test("menu da Gestão: 12 áreas; cada papel vê só o que pode; caminho desconhecido = null (404)", () => {
-  assert.equal(GESTAO_NAV.length, 12);
+  assert.equal(GESTAO_NAV.length, 13);
+  assert.equal(permissionForPath("/gestao/banners"), "content:publish");
+  assert.ok(!navFor(permissionsOf(["expert"])).some((i) => i.href === "/gestao/banners"), "banners: só admin (D199)");
   assert.deepEqual(navFor(permissionsOf(["admin"])).map((i) => i.label), GESTAO_NAV.map((i) => i.label));
   assert.deepEqual(navFor(permissionsOf(["support"])).map((i) => i.href), ["/gestao", "/gestao/alunas", "/gestao/atendimentos"]);
   assert.deepEqual(navFor(permissionsOf(["moderator"])).map((i) => i.href), ["/gestao", "/gestao/comunidade"]);

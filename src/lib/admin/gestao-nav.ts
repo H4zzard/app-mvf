@@ -1,10 +1,10 @@
 /**
- * Menu da Gestão REAL (D192): fonte única das 12 áreas e da permissão que cada uma exige. PURO.
+ * Menu da Gestão REAL (D192): fonte única das 13 áreas e da permissão que cada uma exige. PURO.
  * O layout filtra pelo papel lido do banco; cada tela e cada função do banco conferem de novo.
  */
 import type { Permission } from "../auth/permissions.ts";
 
-export type GestaoIcon = "overview" | "students" | "courses" | "products" | "virals" | "scripts" | "journey" | "review" | "lives" | "community" | "support" | "audit";
+export type GestaoIcon = "overview" | "students" | "courses" | "products" | "virals" | "scripts" | "journey" | "review" | "lives" | "community" | "support" | "audit" | "banners";
 
 export interface GestaoNavItem {
   href: string;
@@ -23,6 +23,7 @@ export const GESTAO_NAV: readonly GestaoNavItem[] = [
   { href: "/gestao/jornada", label: "Jornada da Dani", icon: "journey", permission: "content:edit" },
   { href: "/gestao/alteracoes", label: "Revisar e publicar", icon: "review", permission: "content:edit" },
   { href: "/gestao/lives", label: "Lives", icon: "lives", permission: "content:edit" },
+  { href: "/gestao/banners", label: "Banners", icon: "banners", permission: "content:publish" },
   { href: "/gestao/comunidade", label: "Comunidade", icon: "community", permission: "community:moderate" },
   { href: "/gestao/atendimentos", label: "Atendimentos da Nina", icon: "support", permission: "support:history" },
   { href: "/gestao/auditoria", label: "Auditoria", icon: "audit", permission: "audit:read" },

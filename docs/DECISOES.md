@@ -1262,3 +1262,17 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     sem garantia de 7 dias (o site não oferece); rodapé “cancele quando quiser, sem multa”. Benefícios “mais vídeos
     virais” e “mais produtos” confirmados pelo operador. Fonte única `src/config/postiq-oferta.ts` (há teste).
   - Os botões são só links (`/cadastro`, `/login`) em nova aba: nenhum dado da aluna vai para a PostIQ.
+- **D199 · Banners do topo do Início e das Aulas, editados na Gestão (22/12/2026, pedido do operador).**
+  - Carrossel de até 4 slides (retângulo de cantos arredondados, 3:1; 2:1 no celular só quando todos os slides ligados têm
+    versão de celular). Cada slide: imagem própria, descrição obrigatória para ligar, clicável opcional (link `https://`
+    em nova aba ou caminho interno), lugar (Início/Aulas), período opcional e ordem. Só admin (`content:publish`).
+  - **Sem tabela nova:** não há acesso SQL nesta operação e a migration exigiria colar no SQL Editor. A configuração vive
+    em `app-config/banners.json` (bucket privado) e as imagens no bucket público `app-banners`, ambos criados pelo
+    Storage com service role. Exceção consciente à regra da Gestão real “nunca service role”: a escrita só acontece em
+    Action que reconfere o papel admin do banco, e a auditoria vai para `admin_audit_log` com o id da conta.
+  - Imagem enviada direto ao Storage por URL assinada; o servidor confere tipo pelos bytes, até 3 MB e proporção
+    (1800×600 / 1200×600) antes de usar. Alunas veem em até 1 minuto (cache com `updateTag`). Detalhes: `docs/BANNERS.md`.
+  - Nina: resposta para o que não está nos documentos aprovados passa a ser a frase pedida pela equipe (“Essa informação
+    eu não tenho por aqui no momento. Mas não se preocupe! …”) e aponta “Falar com a equipe” (o botão aparece). O
+    servidor troca qualquer frase sobre “minha base”/“base de conhecimento” que escapar (`humanizeUnknown`); “base” de
+    maquiagem não é tocada. Sem canal oficial, não promete contato.

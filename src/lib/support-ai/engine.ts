@@ -9,6 +9,7 @@
 import { buildTurns, needsSummary, retrievalQuery, sourcesOf } from "./context.ts";
 import { buildLessonActions, dropButtonClaims, extractLessonMarkers, type LessonInfo } from "./decisions.ts";
 import { detectHandoff, replyPointsToTeam, type HandoffTopic } from "./escalation.ts";
+import { UNKNOWN_REPLY, UNKNOWN_REPLY_NO_CHANNEL, UNKNOWN_REPLY_TEAM_HINT } from "./persona.ts";
 import type { Retriever } from "./retrieval.ts";
 import type { SupportStore } from "./store.ts";
 import type { ProviderErrorCode, SupportMessage, SupportProvider } from "./types.ts";
@@ -63,6 +64,34 @@ export function cleanReply(text: string): string {
     .replace(/\*\*([^*\n]+)\*\*/g, "$1") // o chat não formata markdown
     .replace(/\s+[—–]\s+/g, ", ") // travessão vira vírgula (estilo da Nina)
     .trim();
+}
+
+/** Frase robótica sobre a “base” (a Nina nunca explica o que sabe por documentos/sistema). */
+const ROBOTIC_RE =
+  /\b(minha|nossa) base\b(?! (de maquiagem|líquida|liquida|facial))|\b(não|nao) (está|esta|consta|aparece|encontrei|tenho)[^.!?]{0,20}\bna base\b|\bbase (de conhecimento|de dados|oficial|mvf)\b|base_mvf|\bmeus documentos\b|\bfui treinada\b/i;
+
+/**
+ * Troca as frases do tipo “essa informação não está na minha base” pelo texto acolhedor aprovado pela equipe
+ * (pedido de 22/12/2026). Com canal oficial, garante a orientação para “Falar com a equipe” (o botão aparece).
+ * Frases sem esse vocabulário ficam intactas; a troca acontece uma vez só.
+ */
+export function humanizeUnknown(text: string, humanChannel: boolean): string {
+  const parts = text.split(/(?<=[.!?…])\s+/);
+  if (!parts.some((p) => ROBOTIC_RE.test(p))) return text;
+  const replacement = humanChannel ? `${UNKNOWN_REPLY} ${UNKNOWN_REPLY_TEAM_HINT}` : UNKNOWN_REPLY_NO_CHANNEL;
+  let used = false;
+  const out: string[] = [];
+  for (const p of parts) {
+    if (!ROBOTIC_RE.test(p)) out.push(p);
+    else if (!used) {
+      out.push(replacement);
+      used = true;
+    }
+  }
+  // Se a resposta já mandava tocar em “Falar com a equipe”, não repete a dica.
+  const joined = out.join(" ");
+  const hintTwice = humanChannel && joined.split("Falar com a equipe").length > 2;
+  return hintTwice ? joined.replace(` ${UNKNOWN_REPLY_TEAM_HINT}`, "") : joined;
 }
 
 export async function generateReply(deps: EngineDeps, ownerId: string, conversationId: string): Promise<ReplyResult> {
@@ -133,7 +162,7 @@ export async function generateReply(deps: EngineDeps, ownerId: string, conversat
     return { ok: false, error: res.error };
   }
   const { text: withoutMarkers, lessonIds } = extractLessonMarkers(res.text);
-  const draftText = cleanReply(withoutMarkers);
+  const draftText = humanizeUnknown(cleanReply(withoutMarkers), deps.humanChannel === true);
   if (!draftText) {
     await deps.store.releasePending(conversationId);
     return { ok: false, error: "invalid" };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DashboardView } from "@/components/dashboard/dashboard-view";
 import { OnboardingGate } from "@/components/auth/onboarding-gate";
+import { AppBanner } from "@/components/banners/app-banner";
 
 export const metadata: Metadata = { title: "Início" };
 
@@ -9,6 +10,8 @@ export default function InicioPage() {
   // Desligado = o Início das alunas reais não muda.
   return (
     <OnboardingGate route="inicio">
+      {/* Banners do topo (D199): editados pela equipe na Gestão; sem slide ligado, nada aparece. */}
+      <AppBanner placement="inicio" className="mb-5" />
       <DashboardView />
     </OnboardingGate>
   );
