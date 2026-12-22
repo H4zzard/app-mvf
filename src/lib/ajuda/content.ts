@@ -39,6 +39,7 @@ const GUIDE_TOPIC: Record<string, HelpTopic> = {
   "app-minhas-vendas": "produtos",
   "app-videos-virais": "virais",
   "app-tribo": "comunidade",
+  "app-lives": "comunidade",
   "app-pedir-ajuda": "ajuda",
   "app-regras-faq": "ajuda",
 };
@@ -59,9 +60,10 @@ const QUESTION_CONTEXT: Record<string, string> = {
   "Se a geração falhar, perco os roteiros": "Se a geração de roteiros falhar, perco os que já tinha?",
   "Por que está vazio": "Por que Minhas vendas está vazio?",
   "Não chega notificação": "Por que não chega notificação?",
-  "Por que não consigo escrever nos avisos": "Por que não consigo escrever nos avisos da Comunidade?",
-  "Não vejo a aba de avisos": "Não vejo a aba de avisos da Comunidade. E agora?",
-  "Como mudo o meu nome na comunidade": "Como mudo o meu nome na Comunidade?",
+  "Por que não consigo escrever nos avisos": "Por que não consigo escrever nos avisos da Tribo?",
+  "Não vejo a aba de avisos": "Não vejo a aba de avisos da Tribo. E agora?",
+  "Onde foi parar o chat geral": "Onde foi parar o chat geral da Tribo?",
+  "Por que não consigo entrar na live": "Por que não consigo entrar na live?",
 };
 
 const question = (q: string) => (/[?]$/.test(q.trim()) ? q.trim() : `${q.trim()}?`);

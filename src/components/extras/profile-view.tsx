@@ -82,8 +82,8 @@ export function ProfileView() {
 
       <AccessCard demo={demo} />
 
-      {/* Produtos e Tribo (D184): saíram das abas e continuam aqui, com as mesmas rotas. */}
-      <ul aria-label="Produtos e Tribo" className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card shadow-card">
+      {/* Aulas (D202): saíram das abas (a Tribo entrou no lugar) e ficam aqui, com a mesma rota. */}
+      <ul aria-label="Aulas" className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card shadow-card">
         {PROFILE_AREA_LINKS.map((l) => {
           const item = getNavItem(l.navId);
           return <LinkRow key={l.href} link={l} icon={item.icon} soon={isItemSoon(item, modulesPreview)} />;

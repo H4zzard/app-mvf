@@ -39,7 +39,7 @@ async function Card({ className }: { className?: string }) {
       <span className="min-w-0 flex-1">
         <span className="block font-semibold text-fg">Avisos da turma {TURMA_LABEL[me.me.turma]}</span>
         <span className="mt-0.5 block truncate text-sm text-muted">
-          {last ? `${fmt.format(new Date(last.createdAt))} · ${last.body.replace(/\s+/g, " ")}` : "Os avisos oficiais da equipe ficam na Comunidade."}
+          {last ? `${fmt.format(new Date(last.createdAt))} · ${last.body.replace(/\s+/g, " ")}` : "Os avisos oficiais da equipe ficam na Tribo."}
         </span>
       </span>
       <ChevronRight aria-hidden className="size-5 shrink-0 text-muted" />

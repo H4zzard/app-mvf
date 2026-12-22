@@ -1,7 +1,7 @@
 # Navegação MVF (D190 — sete abas; antes D184, cinco abas da Dani)
 
 Navegação enxuta, sem menu “Mais”. **Sete abas** desde a D190 (Início, Plano, Aulas, Estúdio IA, Produtos, Vídeos Virais,
-Perfil; no celular “Virais” e, abaixo de 400 px, “Estúdio”; Tribo continua no Perfil). Histórico: **cinco abas**, na ordem da especificação da Dani (§1.3 e o
+Perfil; no celular “Virais” e, abaixo de 400 px, “Estúdio”; Tribo continua no Perfil). **D202:** a aba Aulas virou **Tribo** (`/comunidade`) e Aulas foi para o Perfil. Histórico: **cinco abas**, na ordem da especificação da Dani (§1.3 e o
 `<nav class="tabs">` do protótipo): as mesmas no celular (menu inferior) e no desktop (lateral). Fonte única:
 `src/lib/navigation/destinations.ts` (puro, testado em `destinations.test.ts`, que compara com o protótipo);
 ícones em `src/config/navigation.ts` (`PRIMARY_NAV`, ícones do protótipo).
@@ -53,7 +53,7 @@ só contas do grupo controlado) o layout entrega o estado gravado ao navegador (
 | Vídeos Virais (era aba) | Início › “Ferramentas para criar” e Estúdio › “Explorar vídeos virais” |
 | Desafios, Ranking, Conquistas, Recompensas | Perfil › Minha evolução (com XP e nível) |
 | Suporte, Regras & FAQ | Perfil › Ajuda e informações; rodapés do Início e das Aulas |
-| Lives | Tribo (botão “Lives e encontros”) e Início › Avisos (“Agenda de lives”) |
+| Lives | Tribo › aba Lives (`/lives` redireciona) e Início (aviso “Ao vivo”, D202) |
 | Materiais | Aulas (rodapé: “Ver materiais”) |
 | Minhas Vendas | Produtos (botão “Minhas vendas”) |
 | Personalizar plano | Plano (mapa) e Perfil › Conta › “Ajustar meu plano” |

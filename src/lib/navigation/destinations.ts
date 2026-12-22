@@ -1,7 +1,7 @@
 /**
- * Navegação (D190, autorizada pelo operador; substitui as cinco abas da D184) — as SETE abas:
- * Início, Plano, Aulas, Estúdio IA, Produtos, Vídeos Virais, Perfil, nesta ordem (fonte única, pura e
- * testável). Tribo (e as demais áreas secundárias) continuam sendo abertas pelo Perfil (`PROFILE_AREA_LINKS`).
+ * Navegação (D190; troca Aulas ↔ Tribo na D202, pedida pelo operador) — as SETE abas:
+ * Início, Plano, Tribo, Estúdio IA, Produtos, Vídeos Virais, Perfil, nesta ordem (fonte única, pura e
+ * testável). Aulas (e as demais áreas secundárias) são abertas pelo Perfil (`PROFILE_AREA_LINKS`).
  *
  * A barra inferior (celular/tablet) e a lateral (desktop) mostram exatamente
  * estes destinos, nesta ordem. Não existe menu “Mais”: toda rota do app tem um
@@ -11,7 +11,7 @@
  * para que os testes rodem com `node --test`.
  */
 
-export type DestinationId = "inicio" | "plano" | "aulas" | "estudio" | "produtos" | "virais" | "perfil";
+export type DestinationId = "inicio" | "plano" | "tribo" | "estudio" | "produtos" | "virais" | "perfil";
 
 export interface Destination {
   id: DestinationId;
@@ -35,7 +35,8 @@ export interface Destination {
 export const DESTINATIONS: readonly Destination[] = [
   { id: "inicio", label: "Início", fullLabel: "Início", a11yLabel: "Início", href: "/inicio", owns: ["/inicio"] },
   { id: "plano", label: "Plano", fullLabel: "Meu Plano", a11yLabel: "Meu Plano", href: "/meu-plano", owns: ["/meu-plano", "/onboarding", "/primeiro-acesso", "/jornada"] },
-  { id: "aulas", label: "Aulas", fullLabel: "Aulas", a11yLabel: "Aulas", href: "/aulas", owns: ["/aulas", "/materiais"] },
+  // Tribo (D202): Lives e avisos da turma. /lives leva à aba Lives da Tribo.
+  { id: "tribo", label: "Tribo", fullLabel: "Tribo", a11yLabel: "Tribo", href: "/comunidade", owns: ["/comunidade", "/lives"] },
   { id: "estudio", label: "Estúdio IA", fullLabel: "Estúdio IA", compactLabel: "Estúdio", a11yLabel: "Estúdio IA", href: "/estudio-ia", owns: ["/estudio-ia"] },
   { id: "produtos", label: "Produtos", fullLabel: "Produtos", a11yLabel: "Produtos", href: "/marketplace", owns: ["/marketplace", "/minhas-vendas"] },
   // Na barra do celular cabe só “Virais”; o nome acessível CONTÉM a palavra visível (WCAG 2.5.3).
@@ -46,8 +47,8 @@ export const DESTINATIONS: readonly Destination[] = [
     fullLabel: "Perfil",
     a11yLabel: "Perfil",
     href: "/perfil",
-    // Tribo (/comunidade, /lives) e a evolução pertencem ao Perfil, de onde são abertas.
-    owns: ["/perfil", "/desafios", "/ranking", "/conquistas", "/recompensas", "/suporte", "/regras-faq", "/admin", "/mais", "/comunidade", "/lives"],
+    // Aulas (/aulas, /materiais, D202) e a evolução pertencem ao Perfil, de onde são abertas.
+    owns: ["/perfil", "/desafios", "/ranking", "/conquistas", "/recompensas", "/suporte", "/regras-faq", "/admin", "/mais", "/aulas", "/materiais"],
   },
 ];
 
@@ -114,11 +115,10 @@ export interface SecondaryLink {
 }
 
 /**
- * Perfil › áreas do app que não são abas. Produtos voltou a ser aba (D190); a Tribo continua aqui.
- * Mesmos rótulos e rotas de antes. Nada novo é criado.
+ * Perfil › áreas do app que não são abas. A Tribo virou aba e as Aulas vieram para cá (D202), com a mesma rota.
  */
 export const PROFILE_AREA_LINKS: readonly SecondaryLink[] = [
-  { navId: "comunidade", label: "Tribo", description: "Comunidade MVF", href: "/comunidade" },
+  { navId: "aulas", label: "Aulas", description: "Módulos e aulas da formação", href: "/aulas" },
 ];
 
 /** Perfil › Minha evolução. Levam às telas já existentes (gamificação não muda). */

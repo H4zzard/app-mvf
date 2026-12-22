@@ -29,18 +29,21 @@ function pageFileFor(href: string): string {
   return join(APP, path, "page.tsx");
 }
 
-test("menu com exatamente as sete abas, na ordem autorizada (D190)", () => {
-  assert.deepEqual(DESTINATION_IDS, ["inicio", "plano", "aulas", "estudio", "produtos", "virais", "perfil"]);
+test("menu com exatamente as sete abas, na ordem autorizada (D190; Tribo no lugar de Aulas, D202)", () => {
+  assert.deepEqual(DESTINATION_IDS, ["inicio", "plano", "tribo", "estudio", "produtos", "virais", "perfil"]);
   assert.deepEqual(
     DESTINATIONS.map((d) => d.fullLabel),
-    ["Início", "Meu Plano", "Aulas", "Estúdio IA", "Produtos", "Vídeos Virais", "Perfil"],
+    ["Início", "Meu Plano", "Tribo", "Estúdio IA", "Produtos", "Vídeos Virais", "Perfil"],
   );
-  assert.deepEqual(DESTINATIONS.map((d) => d.href), ["/inicio", "/meu-plano", "/aulas", "/estudio-ia", "/marketplace", "/videos-virais", "/perfil"]);
-  // As cinco abas do protótipo da Dani continuam com os mesmos nomes e na mesma ordem relativa.
+  assert.deepEqual(DESTINATIONS.map((d) => d.href), ["/inicio", "/meu-plano", "/comunidade", "/estudio-ia", "/marketplace", "/videos-virais", "/perfil"]);
+  // As abas do protótipo da Dani continuam na mesma ordem relativa; a 3ª (Aulas) virou Tribo por pedido do operador (D202).
   const proto = readFileSync("MVF_REDESIGN_DANI/prototipo-plano-mvf.html", "utf8");
   const nav = proto.slice(proto.indexOf('<nav class="tabs"'), proto.indexOf("</nav>", proto.indexOf('<nav class="tabs"')));
   const protoLabels = [...nav.matchAll(/<\/span>([^<]+)<\/button>/g)].map((m) => m[1].trim());
-  assert.deepEqual(protoLabels, DESTINATIONS.filter((d) => d.id !== "produtos" && d.id !== "virais").map((d) => d.label));
+  assert.deepEqual(
+    protoLabels.map((l) => (l === "Aulas" ? "Tribo" : l)),
+    DESTINATIONS.filter((d) => d.id !== "produtos" && d.id !== "virais").map((d) => d.label),
+  );
 });
 
 test("sete abas cabem sem rolagem: grade de 7 colunas iguais e rótulo compacto abaixo de 400 px", () => {
@@ -70,7 +73,8 @@ test("cada destino abre uma página real e fica ativo na própria página", () =
 
 test("estado ativo nas subrotas", () => {
   const cases: Record<string, string> = {
-    "/aulas/l-roteiro": "aulas",
+    "/aulas/l-roteiro": "perfil",
+    "/aulas": "perfil",
     "/meu-plano/etapa/t-j-perfil-abrir": "plano",
     "/onboarding": "plano",
     "/estudio-ia/personagem": "estudio",
@@ -80,8 +84,8 @@ test("estado ativo nas subrotas", () => {
     "/marketplace": "produtos",
     "/marketplace/p-serum": "produtos",
     "/minhas-vendas": "produtos",
-    "/comunidade": "perfil",
-    "/lives": "perfil",
+    "/comunidade": "tribo",
+    "/lives": "tribo",
     "/ranking": "perfil",
     "/recompensas": "perfil",
     "/desafios": "perfil",
@@ -89,7 +93,7 @@ test("estado ativo nas subrotas", () => {
     "/suporte": "perfil",
     "/regras-faq": "perfil",
     "/admin": "perfil",
-    "/materiais": "aulas",
+    "/materiais": "perfil",
     "/inicio?x=1": "inicio",
   };
   for (const [path, id] of Object.entries(cases)) assert.equal(destinationForPath(path)?.id, id, path);
@@ -114,8 +118,8 @@ test("Perfil leva a Desafios, Ranking, Conquistas e Recompensas", () => {
   assert.match(profile, /HELP_LINKS/);
 });
 
-test("Produtos virou aba (D190); a Tribo continua no Perfil, com as mesmas rotas", () => {
-  assert.deepEqual(PROFILE_AREA_LINKS.map((l) => [l.label, l.href]), [["Tribo", "/comunidade"]]);
+test("Tribo virou aba e Aulas foi para o Perfil (D202), com as mesmas rotas", () => {
+  assert.deepEqual(PROFILE_AREA_LINKS.map((l) => [l.label, l.href]), [["Aulas", "/aulas"]]);
   for (const l of PROFILE_AREA_LINKS) {
     assert.ok(existsSync(pageFileFor(l.href)), l.href);
     assert.equal(destinationForPath(l.href)?.id, "perfil");

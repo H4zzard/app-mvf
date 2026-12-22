@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { Megaphone, MessagesSquare, PencilLine, SendHorizontal, Trash2 } from "lucide-react";
+import { Megaphone, PencilLine, Radio, SendHorizontal, Trash2 } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { cn } from "@/lib/cn";
@@ -14,11 +14,13 @@ import {
   mergeOlder,
   MESSAGE_MAX,
   NAME_MAX,
-  pickChannel,
+  LIVES_TAB,
+  pickTab,
   TAG_LABEL,
   visibleChannels,
   type ChannelId,
   type CommunityMe,
+  type CommunityTab,
   type CommunityMessage,
 } from "@/lib/comunidade/rules";
 import { feedAction, hideAction, sendAction, setNameAction } from "@/app/(app)/comunidade/actions";
@@ -45,30 +47,33 @@ interface ChannelState {
 }
 
 /**
- * Comunidade REAL (D201): abas “Chat geral” e o aviso da turma (MVF ou SCALE; a equipe vê os dois). Mensagens vêm do
- * servidor (`community_feed`) e são atualizadas a cada 10 s com a aba aberta e visível. Nada fica no aparelho: o
- * rascunho vive só nesta tela (marcado como não salvo para a atualização do app esperar).
+ * Tribo REAL: abas “Lives” (D202, montada no servidor e recebida pronta em `lives`) e o aviso da turma (MVF ou SCALE;
+ * a equipe vê os dois, D201). O chat geral saiu (D202). Avisos vêm do servidor (`community_feed`) e são atualizados a
+ * cada 10 s com a aba aberta e visível. Nada fica no aparelho: o rascunho vive só nesta tela (marcado como não salvo
+ * para a atualização do app esperar).
  */
 export function CommunityChat({
   me: initialMe,
-  initialChannel,
+  initialTab,
   initial,
+  lives,
 }: {
   me: CommunityMe;
-  initialChannel: ChannelId;
-  /** `null` = o servidor não conseguiu ler agora: a tela tenta de novo (nunca mostra “sem mensagens” por engano). */
+  initialTab: CommunityTab;
+  /** Avisos da aba inicial. `null` = não lido agora (a tela busca; nunca mostra “sem avisos” por engano). */
   initial: { messages: CommunityMessage[]; hasMore: boolean } | null;
+  lives: ReactNode;
 }) {
   const [me, setMe] = useState(initialMe);
   const channels = visibleChannels(me);
   const canal = useSearchParams().get("canal");
-  const [active, setActive] = useState<ChannelId>(initialChannel);
+  const [active, setActive] = useState<CommunityTab>(initialTab);
   const [lastCanal, setLastCanal] = useState(canal);
   if (canal !== lastCanal) {
     setLastCanal(canal);
-    setActive(pickChannel(canal, me));
+    setActive(pickTab(canal, me));
   }
-  const [byChannel, setByChannel] = useState<Partial<Record<ChannelId, ChannelState>>>(initial ? { [initialChannel]: { ...initial, loaded: true } } : {});
+  const [byChannel, setByChannel] = useState<Partial<Record<ChannelId, ChannelState>>>(initial && initialTab !== "lives" ? { [initialTab]: { ...initial, loaded: true } } : {});
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [sending, startSending] = useTransition();
@@ -77,10 +82,11 @@ export function CommunityChat({
   const stick = useRef(true);
   const requestId = useRef<string | null>(null);
 
-  const channel = channels.find((c) => c.id === active) ?? channels[0];
-  const state = byChannel[channel.id];
+  const channel = channels.find((c) => c.id === active) ?? null;
+  const channelId = channel?.id ?? null;
+  const state = channelId ? byChannel[channelId] : undefined;
   const messages = state?.messages ?? [];
-  const writable = canPost(channel, me);
+  const writable = channel ? canPost(channel, me) : false;
 
   const refresh = useCallback(async (id: ChannelId) => {
     const r = await feedAction(id, null);
@@ -93,21 +99,22 @@ export function CommunityChat({
 
   // Primeira visita a uma aba: carrega. Depois, atualiza a cada 10 s enquanto a tela está aberta e visível.
   useEffect(() => {
-    const first = state?.loaded ? null : window.setTimeout(() => void refresh(channel.id), 0);
+    if (!channelId) return;
+    const first = state?.loaded ? null : window.setTimeout(() => void refresh(channelId), 0);
     const t = window.setInterval(() => {
-      if (!document.hidden) void refresh(channel.id);
+      if (!document.hidden) void refresh(channelId);
     }, POLL_MS);
     return () => {
       if (first) window.clearTimeout(first);
       window.clearInterval(t);
     };
-  }, [channel.id, state?.loaded, refresh]);
+  }, [channelId, state?.loaded, refresh]);
 
   // Mantém a conversa no fim quando chega mensagem nova (se a pessoa já estava lá embaixo).
   useLayoutEffect(() => {
     const el = listRef.current;
     if (el && stick.current) el.scrollTop = el.scrollHeight;
-  }, [messages.length, channel.id]);
+  }, [messages.length, channelId]);
 
   function onScroll() {
     const el = listRef.current;
@@ -116,11 +123,11 @@ export function CommunityChat({
 
   async function loadOlder() {
     const first = messages[0];
-    if (!first) return;
+    if (!first || !channelId) return;
     stick.current = false;
-    const r = await feedAction(channel.id, first.id);
+    const r = await feedAction(channelId, first.id);
     if (!r.ok) return setError(ERROR_TEXT[r.error] ?? ERROR_TEXT.falha);
-    setByChannel((prev) => ({ ...prev, [channel.id]: { messages: mergeOlder(prev[channel.id]?.messages ?? [], r.messages), hasMore: r.hasMore, loaded: true } }));
+    setByChannel((prev) => ({ ...prev, [channelId]: { messages: mergeOlder(prev[channelId]?.messages ?? [], r.messages), hasMore: r.hasMore, loaded: true } }));
   }
 
   function send() {
@@ -131,8 +138,9 @@ export function CommunityChat({
       setError(c.error === "sensivel" ? `Por segurança, não envie ${c.found?.join(", ")} na comunidade. Apague esse trecho e tente de novo.` : ERROR_TEXT[c.error]);
       return;
     }
+    if (!channelId) return;
     requestId.current ??= crypto.randomUUID();
-    const target = channel.id;
+    const target = channelId;
     startSending(async () => {
       const r = await sendAction(target, c.body, requestId.current!);
       if (!r.ok) {
@@ -151,25 +159,26 @@ export function CommunityChat({
     if (!window.confirm(question)) return;
     const r = await hideAction(m.id);
     if (!r.ok && r.error !== "nao_encontrada") return setError(ERROR_TEXT[r.error] ?? ERROR_TEXT.falha);
+    if (!channelId) return;
     setByChannel((prev) => {
-      const cur = prev[channel.id];
-      return cur ? { ...prev, [channel.id]: { ...cur, messages: cur.messages.filter((x) => x.id !== m.id) } } : prev;
+      const cur = prev[channelId];
+      return cur ? { ...prev, [channelId]: { ...cur, messages: cur.messages.filter((x) => x.id !== m.id) } } : prev;
     });
   }
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Comunidade MVF" description="Converse com as alunas e acompanhe os avisos oficiais da equipe da sua turma." />
+      <PageHeader title="Tribo MVF" description="Lives com a equipe e os avisos oficiais da sua turma." />
 
-      <div role="tablist" aria-label="Abas da comunidade" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
-        {channels.map((c) => {
-          const Icon = c.announcements ? Megaphone : MessagesSquare;
+      <div role="tablist" aria-label="Abas da Tribo" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+        {[LIVES_TAB, ...channels].map((c) => {
+          const Icon = c.id === "lives" ? Radio : Megaphone;
           return (
             <button
               key={c.id}
               type="button"
               role="tab"
-              aria-selected={c.id === channel.id}
+              aria-selected={c.id === active}
               onClick={() => {
                 setActive(c.id);
                 setError(null);
@@ -177,7 +186,7 @@ export function CommunityChat({
               }}
               className={cn(
                 "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
-                c.id === channel.id ? "border-brand bg-brand text-paper" : "border-line bg-card text-fg hover:border-brand/60",
+                c.id === active ? "border-brand bg-brand text-paper" : "border-line bg-card text-fg hover:border-brand/60",
               )}
             >
               <Icon aria-hidden className="size-4" />
@@ -187,6 +196,9 @@ export function CommunityChat({
         })}
       </div>
 
+      {active === "lives" || !channel ? (
+        <section aria-label={LIVES_TAB.label}>{lives}</section>
+      ) : (
       <section aria-label={channel.label} className="overflow-hidden rounded-2xl border border-line bg-card shadow-card">
         <p className="border-b border-line px-4 py-2.5 text-sm text-muted">{channel.description}</p>
         <div ref={listRef} onScroll={onScroll} className="h-[58dvh] min-h-72 overflow-y-auto overscroll-contain px-3 py-3 sm:px-4" aria-live="polite" aria-relevant="additions">
@@ -202,7 +214,7 @@ export function CommunityChat({
           ) : messages.length === 0 ? (
             <div className="grid h-full place-items-center text-center">
               <p className="max-w-xs text-sm text-muted">
-                {channel.announcements ? "Ainda não há avisos nesta aba. Quando a equipe publicar, eles aparecem aqui." : "Ainda não há mensagens. Que tal dar as boas-vindas?"}
+                Ainda não há avisos nesta aba. Quando a equipe publicar, eles aparecem aqui.
               </p>
             </div>
           ) : (
@@ -273,7 +285,7 @@ export function CommunityChat({
                   }}
                   rows={2}
                   maxLength={MESSAGE_MAX}
-                  placeholder={channel.announcements ? "Escreva o aviso para a turma" : "Escreva uma mensagem"}
+                  placeholder="Escreva o aviso para a turma"
                   data-mvf-unsaved={text.trim() ? "" : undefined}
                   className="min-h-12 min-w-0 flex-1 resize-y rounded-xl border border-line-strong bg-canvas px-3 py-2.5 text-sm text-fg placeholder:text-subtle"
                 />
@@ -308,8 +320,9 @@ export function CommunityChat({
           ) : null}
         </div>
       </section>
+      )}
       <p className="text-xs text-muted">
-        Seja gentil e não compartilhe senha, código de acesso, CPF ou dados de cartão. Veja as{" "}
+        Não compartilhe senha, código de acesso, CPF ou dados de cartão. Veja as{" "}
         <a href="/regras-faq?secao=regras" className="font-semibold text-accent hover:underline">
           regras da plataforma
         </a>

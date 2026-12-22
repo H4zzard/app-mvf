@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { TURMAS, productForTurma, turmaFromProducts } from "../../config/turmas.ts";
-import { announcementChannelFor, canPost, CHANNELS, checkMessage, checkName, mergeLatest, mergeOlder, parseFeed, parseMe, pickChannel, visibleChannels, type CommunityMessage } from "./rules.ts";
+import { announcementChannelFor, canPost, CHANNELS, checkMessage, checkName, mergeLatest, mergeOlder, parseFeed, parseMe, pickTab, visibleChannels, type CommunityMessage } from "./rules.ts";
 import { manualEntitlement, parseManualAccount } from "../admin/manual-account.ts";
 import { can } from "../auth/permissions.ts";
 
@@ -29,16 +29,19 @@ test("migration grava os MESMOS produtos de turmas.ts", () => {
 
 test("canais: cada turma vê só os seus avisos; equipe vê todos; só quem anuncia publica aviso", () => {
   const ids = (me: Parameters<typeof visibleChannels>[0]) => visibleChannels(me).map((c) => c.id);
-  assert.deepEqual(ids({ turma: "mvf", staff: false }), ["geral", "avisos-mvf"]);
-  assert.deepEqual(ids({ turma: "scale", staff: false }), ["geral", "avisos-scale"]);
-  assert.deepEqual(ids({ turma: null, staff: false }), ["geral"]);
-  assert.deepEqual(ids({ turma: null, staff: true }), ["geral", "avisos-mvf", "avisos-scale"]);
-  assert.equal(pickChannel("avisos-scale", { turma: "mvf", staff: false }), "geral");
-  assert.equal(pickChannel("avisos-scale", { turma: "scale", staff: false }), "avisos-scale");
+  // D202: sem chat geral; a Tribo abre em Lives.
+  assert.deepEqual(ids({ turma: "mvf", staff: false }), ["avisos-mvf"]);
+  assert.deepEqual(ids({ turma: "scale", staff: false }), ["avisos-scale"]);
+  assert.deepEqual(ids({ turma: null, staff: false }), []);
+  assert.deepEqual(ids({ turma: null, staff: true }), ["avisos-mvf", "avisos-scale"]);
+  assert.equal(pickTab("avisos-scale", { turma: "mvf", staff: false }), "lives");
+  assert.equal(pickTab("avisos-scale", { turma: "scale", staff: false }), "avisos-scale");
+  assert.equal(pickTab("geral", { turma: "scale", staff: true }), "lives");
+  assert.equal(pickTab(null, { turma: "mvf", staff: false }), "lives");
   const avisos = CHANNELS.find((c) => c.id === "avisos-mvf")!;
   assert.equal(canPost(avisos, { canAnnounce: false }), false);
   assert.equal(canPost(avisos, { canAnnounce: true }), true);
-  assert.equal(canPost(CHANNELS[0], { canAnnounce: false }), true);
+  assert.ok(CHANNELS.every((c) => c.announcements));
   assert.equal(announcementChannelFor("scale"), "avisos-scale");
   assert.equal(announcementChannelFor(null), null);
 });
@@ -57,9 +60,9 @@ test("feed: fail-closed, ordem cronológica, tags só equipe/scale; junção sem
   assert.equal(parseMe(null), null);
   assert.deepEqual(parseMe({ turma: "x", staff: "sim" }), { turma: null, staff: false, canAnnounce: false, canModerate: false, name: null });
   const raw = [
-    { id: 3, channel: "geral", body: "c", created_at: "2026-12-22T10:00:00Z", author_name: "Ana", tag: "scale", mine: false, can_hide: false },
-    { id: 2, channel: "geral", body: "b", created_at: "2026-12-22T09:00:00Z", author_name: "", tag: "admin", mine: true, can_hide: true },
-    { id: "x", channel: "geral", body: "?" },
+    { id: 3, channel: "avisos-mvf", body: "c", created_at: "2026-12-22T10:00:00Z", author_name: "Ana", tag: "scale", mine: false, can_hide: false },
+    { id: 2, channel: "avisos-mvf", body: "b", created_at: "2026-12-22T09:00:00Z", author_name: "", tag: "admin", mine: true, can_hide: true },
+    { id: "x", channel: "avisos-mvf", body: "?" },
     { id: 9, channel: "outro", body: "z", created_at: "2026-12-22T09:00:00Z" },
   ];
   const f = parseFeed(raw);

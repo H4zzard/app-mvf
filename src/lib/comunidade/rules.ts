@@ -1,17 +1,18 @@
 /**
- * Comunidade REAL (D201): chat geral + avisos da turma (MVF ou MVF SCALE). Módulo PURO (imports relativos `.ts`).
+ * Comunidade REAL (Tribo): avisos da turma (MVF ou MVF SCALE, D201) + Lives (D202). Módulo PURO (imports `.ts`).
  *
  * Regras (o banco confere de novo em `community_*`; isto só decide a tela e valida antes de enviar):
- * - “Geral”: todas com acesso ativo leem e escrevem.
+ * - O chat geral saiu da tela (D202). O canal continua no banco (histórico), mas o app não lê nem escreve nele.
  * - “Avisos MVF” / “Avisos MVF SCALE”: cada aluna vê SÓ o da sua turma; quem é das duas vê o SCALE. Só a equipe
  *   (admin e especialista) publica avisos. A equipe vê os dois.
- * - Tag “SCALE” ao lado do nome de quem é da turma SCALE; “Equipe MVF” para a equipe.
+ * - Aba “Lives” para todas (quem entra é decidido no servidor, `src/lib/lives`).
+ * - Tag “Equipe MVF” ao lado do nome de quem é da equipe (e “SCALE” para a turma SCALE).
  * - Mensagem com senha, código, CPF ou cartão é recusada antes de sair do aparelho (mesma regra dos tickets).
  */
 import type { TurmaId } from "../../config/turmas.ts";
 import { sensitiveFindings } from "../support/tickets.ts";
 
-export type ChannelId = "geral" | "avisos-mvf" | "avisos-scale";
+export type ChannelId = "avisos-mvf" | "avisos-scale";
 
 export interface Channel {
   id: ChannelId;
@@ -24,7 +25,6 @@ export interface Channel {
 }
 
 export const CHANNELS: readonly Channel[] = [
-  { id: "geral", label: "Chat geral", description: "Converse com as alunas e a equipe MVF.", turma: null, announcements: false },
   { id: "avisos-mvf", label: "Avisos MVF", description: "Avisos oficiais da equipe para a turma MVF.", turma: "mvf", announcements: true },
   { id: "avisos-scale", label: "Avisos SCALE", description: "Avisos oficiais da equipe para a turma MVF SCALE.", turma: "scale", announcements: true },
 ];
@@ -40,7 +40,7 @@ export interface CommunityMe {
   name: string | null;
 }
 
-/** Canais que a pessoa enxerga, na ordem: geral, depois o(s) aviso(s). */
+/** Canais de avisos que a pessoa enxerga (a equipe vê os dois). */
 export function visibleChannels(me: Pick<CommunityMe, "turma" | "staff">): Channel[] {
   return CHANNELS.filter((c) => c.turma === null || me.staff || c.turma === me.turma);
 }
@@ -49,10 +49,14 @@ export function canPost(channel: Channel, me: Pick<CommunityMe, "canAnnounce">):
   return channel.announcements ? me.canAnnounce : true;
 }
 
-/** Canal pedido pela URL (`?canal=`), se ela enxerga; senão o geral. */
-export function pickChannel(requested: string | null | undefined, me: Pick<CommunityMe, "turma" | "staff">): ChannelId {
-  const v = visibleChannels(me);
-  return v.find((c) => c.id === requested)?.id ?? "geral";
+/** Abas da Tribo: Lives (todas) e os avisos que a pessoa enxerga. */
+export type CommunityTab = "lives" | ChannelId;
+export const LIVES_TAB = { id: "lives" as const, label: "Lives", description: "Lives com a equipe MVF. Todas veem a agenda; a turma MVF SCALE entra ao vivo." };
+
+/** Aba pedida pela URL (`?canal=`), se ela enxerga; senão Lives. */
+export function pickTab(requested: string | null | undefined, me: Pick<CommunityMe, "turma" | "staff">): CommunityTab {
+  if (requested === "lives") return "lives";
+  return visibleChannels(me).find((c) => c.id === requested)?.id ?? "lives";
 }
 
 /** Canal de avisos da turma (para o atalho do Início e da Central). */

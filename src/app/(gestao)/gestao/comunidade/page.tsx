@@ -11,7 +11,7 @@ import { PRESENTATION_CHANNEL } from "@/config/jornada-dani";
 export const metadata: Metadata = { title: "Comunidade" };
 
 /**
- * Comunidade (D201): chat geral + avisos por turma, reais. A moderação acontece no próprio chat (botão “Ocultar”, só
+ * Tribo (D201/D202): Lives + avisos por turma, reais (o chat geral saiu na D202). A moderação acontece no próprio chat (botão “Ocultar”, só
  * admin e moderação, auditado); avisos são publicados na aba da turma por admin ou especialista. Nada de exemplo aqui.
  */
 export default function Page() {
@@ -36,12 +36,12 @@ async function Content() {
           <p className="font-semibold text-fg">{active ? "Comunidade ativa para as alunas" : "Comunidade aguardando ativação no banco"}</p>
           <p className="mt-1 text-muted">
             {active
-              ? "Abas: Chat geral (todas), Avisos MVF (só turma MVF) e Avisos SCALE (só turma MVF SCALE). A equipe vê as três. Quem é da turma SCALE aparece com a tag SCALE ao lado do nome."
+              ? "Abas da Tribo: Lives (todas veem; só a turma MVF SCALE e a equipe entram), Avisos MVF (só turma MVF) e Avisos SCALE (só turma MVF SCALE). A equipe vê todas. As lives são cadastradas em Gestão → Lives."
               : "Aplique a migration 20261222120000_comunidade_e_turmas.sql no SQL Editor do Supabase. Até lá, as alunas veem a Comunidade como “Em breve”."}
           </p>
           {active ? (
             <Link href="/comunidade" className="mt-2 inline-flex min-h-11 items-center font-semibold text-accent hover:underline">
-              Abrir a Comunidade
+              Abrir a Tribo
             </Link>
           ) : null}
         </li>

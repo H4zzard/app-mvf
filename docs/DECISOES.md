@@ -1307,3 +1307,14 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     audita com o id da conta. Contas manuais antigas (`product_id = manual`) ficam sem turma até a equipe salvá-las de novo.
   - Atenção: `KIWIFY_ALLOWED_PRODUCT_IDS` hoje só tem o produto MVF; para compras do SCALE darem acesso automático, o
     operador precisa incluir o ID do SCALE na Vercel. Detalhes: `docs/COMUNIDADE_E_TURMAS.md`.
+- **D202 · Tribo na barra, Aulas no Perfil, sem chat geral e Lives exclusivas do SCALE (22/12/2026, pedido do operador).**
+  - Menu: a aba Aulas dá lugar à **Tribo** (`/comunidade`, que também é dona de `/lives`); **Aulas** vai para o Perfil,
+    onde a Tribo ficava (mesma rota `/aulas`). Substitui a parte de “Tribo no Perfil” da D190.
+  - O **chat geral** sai da Tribo (substitui essa parte da D201). O canal continua no banco, sem leitura nem escrita pelo
+    app (sem migration nova). A Tribo agora tem: Lives (todas) e os avisos da turma.
+  - **Lives** ativadas para contas reais: cadastro direto em Gestão → Lives (sem rascunho/publicação, para dar para marcar
+    “Ao vivo agora” na hora), com thumb 16:9, links e situação manual. Ao vivo = selo AO VIVO piscando no canto superior
+    direito da thumb e aviso no Início. Todas veem; só a turma MVF SCALE e a equipe recebem o link. As demais veem o
+    convite do SCALE com desconto de aluna (link e texto cadastrados por um admin; sem link → WhatsApp oficial).
+  - Armazenamento como os banners (D199): `app-config/lives.json` + `app-banners/lives/`, auditado. O tipo de conteúdo
+    `live` da D192 deixa de ser mostrado às alunas (só havia uma live, despublicada). Detalhes: `docs/COMUNIDADE_E_TURMAS.md`.

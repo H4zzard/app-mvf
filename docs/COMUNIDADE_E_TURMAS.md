@@ -13,15 +13,31 @@
   não tem turma: abra Gestão → Alunas → “Adicionar aluna manualmente” com o mesmo e-mail e escolha a turma.
 - Para compras do SCALE darem acesso sozinhas, `KIWIFY_ALLOWED_PRODUCT_IDS` (Vercel) precisa ter também o ID do SCALE.
 
-## Comunidade (Perfil → Tribo, `/comunidade`)
+## Tribo (aba do menu desde a D202, `/comunidade`)
 
-| Aba | Quem vê | Quem escreve |
+| Aba | Quem vê | Quem escreve / entra |
 |---|---|---|
-| Chat geral | todas com acesso ativo + equipe | todas |
+| Lives (D202) | todas com acesso ativo + equipe | entram: turma MVF SCALE + equipe |
 | Avisos MVF | turma MVF + equipe | admin, especialista |
 | Avisos SCALE | turma MVF SCALE + equipe | admin, especialista |
 
-- Tag **SCALE** ao lado do nome de quem é da turma SCALE; **Equipe MVF** para a equipe (papel no banco).
+- O **chat geral saiu** (D202). O canal `geral` continua no banco (histórico), mas o app não lê nem escreve nele.
+- Tag **Equipe MVF** ao lado do nome de quem é da equipe (papel no banco).
+
+## Lives (D202)
+
+- Cadastro em **Gestão → Lives** (admin e especialista): Nova live → título, descrição, data/hora (Brasília), thumb
+  16:9 (ideal 1280 × 720, até 3 MB), link da live, link da gravação, situação (Agendada / Ao vivo agora / Encerrada)
+  e “Mostrar para as alunas”. Vale na hora (até 30 s), sem rascunho. Tudo auditado com o id da conta.
+- “Ao vivo agora” = selo **AO VIVO** piscando no canto superior direito da thumb + aviso no Início. Exige o link da live.
+- Todas veem as lives. O link só sai do servidor para a turma SCALE e a equipe (`livesForViewer`). As demais, ao tocar,
+  veem o convite do SCALE com desconto de aluna: link de compra e texto da condição cadastrados por um admin na mesma
+  tela. Sem link, o convite leva ao WhatsApp oficial (`COMPANY.supportChannel`). Nada de preço inventado.
+- Armazenamento sem tabela nova (como os banners): `app-config/lives.json` (privado) + thumbs em `app-banners/lives/`.
+- `/lives` redireciona para `/comunidade?canal=lives`. As lives antigas do tipo de conteúdo `live` (D192) não são mais
+  mostradas às alunas (havia só uma, despublicada).
+- Código: puro `src/lib/lives/rules.ts`; servidor `src/lib/lives/server.ts`; Actions `src/app/(gestao)/gestao/lives/actions.ts`;
+  telas `src/components/lives/`.
 - Nome: a aluna escolhe na primeira mensagem (“Mudar nome” depois). Sem foto por enquanto (iniciais).
 - Apagar: a autora apaga a sua. Ocultar de outra pessoa: admin e moderação (fica em `admin_audit_log`). Nada é apagado
   do banco (`hidden_at`).
@@ -37,7 +53,7 @@
 2. Conferir (somente leitura): `supabase/checks/comunidade_estado_somente_leitura.sql`.
 3. Abrir Gestão → Comunidade: deve dizer “Comunidade ativa para as alunas”.
 
-Sem a migration, a Comunidade aparece como “Em breve” e o card de avisos não aparece.
+Sem a migration, a Tribo aparece como “Em breve” e o card de avisos não aparece.
 
 ## Conta manual (Gestão → Alunas, só admin)
 

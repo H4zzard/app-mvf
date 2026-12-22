@@ -90,8 +90,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   nem XP/pontos. Nunca renderizar fixture fora da demo.
 - Estado da demo: `DemoProvider` + redutor puro `src/lib/demo/store.ts` (memória). Plano continua
   só no `PlanProvider`. Dados de exemplo em `src/demo/` sempre rotulados (“exemplo”, “demonstrativo”).
-- Navegação (D190): 7 abas — Início, Plano, Aulas, Estúdio IA, Produtos, Vídeos Virais, Perfil (`src/lib/navigation/destinations.ts`),
-  menu inferior < 1024 px (`.tabs-7` em globals.css) e lateral no desktop. Tribo fica no Perfil (`PROFILE_AREA_LINKS`). Sem menu “Mais”. Rota nova precisa de destino dono (`owns`); regras em `docs/NAVEGACAO_MVF.md`.
+- Navegação (D190/D202): 7 abas — Início, Plano, Tribo, Estúdio IA, Produtos, Vídeos Virais, Perfil (`src/lib/navigation/destinations.ts`),
+  menu inferior < 1024 px (`.tabs-7` em globals.css) e lateral no desktop. Aulas fica no Perfil (`PROFILE_AREA_LINKS`). Sem menu “Mais”. Rota nova precisa de destino dono (`owns`); regras em `docs/NAVEGACAO_MVF.md`.
 - Telas visitadas ficam no DOM escondidas por `<Activity>`: feche sheets no `useLayoutEffect` de
   limpeza e, nos testes de navegador, considere só elementos visíveis.
 
@@ -373,10 +373,20 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 
 - Regras em `docs/COMUNIDADE_E_TURMAS.md`. Turma (MVF/SCALE) = produto da compra ativa; fonte `src/config/turmas.ts` =
   `turma_products` da migration `20261222120000` (há teste). Nunca decidir turma por outro dado.
-- Abas: Chat geral (todas), Avisos MVF / Avisos SCALE (só a turma; equipe vê os dois; só admin/expert publicam). Tag SCALE.
+- Abas da Tribo (D202): Lives (todas) + Avisos MVF / Avisos SCALE (só a turma; equipe vê os dois; só admin/expert publicam).
+  Chat geral REMOVIDO da tela (canal fica no banco; nunca religar sem nova decisão).
   Tudo por funções `community_*` com a sessão da pessoa (nunca service role); sem a migration = “Em breve”. Demo = tela antiga.
 - Conta manual: Gestão → Alunas (só admin, `students:manage`), mesmo pedido sintético do `scripts/access.ts`; convite
   = link mágico do login. Exceção de service role em `src/lib/contas-manuais/server.ts` (fora de `lib/admin`, que é sem rede).
+
+## Lives da Tribo (D202)
+
+- Regras em `docs/COMUNIDADE_E_TURMAS.md` § Lives. Puro `src/lib/lives/rules.ts`; servidor `server.ts` (service role do
+  Storage, `app-config/lives.json` + thumbs em `app-banners/lives/`); Actions em `src/app/(gestao)/gestao/lives/actions.ts`
+  (lives: `content:edit`; convite do SCALE: `content:publish`; TODA Action reconfere).
+- Todas veem; link de live/gravação só sai do servidor para turma SCALE ou equipe (`livesForViewer` + `canEnterLives`).
+  Nunca mandar `config.lives` ao navegador. Sem acesso → convite do SCALE (link/texto só da Gestão; nunca inventar preço).
+- “Ao vivo” é MANUAL (Gestão), nunca pelo relógio; selo piscando respeita “reduzir movimento”. `/lives` só redireciona.
 
 ## Banners do topo (D199)
 

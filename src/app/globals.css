@@ -251,3 +251,12 @@ dialog::backdrop {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* D202 — Selo “AO VIVO” das lives: pisca devagar. Com “reduzir movimento”, fica parado (regra global acima). */
+@keyframes mvf-live-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.mvf-live-blink {
+  animation: mvf-live-blink 1.2s ease-in-out infinite;
+}

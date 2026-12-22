@@ -17,7 +17,7 @@ test("FAQ = guias APROVADOS da Nina (para todas) + dados confirmados em legal.ts
   const guides = [
     { id: "app-estudio", availability: "todas", status: "rascunho", faq: [{ q: "a", a: "b" }] },
     { id: "app-estudio", availability: "todas", status: "aprovado", para: "scale", faq: [{ q: "a", a: "b" }] },
-    { id: "app-lives", availability: "todas", status: "aprovado", faq: [{ q: "a", a: "b" }] },
+    { id: "app-desafios", availability: "todas", status: "aprovado", faq: [{ q: "a", a: "b" }] },
     { id: "app-estudio", availability: "demonstracao", status: "aprovado", faq: [{ q: "a", a: "b" }] },
   ];
   assert.deepEqual(guideFaq(guides), []);

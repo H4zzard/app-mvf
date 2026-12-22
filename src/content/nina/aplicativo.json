@@ -151,11 +151,11 @@
       "id": "app-navegacao",
       "title": "Como navegar pelo app",
       "description": "O menu de baixo tem sete abas. No computador, as mesmas sete ficam na lateral.",
-      "navigation": "Menu de baixo: Início, Plano, Aulas, Estúdio IA, Produtos, Vídeos Virais e Perfil",
+      "navigation": "Menu de baixo: Início, Plano, Tribo, Estúdio IA, Produtos, Vídeos Virais e Perfil",
       "routes": [
         "/inicio",
         "/meu-plano",
-        "/aulas",
+        "/comunidade",
         "/estudio-ia",
         "/marketplace",
         "/videos-virais",
@@ -165,7 +165,7 @@
       "access": "Estar logada.",
       "steps": [
         "Toque na aba no menu de baixo. No celular, a aba Vídeos Virais aparece como Virais.",
-        "Tribo fica no Perfil. Desafios, Ranking, Conquistas, Recompensas, Central de ajuda, Perguntas frequentes e Regras também ficam no Perfil.",
+        "Aulas fica no Perfil. Desafios, Ranking, Conquistas, Recompensas, Central de ajuda, Perguntas frequentes e Regras também ficam no Perfil.",
         "Lives fica na Tribo. Materiais fica no fim da página de Aulas. Minhas vendas fica em Produtos."
       ],
       "faq": [
@@ -178,8 +178,8 @@
           "a": "No menu de baixo, cada um na sua aba. No computador, na lateral."
         },
         {
-          "q": "Onde fica a Tribo?",
-          "a": "No Perfil. Abra a aba Perfil e toque em Tribo."
+          "q": "Onde ficam as Aulas?",
+          "a": "No Perfil. Abra a aba Perfil e toque em Aulas."
         }
       ],
       "limitations": [],
@@ -187,7 +187,7 @@
         "src/lib/navigation/destinations.ts",
         "src/components/layout/bottom-nav.tsx"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-22",
       "status": "aprovado"
     },
     {
@@ -306,13 +306,14 @@
       "id": "app-aulas",
       "title": "Como localizar aulas",
       "description": "Em Aulas ficam os módulos da Formação MVF, organizados em trilhos, com busca.",
-      "navigation": "Barra de baixo > Aulas",
+      "navigation": "Perfil > Aulas",
       "routes": [
         "/aulas"
       ],
       "availability": "todas",
       "access": "Estar logada.",
       "steps": [
+        "Abra a aba Perfil e toque em Aulas.",
         "Role pelos trilhos e toque na capa de um módulo para ver as aulas.",
         "Toque em Buscar, no topo, para procurar por tema ou módulo.",
         "Em Recomendado para você ficam os módulos ligados ao seu plano."
@@ -340,7 +341,7 @@
       "id": "app-aulas-continuar",
       "title": "Como continuar assistindo e marcar uma aula",
       "description": "O app lembra a próxima aula e permite marcar como concluída.",
-      "navigation": "Aulas > Continuar assistindo",
+      "navigation": "Perfil > Aulas > Continuar assistindo",
       "routes": [
         "/aulas",
         "/aulas/l-roteiro"
@@ -637,50 +638,36 @@
     {
       "id": "app-tribo",
       "title": "Como usar a Tribo (Comunidade)",
-      "description": "A Tribo é a comunidade das alunas no app: um chat geral com as alunas e a equipe e uma aba de avisos oficiais da sua turma (MVF ou MVF SCALE).",
-      "navigation": "Perfil > Tribo",
+      "description": "A Tribo é a comunidade das alunas no app: a aba Lives, com as lives da equipe, e a aba de avisos oficiais da sua turma (MVF ou MVF SCALE).",
+      "navigation": "Menu de baixo > Tribo",
       "routes": [
         "/comunidade"
       ],
       "availability": "todas",
       "access": "Estar logada com acesso ativo. A aba de avisos mostrada depende da sua turma: quem é da turma MVF vê Avisos MVF e quem é da turma MVF SCALE vê Avisos SCALE.",
       "steps": [
-        "Abra Perfil > Tribo.",
-        "Na primeira mensagem, escolha como você quer aparecer (nome ou apelido) e toque em Salvar nome.",
-        "No Chat geral, escreva a mensagem e toque em Enviar.",
-        "Toque na aba de avisos da sua turma para ler os avisos oficiais da equipe.",
-        "Para apagar uma mensagem sua, toque em Apagar embaixo dela."
+        "Toque em Tribo no menu de baixo.",
+        "Na aba Lives ficam as lives ao vivo, as próximas e as anteriores.",
+        "Toque na aba de avisos da sua turma para ler os avisos oficiais da equipe."
       ],
       "faq": [
         {
           "q": "Por que não consigo escrever nos avisos",
-          "a": "A aba de avisos é só para os avisos oficiais da equipe MVF. Para conversar, use o Chat geral."
+          "a": "A aba de avisos é só para os avisos oficiais da equipe MVF."
         },
         {
           "q": "Não vejo a aba de avisos",
           "a": "A aba de avisos aparece conforme a sua turma (MVF ou MVF SCALE). Se ela não aparece para você, fale com a equipe pelo WhatsApp oficial na Central de ajuda."
         },
         {
-          "q": "O que é a tag SCALE ao lado do nome",
-          "a": "Ela mostra que a aluna é da turma MVF SCALE. A tag Equipe MVF mostra quem é da equipe."
-        },
-        {
-          "q": "Como mudo o meu nome na comunidade",
-          "a": "Embaixo da caixa de mensagem, toque em Mudar nome, escreva o novo nome e toque em Salvar nome."
-        },
-        {
-          "q": "Posso mandar meu CPF ou senha no chat",
-          "a": "Não. Nunca envie senha, código de acesso, CPF ou dados de cartão na comunidade: o app recusa a mensagem por segurança."
+          "q": "Onde foi parar o chat geral",
+          "a": "O chat geral saiu da Tribo. Agora ela tem as Lives e os avisos da sua turma."
         }
       ],
-      "limitations": [
-        "As mensagens novas aparecem sozinhas a cada poucos segundos com a tela aberta.",
-        "Por enquanto não há foto de perfil: aparecem as iniciais do nome."
-      ],
+      "limitations": [],
       "watch": [
         "src/components/comunidade-real/community-chat.tsx",
-        "src/lib/comunidade/rules.ts",
-        "src/app/(app)/comunidade/page.tsx"
+        "src/lib/comunidade/rules.ts"
       ],
       "verifiedAt": "2026-12-22",
       "status": "aprovado"
@@ -751,7 +738,7 @@
       "id": "app-materiais",
       "title": "Como encontrar materiais",
       "description": "Arquivos de apoio, modelos e guias ficam em Materiais.",
-      "navigation": "Aulas > fim da página > Ver materiais",
+      "navigation": "Perfil > Aulas > fim da página > Ver materiais",
       "routes": [
         "/materiais"
       ],
@@ -774,30 +761,37 @@
     {
       "id": "app-lives",
       "title": "Como acessar as lives",
-      "description": "A agenda de lives e encontros com a equipe.",
-      "navigation": "Tribo > Lives e encontros",
+      "description": "As lives com a equipe MVF ficam na Tribo, na aba Lives. Todas as alunas veem a agenda, mas só a turma MVF SCALE entra nas lives.",
+      "navigation": "Tribo > Lives",
       "routes": [
-        "/lives"
+        "/comunidade"
       ],
-      "availability": "demonstracao",
-      "access": "Estar logada.",
+      "availability": "todas",
+      "access": "Estar logada com acesso ativo. Para entrar na live, ser da turma MVF SCALE.",
       "steps": [
-        "Abra a Tribo e toque em Lives e encontros.",
-        "Veja Próximas, Anteriores e Minha agenda."
+        "Toque em Tribo no menu de baixo e abra a aba Lives.",
+        "Quando uma live está acontecendo, a capa mostra o selo AO VIVO piscando, e o Início também avisa.",
+        "Se você é da turma MVF SCALE, toque na live para entrar. Quando a live termina e a gravação é liberada, aparece Assistir à gravação.",
+        "Se você não é da turma SCALE, ao tocar na live aparece o convite para entrar no MVF SCALE com desconto de aluna."
       ],
       "faq": [
         {
+          "q": "Por que não consigo entrar na live",
+          "a": "As lives ao vivo são exclusivas da turma MVF SCALE. Ao tocar na live, aparece o convite para entrar no SCALE com desconto de aluna."
+        },
+        {
           "q": "Quando é a próxima live",
-          "a": "As datas e os links oficiais aparecem quando a equipe divulgar a agenda."
+          "a": "As próximas lives aparecem na Tribo, na aba Lives, com data e horário de Brasília, quando a equipe divulgar."
         }
       ],
       "limitations": [
-        "Nenhuma data oficial foi divulgada ainda. Lembretes ainda não são enviados."
+        "Lembretes de live ainda não são enviados."
       ],
       "watch": [
-        "src/components/extras/lives-view.tsx"
+        "src/components/lives/lives-board.tsx",
+        "src/lib/lives/rules.ts"
       ],
-      "verifiedAt": "2026-11-26",
+      "verifiedAt": "2026-12-22",
       "status": "aprovado"
     },
     {
@@ -881,6 +875,7 @@
       "availability": "todas",
       "access": "Estar logada.",
       "steps": [
+        "Em Aulas ficam os módulos e as aulas da formação.",
         "Em Minha evolução ficam nível, XP, Desafios, Ranking, Conquistas e Recompensas.",
         "Em Ajuda e informações ficam a Central de ajuda, as Perguntas frequentes, as Regras e as Orientações de acesso.",
         "Em Conta você vê suas respostas, ajusta o plano e sai da conta."
@@ -892,7 +887,7 @@
         }
       ],
       "limitations": [
-        "Desafios, Ranking, Conquistas, Recompensas e a Tribo ainda aparecem como Em breve para alunas."
+        "Desafios, Ranking, Conquistas e Recompensas ainda aparecem como Em breve para alunas."
       ],
       "watch": [
         "src/components/extras/profile-view.tsx"

@@ -138,13 +138,13 @@ export const NAV_ITEMS: NavigationItem[] = [
   {
     id: "comunidade",
     demoReady: true,
-    label: "Comunidade MVF",
+    label: "Tribo",
     shortLabel: "Tribo",
     href: "/comunidade",
     icon: MessagesSquare,
     group: "comunidade",
     status: "available",
-    description: "Chat geral com as alunas e avisos oficiais da equipe para a sua turma (MVF ou MVF SCALE).",
+    description: "Lives com a equipe e avisos oficiais da sua turma (MVF ou MVF SCALE).",
   },
   {
     id: "lives",
@@ -153,7 +153,7 @@ export const NAV_ITEMS: NavigationItem[] = [
     href: "/lives",
     icon: Radio,
     group: "comunidade",
-    status: "soon",
+    status: "available",
     description: "Agenda e gravações das lives com a equipe.",
   },
   {
@@ -269,7 +269,7 @@ export type PrimaryNavIcon = { kind: "dani"; name: DaniIconName } | { kind: "luc
 const DESTINATION_ICONS: Record<DestinationId, PrimaryNavIcon> = {
   inicio: { kind: "dani", name: "home" },
   plano: { kind: "dani", name: "route" },
-  aulas: { kind: "dani", name: "book" },
+  tribo: { kind: "lucide", icon: MessagesSquare },
   estudio: { kind: "dani", name: "spark" },
   produtos: { kind: "lucide", icon: Store },
   virais: { kind: "lucide", icon: Flame },
