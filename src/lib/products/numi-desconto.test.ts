@@ -9,8 +9,8 @@ import { isNumiOffer } from "./display.ts";
 const read = (p: string) => readFileSync(p, "utf8");
 
 test("link por turma: MVF (ou sem turma) = aluna 20%; SCALE e equipe = mentorada 25%", () => {
-  assert.deepEqual(NUMI_OFFERS.mvf, { turma: "mvf", url: "https://usenumi.com.br/aluna", percent: 20, audience: "de aluna" });
-  assert.deepEqual(NUMI_OFFERS.scale, { turma: "scale", url: "https://usenumi.com.br/mentorada", percent: 25, audience: "de mentorada" });
+  assert.deepEqual(NUMI_OFFERS.mvf, { turma: "mvf", url: "https://usenumi.com.br/aluna", percent: 20, audience: "de aluna", headline: "Use seu cupom de 20% exclusivo de aluna! 💛", pitch: "NUMI é 3 em 1: age na firmeza, na celulite e nas estrias ao mesmo tempo. Você passa antes de deitar e ele continua agindo enquanto você dorme." });
+  assert.deepEqual(NUMI_OFFERS.scale, { turma: "scale", url: "https://usenumi.com.br/mentorada", percent: 25, audience: "de mentorada", headline: "Use seu cupom de 25% exclusivo de mentorada! 💛", pitch: "NUMI é 3 em 1: age na firmeza, na celulite e nas estrias ao mesmo tempo. Você passa antes de deitar e ele continua agindo enquanto você dorme." });
   assert.equal(numiOfferFor({ turma: "mvf", staff: false }).url, "https://usenumi.com.br/aluna");
   assert.equal(numiOfferFor({ turma: null, staff: false }).url, "https://usenumi.com.br/aluna");
   assert.equal(numiOfferFor(null).url, "https://usenumi.com.br/aluna", "falha ao ler a turma nunca libera o link do SCALE");

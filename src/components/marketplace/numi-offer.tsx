@@ -36,6 +36,16 @@ export function DiscountChip({ offer }: { offer: NumiOffer }) {
   );
 }
 
+/** Chamada + descrição da NUMI, por turma (D209). */
+export function NumiCopy({ offer }: { offer: NumiOffer }) {
+  return (
+    <div className="space-y-1">
+      <p className="text-sm font-semibold text-accent">{offer.headline}</p>
+      <p className="text-sm text-muted">{offer.pitch}</p>
+    </div>
+  );
+}
+
 /** Card em destaque da seção “Produtos NUMI” (topo do Explorar). */
 export function NumiFeaturedCard({ product, offer, eager }: { product: Product; offer: NumiOffer; eager?: boolean }) {
   const href = `/marketplace/${product.id}`;
@@ -53,9 +63,7 @@ export function NumiFeaturedCard({ product, offer, eager }: { product: Product; 
             {product.name}
           </Link>
         </h3>
-        <div>
-          <DiscountChip offer={offer} />
-        </div>
+        <NumiCopy offer={offer} />
         <div className="mt-auto flex flex-col gap-2 pt-1 sm:flex-row sm:flex-wrap">
           <NumiBuyButton offer={offer} className="w-full sm:w-auto" />
           <ButtonLink href={href} variant="secondary" aria-label={`Ver produto: ${product.name}`} className="min-h-11 w-full sm:w-auto">

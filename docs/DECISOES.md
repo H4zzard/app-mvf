@@ -1387,3 +1387,14 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     percentual inventado.
   - Telas “Em breve” (Conquistas, Desafios, Ranking, Recompensas, Materiais, Minhas Vendas): ficam como estão (decisão do
     operador), até haver regras e conteúdo reais.
+- **D209 · Texto da NUMI por turma e PostIQ sem mensalidade (23/12/2026, pedido do operador).**
+  - NUMI: o card e o detalhe do produto mostram a chamada e a descrição enviadas pelo operador, por turma
+    (`src/config/numi-desconto.ts`): MVF “Use seu cupom de 20% exclusivo de aluna! 💛”, SCALE/equipe “Use seu cupom de
+    25% exclusivo de mentorada! 💛”, e a descrição 3 em 1 (firmeza, celulite e estrias, age durante o sono). Texto da
+    marca fornecido pelo operador; links e percentuais da D204 sem mudança.
+  - PostIQ: o site (conferido em 23/12/2026) trocou os planos mensais por “Vídeo avulso” (R$ 0,96 por segundo; Ultra
+    Realismo R$ 1,20/s; começa com R$ 20,00 no Pix em `/comecar`) e “Ateliê por 1 ano” (R$ 197,00, pagamento único, 12
+    meses, não renova sozinho; 25 fotos com IA/mês acumulando, Fornada diária ilimitada sem crédito, ranking, ganchos,
+    Raio-X e aulas; vídeo com avatar cobrado à parte; botão em `/atelier/painel/plano`). Pop-up e guias da Nina
+    atualizados; sem badge, desconto ou garantia. “Mais vídeos virais” e “mais produtos” seguem como benefícios
+    confirmados pelo operador em 17/12/2026.

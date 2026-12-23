@@ -518,8 +518,8 @@
         "Use os filtros de nicho, produto e a ordem (mais recentes ou por GMV).",
         "Toque no vídeo para assistir dentro do app; dá para pausar, ligar o som, avançar e ver em tela cheia.",
         "Toque no marcador para salvar e veja os salvos no filtro Salvos.",
-        "Para modelar um vídeo, toque em Modelar vídeo: abrem os planos da PostIQ, a nossa IA que cria vídeos com avatar de IA a partir da foto do produto e do seu roteiro. A assinatura é feita no site da PostIQ.",
-        "No fim da lista, Ver mais vídeos também mostra os planos da PostIQ, onde há mais vídeos virais."
+        "Para modelar um vídeo, toque em Modelar vídeo: abrem as opções da PostIQ, a nossa IA que cria vídeos com avatar de IA a partir da foto do produto e da sua fala. A compra é feita no site da PostIQ.",
+        "No fim da lista, Ver mais vídeos também mostra as opções da PostIQ, onde há mais vídeos virais."
       ],
       "faq": [
         {
@@ -532,11 +532,11 @@
         },
         {
           "q": "Quanto custa a PostIQ",
-          "a": "A PostIQ tem planos mensais (Essencial, Avançado e Escala). Os valores aparecem ao tocar em Modelar vídeo ou Ver mais vídeos, e a assinatura é feita no site da PostIQ. Dá para cancelar pelo painel da PostIQ, sem multa."
+          "a": "A PostIQ não tem mensalidade. Há o Vídeo avulso, pago por segundo de vídeo, e o Ateliê por 1 ano, com pagamento único que não renova sozinho. Os valores aparecem ao tocar em Modelar vídeo ou Ver mais vídeos, e a compra é feita no site da PostIQ."
         }
       ],
       "limitations": [
-        "Modelar vídeo não abre o Estúdio IA: o vídeo é modelado na PostIQ, um aplicativo à parte com assinatura. O app não envia nenhum dado seu para a PostIQ."
+        "Modelar vídeo não abre o Estúdio IA: o vídeo é modelado na PostIQ, um aplicativo à parte, sem mensalidade. O app não envia nenhum dado seu para a PostIQ."
       ],
       "watch": [
         "src/components/virais/viral-library.tsx"
@@ -561,7 +561,7 @@
         "Logo abaixo, veja a seção Produtos selecionados.",
         "Toque em Ver produto para abrir os detalhes.",
         "Nos detalhes, toque em Quero divulgar para colocar o produto em Meus produtos.",
-        "No fim dos Produtos selecionados, Ver mais produtos mostra os planos da PostIQ, a nossa IA de vídeos, onde há mais produtos para divulgar."
+        "No fim dos Produtos selecionados, Ver mais produtos mostra as opções da PostIQ, a nossa IA de vídeos, onde há mais produtos para divulgar."
       ],
       "faq": [
         {

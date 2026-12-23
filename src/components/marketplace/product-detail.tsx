@@ -10,7 +10,7 @@ import { ChipGroup } from "@/components/ui/chips";
 import { catalog } from "@/lib/catalog";
 import { useProductCatalog } from "./product-catalog-context";
 import { categoryLabel, commercialInfo, dataSourceNote, isNumiOffer, visibleBenefits, visibleRating } from "@/lib/products/display";
-import { DiscountChip, NumiBuyButton } from "./numi-offer";
+import { NumiBuyButton, NumiCopy } from "./numi-offer";
 import { missingForRecording, studioProductSeed } from "@/lib/products/studio-bridge";
 import type { Product } from "@/lib/products/types";
 import type { RecordingStyle } from "@/lib/studio/contracts";
@@ -78,7 +78,7 @@ function Detail({ product: p }: { product: Product }) {
               <h2 id="pd-numi" className="font-semibold text-fg">
                 Comprar com desconto
               </h2>
-              <DiscountChip offer={numiOffer} />
+              <NumiCopy offer={numiOffer} />
               <p className="text-xs text-muted">Link exclusivo da sua turma na loja oficial NUMI. Abre em uma nova aba.</p>
               <NumiBuyButton offer={numiOffer} className="w-full sm:w-auto" />
             </section>

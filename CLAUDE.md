@@ -138,7 +138,7 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - “Meus produtos” não é afiliação. Depois de editar o catálogo: `npm run products -- check`.
 - Produtos 2.0 (D156): preço em centavos (`amountCents`), `rating` = avaliações (nunca vendas), seção via `collections`.
   Interface da aluna SEM comissão. Portão no `marketplace/layout.tsx` (`marketplaceAccess`): aluna real vê só oficial aprovado.
-- Produtos NUMI (D204): seção no topo do Explorar; link de compra POR TURMA só em `src/config/numi-desconto.ts` (MVF 20% `/aluna`,
+- Produtos NUMI (D204): seção no topo do Explorar; link de compra e texto (D209) POR TURMA só em `src/config/numi-desconto.ts` (MVF 20% `/aluna`,
   SCALE/equipe 25% `/mentorada`), decidido no servidor (`numiOffer`); falha = link de aluna. Nunca mandar os dois links ao navegador.
 
 ## Comunidade, Lives e Suporte (Prompt 12)
@@ -428,7 +428,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Regras e passo a passo em `docs/VIDEOS_VIRAIS.md`. Catálogo oficial `src/content/virais-oficiais.json` (só metadados e
   chaves; nunca MP4 nem URL), API em `src/lib/virais` (puro) + `server.ts` (server-only). CLI: `npm run virais -- inspect|prepare|check|import|upload`.
 - D198: “Modelar vídeo”, “Ver mais vídeos” e “Ver mais produtos” abrem o pop-up da PostIQ (`PostIqOfferDialog`), nunca o
-  Estúdio. Planos/preços/benefícios SÓ em `src/config/postiq-oferta.ts`, iguais ao site (há teste); só mensal, sem garantia.
+  Estúdio. Opções/preços/entregáveis SÓ em `src/config/postiq-oferta.ts`, iguais ao site (há teste); D209: sem mensalidade
+  (Vídeo avulso por segundo + Ateliê 1 ano, pagamento único), sem garantia.
   Links em nova aba, nada da aluna enviado. Essa oferta é separada de `src/config/postiq.ts` (B22, ainda sem link).
 - Nunca inventar GMV, legenda, preço, visualização ou ranking; GMV é faturamento bruto (não lucro/comissão); publicar exige
   autorização de uso, miniatura e origem/data do GMV. Nada de nome/arroba/perfil do criador (o validador recusa).

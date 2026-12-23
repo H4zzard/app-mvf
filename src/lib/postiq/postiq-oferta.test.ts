@@ -3,22 +3,21 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { formatPlanPrice, POSTIQ_OFFER, POSTIQ_TITLE } from "../../config/postiq-oferta.ts";
+import { POSTIQ_OFFER, POSTIQ_TITLE } from "../../config/postiq-oferta.ts";
 
 const read = (p: string) => readFileSync(fileURLToPath(new URL(`../../../${p}`, import.meta.url)), "utf8");
 const dialog = read("src/components/postiq/postiq-offer-dialog.tsx");
 
-test("planos e preços = site da PostIQ (conferido em 17/12/2026): só mensal, Avançado recomendado", () => {
+test("opções e preços = site da PostIQ (conferido em 23/12/2026): avulso por segundo e Ateliê anual, sem mensalidade", () => {
   assert.deepEqual(
-    POSTIQ_OFFER.plans.map((p) => [p.name, formatPlanPrice(p.monthlyCents), p.recommended]),
+    POSTIQ_OFFER.options.map((p) => [p.name, p.price, p.unit, p.url]),
     [
-      ["Essencial", "R$ 69,99", false],
-      ["Avançado", "R$ 129,90", true],
-      ["Escala", "R$ 249,90", false],
+      ["Vídeo avulso", "R$ 0,96", "por segundo de vídeo", "https://postiq.com.br/comecar"],
+      ["Ateliê por 1 ano", "R$ 197,00", "pagamento único", "https://postiq.com.br/atelier/painel/plano"],
     ],
   );
-  assert.equal(POSTIQ_OFFER.verifiedAt, "2026-12-17");
-  assert.doesNotMatch(dialog, /anual|trimestral|OFF\b|desconto|cupom/i, "sem período ou desconto que o site não tem");
+  assert.equal(POSTIQ_OFFER.verifiedAt, "2026-12-23");
+  assert.doesNotMatch(dialog, /\/mês|assinatura mensal|trimestral|OFF\b|desconto|cupom|Recomendado/i, "sem mensalidade, desconto ou badge que o site não tem");
 });
 
 test("benefícios: os do site + mais vídeos virais e mais produtos (confirmados pelo operador)", () => {
@@ -29,22 +28,22 @@ test("benefícios: os do site + mais vídeos virais e mais produtos (confirmados
   const all = JSON.stringify(POSTIQ_OFFER) + dialog;
   assert.doesNotMatch(all, /garantia|devolvemos|reembolso/i, "o site não oferece garantia de devolução");
   assert.doesNotMatch(all, /ganhe|lucro|renda garantida|fature/i, "sem promessa de resultado financeiro");
-  assert.match(POSTIQ_OFFER.cancelNote, /sem multa/);
+  assert.match(POSTIQ_OFFER.cancelNote, /sem renovação automática/);
 });
 
 test("botões são links reais para o site da PostIQ (https, nova aba), sem enviar dado da aluna", () => {
-  for (const u of [POSTIQ_OFFER.site, POSTIQ_OFFER.signupUrl, POSTIQ_OFFER.loginUrl]) assert.match(u, /^https:\/\/postiq\.com\.br\//);
-  assert.match(dialog, /href=\{o\.signupUrl\}/);
+  for (const u of [POSTIQ_OFFER.site, POSTIQ_OFFER.loginUrl, ...POSTIQ_OFFER.options.map((o) => o.url)]) assert.match(u, /^https:\/\/postiq\.com\.br\//);
+  assert.match(dialog, /href=\{p\.url\}/);
   assert.match(dialog, /href=\{o\.loginUrl\}/);
   assert.equal((dialog.match(/target="_blank"/g) ?? []).length, 2);
   assert.equal((dialog.match(/rel="noopener noreferrer"/g) ?? []).length, 2);
   assert.doesNotMatch(dialog, /fetch\(|useViewer|email|searchParams|\?ref=|NEXT_PUBLIC_/, "nenhum dado da aluna vai para a PostIQ");
 });
 
-test("janela no centro, nunca tela cheia; planos empilhados no celular e lado a lado a partir do tablet", () => {
+test("janela no centro, nunca tela cheia; opções empilhadas no celular e lado a lado a partir do tablet", () => {
   assert.match(dialog, /m-auto w-\[min\(64rem,calc\(100vw-1\.5rem\)\)\]/);
   assert.match(dialog, /max-h-\[min\(88dvh,56rem\)\]/);
-  assert.match(dialog, /grid gap-3 sm:grid-cols-3/);
+  assert.match(dialog, /grid gap-3 sm:grid-cols-2/);
   assert.match(dialog, /overflow-y-auto/);
   assert.match(dialog, /aria-label="Fechar"/);
 });
