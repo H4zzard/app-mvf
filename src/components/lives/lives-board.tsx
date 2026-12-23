@@ -186,7 +186,7 @@ const RSVP_ERROR: Record<string, string> = {
 };
 
 /**
- * Votação de presença (D203): só a turma SCALE vota (Vou / Não vou, pode mudar). As demais veem quantas confirmaram e
+ * Votação de presença (D203/D205): só a turma SCALE vota, com UM botão “Vou participar” (tocar de novo desmarca). As demais veem quantas confirmaram e
  * quem (nome + tag), sem votar. O voto só aparece marcado depois que o banco confirma.
  */
 function RsvpBlock({ liveId, initial, onShowVoters }: { liveId: string; initial: RsvpView; onShowVoters: (view: RsvpView) => void }) {
@@ -215,36 +215,29 @@ function RsvpBlock({ liveId, initial, onShowVoters }: { liveId: string; initial:
   return (
     <div className="mt-3 space-y-2 border-t border-line pt-3">
       {view.canVote ? (
-        <fieldset disabled={pending}>
-          <legend className="text-sm font-semibold text-fg">Você vai comparecer?</legend>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            {[
-              { going: true, label: "Vou" },
-              { going: false, label: "Não vou" },
-            ].map((o) => (
-              <button
-                key={o.label}
-                type="button"
-                onClick={() => vote(o.going)}
-                aria-pressed={view.mine === o.going}
-                className={cn(
-                  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border text-sm font-semibold transition-colors disabled:opacity-60",
-                  view.mine === o.going ? "border-brand bg-brand text-paper" : "border-line bg-surface text-fg hover:border-brand/60",
-                )}
-              >
-                {view.mine === o.going ? <Check aria-hidden className="size-4" /> : null}
-                {o.label}
-              </button>
-            ))}
-          </div>
-        </fieldset>
+        <div>
+          <button
+            type="button"
+            onClick={() => vote(view.mine !== true)}
+            disabled={pending}
+            aria-pressed={view.mine === true}
+            className={cn(
+              "inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border px-4 text-sm font-semibold transition-colors disabled:opacity-60 sm:w-auto",
+              view.mine === true ? "border-brand bg-brand text-paper" : "border-line bg-surface text-fg hover:border-brand/60",
+            )}
+          >
+            {view.mine === true ? <Check aria-hidden className="size-4" /> : null}
+            {view.mine === true ? "Presença confirmada" : "Vou participar"}
+          </button>
+          {view.mine === true ? <p className="mt-1 text-xs text-muted">Mudou de ideia? Toque de novo para desmarcar.</p> : null}
+        </div>
       ) : !view.staff ? (
         <p className="text-xs text-muted">A votação de presença é da turma MVF SCALE. Você pode ver quem confirmou.</p>
       ) : null}
       <button type="button" onClick={showVoters} disabled={pending} aria-haspopup="dialog" className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-accent hover:underline disabled:opacity-60">
         <Users aria-hidden className="size-4" />
         {confirmedLabel(view.goingCount)}
-        {view.staff ? ` · ${view.notGoingCount} não ${view.notGoingCount === 1 ? "vai" : "vão"}` : ""} · ver quem vai
+        {view.staff && view.notGoingCount ? ` · ${view.notGoingCount} ${view.notGoingCount === 1 ? "desmarcou" : "desmarcaram"}` : ""} · ver quem vai
       </button>
       {error ? (
         <p role="alert" className="text-xs text-warning">
@@ -278,7 +271,7 @@ function VoterList({ voters, empty }: { voters: Voter[]; empty: string }) {
   );
 }
 
-/** Quem vai (todas veem, com a tag SCALE ao lado do nome). Quem não vai: só a equipe. */
+/** Quem vai (todas veem, com a tag SCALE ao lado do nome). Quem desmarcou: só a equipe. */
 function VotersDialog({ title, view, onClose }: { title: string; view: RsvpView; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -315,18 +308,16 @@ function VotersDialog({ title, view, onClose }: { title: string; view: RsvpView;
             <VoterList voters={view.going} empty="Ninguém confirmou ainda." />
           </div>
         </section>
-        {view.notGoing ? (
+        {view.notGoing?.length ? (
           <section aria-labelledby="voters-not" className="mt-5">
             <h3 id="voters-not" className="text-sm font-semibold text-fg">
-              Não vão ({view.notGoingCount}) <span className="font-normal text-muted">· visível só para a equipe</span>
+              Desmarcaram a presença ({view.notGoingCount}) <span className="font-normal text-muted">· visível só para a equipe</span>
             </h3>
             <div className="mt-1">
-              <VoterList voters={view.notGoing} empty="Ninguém respondeu “Não vou”." />
+              <VoterList voters={view.notGoing} empty="" />
             </div>
           </section>
-        ) : (
-          <p className="mt-4 text-xs text-muted">{view.notGoingCount === 1 ? "1 aluna respondeu que não vai." : `${view.notGoingCount} alunas responderam que não vão.`}</p>
-        )}
+        ) : null}
       </div>
     </dialog>
   );

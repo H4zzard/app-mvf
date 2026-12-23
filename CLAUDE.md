@@ -392,7 +392,7 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   Nunca mandar `config.lives` ao navegador. Sem acesso → convite do SCALE (link/texto só da Gestão; nunca inventar preço).
 - “Ao vivo” é MANUAL (Gestão), nunca pelo relógio; selo piscando respeita “reduzir movimento”. `/lives` só redireciona.
 - Votação de presença (D203, migration `20261223120000`): só turma SCALE vota e só com a live “Agendada” (Action confere
-  no Storage); todas veem quem confirmou (nome + tag); nomes de “Não vou” só para a equipe. Funções `live_rsvp_*`.
+  no Storage); todas veem quem confirmou (nome + tag); nomes de quem desmarcou só para a equipe. Um botão só, “Vou participar” (D205). Funções `live_rsvp_*`.
 
 ## Banners do topo (D199)
 

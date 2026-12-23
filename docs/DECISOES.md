@@ -1343,3 +1343,6 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - Link por turma, decidido no servidor (`marketplaceAccess` → `numiOffer`, `src/config/numi-desconto.ts`): turma MVF ou
     sem turma → `https://usenumi.com.br/aluna` (20%); turma MVF SCALE e equipe → `https://usenumi.com.br/mentorada` (25%).
     Falha ao ler a turma → link de aluna (nunca o do SCALE). Só o link da própria turma vai ao navegador.
+- **D205 · Votação de presença com um botão só (22/12/2026, pedido do operador).** Na live agendada, o “Não vou” sai: fica
+  só “Vou participar”, que vira “Presença confirmada” e, tocado de novo, desmarca (grava `going = false`, sem migration
+  nova). Regras da D203 mantidas: só a turma SCALE vota; todas veem quem confirmou com a tag; quem desmarcou só a equipe vê.

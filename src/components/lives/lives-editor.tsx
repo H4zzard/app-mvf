@@ -417,7 +417,7 @@ function Names({ voters }: { voters: Voter[] }) {
   );
 }
 
-/** Resultado da votação de presença para a equipe (D203): quem vai e quem não vai, com nomes. */
+/** Resultado da votação de presença para a equipe (D203/D205): quem vai e quem desmarcou, com nomes. */
 function RsvpResults({ rsvp }: { rsvp: RsvpView | null | undefined }) {
   if (rsvp === undefined)
     return <p className="rounded-xl border border-line bg-surface px-3 py-2 text-xs text-muted">Votação de presença aguardando a migration 20261223120000 no banco.</p>;
@@ -425,17 +425,20 @@ function RsvpResults({ rsvp }: { rsvp: RsvpView | null | undefined }) {
   return (
     <details className="rounded-xl border border-line bg-surface px-3 py-2">
       <summary className="min-h-10 cursor-pointer content-center text-sm font-semibold text-fg">
-        Presença: {rsvp.goingCount} {rsvp.goingCount === 1 ? "vai" : "vão"} · {rsvp.notGoingCount} não {rsvp.notGoingCount === 1 ? "vai" : "vão"}
+        Presença: {rsvp.goingCount} {rsvp.goingCount === 1 ? "vai" : "vão"}
+        {rsvp.notGoingCount ? ` · ${rsvp.notGoingCount} ${rsvp.notGoingCount === 1 ? "desmarcou" : "desmarcaram"}` : ""}
       </summary>
       <div className="space-y-3 pb-2 pt-1">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">Vão comparecer</p>
           <Names voters={rsvp.going} />
         </div>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Não vão</p>
-          <Names voters={rsvp.notGoing ?? []} />
-        </div>
+        {rsvp.notGoing?.length ? (
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Desmarcaram a presença</p>
+            <Names voters={rsvp.notGoing} />
+          </div>
+        ) : null}
       </div>
     </details>
   );

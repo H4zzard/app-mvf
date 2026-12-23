@@ -36,8 +36,8 @@
 - Todas veem as lives. O link só sai do servidor para a turma SCALE e a equipe (`livesForViewer`). As demais, ao tocar,
   veem o convite do SCALE com desconto de aluna: link de compra e texto da condição cadastrados por um admin na mesma
   tela. Sem link, o convite leva ao WhatsApp oficial (`COMPANY.supportChannel`). Nada de preço inventado.
-- Votação de presença (D203): enquanto “Agendada”, a turma SCALE vota Vou / Não vou (pode mudar). Todas veem quem
-  confirmou, com a tag SCALE; nomes de “Não vou” só para a equipe; resultados completos em Gestão → Lives. Banco:
+- Votação de presença (D203/D205): enquanto “Agendada”, a turma SCALE toca no único botão “Vou participar” (tocar de
+  novo desmarca, gravado como `going = false`). Todas veem quem confirmou, com a tag SCALE; quem desmarcou só a equipe vê; resultados completos em Gestão → Lives. Banco:
   `live_rsvps` + `live_rsvp_list`/`live_rsvp_set` (migration `20261223120000_turmas_e_votacao_lives.sql`).
 - Armazenamento sem tabela nova (como os banners): `app-config/lives.json` (privado) + thumbs em `app-banners/lives/`.
 - `/lives` redireciona para `/comunidade?canal=lives`. As lives antigas do tipo de conteúdo `live` (D192) não são mais
