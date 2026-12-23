@@ -7,6 +7,8 @@
  * - A versão nova espera (`waiting`) até a página pedir (`SKIP_WAITING`) — quem decide é a política
  *   do app, depois de conferir que não há nada sendo salvo.
  * - Ao ativar, apaga só caches `mvf-*` de outros builds. Nunca cookies nem armazenamento do site.
+ * - Notificações push (D206): mostra título + mensagem com o ícone do MVF; ao tocar, abre o caminho interno escolhido
+ *   ou o link https externo (conferidos de novo aqui). Sem destino válido → Início. Não guarda nada.
  * Puro: devolve o texto do script.
  */
 export const SW_CACHE_PREFIX = "mvf-static-";
@@ -85,6 +87,48 @@ self.addEventListener("fetch", function (event) {
   if (request.mode === "navigate") { event.respondWith(networkNavigation(event)); return; }
   if (isStaticAsset(url)) { event.respondWith(staticFirst(request)); return; }
   // Todo o resto (API, RSC, Server Actions, imagens, versão): direto à rede, sem cache do SW.
+});
+
+function pushTarget(raw) {
+  if (typeof raw === "string" && /^\\/(?![\\/\\\\])[^\\s\\\\]*$/.test(raw)) return new URL(raw, self.location.origin).href;
+  if (typeof raw === "string" && raw.indexOf("https://") === 0) {
+    try { const u = new URL(raw); if (!u.username && !u.password) return u.href; } catch (e) {}
+  }
+  return new URL("/inicio", self.location.origin).href;
+}
+
+self.addEventListener("push", function (event) {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data ? event.data.text() : "" }; }
+  const title = typeof data.title === "string" && data.title ? data.title.slice(0, 80) : "MVF";
+  const options = {
+    body: typeof data.body === "string" ? data.body.slice(0, 300) : "",
+    icon: "/pwa/mvf-icon-192.png",
+    badge: "/pwa/mvf-badge-96.png",
+    lang: "pt-BR",
+    data: { url: pushTarget(data.url) },
+  };
+  if (typeof data.tag === "string" && data.tag) options.tag = data.tag.slice(0, 64);
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  const target = (event.notification.data && event.notification.data.url) || pushTarget(null);
+  event.waitUntil((async function () {
+    const url = new URL(target);
+    if (url.origin === self.location.origin) {
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const client of windows) {
+        if (new URL(client.url).origin !== self.location.origin) continue;
+        try {
+          const focused = await client.focus();
+          if (focused && "navigate" in focused) { await focused.navigate(url.href); return; }
+        } catch (e) {}
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(url.href);
+  })());
 });
 `;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { PushSettings } from "@/components/notificacoes/push-settings";
 import Link from "next/link";
 import { AppAbout } from "./app-about";
 import { useState } from "react";
@@ -46,7 +47,7 @@ const HELP_ICONS: LucideIcon[] = [LifeBuoy, BookOpen, ShieldCheck, KeyRound];
  * demo LOCAL está ativa (conta real nunca vê XP, ranking ou exemplo, D194). Não inventa avatar,
  * e-mail, plano, prazo ou benefício: só mostra o que a sessão confirma.
  */
-export function ProfileView({ email = null }: { email?: string | null } = {}) {
+export function ProfileView({ email = null, push = null }: { email?: string | null; push?: { publicKey: string | null } | null } = {}) {
   const { profile } = usePlan();
   const { user, mode, modulesPreview } = useSession();
   const modules = useOptionalDemo() !== null;
@@ -138,6 +139,8 @@ export function ProfileView({ email = null }: { email?: string | null } = {}) {
           link={{ navId: "onboarding", label: profile ? "Ajustar meu plano" : "Montar meu plano", description: "Refaça as perguntas da personalização", href: "/onboarding" }}
           icon={SlidersHorizontal}
         />
+        {/* Notificações push neste aparelho (D206): só conta real. */}
+        {push ? <PushSettings publicKey={push.publicKey} /> : null}
         {modules ? <Preferences real={!demo} /> : null}
         {isNavItemVisible(admin, user.role) ? (
           <LinkRow link={{ navId: "admin", label: "Gestão da equipe", description: "Área restrita a papéis da equipe", href: admin.href }} icon={ShieldCheck} soon={isItemSoon(admin, modulesPreview)} />

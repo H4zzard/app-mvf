@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProfileView } from "@/components/extras/profile-view";
 import { getViewer } from "@/lib/auth/viewer";
+import { pushMe, pushPublicKey } from "@/lib/notificacoes/server";
 import PageLoading from "@/app/(app)/loading";
 
 /**
@@ -21,5 +22,9 @@ export default function Page() {
 
 async function Content() {
   const viewer = await getViewer();
-  return <ProfileView email={viewer.kind === "member" && viewer.email ? viewer.email : null} />;
+  const member = viewer.kind === "member";
+  // Notificações (D206): só conta real, com as chaves configuradas e a migration aplicada (senão “Em breve”).
+  const publicKey = member ? pushPublicKey() : null;
+  const push = member ? { publicKey: publicKey && (await pushMe()).ok ? publicKey : null } : null;
+  return <ProfileView email={member && viewer.email ? viewer.email : null} push={push} />;
 }

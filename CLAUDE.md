@@ -394,6 +394,17 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Votação de presença (D203, migration `20261223120000`): só turma SCALE vota e só com a live “Agendada” (Action confere
   no Storage); todas veem quem confirmou (nome + tag); nomes de quem desmarcou só para a equipe. Um botão só, “Vou participar” (D205). Funções `live_rsvp_*`.
 
+## Notificações push (D206)
+
+- Regras em `docs/NOTIFICACOES.md`. Puro `src/lib/notificacoes/rules.ts`; servidor `server.ts` (server-only, único com
+  `web-push` e a chave privada); Actions: `src/app/(app)/notificacoes-actions.ts` (aparelho/convite) e
+  `src/app/(gestao)/gestao/notificacoes/actions.ts` (disparo, só admin `notifications:send`).
+- Tudo por funções `push_*` com a sessão da pessoa (nunca service role); endereços de push nunca vão ao navegador.
+- Convite: UMA vez por conta (`push_prompts`), botão único + X discreto no canto superior esquerdo; nunca no primeiro
+  acesso nem junto da oferta SCALE. Depois, só no Perfil. Nunca religar automaticamente quem desligou no Perfil.
+- Destino do clique só aba da lista (`PUSH_APP_TARGETS`, há teste), caminho interno seguro ou https; o SW confere de novo.
+- Chave privada nunca `NEXT_PUBLIC_` (há teste e preflight). Mudou coleta? `legal.ts` (há teste).
+
 ## Banners do topo (D199)
 
 - Regras em `docs/BANNERS.md`. Puro `src/lib/banners/rules.ts`; servidor `server.ts` (server-only, único com service role

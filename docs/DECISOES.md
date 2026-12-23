@@ -1346,3 +1346,14 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
 - **D205 · Votação de presença com um botão só (22/12/2026, pedido do operador).** Na live agendada, o “Não vou” sai: fica
   só “Vou participar”, que vira “Presença confirmada” e, tocado de novo, desmarca (grava `going = false`, sem migration
   nova). Regras da D203 mantidas: só a turma SCALE vota; todas veem quem confirmou com a tag; quem desmarcou só a equipe vê.
+- **D206 · Notificações push para quem tem o app (22/12/2026, pedido do operador).**
+  - Web Push padrão (VAPID + service worker): chega com o app fechado. iPhone só com o app instalado (iOS 16.4+).
+  - Convite UMA vez por conta ao entrar no app (alunas e equipe): botão único “Aceitar notificações”; recusar = X
+    pequeno, discreto, no canto superior esquerdo (pedido do operador; mantém nome acessível e alvo de 44 px). Depois,
+    só pelo Perfil (Conta → Notificações, por aparelho).
+  - Só admin dispara (`notifications:send`, Gestão → Notificações): título, mensagem, destino (aba da lista, caminho
+    do app ou https externo) e público (todas, turma MVF, turma SCALE, equipe; teste para mim). Auditado.
+  - Banco: migration `20261224120000_notificacoes_push.sql` (tabelas com RLS sem política, funções `push_*` com
+    `auth.uid()`; endereços só saem para o servidor na sessão do admin). Chaves `MVF_PUSH_PUBLIC_KEY` /
+    `MVF_PUSH_PRIVATE_KEY` na Vercel. Biblioteca `web-push` 3.6.7. Inventário e fornecedor em `legal.ts`.
+    Detalhes: `docs/NOTIFICACOES.md`.

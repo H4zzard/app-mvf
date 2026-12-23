@@ -897,19 +897,33 @@
         "Em Aulas ficam os módulos e as aulas da formação.",
         "Em Minha evolução ficam nível, XP, Desafios, Ranking, Conquistas e Recompensas.",
         "Em Ajuda e informações ficam a Central de ajuda, as Perguntas frequentes, as Regras e as Orientações de acesso.",
-        "Em Conta você vê suas respostas, ajusta o plano e sai da conta."
+        "Em Conta você vê suas respostas, ajusta o plano, liga ou desliga as Notificações deste aparelho e sai da conta."
       ],
       "faq": [
         {
           "q": "Como saio da conta",
           "a": "No Perfil, em Conta, toque em Sair da conta."
+        },
+        {
+          "q": "Como ligo ou desligo as notificações",
+          "a": "No Perfil, em Conta, use a chave Notificações. Ela vale para o aparelho em que você está. Na primeira vez que você entra no app aparece um convite com o botão Aceitar notificações, e depois disso a mudança é só pelo Perfil."
+        },
+        {
+          "q": "Não recebo notificação no iPhone",
+          "a": "No iPhone as notificações chegam só com o app instalado na Tela de Início. No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início, abra o MVF pelo ícone e ligue as Notificações no Perfil."
+        },
+        {
+          "q": "As notificações estão bloqueadas",
+          "a": "Se você recusou no aviso do celular, libere as notificações do MVF nos ajustes do celular ou do navegador e volte ao Perfil para ligar."
         }
       ],
       "limitations": [
         "Desafios, Ranking, Conquistas e Recompensas ainda aparecem como Em breve para alunas."
       ],
       "watch": [
-        "src/components/extras/profile-view.tsx"
+        "src/components/extras/profile-view.tsx",
+        "src/components/notificacoes/push-settings.tsx",
+        "src/components/notificacoes/push-prompt.tsx"
       ],
       "verifiedAt": "2026-12-22",
       "status": "aprovado"

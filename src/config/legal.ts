@@ -126,6 +126,11 @@ export const DATA_INVENTORY: readonly DataItem[] = [
     purpose: "Aplicar o limite de uso por aluna, proteger contra uso excessivo e acompanhar falhas da IA",
     source: "O servidor",
   },
+  {
+    data: "Notificações no celular (se você ativar): o endereço de notificação de cada aparelho, as chaves dessa inscrição, o tipo de aparelho (iPhone, Android, computador) e se você aceitou ou fechou o convite",
+    purpose: "Enviar os avisos da equipe, lives e novidades para o aparelho onde você ativou e mostrar o convite só uma vez. Você desliga quando quiser no Perfil",
+    source: "Você (uso do app)",
+  },
   { data: "Registros técnicos de acesso (por exemplo, endereço IP e páginas acessadas)", purpose: "Segurança e funcionamento", source: "Hospedagem do app" },
 ];
 
@@ -166,6 +171,11 @@ export const VENDORS: readonly Vendor[] = [
   },
   { name: "YouTube e Vimeo", role: "Player das aulas, quando houver vídeo publicado", receives: "Dados técnicos do navegador ao reproduzir, em modo de privacidade reforçada" },
   { name: "Provedor de e-mail do link de acesso", role: "Envio do link para entrar", receives: "Seu e-mail" },
+  {
+    name: "Serviço de notificações do seu aparelho (Google, Apple, Mozilla ou Microsoft, conforme o navegador)",
+    role: "Entrega das notificações no celular, só se você ativar",
+    receives: "O endereço de notificação do aparelho e o texto da notificação enviada pela equipe (título, mensagem e destino). Nunca o seu e-mail ou nome",
+  },
 ];
 
 export interface CookieItem {

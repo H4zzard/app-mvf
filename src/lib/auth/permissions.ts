@@ -20,7 +20,8 @@ export type Permission =
   | "students:sensitive"
   | "students:reset"
   | "students:manage"
-  | "audit:read";
+  | "audit:read"
+  | "notifications:send";
 
 const MATRIX: Record<Permission, UserRole[]> = {
   /** Entrar em /admin. */
@@ -58,6 +59,8 @@ const MATRIX: Record<Permission, UserRole[]> = {
   "students:manage": ["admin"],
   /** Registro de auditoria da equipe (quem fez o quê na Gestão), D192. Só admin; o banco confere de novo. */
   "audit:read": ["admin"],
+  /** Disparar notificações push para os aparelhos (D206). Só admin; o banco confere de novo e audita cada disparo. */
+  "notifications:send": ["admin"],
 };
 
 /** Permissões de um papel (para telas de explicação; a checagem continua em `can`). */

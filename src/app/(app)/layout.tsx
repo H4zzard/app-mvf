@@ -14,6 +14,7 @@ import { scaleShellState } from "@/lib/plano-scale/server";
 import { ScaleBootOffer } from "@/components/plano-scale/scale-boot-offer";
 import { aulasViewFor, readAulasMode } from "@/lib/aulas-r2/media";
 import { toAulasViewer } from "@/lib/aulas-r2/server";
+import { PushGate } from "@/components/notificacoes/push-gate";
 
 /**
  * Área privada. A sessão e o direito de acesso são verificados NO SERVIDOR
@@ -71,6 +72,12 @@ async function PrivateApp({ children }: { children: React.ReactNode }) {
         <StudioSessionProvider>
           <AppShell scalePlan={scalePlan}>
             {scaleOffer}
+            {/* Convite de notificações (D206): uma vez por conta; nunca junto com a oferta do SCALE. */}
+            {scaleOffer ? null : (
+              <Suspense fallback={null}>
+                <PushGate />
+              </Suspense>
+            )}
             {children}
           </AppShell>
         </StudioSessionProvider>

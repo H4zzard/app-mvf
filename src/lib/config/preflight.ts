@@ -160,6 +160,12 @@ export function checkEnv(
   const support = val(env, "MVF_SUPPORT_CONTACT_URL");
   if (support && !/^https:\/\//.test(support)) add("warn", "MVF_SUPPORT_CONTACT_URL", "Use um link https.");
   if (!support && remote) add("warn", "MVF_SUPPORT_CONTACT_URL", "Vazio: a tela “Acesso indisponível” fica sem contato de suporte.");
+  // Notificações push (D206): as duas chaves VAPID juntas; a privada é segredo (só no servidor, nunca NEXT_PUBLIC_).
+  const pushPublic = val(env, "MVF_PUSH_PUBLIC_KEY");
+  const pushPrivate = val(env, "MVF_PUSH_PRIVATE_KEY");
+  if (Boolean(pushPublic) !== Boolean(pushPrivate)) add("error", "MVF_PUSH_*", "Defina as DUAS chaves de notificação (pública e privada) ou nenhuma.");
+  else if (!pushPublic && target === "producao") add("warn", "MVF_PUSH_*", "Sem chaves: o convite e o disparo de notificações ficam desligados.");
+  if (val(env, "NEXT_PUBLIC_MVF_PUSH_PRIVATE_KEY")) add("error", "NEXT_PUBLIC_MVF_PUSH_PRIVATE_KEY", "A chave privada de notificação nunca pode ser NEXT_PUBLIC_.");
   // Fonte única do canal oficial: src/config/legal.ts (política e aviso de dados). O env só leva o link às telas.
   if (target === "producao" && !COMPANY.supportChannel) add("warn", "legal.ts › supportChannel", "Canal oficial ainda vazio: a política e o aviso de dados mostram “A confirmar”.");
   if (support && COMPANY.supportChannel && support !== COMPANY.supportChannel) {

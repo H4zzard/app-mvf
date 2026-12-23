@@ -9,6 +9,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   GalleryHorizontal,
+  BellRing,
   ArrowLeft,
   BookOpenCheck,
   ClipboardCheck,
@@ -44,6 +45,7 @@ const ICONS: Record<GestaoIcon, LucideIcon> = {
   support: LifeBuoy,
   audit: ScrollText,
   banners: GalleryHorizontal,
+  notifications: BellRing,
 };
 
 const isActive = (path: string, href: string) => (href === "/gestao" ? path === href : path === href || path.startsWith(`${href}/`));

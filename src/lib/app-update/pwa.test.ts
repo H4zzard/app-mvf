@@ -93,7 +93,9 @@ test("manifesto e ícones convivem com o SW, o Proxy e o login", async () => {
   // O SW não guarda manifesto nem ícones (só /_next/static); fora do Proxy (sem renovar sessão à toa).
   const sw = serviceWorkerScript("X", true);
   assert.match(sw, /indexOf\("\/_next\/static\/"\) === 0/);
-  assert.doesNotMatch(sw, /manifest|\/pwa\//);
+  // Os ícones aparecem só como ícone/selo da notificação push (D206): exibidos, nunca guardados no cache.
+  const withoutPushIcons = sw.replace(/^\s*(icon|badge): "\/pwa\/mvf-(icon-192|badge-96)\.png",$/gm, "");
+  assert.doesNotMatch(withoutPushIcons, /manifest|\/pwa\//);
   assert.match(read("src/proxy.ts"), /manifest\\\\\.webmanifest\$/);
   // Início é rota privada: sem sessão o Proxy leva ao login e volta para lá (autenticação preservada).
   const { isPrivatePath, sanitizeReturnTo } = await import("../auth/return-to.ts");
