@@ -91,6 +91,20 @@ Ligações: Aulas (`effectiveOfficialCatalog`/`effectiveCatalogForViewer`; mídi
 - **Alunas → Adicionar aluna manualmente** (D201, só admin, `students:manage`): nome, e-mail, turma e convite por link mágico.
 - **Auditoria**: `admin_audit_log` filtrado por prefixo, paginado; só admin. Não mostra payload de aluna.
 
+### Gerenciar conta (D207, só admin)
+
+Em **Alunas → conta → Gerenciar conta** (ou o botão “Gerenciar” da lista):
+
+| Ação | O que faz | Trava |
+|---|---|---|
+| Dar/remover papel | Admin, Suporte, Moderação, Especialista em `user_roles` | Nunca o próprio admin; nunca o último admin |
+| Turma MVF / SCALE | Acesso manual ativo com o produto da turma | Compra SCALE ativa na Kiwify não é rebaixada |
+| Encerrar/reativar acesso manual | `access_state` do pedido `manual-…` | Compras da Kiwify seguem o pedido |
+| Reenviar link de acesso | Mesmo envio do login (`signInWithOtp`, sem criar conta) | Limite de e-mails do Supabase |
+
+Tudo pede confirmação, reconfere o papel admin no servidor e vai para a auditoria com o id de quem fez.
+Adicionar uma conta nova continua no formulário “Adicionar aluna manualmente”, no topo da lista.
+
 ## 4. Ativação em produção
 
 1. Confirmar o projeto Supabase usado pela Vercel Production (ref na URL do painel).

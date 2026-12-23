@@ -1357,3 +1357,12 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
     `auth.uid()`; endereços só saem para o servidor na sessão do admin). Chaves `MVF_PUSH_PUBLIC_KEY` /
     `MVF_PUSH_PRIVATE_KEY` na Vercel. Biblioteca `web-push` 3.6.7. Inventário e fornecedor em `legal.ts`.
     Detalhes: `docs/NOTIFICACOES.md`.
+- **D207 · Gerenciar contas pela Gestão (23/12/2026, pedido do operador).** Em Gestão → Alunas → conta, o cartão
+  “Gerenciar conta” (só admin, `students:manage`) dá e tira papéis da equipe (admin, suporte, moderação, especialista),
+  muda a turma (MVF ↔ SCALE), encerra ou reativa o acesso MANUAL e reenvia o link de acesso. Substitui “papéis só por
+  CLI” (o CLI continua valendo). Travas: ninguém tira o próprio admin; o último admin nunca sai (conferido de novo
+  depois de gravar); compra SCALE ativa na Kiwify não é rebaixada; compras da Kiwify não são encerradas por aqui (seguem
+  o pedido). Mudar a turma = acesso manual ativo com o produto da turma (mesmo pedido sintético da D201). Gravação com a
+  chave de serviço (mesma exceção da D201) em `src/lib/contas-manuais/gerenciar.ts`, admin reconferido em cada
+  chamada, auditoria com o id de quem fez (`role_grant`, `role_revoke`, `turma_set`, `manual_access_*`,
+  `invite_resend`). Sem migration nova. No mesmo dia, a pedido do operador no chat, uma conta recebeu admin pelo CLI.

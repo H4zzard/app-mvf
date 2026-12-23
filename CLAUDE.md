@@ -63,7 +63,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - Docs: `docs/AUTH_E_ACESSO.md`, `docs/KIWIFY.md`, `docs/BANCO.md`.
 - Toda operação sensível reautoriza no servidor: `getViewer()` / `authorizeMemberAction()`
   (`src/lib/auth/viewer.ts`). Proxy é só pré-filtro. Nunca `getSession()` no servidor.
-- Papéis vêm do banco (`user_roles`), atribuídos só por CLI. Permissões em `src/lib/auth/permissions.ts`.
+- Papéis vêm do banco (`user_roles`), atribuídos por CLI ou pela Gestão (só admin, D207: nunca o próprio admin nem o
+  último admin). Permissões em `src/lib/auth/permissions.ts`.
 - Service role só em `src/lib/supabase/admin.ts` (server-only) e CLIs. Nunca `NEXT_PUBLIC_*`.
 - Escritas da aluna: Server Action → validação → função SQL com RLS. O plano é gerado no servidor
   pelo motor; nunca aceitar plano vindo do cliente.
@@ -380,6 +381,9 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   (`src/lib/turmas/acesso.ts`; aulas filtradas em `effectiveCatalogForViewer`; módulos do SCALE em `SCALE_ONLY_MODULE_IDS`).
   Chat geral REMOVIDO da tela (canal fica no banco; nunca religar sem nova decisão).
   Tudo por funções `community_*` com a sessão da pessoa (nunca service role); sem a migration = “Em breve”. Demo = tela antiga.
+- Gerenciar conta (D207): Gestão → Alunas → conta → “Gerenciar conta” (só admin): papéis, turma (= acesso manual com o
+  produto da turma; compra SCALE nunca rebaixada), encerrar/reativar acesso MANUAL e reenviar link. Travas puras em
+  `src/lib/admin/account-manage.ts`; gravação em `src/lib/contas-manuais/gerenciar.ts` (service role, auditado).
 - Conta manual: Gestão → Alunas (só admin, `students:manage`), mesmo pedido sintético do `scripts/access.ts`; convite
   = link mágico do login. Exceção de service role em `src/lib/contas-manuais/server.ts` (fora de `lib/admin`, que é sem rede).
 

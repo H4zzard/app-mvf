@@ -12,6 +12,8 @@ import { DaniJourneyCard } from "@/components/gestao/dani-journey";
 import { ResetTriageCard } from "@/components/gestao/reset-triage";
 import { ResetDaniCard } from "@/components/gestao/reset-dani";
 import { TestAccessCard } from "@/components/gestao/test-access";
+import { AccountManager } from "@/components/gestao/account-manager";
+import { loadAccountManagement } from "@/lib/contas-manuais/gerenciar";
 import { ALL_FIELDS, QUESTIONS, type FieldId, type TriagemAnswers } from "@/lib/triagem/questions";
 import { answerLabel } from "@/lib/triagem/rules";
 import { ACCESS_STATE_LABEL, NAME_PENDING, NAME_SOURCE_LABEL, ROLE_LABELS, accessOrigins } from "@/lib/admin/gestao-real";
@@ -59,6 +61,8 @@ async function Content({ params, searchParams }: PageProps<"/gestao/alunas/[id]"
   const dani = await getDaniStudent(id, wantTeam && canSensitive);
   // “Reiniciar quiz” (D190 → D196): só admin; QUALQUER conta (o tipo da conta não restringe).
   const daniReset = await getDaniResetPreview(id);
+  // Gerenciar conta (D207): só admin (`students:manage`); para os outros papéis o cartão não aparece.
+  const manage = await loadAccountManagement(id);
   const answers = (d.triage?.answers ?? {}) as TriagemAnswers;
   const answered = ALL_FIELDS.filter((f) => !TEAM.has(f.id) && answers[f.id as FieldId] !== undefined);
   return (
@@ -94,6 +98,8 @@ async function Content({ params, searchParams }: PageProps<"/gestao/alunas/[id]"
           </div>
         </dl>
       </Card>
+
+      {manage.ok ? <AccountManager id={id} {...manage.value} /> : null}
 
       {daniReset.ok ? (
         <>

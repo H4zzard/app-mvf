@@ -35,7 +35,7 @@ async function Content({ searchParams }: PageProps<"/gestao/alunas">) {
     `/gestao/alunas?${new URLSearchParams({ ...(search ? { q: search } : {}), ...(f !== "todas" ? { filtro: f } : {}), pagina: String(p) })}`;
   return (
     <div className="space-y-6">
-      <PageHeader title="Alunas" description="Contas autorizadas: compradoras, acesso manual, equipe e contas de teste, com ou sem triagem. Abrir uma conta registra a consulta." />
+      <PageHeader title="Alunas" description="Contas autorizadas: compradoras, acesso manual, equipe e contas de teste, com ou sem triagem. Abrir uma conta registra a consulta. Admin: “Gerenciar” muda papéis, turma, acesso e reenvia o link." />
       {canManage ? <ManualAccountForm /> : null}
       <form role="search" className="flex max-w-xl gap-2" action="/gestao/alunas">
         <label htmlFor="busca" className="sr-only">
@@ -96,6 +96,11 @@ async function Content({ searchParams }: PageProps<"/gestao/alunas">) {
                   {row.cohort ? <Badge>Grupo controlado</Badge> : null}
                 </div>
                 <p className="w-full text-xs text-muted sm:w-auto">{row.updatedAt ? `Atualizado ${fmtDateTime(row.updatedAt)}` : "Sem jornada SCALE"}</p>
+                {canManage ? (
+                  <Link href={`/gestao/alunas/${row.userId}#gerenciar`} className="inline-flex min-h-10 items-center rounded-full border border-line-strong px-3 text-xs font-semibold text-accent hover:bg-surface">
+                    Gerenciar
+                  </Link>
+                ) : null}
               </li>
             ))}
           </ul>
