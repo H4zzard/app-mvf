@@ -165,9 +165,13 @@ test("disponibilidade: rótulos para todos os estados e indisponível não é �
 test("produto incompleto: lista de pendências para a equipe e selo “cadastro em preenchimento”", () => {
   const numi = productCatalog.get("numi-creme-multifuncional-3em1");
   assert.ok(numi);
+  // Aprovado pelo operador em 22/12/2026 (D204), mas com a ficha ainda incompleta.
   const gaps = productGaps(numi);
-  for (const g of ["descrição", "modo de uso", "preço", "comissão (com fonte e data)", "aprovação da equipe"]) assert.ok(gaps.includes(g), g);
-  assert.match(originLabel(numi).label, /cadastro em preenchimento/);
+  for (const g of ["descrição", "modo de uso", "preço", "comissão (com fonte e data)"]) assert.ok(gaps.includes(g), g);
+  assert.equal(originLabel(numi).label, "Oficial NUMI");
+  const draft = { ...numi, approval: "rascunho" as const };
+  assert.ok(productGaps(draft).includes("aprovação da equipe"));
+  assert.match(originLabel(draft).label, /cadastro em preenchimento/);
   assert.deepEqual(productGaps(official({ images: [{ src: "/p/a.jpg", alt: "a", kind: "foto" }], shortDescription: "x" })), []);
 });
 

@@ -547,7 +547,7 @@
     {
       "id": "app-produtos",
       "title": "Como usar a área de Produtos",
-      "description": "Em Produtos você descobre produtos selecionados pela equipe, com foto, preço e avaliações, para usar nas suas estratégias de conteúdo.",
+      "description": "Em Produtos você compra os produtos NUMI com o desconto da sua turma e descobre produtos selecionados pela equipe, com foto, preço e avaliações, para usar nas suas estratégias de conteúdo.",
       "navigation": "Barra de baixo > Produtos",
       "routes": [
         "/marketplace"
@@ -556,12 +556,18 @@
       "access": "Estar logada.",
       "steps": [
         "Use as abas Explorar, Salvos e Meus produtos.",
-        "Em Explorar, veja a seção Produtos selecionados.",
+        "No topo de Explorar fica a seção Produtos NUMI, com o Creme Multifuncional 3 em 1.",
+        "Toque em Comprar com 20% off (ou 25% off, para mentoradas SCALE) para abrir a loja oficial NUMI em uma nova aba, com o link da sua turma.",
+        "Logo abaixo, veja a seção Produtos selecionados.",
         "Toque em Ver produto para abrir os detalhes.",
         "Nos detalhes, toque em Quero divulgar para colocar o produto em Meus produtos.",
         "No fim dos Produtos selecionados, Ver mais produtos mostra os planos da PostIQ, a nossa IA de vídeos, onde há mais produtos para divulgar."
       ],
       "faq": [
+        {
+          "q": "Qual é o meu desconto nos produtos NUMI",
+          "a": "Alunas MVF compram com 20% de desconto e mentoradas MVF SCALE com 25%. O app mostra o link certo para a sua turma em Produtos NUMI."
+        },
         {
           "q": "O preço e as avaliações são em tempo real",
           "a": "Não. Preço, nota e número de avaliações foram informados pela equipe MVF na data mostrada na tela e não são atualizados automaticamente com o TikTok Shop."
@@ -577,13 +583,15 @@
       ],
       "limitations": [
         "Nos detalhes do produto, Criar conteúdo para este produto abre o Roteiro do Estúdio IA já preenchido com o que está cadastrado (sem preço). Você revisa e completa com informações reais antes de gerar.",
-        "Não há link de compra nem checkout no app."
+        "O pagamento acontece na loja oficial NUMI, fora do app. Os produtos selecionados não têm link de compra no app."
       ],
       "watch": [
         "src/components/marketplace/marketplace-view.tsx",
-        "src/components/marketplace/product-detail.tsx"
+        "src/components/marketplace/product-detail.tsx",
+        "src/components/marketplace/numi-offer.tsx",
+        "src/config/numi-desconto.ts"
       ],
-      "verifiedAt": "2026-12-13",
+      "verifiedAt": "2026-12-22",
       "status": "aprovado"
     },
     {

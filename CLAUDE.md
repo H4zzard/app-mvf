@@ -137,6 +137,8 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
 - “Meus produtos” não é afiliação. Depois de editar o catálogo: `npm run products -- check`.
 - Produtos 2.0 (D156): preço em centavos (`amountCents`), `rating` = avaliações (nunca vendas), seção via `collections`.
   Interface da aluna SEM comissão. Portão no `marketplace/layout.tsx` (`marketplaceAccess`): aluna real vê só oficial aprovado.
+- Produtos NUMI (D204): seção no topo do Explorar; link de compra POR TURMA só em `src/config/numi-desconto.ts` (MVF 20% `/aluna`,
+  SCALE/equipe 25% `/mentorada`), decidido no servidor (`numiOffer`); falha = link de aluna. Nunca mandar os dois links ao navegador.
 
 ## Comunidade, Lives e Suporte (Prompt 12)
 

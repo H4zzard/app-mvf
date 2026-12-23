@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { ChipGroup } from "@/components/ui/chips";
 import { catalog } from "@/lib/catalog";
 import { useProductCatalog } from "./product-catalog-context";
-import { categoryLabel, commercialInfo, dataSourceNote, visibleBenefits, visibleRating } from "@/lib/products/display";
+import { categoryLabel, commercialInfo, dataSourceNote, isNumiOffer, visibleBenefits, visibleRating } from "@/lib/products/display";
+import { DiscountChip, NumiBuyButton } from "./numi-offer";
 import { missingForRecording, studioProductSeed } from "@/lib/products/studio-bridge";
 import type { Product } from "@/lib/products/types";
 import type { RecordingStyle } from "@/lib/studio/contracts";
@@ -28,7 +29,7 @@ export function ProductDetail({ productId }: { productId: string }) {
 }
 
 function Detail({ product: p }: { product: Product }) {
-  const { saved, mine, toggleSave, setPromote, toRecording, toAnimator, studioAvailable: studioOn, studioFor, persistsNote } = useProductActions();
+  const { saved, mine, toggleSave, setPromote, toRecording, toAnimator, studioAvailable: studioOn, studioFor, persistsNote, numiOffer } = useProductActions();
   const studioAvailable = studioFor(p);
   const exampleOnly = studioOn && !studioAvailable;
   const [style, setStyle] = useState<RecordingStyle>("rotina");
@@ -72,8 +73,19 @@ function Detail({ product: p }: { product: Product }) {
             {p.shortDescription ? <p className="mt-2 text-[0.95rem] text-fg">{p.shortDescription}</p> : null}
           </header>
 
+          {isNumiOffer(p) ? (
+            <section aria-labelledby="pd-numi" className="space-y-2.5 rounded-2xl border border-brand/30 bg-card p-4">
+              <h2 id="pd-numi" className="font-semibold text-fg">
+                Comprar com desconto
+              </h2>
+              <DiscountChip offer={numiOffer} />
+              <p className="text-xs text-muted">Link exclusivo da sua turma na loja oficial NUMI. Abre em uma nova aba.</p>
+              <NumiBuyButton offer={numiOffer} className="w-full sm:w-auto" />
+            </section>
+          ) : null}
+
           <Button
-            variant={isMine ? "secondary" : "primary"}
+            variant={isMine || isNumiOffer(p) ? "secondary" : "primary"}
             className="w-full sm:w-auto"
             aria-pressed={isMine}
             onClick={() => setPromote(p.id, !isMine)}

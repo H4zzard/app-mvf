@@ -208,7 +208,9 @@ test("produtos: demonstrativo nunca é editado nem ganha preço/comissão/link",
 });
 
 test("produtos: o Creme 3 em 1 não vira aprovado só por ter capa; produto completo pode", () => {
-  const creme = productsBase.products.find((p) => p.id === "numi-creme-multifuncional-3em1")!;
+  // O creme foi aprovado pelo operador em 22/12/2026 (D204); aqui ele serve de exemplo de ficha incompleta em rascunho.
+  const creme = { ...productsBase.products.find((p) => p.id === "numi-creme-multifuncional-3em1")!, approval: "rascunho" as const };
+  const base = { ...productsBase, products: productsBase.products.map((p) => (p.id === creme.id ? creme : p)) };
   let s = run(initialAdminState(), { type: "product/save", product: { ...creme, shortDescription: "Descrição curta editada" } });
   assert.equal(s.products[creme.id].status, "rascunho");
   s = run(s, { type: "status/set", kind: "produto", id: creme.id, to: "em_revisao" });
@@ -218,7 +220,7 @@ test("produtos: o Creme 3 em 1 não vira aprovado só por ter capa; produto comp
   let t = run(initialAdminState(), { type: "product/save", product: completeProduct() });
   t = run(t, { type: "status/set", kind: "produto", id: "numi-produto-teste", to: "em_revisao" }, { type: "status/set", kind: "produto", id: "numi-produto-teste", to: "aprovado" });
   assert.equal(t.products["numi-produto-teste"].status, "aprovado");
-  const exp = buildProductsExport(productsBase, Object.values(t.products).map((d) => ({ product: d.data, status: d.status })), "2026-11-22");
+  const exp = buildProductsExport(base, Object.values(t.products).map((d) => ({ product: d.data, status: d.status })), "2026-11-22");
   assert.ok(exp.ok, exp.errors.join("\n"));
   assert.equal(exp.file!.products.find((p) => p.id === "numi-produto-teste")!.approval, "aprovado");
   assert.equal(exp.file!.products.find((p) => p.id === creme.id)!.approval, "rascunho");

@@ -1,12 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-22",
   "review": [
     "Nenhuma ficha oficial de produto foi entregue pela equipe até esta data.",
     "O único produto registrado foi identificado pela capa OFICIAL do módulo “NUMI: o produto exclusivo” (public/area-membros/numi-produto-exclusivo.png), cuja embalagem mostra “NUMI creme Multifuncional 3 em 1”.",
     "Tudo o que não aparece na capa ficou em branco: descrição, modo de uso, características, benefícios, restrições, preço, comissão, afiliação e links. Preencha com a equipe NUMI (modelo: docs/catalogo/modelo-produtos.csv) e valide com: npm run products -- check.",
     "04/12/2026: 5 produtos da seção “Produtos selecionados” cadastrados com nome, imagem, preço, nota e nº de avaliações informados manualmente pela equipe MVF. Sem comissão, descrição, link ou categoria (não informados). As imagens originais estão na pasta produtos/ (fora do Git); cópias com nome estável em public/produtos/.",
-    "17/12/2026: mais 10 produtos em “Produtos selecionados” (ordem 6 a 15) com nome, imagem, preço, nota e nº de avaliações informados manualmente pela equipe MVF. Nº de avaliações informado arredondado (“8,7 mil”): `approximate: true`, exibido assim. Mangueira Mágica com faixa de preço (R$ 29,99 a R$ 54,99, `maxAmountCents`). Kit 15 Potes sem nota em estrelas informada: sem avaliação até a equipe informar. Imagens originais em produtos/ (fora do Git); cópias com nome estável em public/produtos/."
+    "17/12/2026: mais 10 produtos em “Produtos selecionados” (ordem 6 a 15) com nome, imagem, preço, nota e nº de avaliações informados manualmente pela equipe MVF. Nº de avaliações informado arredondado (“8,7 mil”): `approximate: true`, exibido assim. Mangueira Mágica com faixa de preço (R$ 29,99 a R$ 54,99, `maxAmountCents`). Kit 15 Potes sem nota em estrelas informada: sem avaliação até a equipe informar. Imagens originais em produtos/ (fora do Git); cópias com nome estável em public/produtos/.",
+    "22/12/2026: Creme Multifuncional 3 em 1 aprovado pelo operador para aparecer às alunas na seção “Produtos NUMI” (topo do Explorar), com a foto oficial enviada (produtos/Creme 3 em 1 NUMI.jpg, recortada em public/produtos/numi-creme-multifuncional-3em1.webp). O link de compra com desconto depende da turma e fica em src/config/numi-desconto.ts (não no produto). Descrição, preço e benefícios seguem não informados."
   ],
   "products": [
     {
@@ -15,10 +16,15 @@
       "name": "Creme Multifuncional 3 em 1",
       "category": null,
       "origin": "oficial",
-      "approval": "rascunho",
+      "approval": "aprovado",
       "availability": "a_confirmar",
       "isNew": false,
       "images": [
+        {
+          "src": "/produtos/numi-creme-multifuncional-3em1.webp",
+          "alt": "Mão segurando o frasco vermelho com válvula pump do creme multifuncional 3 em 1 da NUMI",
+          "kind": "foto"
+        },
         {
           "src": "/area-membros/numi-produto-exclusivo.png",
           "alt": "Capa oficial do módulo NUMI: mão segurando o frasco vermelho do creme multifuncional 3 em 1",
@@ -47,10 +53,13 @@
       "contentTags": [],
       "formats": [],
       "review": [
-        "Na embalagem da capa aparecem “200 g” e válvula pump: confirmar com a equipe antes de cadastrar como característica.",
-        "Categoria não informada.",
-        "Enviar fotos oficiais do produto (a capa atual é arte do módulo, não foto de catálogo)."
-      ]
+        "Na embalagem aparecem “200 g” e válvula pump: confirmar com a equipe antes de cadastrar como característica.",
+        "Categoria, descrição, modo de uso, benefícios e preço não informados.",
+        "Foto oficial enviada pelo operador em 22/12/2026."
+      ],
+      "order": 0,
+      "dataSource": "Informado pela equipe MVF",
+      "infoUpdatedAt": "2026-12-22"
     },
     {
       "id": "conjunto-panelas-8-pecas",

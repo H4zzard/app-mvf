@@ -27,14 +27,21 @@ Informados manualmente pela equipe MVF. **Não são sincronizados com o TikTok S
 - Marca só onde está no nome: Itatiaia e TIMMI BEAUTY. Nos outros, a marca ficou vazia, sem inventar.
 - Categoria, descrição, link e comissão **não foram informados** e ficaram vazios.
 
+## Produtos NUMI com desconto por turma (D204, 22/12/2026)
+
+- Seção **Produtos NUMI** no topo do Explorar (oficial aprovado da marca NUMI, `isNumiOffer`), acima dos selecionados.
+- Botão “Comprar com X% off” abre a loja oficial em nova aba. O link vem do servidor conforme a turma
+  (`src/config/numi-desconto.ts`): MVF/sem turma → `usenumi.com.br/aluna` (20%); SCALE/equipe → `usenumi.com.br/mentorada` (25%).
+- Mudar link ou percentual: só nesse arquivo, com confirmação do operador. Teste: `src/lib/products/numi-desconto.test.ts`.
+
 ## Quem vê o quê (decidido no servidor)
 
 `src/app/(app)/marketplace/layout.tsx` usa `marketplaceAccess()` (`src/lib/products/access.ts`), e ele decide o que cada um vê:
 
 | Acesso | Vê | Estúdio IA |
 |---|---|---|
-| Demo local (a prévia `MVF_PREVIEW_MODULES` não existe mais, D194) | Tudo: selecionados, rascunho NUMI e demonstrativos (rotulados) | Sim |
-| Aluna com acesso ativo | Só oficiais **aprovados** (os selecionados). Demonstrativo ou rascunho por URL = 404 | “Estúdio IA em breve” (botão desabilitado) |
+| Demo local (a prévia `MVF_PREVIEW_MODULES` não existe mais, D194) | Tudo: Produtos NUMI, selecionados e demonstrativos (rotulados) | Sim |
+| Aluna com acesso ativo | Só oficiais **aprovados** (Produtos NUMI + selecionados). Demonstrativo ou rascunho por URL = 404 | “Estúdio IA em breve” (botão desabilitado) |
 | Sem acesso | “Em breve” | — |
 
 Salvos e Meus produtos de alunas reais ficam **em memória enquanto ela usa o app** (sem localStorage) e a tela avisa

@@ -1334,3 +1334,12 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   - Live Shop (mesmo dia): 4 vídeos da pasta “Live Shop” do bucket viram as aulas do módulo `m-live-shop` (já existente,
     trilho Formação, conteúdo do MVF → visível às duas turmas). Títulos e ordem = nome numerado do arquivo; duração medida
     no vídeo (sondagem somente leitura). Catálogo passa a 82 aulas / 14 módulos com aula.
+- **D204 · Produtos NUMI no topo de Produtos, com desconto por turma (22/12/2026, pedido do operador).**
+  - O Creme Multifuncional 3 em 1 passa a **aprovado** no catálogo do repositório (decisão do operador), com a foto oficial
+    enviada (`public/produtos/numi-creme-multifuncional-3em1.webp`, recorte quadrado da original em `produtos/`). Descrição,
+    preço e benefícios continuam não informados (nada inventado). O rascunho dele na Gestão, se existir, não foi tocado.
+  - Explorar ganha a seção **Produtos NUMI** acima de “Produtos selecionados”, para todas as alunas, com o botão “Comprar
+    com X% off” (loja oficial em nova aba). Detalhe do produto NUMI tem o mesmo botão.
+  - Link por turma, decidido no servidor (`marketplaceAccess` → `numiOffer`, `src/config/numi-desconto.ts`): turma MVF ou
+    sem turma → `https://usenumi.com.br/aluna` (20%); turma MVF SCALE e equipe → `https://usenumi.com.br/mentorada` (25%).
+    Falha ao ler a turma → link de aluna (nunca o do SCALE). Só o link da própria turma vai ao navegador.

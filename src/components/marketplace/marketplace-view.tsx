@@ -13,7 +13,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Segmented } from "@/components/ui/segmented";
 import { isVisibleIn } from "@/lib/products";
 import { useProductCatalog } from "./product-catalog-context";
-import { AVAILABILITY_LABEL, CATEGORY_LABEL, COLLECTION_LABEL, byDisplayOrder, originLabel, sectionSourceNote } from "@/lib/products/display";
+import { AVAILABILITY_LABEL, CATEGORY_LABEL, COLLECTION_LABEL, byDisplayOrder, isNumiOffer, originLabel, sectionSourceNote } from "@/lib/products/display";
 import { DEFAULT_PRODUCT_FILTERS, activeProductFilterCount, filterProductList, type ProductFilters, type ProductList } from "@/lib/products/filters";
 import { recommendProducts } from "@/lib/products/recommend";
 import type { Availability, Product, ProductCategory, ProductOrigin } from "@/lib/products/types";
@@ -21,16 +21,17 @@ import { cn } from "@/lib/cn";
 import { MyProducts } from "./my-products";
 import { ProductCard, ProductVisual } from "./product-ui";
 import { useProductActions } from "./use-product-actions";
+import { NumiFeaturedCard, numiDiscountLabel } from "./numi-offer";
 
 /**
  * Produtos (Marketplace). Alunas reais: só oficiais APROVADOS (decidido no servidor, no layout).
- * Demo/prévia: também o rascunho NUMI e os demonstrativos, sempre rotulados.
+ * Demo/prévia: também os demonstrativos, sempre rotulados. Produtos NUMI no topo com o desconto da turma (D204).
  * Sem comissão, desconto ou promessa de ganho; preço e avaliações só com dado informado pela equipe.
  */
 export function MarketplaceView() {
   const productCatalog = useProductCatalog();
   const { profile } = usePlan();
-  const { saved, mine, toggleSave, scope, persistsNote } = useProductActions();
+  const { saved, mine, toggleSave, scope, persistsNote, numiOffer } = useProductActions();
   const full = scope === "completo";
   const all = useMemo(() => productCatalog.all().filter((p) => isVisibleIn(p, scope)), [productCatalog, scope]);
   const [tab, setTab] = useState<ProductList>("todos");
@@ -52,7 +53,8 @@ export function MarketplaceView() {
   const recs = useMemo(() => (full ? recommendProducts(all, profile) : []), [all, full, profile]);
   const selected = productCatalog.collection("selecionados").filter((p) => isVisibleIn(p, scope));
   const news = full ? productCatalog.news() : [];
-  const numi = full ? productCatalog.numi().filter((p) => !p.collections?.length) : [];
+  // Produtos NUMI (D204): seção no topo do Explorar para todas, com o link de desconto da turma (servidor).
+  const numi = byDisplayOrder(productCatalog.numi().filter((p) => isNumiOffer(p) && !p.collections?.length));
   const demo = full ? productCatalog.demo() : [];
   const categories = [...new Set(all.map((p) => p.category).filter((c): c is ProductCategory => c !== null))];
   const sourceNote = sectionSourceNote(selected);
@@ -166,6 +168,24 @@ export function MarketplaceView() {
 
           {browsing ? (
             <div className="space-y-7">
+              {numi.length ? (
+                <section aria-labelledby="mk-numi" className="space-y-3">
+                  <div>
+                    <h2 id="mk-numi" className="font-serif text-xl font-semibold text-fg">
+                      Produtos NUMI
+                    </h2>
+                    <p className="text-sm text-muted">Compre na loja oficial NUMI com {numiDiscountLabel(numiOffer)}.</p>
+                  </div>
+                  <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                    {numi.map((p, i) => (
+                      <li key={p.id} className="min-w-0">
+                        <NumiFeaturedCard product={p} offer={numiOffer} eager={i === 0} />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+
               {selected.length ? (
                 <section aria-labelledby="mk-selecionados" className="space-y-3">
                   <div>
@@ -195,18 +215,6 @@ export function MarketplaceView() {
                     Novidades
                   </h2>
                   <Rail items={news.map((p) => ({ product: p, note: p.shortDescription }))} />
-                </section>
-              ) : null}
-
-              {numi.length ? (
-                <section aria-labelledby="mk-numi" className="space-y-3">
-                  <div>
-                    <h2 id="mk-numi" className="font-serif text-xl font-semibold text-fg">
-                      Produtos NUMI
-                    </h2>
-                    <p className="text-sm text-muted">Catálogo oficial em preenchimento. Só aparece o que a equipe já cadastrou.</p>
-                  </div>
-                  {grid(numi)}
                 </section>
               ) : null}
 

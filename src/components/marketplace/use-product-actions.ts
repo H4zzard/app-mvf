@@ -55,5 +55,5 @@ export function useProductActions() {
     [studioDispatch, router, studioFor],
   );
 
-  return { saved, mine, toggleSave, setPromote, toRecording, toAnimator, studioAvailable, studioFor, scope: lists.scope, persistsNote };
+  return { saved, mine, toggleSave, setPromote, toRecording, toAnimator, studioAvailable, studioFor, scope: lists.scope, persistsNote, numiOffer: lists.numiOffer };
 }

@@ -99,10 +99,11 @@ test("escopo: aluna real vê só oficiais aprovados; demo/prévia veem tudo", ()
   const demo = DEMO_PRODUCTS[0];
   const numi = productCatalog.get("numi-creme-multifuncional-3em1")!;
   assert.equal(isVisibleIn(demo, "publicado"), false);
-  assert.equal(isVisibleIn(numi, "publicado"), false, "rascunho não aparece para aluna real");
+  assert.equal(isVisibleIn({ ...numi, approval: "rascunho" }, "publicado"), false, "rascunho não aparece para aluna real");
+  assert.equal(isVisibleIn(numi, "publicado"), true, "NUMI aprovado pelo operador (D204)");
   assert.equal(isVisibleIn(demo, "completo"), true);
   const published = productCatalog.published().map((p) => p.id);
-  assert.deepEqual(published, EXPECTED.map((e) => e.id));
+  assert.deepEqual(published, ["numi-creme-multifuncional-3em1", ...EXPECTED.map((e) => e.id)]);
   assert.equal(visibleRating(demo), null);
 });
 

@@ -34,6 +34,9 @@ export const FORMAT_LABEL: Record<ProductFormat, string> = {
 /** Produto publicado oficialmente (os dados comerciais podem ser exibidos). */
 export const isApprovedOfficial = (p: Product) => p.origin === "oficial" && p.approval === "aprovado";
 
+/** Produto NUMI oficial aprovado: ganha o link de compra com desconto da turma (D204). */
+export const isNumiOffer = (p: Product) => isApprovedOfficial(p) && /^numi$/i.test(p.brand);
+
 /** Pode virar conteúdo agora? (indisponível não aparece em recomendações nem como “pronto”). */
 export const isPromotable = (p: Product) => p.availability === "disponivel" || p.availability === "a_confirmar";
 
