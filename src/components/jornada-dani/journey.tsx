@@ -53,6 +53,7 @@ export function DaniJourney({
   previewStep,
   simulate,
   test = false,
+  skip = false,
 }: {
   mode: JourneyMode;
   initial: DaniJourneyState;
@@ -60,6 +61,8 @@ export function DaniJourney({
   simulate: "demora" | "erro" | null;
   /** D196: modo de teste da conta (decidido no servidor). */
   test?: boolean;
+  /** D208: atalhos de pular (modo de teste OU liberados para todas), decididos no servidor. */
+  skip?: boolean;
 }) {
   const router = useRouter();
   const [state, setState] = useState(initial);
@@ -70,7 +73,7 @@ export function DaniJourney({
   );
   const [ackBusy, setAckBusy] = useState(false);
   const [qi, setQi] = useState(() => Math.max(0, visible(initial.answers).findIndex((q) => q.id === initial.cursor)));
-  const [w, setW] = useState(() => previewStep ?? firstWelcomeStep(initial.videos, test));
+  const [w, setW] = useState(() => previewStep ?? firstWelcomeStep(initial.videos, skip));
   const [nonce, setNonce] = useState(0);
   const [lastPick, setLastPick] = useState<string | null>(null);
   const [focusMore, setFocusMore] = useState(0);
@@ -221,7 +224,7 @@ export function DaniJourney({
       }
       setState((s) => ({ ...s, privacy: r.state.privacy, revision: mode === "persistido" ? r.state.revision : s.revision }));
       // Plano já montado e boas-vindas concluídas: o mapa é a próxima tela (sem passar de novo pelas boas-vindas).
-      if (mode === "persistido" && r.state.generation.status === "concluida" && welcomeDone(r.state, test)) {
+      if (mode === "persistido" && r.state.generation.status === "concluida" && welcomeDone(r.state, skip)) {
         router.replace("/jornada/plano");
         return;
       }
@@ -315,7 +318,7 @@ export function DaniJourney({
               nome={nameOf(ans)}
               onRetry={startGen}
               onDone={() => {
-                setW(firstWelcomeStep(state.videos, test));
+                setW(firstWelcomeStep(state.videos, skip));
                 setScreen("welcome");
                 top();
               }}
@@ -332,6 +335,7 @@ export function DaniJourney({
               onVideoState={setState}
               onToast={showToast}
               test={test && mode === "persistido"}
+              skip={skip && mode === "persistido"}
               onSkipVideo={onSkipVideo}
               onSkipPresentation={onSkipPresentation}
               onNext={() => {

@@ -1366,3 +1366,24 @@ reabria/fechava). Indicador de dev do Next movido para a direita (cobria a sideb
   chave de serviço (mesma exceção da D201) em `src/lib/contas-manuais/gerenciar.ts`, admin reconferido em cada
   chamada, auditoria com o id de quem fez (`role_grant`, `role_revoke`, `turma_set`, `manual_access_*`,
   `invite_resend`). Sem migration nova. No mesmo dia, a pedido do operador no chat, uma conta recebeu admin pelo CLI.
+- **D208 · Jornada da Dani para todas, Gestão para a equipe e “Meus planos” (23/12/2026, pedido do operador).**
+  - **Aprovação do operador (no chat, 23/12/2026):** perguntado sobre o aviso de uso de dados da jornada, o operador
+    respondeu “pode aprovar tudo”. `DANI_PRIVACY_NOTICE.status` = `aprovado` (texto `dani-aviso-1`, sem mudança). O aviso
+    v5 do SCALE (`PRIVACY_NOTICE`) e `LEGAL_STATUS` NÃO foram alterados (não fazem parte desta liberação).
+  - **Jornada para todas (`DANI_RELEASE = "todas"`, `src/config/jornada-dani.ts`):** a jornada nova abre para TODA conta
+    real com acesso ativo, sem depender de `MVF_SCALE_MODE`, grupo `scale_rollout` ou do modo de teste
+    (`resolveScaleContext` abre só o portão `dani`; o SCALE continua com o portão dele). A jornada ainda confere a própria
+    migration (`dani_schema_version`) e a ciência do aviso. Vale a porta de entrada da D190 para novas e antigas (nada
+    antigo é convertido ou apagado). `"portao"` volta à regra anterior.
+  - **Atalhos para todas (`DANI_SKIP_FOR_ALL = true`):** enquanto o V1 não existe e o canal da apresentação não foi
+    definido, toda aluna vê “Pular vídeo” e “Pular apresentação” (o operador pediu manter os atalhos do teste em
+    produção). É o MESMO registro do D196 (`testSkippedAt`): nunca vira “assistido” nem “publicado”. O modo de teste da
+    equipe continua existindo só para o aviso de respostas fictícias e os textos “— modo de teste”.
+  - **Gestão para a equipe:** “Gestão da equipe” no Perfil levava à tela antiga `/admin` (só a saúde da Kiwify). Agora
+    `/admin` manda para `/gestao` quem tem a Gestão real; o item deixou de ser “Em breve”.
+  - **Meus planos (Perfil):** “Conhecer outros planos — Em breve” virou o cartão “Meus planos”: mostra a turma confirmada
+    no servidor (MVF ou MVF SCALE, `community_me`). Turma MVF vê “Upgrade para o MVF SCALE” com desconto de aluna, usando o
+    MESMO link e texto cadastrados na Gestão → Lives (convite do SCALE); sem link, leva ao canal oficial. Nenhum preço ou
+    percentual inventado.
+  - Telas “Em breve” (Conquistas, Desafios, Ranking, Recompensas, Materiais, Minhas Vendas): ficam como estão (decisão do
+    operador), até haver regras e conteúdo reais.

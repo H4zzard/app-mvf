@@ -9,6 +9,8 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { getViewer } from "@/lib/auth/viewer";
 import { can } from "@/lib/auth/permissions";
 import { loadIntegrationHealth } from "@/lib/admin/integration-health";
+import { redirect } from "next/navigation";
+import { gestaoMode } from "@/lib/admin/gestao-mode";
 
 export const metadata: Metadata = { title: "Admin" };
 
@@ -51,6 +53,9 @@ async function AdminContent() {
       </div>
     );
   }
+
+  // A Gestão real é o painel da equipe: quem tem acesso a ela vai direto para lá (antes caía nesta tela antiga).
+  if ((await gestaoMode())?.kind === "real") redirect("/gestao");
 
   const health = can(viewer.roles, "integration:read") ? await loadIntegrationHealth() : null;
 

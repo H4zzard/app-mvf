@@ -35,9 +35,24 @@ export interface ScaleContextDeps {
   rpc: ScaleRpc | null;
   /** Aluna do fluxo antigo: plano anterior válido (snapshot ativo, D176). Deve LANÇAR em falha de consulta. */
   hasLegacyPlan: (userId: string) => Promise<boolean>;
+  /**
+   * Liberação da jornada da Dani (D208, `DANI_RELEASE`): `"todas"` abre a jornada para toda conta real com acesso
+   * ativo, sem depender do ambiente/grupo/aprovações do SCALE (o SCALE continua com o portão dele). Padrão: portão.
+   */
+  daniRelease?: "portao" | "todas";
 }
 
 export async function resolveScaleContext(d: ScaleContextDeps): Promise<ScaleContext> {
+  const ctx = await resolveScaleBase(d);
+  // D208: jornada liberada para todas. A memória do desenvolvimento e o portão já aberto ficam como estão;
+  // a jornada confere a própria migration (`dani_schema_version`) e o aviso de dados dela.
+  if (d.daniRelease !== "todas" || d.viewer.kind !== "member" || !d.rpc) return ctx;
+  if (ctx.dani.gate.mode !== "desligado") return ctx;
+  const gate: ScaleGate = { mode: "persistido", envMode: "lancamento", allowVideoSimulation: false, invite: false, pending: [] };
+  return { ...ctx, dani: { gate, member: { userId: d.viewer.userId, rpc: d.rpc } } };
+}
+
+async function resolveScaleBase(d: ScaleContextDeps): Promise<ScaleContext> {
   const base = {
     env: d.env,
     viewer: d.viewer.kind === "demo" ? ("demo" as const) : d.viewer.kind === "member" ? ("member" as const) : ("outro" as const),

@@ -53,8 +53,8 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/jornada/plano"
 
   if (ctx.mode === "persistido") {
     const s = ctx.state;
-    if (s.generation.status !== "concluida" || !s.planInput || !welcomeDone(s, ctx.test) || !hasPrivacyAck(s, DANI_PRIVACY_NOTICE.version)) redirect("/jornada");
-    const done = effectiveDone(s, ctx.test);
+    if (s.generation.status !== "concluida" || !s.planInput || !welcomeDone(s, ctx.skip) || !hasPrivacyAck(s, DANI_PRIVACY_NOTICE.version)) redirect("/jornada");
+    const done = effectiveDone(s, ctx.skip);
     const welcome = Object.fromEntries(WELCOME_CARD_IDS.filter((id) => done[id]).map((id) => [id, done[id]]));
     const a = s.planInput.answers;
     const k1 = !!s.progress.k1At;

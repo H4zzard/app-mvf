@@ -341,6 +341,10 @@ APIs (ex.: `error.tsx` recebe `retry`, `LayoutProps`/`PageProps` são globais ge
   da 1ª pergunta; portão da jornada = SCALE sem A7; jornada só vira entrada sem `daniEntryBlockers` (V1 + canal).
   Migration `20261217120000_gestao_nomes_e_reinicio_dani.sql`. Grafia/pontuação: `CARD_LESSON_SPELLING` (há teste).
 
+- D208: jornada LIBERADA para todas as contas reais (`DANI_RELEASE = "todas"`, abre só o portão `dani` em `resolveScaleContext`;
+  o SCALE segue com o portão dele). `DANI_PRIVACY_NOTICE` aprovado pelo operador (23/12). Atalhos “Pular vídeo/apresentação”
+  para todas (`DANI_SKIP_FOR_ALL`, `ctx.skip`; mesmo `testSkippedAt`, nunca assistido/publicado). `ctx.test` só para o aviso
+  de teste. Perfil: “Meus planos” (turma do servidor + upgrade SCALE = convite da Gestão → Lives). `/admin` → `/gestao`.
 - D196: “Reiniciar quiz” vale para QUALQUER conta (restrição = papel admin de quem executa); conta sem jornada → jornada
   vazia com `reset_count = 1`; cópia do fluxo antigo no arquivo, tabelas antigas intactas. Modo de teste POR CONTA
   (`dani_test_access`, Gestão, só admin): abre a jornada no app publicado e mostra os atalhos “… — modo de teste”, que gravam

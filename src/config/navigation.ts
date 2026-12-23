@@ -234,7 +234,7 @@ export const NAV_ITEMS: NavigationItem[] = [
     href: "/admin",
     icon: ShieldCheck,
     group: "gestao",
-    status: "soon",
+    status: "available",
     description: "Gestão de alunas, conteúdos, comunidade e permissões por cargo.",
     visibleTo: ADMIN_ROLES,
   },

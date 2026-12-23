@@ -4,7 +4,7 @@ import { PushSettings } from "@/components/notificacoes/push-settings";
 import Link from "next/link";
 import { AppAbout } from "./app-about";
 import { useState } from "react";
-import { Award, Bell, BookOpen, ChevronRight, FileText, Gift, KeyRound, LifeBuoy, LogOut, Mail, ShieldCheck, SlidersHorizontal, Target, Trophy, UserRound } from "lucide-react";
+import { Award, Bell, BookOpen, ChevronRight, CircleCheck, Crown, ExternalLink, FileText, Gift, GraduationCap, KeyRound, Sparkles, LifeBuoy, LogOut, Mail, ShieldCheck, SlidersHorizontal, Target, Trophy, UserRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useOptionalDemo } from "@/components/demo/demo-provider";
 import { usePlan } from "@/components/plan/plan-provider";
@@ -13,6 +13,7 @@ import { DemoControls } from "@/components/layout/demo-role-switch";
 import { usePointsSummary } from "@/components/dashboard/points-card";
 import { AnswersSummary } from "@/components/onboarding/answers-summary";
 import { Badge, SoonBadge } from "@/components/ui/badge";
+import { TURMA_LABEL, type TurmaId } from "@/config/turmas";
 import { PageHeader } from "@/components/ui/page-header";
 import { ProgressBar } from "@/components/ui/progress-bar";
 import { getNavItem, isItemSoon, isNavItemVisible } from "@/config/navigation";
@@ -47,7 +48,17 @@ const HELP_ICONS: LucideIcon[] = [LifeBuoy, BookOpen, ShieldCheck, KeyRound];
  * demo LOCAL está ativa (conta real nunca vê XP, ranking ou exemplo, D194). Não inventa avatar,
  * e-mail, plano, prazo ou benefício: só mostra o que a sessão confirma.
  */
-export function ProfileView({ email = null, push = null }: { email?: string | null; push?: { publicKey: string | null } | null } = {}) {
+export interface ProfilePlans {
+  turma: TurmaId | null;
+  staff: boolean;
+  offer: { url: string | null; note: string; supportUrl: string | null };
+}
+
+export function ProfileView({
+  email = null,
+  push = null,
+  plans = null,
+}: { email?: string | null; push?: { publicKey: string | null } | null; plans?: ProfilePlans | null } = {}) {
   const { profile } = usePlan();
   const { user, mode, modulesPreview } = useSession();
   const modules = useOptionalDemo() !== null;
@@ -83,7 +94,7 @@ export function ProfileView({ email = null, push = null }: { email?: string | nu
         </Link>
       </section>
 
-      <AccessCard demo={demo} />
+      <PlansCard demo={demo} plans={plans} />
 
       {/* Aulas (D202): saíram das abas (a Tribo entrou no lugar) e ficam aqui, com a mesma rota. */}
       <ul aria-label="Aulas" className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card shadow-card">
@@ -175,28 +186,63 @@ function initials(name: string): string {
 }
 
 /**
- * Acesso e planos. Mostra só o que é confirmado: a conta real passou pela
- * checagem de acesso no servidor. Categoria, preços, ofertas e benefícios NÃO
- * são exibidos até a equipe confirmar — sem checkout nesta etapa.
+ * Meus planos (D208). Mostra só o que o servidor confirmou: a turma vem da compra/acesso ativos (`community_me`).
+ * Turma MVF vê o upgrade para o MVF SCALE com o link e o texto cadastrados pela equipe na Gestão → Lives (o MESMO
+ * convite das lives). Sem link cadastrado, leva ao canal oficial. Nenhum preço ou percentual inventado.
  */
-function AccessCard({ demo }: { demo: boolean }) {
+export function PlansCard({ demo, plans }: { demo: boolean; plans: ProfilePlans | null }) {
+  const turma = plans?.turma ?? null;
+  const offerHref = plans?.offer.url ?? plans?.offer.supportUrl ?? null;
   return (
-    <section aria-labelledby="perfil-acesso" className="rounded-xl border border-line bg-card p-4 shadow-card sm:p-5">
+    <section aria-labelledby="perfil-planos" className="rounded-xl border border-line bg-card p-4 shadow-card sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="perfil-acesso" className="text-sm font-semibold text-fg">
-          Seu acesso
+        <h2 id="perfil-planos" className="text-sm font-semibold text-fg">
+          Meus planos
         </h2>
         {demo ? <Badge tone="neutral">Demonstração local</Badge> : <Badge tone="success">Acesso ativo</Badge>}
       </div>
-      <p className="mt-2 text-sm text-muted">
-        {demo
-          ? "Nesta demonstração não há assinatura nem categoria de plano."
-          : "Sua categoria de plano aparecerá aqui quando for confirmada pela equipe."}
-      </p>
-      <p className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3 text-sm text-fg">
-        Conhecer outros planos
-        <SoonBadge />
-      </p>
+      {demo ? (
+        <p className="mt-2 text-sm text-muted">Nesta demonstração não há assinatura nem plano.</p>
+      ) : turma ? (
+        <div className={cn("mt-3 flex items-center gap-3 rounded-xl border p-3", turma === "scale" ? "border-brand/50 bg-blush" : "border-line bg-surface")}>
+          <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand text-paper">
+            {turma === "scale" ? <Crown className="size-5" /> : <GraduationCap className="size-5" />}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs text-muted">Seu plano</span>
+            <span className="block text-base font-semibold text-fg">{TURMA_LABEL[turma]}</span>
+          </span>
+          <CircleCheck aria-hidden className="size-5 shrink-0 text-accent" />
+        </div>
+      ) : (
+        <p className="mt-2 text-sm text-muted">
+          {plans?.staff ? "Conta da equipe MVF (sem plano de aluna)." : "Não conseguimos confirmar o seu plano agora. Recarregue a página em instantes."}
+        </p>
+      )}
+      {!demo && turma === "scale" ? (
+        <p className="mt-3 text-sm text-muted">Você tem o plano completo: lives ao vivo, avisos do SCALE e as aulas exclusivas do MVF SCALE.</p>
+      ) : null}
+      {!demo && turma === "mvf" ? (
+        <div className="mt-4 space-y-2 rounded-xl border border-brand/40 bg-blush p-4">
+          <p className="flex items-center gap-2 text-sm font-semibold text-fg">
+            <Sparkles aria-hidden className="size-4 text-accent" /> Upgrade para o MVF SCALE
+          </p>
+          <p className="text-sm text-muted">
+            O SCALE inclui as lives ao vivo com a equipe, os avisos do SCALE e as aulas exclusivas. Como aluna MVF, você entra com desconto de aluna.
+          </p>
+          {plans?.offer.note ? <p className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-fg">{plans.offer.note}</p> : null}
+          {offerHref ? (
+            <a
+              href={offerHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2 text-center text-sm font-semibold text-paper hover:bg-brand-hover sm:w-auto"
+            >
+              {plans?.offer.url ? "Quero o SCALE com desconto de aluna" : "Falar com a equipe sobre o SCALE"} <ExternalLink aria-hidden className="size-4" />
+            </a>
+          ) : null}
+        </div>
+      ) : null}
     </section>
   );
 }

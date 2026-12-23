@@ -33,7 +33,7 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/jornada">["sea
   const ctx = await getDaniContext();
   if (!ctx) notFound();
   // Boas-vindas concluídas na conta real: o plano (mapa) é a próxima tela.
-  if (ctx.mode === "persistido" && ctx.state.generation.status === "concluida" && welcomeDone(ctx.state, ctx.test) && hasPrivacyAck(ctx.state, DANI_PRIVACY_NOTICE.version))
+  if (ctx.mode === "persistido" && ctx.state.generation.status === "concluida" && welcomeDone(ctx.state, ctx.skip) && hasPrivacyAck(ctx.state, DANI_PRIVACY_NOTICE.version))
     redirect("/jornada/plano");
   const sp = await searchParams;
   const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
@@ -46,6 +46,7 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/jornada">["sea
       <DaniJourney
       mode={ctx.mode}
       test={ctx.test}
+      skip={ctx.skip}
       initial={ctx.state}
       previewStep={dev && passo !== undefined && passo in STEPS ? STEPS[passo] : null}
       simulate={dev && (simular === "demora" || simular === "erro") ? simular : null}

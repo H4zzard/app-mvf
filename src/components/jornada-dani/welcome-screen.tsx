@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DaniIcon } from "@/components/dani/icon";
 import { PRESENTATION_CHANNEL, PRESENTATION_PENDING, VIDEO_PENDING, WELCOME_VIDEO_LESSONS } from "@/config/jornada-dani";
-import { introText, presentationReady, PRESENTATION_MAX, slotPassed, SLOTS, TEST_MODE, VIDS, videoTitle, WELCOME, type VideoSlot } from "@/lib/jornada-dani/boas-vindas";
+import { introText, presentationReady, PRESENTATION_MAX, slotPassed, SKIP_LABELS, SLOTS, TEST_MODE, VIDS, videoTitle, WELCOME, type VideoSlot } from "@/lib/jornada-dani/boas-vindas";
 import type { DaniJourneyState } from "@/lib/jornada-dani/registro";
 import { setBusy } from "@/lib/app-update/busy";
 import { requestWelcomeVideo } from "@/app/(app)/jornada/actions";
@@ -13,8 +13,9 @@ import { daniEpoch } from "@/components/jornada-dani/epoch";
  * Boas-vindas obrigatórias + apresentação (spec §5; `renderWelcome`/`player`/`composer`).
  * “Assistido” só pelo término REAL do vídeo (evento `ended` + confirmação do servidor na conta real).
  * Sem “Pular”. Vídeo sem mídia (V1) fica pendente. Sem canal definido, nada é publicado.
- * D196: SÓ na conta com o modo de teste ligado pela equipe (`test`, decidido no servidor) aparecem
- * “Pular vídeo — modo de teste” e “Continuar — modo de teste”; o servidor registra o pulo à parte.
+ * D196: na conta com o modo de teste ligado pela equipe aparecem “Pular vídeo — modo de teste” e “Continuar — modo
+ * de teste”. D208: com `DANI_SKIP_FOR_ALL`, todas têm “Pular vídeo”/“Pular apresentação” (decidido no servidor,
+ * `skip`); o servidor registra o pulo à parte (nunca “assistido”/“publicado”).
  */
 export interface WelcomeProps {
   w: number;
@@ -28,8 +29,10 @@ export interface WelcomeProps {
   onToast: (m: string) => void;
   onNext: () => void;
   onBack: () => void;
-  /** D196: modo de teste da conta (servidor). */
+  /** D196: modo de teste da conta (servidor): só muda os textos dos atalhos. */
   test?: boolean;
+  /** D196/D208: atalhos de pular liberados (servidor). */
+  skip?: boolean;
   onSkipVideo?: (slot: VideoSlot) => Promise<boolean>;
   onSkipPresentation?: () => Promise<boolean>;
 }
@@ -37,7 +40,8 @@ export interface WelcomeProps {
 export function WelcomeScreen(p: WelcomeProps) {
   const { w: i, state } = p;
   const bars = [0, 1, 2, 3].map((n) => <i key={n} className={n <= i ? "on" : ""} />);
-  const test = !!p.test;
+  const test = !!p.skip;
+  const L = p.test ? TEST_MODE : SKIP_LABELS;
   const watched = i < 3 && !!state.videos[SLOTS[i]]?.watchedAt;
   const skipped = i < 3 && !watched && test && !!state.videos[SLOTS[i]]?.testSkippedAt;
   const seen = i < 3 && slotPassed(state.videos[SLOTS[i]], test);
@@ -54,10 +58,10 @@ export function WelcomeScreen(p: WelcomeProps) {
         <Player key={i} i={i} seen={watched} onEnded={p.onEnded} onVideoState={p.onVideoState} onToast={p.onToast} />
         {skipped ? (
           <p className="small muted" role="note">
-            {TEST_MODE.skippedVideo}
+            {L.skippedVideo}
           </p>
         ) : null}
-        {test && !seen && p.onSkipVideo ? <TestSkip label={TEST_MODE.skipVideo} run={() => p.onSkipVideo!(SLOTS[i])} /> : null}
+        {test && !seen && p.onSkipVideo ? <TestSkip label={L.skipVideo} run={() => p.onSkipVideo!(SLOTS[i])} /> : null}
       </>
     );
     foot = (
@@ -80,10 +84,10 @@ export function WelcomeScreen(p: WelcomeProps) {
         <Composer nome={p.nome} objetivo={p.objetivo} presentation={state.presentation} draft={p.draft} onDraft={p.onDraft} />
         {presSkipped ? (
           <p className="small muted" role="note">
-            {TEST_MODE.skippedPresentation}
+            {L.skippedPresentation}
           </p>
         ) : null}
-        {test && !published && !presSkipped && p.onSkipPresentation ? <TestSkip label={TEST_MODE.skipPresentation} run={p.onSkipPresentation} /> : null}
+        {test && !published && !presSkipped && p.onSkipPresentation ? <TestSkip label={L.skipPresentation} run={p.onSkipPresentation} /> : null}
       </>
     );
     foot = published || presSkipped ? (

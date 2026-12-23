@@ -32,6 +32,19 @@ export const WELCOME_VIDEO_SPEC_TITLES = {
 export const PRESENTATION_CHANNEL: { id: string; label: string } | null = null;
 
 /** Aviso exibido no lugar da publicação enquanto não há canal (pendência §13). */
+/**
+ * D208 (operador, 23/12/2026): a jornada da Dani vale para TODAS as contas com acesso ativo, sem depender do
+ * portão/variáveis do SCALE nem do modo de teste. `"portao"` volta à regra anterior (D190).
+ */
+export const DANI_RELEASE: "portao" | "todas" = "todas";
+
+/**
+ * D208: enquanto o V1 não existe e o canal da apresentação não foi definido, TODAS as alunas têm “Pular vídeo” e
+ * “Pular apresentação” (o pulo é registrado à parte: nunca vira “assistido” nem “publicado”). `false` = só no
+ * modo de teste da equipe (D196).
+ */
+export const DANI_SKIP_FOR_ALL = true;
+
 export const PRESENTATION_PENDING = "O canal de apresentações ainda não foi definido pela equipe. Nada foi publicado.";
 
 /** Aviso exibido no vídeo sem mídia (pendência V1). */
@@ -223,7 +236,7 @@ export const SUPORTE_CHAT_HREF = "/suporte/chat";
  * Proposta de texto para revisão: docs/PRIVACIDADE_JORNADA_DANI.md. Aprovar = decisão registrada.
  */
 export const DANI_PRIVACY_NOTICE = {
-  status: "aguardando_aprovacao" as "aguardando_aprovacao" | "aprovado",
+  status: "aprovado" as "aguardando_aprovacao" | "aprovado",
   /** Versão do texto abaixo. Mudou o texto? Nova versão: a ciência é pedida de novo (D190). */
   version: "dani-aviso-1",
 } as const;

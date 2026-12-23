@@ -82,6 +82,14 @@ export function firstWelcomeStep(videos: VideosState, test = false): number {
 /** Pode avançar a partir da tela `i`? Com o vídeo assistido de verdade (ou pulado no modo de teste). */
 export const canAdvanceFrom = (i: number, videos: VideosState, test = false) => i < 3 && slotPassed(videos[SLOTS[i]], test);
 
+/** Atalhos liberados para todas (D208, `DANI_SKIP_FOR_ALL`): mesmo registro do pulo, sem falar em teste. */
+export const SKIP_LABELS = {
+  skipVideo: "Pular vídeo",
+  skipPresentation: "Pular apresentação",
+  skippedVideo: "Vídeo pulado. Você pode assistir quando quiser.",
+  skippedPresentation: "Apresentação pulada: nada foi publicado.",
+} as const;
+
 /** Textos dos atalhos do modo de teste (D196). Nunca aparecem sem a autorização da conta. */
 export const TEST_MODE = {
   skipVideo: "Pular vídeo — modo de teste",

@@ -6,6 +6,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { PRIVACY_NOTICE } from "@/config/primeiro-acesso";
 import { SCALE_APPROVALS, SCALE_LEGACY_DECISION } from "@/config/scale-lancamento";
 import type { ScaleRpc } from "./db-store.ts";
+import { DANI_RELEASE } from "@/config/jornada-dani";
 import { resolveScaleContext, type ScaleContext } from "./context.ts";
 import { bootFromState, type ScaleBoot } from "./boot.ts";
 
@@ -55,6 +56,7 @@ export const getScaleContext = cache(async (): Promise<ScaleContext> => {
     legacyDecision: SCALE_LEGACY_DECISION,
     rpc: viewer.kind === "member" && config.authMode === "supabase" ? rpcFromAdmin() : null,
     hasLegacyPlan,
+    daniRelease: DANI_RELEASE,
   });
 });
 
